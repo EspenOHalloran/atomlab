@@ -39,7 +39,7 @@ tjek('teksterne: højst tre korte sætninger i panelet, uden de kendte fælder, 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
 const fejl = [];
-async function side(vis, ekstra = {}, adresse = '?test&laas#kvante') {
+async function side(vis, ekstra = {}, adresse = '?test#kvante') {
   const c = await b.newContext({ viewport: vis, ...ekstra });
   const p = await c.newPage();
   p.hentet = [];
@@ -47,7 +47,9 @@ async function side(vis, ekstra = {}, adresse = '?test&laas#kvante') {
   p.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   p.on('console', (x) => { if (x.type() === 'error' || x.type() === 'warning') fejl.push(x.type() + ': ' + x.text()); });
   await p.goto(`${ADRESSE}/${adresse}`);
-  await p.waitForFunction(() => atomlabTest.kvante?.laas?.scene().klar, null, { timeout: 60000, polling: 100 });
+  await p.waitForFunction(() => atomlabTest.kvante?.synlig?.(), null, { timeout: 60000, polling: 100 });
+  await p.evaluate(() => document.querySelector('[data-kv-scene="laas"]').click());
+  await p.waitForFunction(() => atomlabTest.kvante?.laas?.scene().klar && atomlabTest.kvante.scene() === 'laas', null, { timeout: 60000, polling: 100 });
   return p;
 }
 const stand = (p) => p.evaluate(() => { const l = atomlabTest.kvante.laas; l.spol(0.05); const s = l.scene(); return { ...s.egen, blokke: s.blokTal, låsTal: s.låsTal, knap: l.tal().knap, felter: [kvlP.textContent, kvlQ.textContent], gemt: kvlBesked.classList.contains('gemt'), find: !kvlFind.disabled, skilt: kvSkilt.textContent, panel: kvTekst.textContent, talne: kvTal.textContent }; });
@@ -115,7 +117,7 @@ await p.context().close();
 
 // Telefonen begge veje: "Lås" og "Find rytmen" kan nås uden at rulle, og de fire kort er der
 for (const [navn, vis] of [['på langs', { width: 844, height: 390 }], ['på højkant', { width: 390, height: 844 }]]) {
-  const t = await side(vis, { hasTouch: true, isMobile: true }, '?test&laas&simpel#kvante');
+  const t = await side(vis, { hasTouch: true, isMobile: true }, '?test&simpel#kvante');
   const k = await t.evaluate(() => { const panel = document.querySelector('#kvante .venstre-panel').getBoundingClientRect(); return { inde: ['kvlGør', 'kvlFind'].map((id) => document.getElementById(id).getBoundingClientRect()).every((r) => r.width > 40 && r.height >= 40 && r.bottom <= Math.min(innerHeight, panel.bottom)), kort: document.querySelectorAll('#kvHvorfor [data-hvorfor^="laas"]').length }; });
   await t.tap('#kvlGør');
   const nået = await til(t, 'låst');

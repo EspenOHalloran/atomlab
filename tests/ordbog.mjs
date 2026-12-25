@@ -48,6 +48,7 @@ for (const [id, l] of Object.entries(LINKS)) {
       : l.gaa[0] === 'kvante:bakke' ? ['../js/data/kvante-bakke.js'] // bakken i Kvantefysik (B2)
       : l.gaa[0] === 'kvante:toner' ? ['../js/data/kvante-toner.js', '../js/data/forloeb/kvante-toner.js'] // tonerne i Kvantefysik (T3)
       : l.gaa[0] === 'kvante:kugle' ? ['../js/data/kvantecomputer.js', '../js/data/forloeb/kvante-kuglen.js'] // kvantecomputeren (K3)
+      : l.gaa[0] === 'kvante:laas' ? ['../js/data/laas.js', '../js/data/forloeb/kvante-laasen.js'] // låsen (L2b)
       : l.gaa[0].startsWith('kvante:') ? ['../js/data/kvante.js'] // bænken i Kvantefysik (fx kvante:lys)
       : [`../js/kosmos/${navn}.js`, `../js/data/sider/${navn === 'jordkloden' ? 'jorden' : navn}.js`];
     for (const sti of stier) {

@@ -70,6 +70,22 @@ export const ORDBOG = [
     former: ['kvantecomputer', 'kvantecomputeren', 'kvantecomputere', 'kvantecomputerne'],
     tekst: 'En maskine, der regner med qubits i stedet for almindelige 0 og 1. Den er ikke en hurtigere computer til spil og film, men kan måske en dag løse nogle få slags opgaver meget hurtigere. I dag laver de stadig fejl.',
   },
+  // Låsen (L2b, 25. december 2026). Kilder: docs/fakta-kryptering.md, fælderne i fakta-faelder/kvantecomputer.md ("kan ikke brydes")
+  {
+    id: 'kryptering', ord: 'Kryptering',
+    former: ['kryptering', 'krypteringen', 'krypteret', 'krypterede'],
+    tekst: 'At låse en besked, så kun den, der har den rigtige nøgle, kan læse den. Det er regning med store tal. Din telefon gør det af sig selv, fx når du besøger de fleste hjemmesider.',
+  },
+  {
+    id: 'primtal', ord: 'Primtal',
+    former: ['primtal', 'primtallet', 'primtallene'],
+    tekst: 'Et helt tal over 1, der kun kan deles med 1 og sig selv, fx 2, 3, 5, 7 og 11. Alle andre hele tal over 1 kan laves ved at gange primtal med hinanden: 12 er 2 · 2 · 3.',
+  },
+  {
+    id: 'kvantesikker', ord: 'Kvantesikker kryptering',
+    former: ['kvantesikker kryptering', 'kvantesikker', 'kvantesikre'],
+    tekst: 'Nye låse til beskeder, som ingen kender en hurtig vej igennem, heller ikke med en stor kvantecomputer. De kører på almindelige telefoner og computere. Ingen har bevist, at de holder, så "sikker" betyder "så vidt man ved".',
+  },
   // Bohrs bog, "Svarsedlerne" (B6, 24. december 2026). Kilder: docs/fakta-videnskabsfolk/bohr.md afsnit 3 og 7 og
   // docs/fakta-kvantefysik.md (fælden "Sammenfiltring sender beskeder hurtigere end lyset")
   {

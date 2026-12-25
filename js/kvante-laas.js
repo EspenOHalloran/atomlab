@@ -1,6 +1,6 @@
 // Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", L1 i docs/drejebog-kvantecomputer.md): Man smækker en lås, som kun vennen
 // kan åbne, ganger to primtal til låsens tal og prøver at finde to primtal igen. Tegningen står i js/kvante/laas.js, regnestykkerne og
-// teksterne i js/data/laas.js. js/kvante.js henter filen med import(), når scenen skal bruges, og viser den kun med ?laas, til L2 er lavet.
+// teksterne i js/data/laas.js. js/kvante.js henter filen med import(), når scenen skal bruges.
 // Scenen har seks måder (MÅDER): kassen, blokkene, hjulet, rytmen og skiftet, som er turens trin 1-5, og laboratoriets "Din egen lås" (egen,
 // js/kvante/laas-egen.js og js/data/laas-egen.js). Beskeden, man skriver, bliver kun på skærmen: Den gemmes ikke og sendes ingen steder.
 import * as THREE from 'three';
@@ -20,7 +20,7 @@ const KORT = ['laasHvem', 'laasIkke', 'laasNye', 'laasLangt']; // spørgsmålene
 const TRIN_MÅDE = { smaek: 'kasse', gange: 'gange', tilbage: 'hjul', rytme: 'rytme', skift: 'skift' };
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. efterTur: kaldes, når turen slutter.
-export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
+export function lavLåsDel({ vindue, skilt, efterTur = () => {}, startStriber, startKuglen }) {
   let aktiv = false;
   let måde = 'kasse';
   let turTrin = null;
@@ -366,7 +366,11 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     },
     fokus: () => udsnit(), // (så stiller klodsen kameraet igen, når Så gør linjen højere)
     layout: () => kamera({ blødt: true }),
-    veje: [{ tekst: 'Byg din egen lås', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) }],
+    veje: [
+      { tekst: 'Byg din egen lås', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+      { tur: 'kuglen', tekst: 'Pilen på kuglen', gør: startKuglen },
+      { tur: 'striber', gør: startStriber },
+    ],
     slut: () => {
       turTrin = null;
       selv = 0;

@@ -12,7 +12,7 @@ p.on('pageerror', (e) => console.log('pageerror', e.message));
 p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
 const spol = (s) => p.evaluate((x) => atomlabTest.kvante.laas.spol(x), s);
 const tag = async (nr) => { if (kun && !kun.split(',').includes(String(nr))) return; await p.waitForTimeout(400); await p.screenshot({ path: `${UD}/${enhed}-${nr}.png` }); };
-await p.goto(`${ADRESSE}/?test&laas${ekstra ? `&${ekstra}` : ''}#kvante`);
+await p.goto(`${ADRESSE}/?test${ekstra ? `&${ekstra}` : ''}#kvante`);
 await p.waitForFunction(() => atomlabTest.kvante?.synlig, null, { polling: 100 });
 await p.evaluate(() => document.querySelector('[data-kv-scene="laas"]').click());
 await p.waitForFunction(() => atomlabTest.kvante?.laas?.scene().klar, null, { polling: 100, timeout: 60000 });

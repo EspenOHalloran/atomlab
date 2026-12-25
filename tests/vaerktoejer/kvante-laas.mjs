@@ -24,7 +24,9 @@ const næste = async (id) => {
   }
   console.log('nåede ikke', id);
 };
-await p.goto(`${ADRESSE}/?test&laas${ekstra ? `&${ekstra}` : ''}#kvante`);
+await p.goto(`${ADRESSE}/?test${ekstra ? `&${ekstra}` : ''}#kvante`);
+await p.waitForFunction(() => atomlabTest.kvante?.synlig?.(), null, { polling: 100 });
+await p.evaluate(() => document.querySelector('[data-kv-scene="laas"]').click());
 await p.waitForFunction(() => atomlabTest.kvante?.laas?.scene().klar, null, { polling: 100 });
 await p.evaluate(() => atomlabTest.kvante.laas.startTur());
 await p.waitForTimeout(1500);

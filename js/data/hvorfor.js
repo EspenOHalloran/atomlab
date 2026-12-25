@@ -448,22 +448,22 @@ export const HVORFOR = {
   laasIkke: {
     emne: 'Kvantefysik',
     spørgsmål: 'Hvad kan kvantecomputeren ikke åbne?',
-    svar: 'Den kan ikke åbne alt. Der findes en anden slags kode, hvor begge har den samme hemmelige nøgle. Den bygger ikke på primtal, og ingen har fundet en rytme i den, som en kvantecomputer kunne bruge.\n\nMod den slags kode hjælper en kvantecomputer kun lidt. Er nøglen lang nok, regner man med, at koden holder.',
-    nørd: 'En kendt kode af den slags hedder AES. Mod den er det bedste kendte trick Grovers metode, den med de fire kasser i "Pilen på kuglen". Den gør en nøgle på 256 bit cirka lige så svær at finde som en på 128 bit, og det er stadig alt for meget at prøve.',
+    svar: 'Så vidt man ved, kan den ikke åbne alt. Der findes en anden slags kode, hvor begge har den samme hemmelige nøgle. Den bygger ikke på primtal, og ingen kender en rytme i den, som en kvantecomputer kunne bruge.\n\nMod den slags kode hjælper en kvantecomputer kun lidt. Er nøglen lang nok, regner man med, at koden holder.',
+    nørd: 'En kendt kode af den slags hedder AES. Mod den er det bedste kendte trick Grovers metode, den med de fire kasser i "Pilen på kuglen". På papiret gør den en nøgle på 256 bit cirka lige så svær at finde, som en på 128 bit er for en almindelig computer, og det er stadig alt for meget at prøve. I praksis regner man med, at den hjælper endnu mindre.',
     næste: 'laasNye',
   },
   laasNye: {
     emne: 'Kvantefysik',
     spørgsmål: 'Hvad er de nye låse lavet af?',
     svar: 'Også af regnestykker. Tænk på et mønster af prikker, der gentager sig, men i hundredvis af retninger i stedet for to. Man får et sted mellem prikkerne og skal finde den prik, der er tættest på. Det er let på et stykke papir, men ingen kender en hurtig vej med så mange retninger.\n\nDe nye låse kører på helt almindelige telefoner og computere. Man skal ikke bruge en kvantecomputer til dem.',
-    nørd: 'Mønsteret hedder et gitter. I august 2024 kom de tre første standarder fra USA: ML-KEM og ML-DSA bygger på gitre, og SLH-DSA bygger på noget andet. Det er klogt med to slags, for ingen har bevist, at de holder.',
+    nørd: 'Mønsteret hedder et gitter. I august 2024 kom de tre første standarder fra USA. ML-KEM (til låse) og ML-DSA (til digitale underskrifter) bygger på gitre. SLH-DSA er også til underskrifter, men bygger på et andet regnestykke. Den er en reserve, hvis ML-DSA viser sig at være svag, for ingen har bevist, at de holder.',
     næste: 'laasLangt',
   },
   laasLangt: {
     emne: 'Kvantefysik',
     spørgsmål: 'Hvor store låse har man åbnet?',
     svar: 'Almindelige computere har delt et tal med 270 cifre i dets to primtal (september 2026). Mange rigtige låse har 617 cifre, og det er meget sværere.\n\nMed kvantecomputerens metode er 21 det største tal, man er nået til (2012), og forskerne brugte endda, at de kendte svaret på forhånd. Ingen ved, hvornår en kvantecomputer bliver stor nok til de rigtige låse.',
-    nørd: 'Regnestykkerne for, hvor stor den skal være, bliver ved med at falde. I 2019 var svaret 20 millioner qubits, og i 2025 under en million. Senere forslag er endnu lavere. De største maskiner i drift i december 2026 har 98 til 156 qubits, og de laver fejl.',
+    nørd: 'Regnestykkerne for, hvor stor den skal være, bliver ved med at falde. I 2019 var svaret 20 millioner qubits, og i 2025 under en million. Senere forslag er endnu lavere. I december 2026 har maskinerne hos IBM, Google og Quantinuum 98 til 156 qubits, og de laver fejl.',
     næste: 'laasHvem',
   },
   // Kvantefysik, Kvantecomputeren (forløb 4 "Pilen på kuglen", K3, 25. december 2026). Tallene er fra docs/fakta-kvantefysik/kvantecomputeren.md
