@@ -16,7 +16,7 @@ const SCENER = {
   celle: L('T.liv.gåTil("celle")'),
   // celle-<ting>: et tryk på tingen, så dens navn står der (js/data/liv/cellen.js)
   ...Object.fromEntries(['mito', 'net', 'golgi', 'kerne', 'pakke', 'lysosom', 'ribosom', 'hinde'].map((id) => [`celle-${id}`, { ...L('T.liv.celleÅbn(1, true)', 700), tryk: `return T.liv.cellePunkt("${id}")`, bagefter: '' }])),
-  kerne: L('T.liv.gåTil("kerne")'),
+  kerne: L('T.liv.gåTil("kerne")', 5000),
   kromosom: L('T.liv.gåTil("kromosom")'),
   stige: L('T.liv.gåTil("stige")'),
   atomer: L('T.liv.gåTil("atomer")'),

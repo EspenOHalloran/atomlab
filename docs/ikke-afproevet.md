@@ -55,3 +55,7 @@
   - *Hold øje med / spørg:* Går han i stå ved "Bind sammen"? Hvordan finder den stjernen med ét kig?
   - *Låsen (ny, 25. december 2026):* Atomer › Kvantefysik › "Låsen, alle kan smække", hele turen, og så "Byg din egen lås". Spørg bagefter: Hvorfor kan du ikke åbne låsen, du selv har smækket? Hvad er let, og hvad er svært? Hvorfor skifter man låse nu? *Siger han "kvantecomputere kan hacke alt", skal trin 4 og 5 laves om.* Finder han selv Find rytmen?
   - *Farten (dig alene):* `?maal&forloeb=laasen#kvante` på tabletten: Kører kassen og rejsen glat, og kører trin 5 glat, når hylden kommer, og årene går? Dækker skærmtastaturet feltet til beskeden i "Byg din egen lås"?
+  - *Farten (dig alene, 25. december 2026):* `?maal&laas#kvante` på tabletten: Kører kassen og rejsen glat, og kører trin 5 glat, når hylden kommer, og årene går? Turen om låsen er ikke hel endnu, så sønnen venter med den.
+- **L. Farten i Liv** (ny, 25. december 2026, dig alene)
+  - *Hvor:* `?maal#liv` på Tab A11: Cellen, Cellekernen og Stigen, og zoom ind og ud mellem cellen og kernen.
+  - *Hold øje med:* Især Cellekernen. I testbrowseren svingede den fra 7 % hurtigere til 14 % langsommere end før, så det er ikke bevist, at den er lige så let.
