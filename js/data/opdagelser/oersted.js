@@ -179,7 +179,7 @@ export const passer = (form) => SVAR.filter((s) => { const p = retningMed(s.pil)
 export const GÅDE = {
   forord: {
     sted: 'København, juli 1820',
-    tekst: 'Ørsted har prøvet igen og igen, mens hans venner så på. Han har fire svar fra nålen, men de ligner et rod. Hvilken form har kraften?',
+    tekst: 'Ørsted har prøvet igen og igen, tit helt alene. Bagefter viste han det for en lille flok lærde. Han har fire svar fra nålen, men de ligner et rod. Hvilken form har kraften?',
     lille: 'Nu er det din tur.',
     knap: 'Se de fire svar',
   },
@@ -239,7 +239,7 @@ export const BOGEN = {
         {
           id: 'kredsen', navn: 'Kun når kredsen er lukket', felter: [[42, 31.9, 54.5, 2.4], [3.1, 34.3, 93.4, 2.3], [3.2, 36.7, 45.1, 2.3]],
           latin: 'acum magneticam ope apparatus galvanici e situ moveri; idque circulo galvanico cluso, non aperto, ut frustra tentaverunt aliquot abhinc annis physici quidam celeberrimi.',
-          dansk: '… at et batteri kan flytte en magnetnål, men når kredsen er lukket, ikke når den er åben, som nogle meget berømte fysikere forgæves prøvede for nogle år siden.',
+          dansk: '… at et batteri kan flytte en magnetnål, men kun når kredsen er lukket, ikke når den er åben, som nogle meget berømte fysikere forgæves prøvede for nogle år siden.',
         },
         {
           id: 'kasser', navn: 'De tyve kasser', felter: [[11.5, 75.6, 85.5, 2.2], [3.9, 77.7, 17.3, 2.7], [27.2, 92.4, 69.8, 2.8], [4.2, 95.1, 31.8, 2.3]],
@@ -285,7 +285,7 @@ export const BOGEN = {
     {
       id: 's4', fane: 'Ringen', fil: 'billeder/biblioteket/oersted-s4.webp', b: 1000, h: 1375,
       alt: 'Side 4: latin i fire afsnit. Nederst datoen 21de Julii 1820, navnet Johannis Christianus Örsted i kursiv og trykkeriets navn.',
-      om: 'Til sidst skriver han, hvad han mener, der sker. Det er den ring, du selv fandt.',
+      om: 'Til sidst skriver han, hvad han mener, der sker. Det er ringen fra gåden.',
       steder: [
         {
           id: 'ringen', navn: 'Rundt i ring', felter: [[11.1, 18, 78.3, 2.5], [31.4, 25.4, 65.1, 2.5], [3.5, 27.9, 35.8, 2.4]],
@@ -308,7 +308,7 @@ export const BOGEN = {
     rækker: [
       { side: 's1', linjer: 'Titlen', latin: 'Experimenta circa effectum conflictus electrici in acum magneticam.', dansk: 'Forsøg med den elektriske vekselkamps virkning på magnetnålen. (Vekselkamp er Ørsteds eget ord for det, der sker i tråden og omkring den. Han forklarer det på side 2.)' },
       { side: 's1', linjer: 'Linje 1-2', latin: 'Prima experimenta circa rem, quam illustrare aggredior, in scholis de Electricitate, Galvanismo et Magnetismo proxime-superiori hieme a me habitis instituta sunt.', dansk: 'De første forsøg med det, jeg vil fortælle om, lavede jeg i vinter i mine timer om elektricitet, galvanisme og magnetisme.' },
-      { side: 's1', linjer: 'Linje 2-5', latin: 'His experimentis monstrari videbatur, acum magneticam ope apparatus galvanici e situ moveri; idque circulo galvanico cluso, non aperto, ut frustra tentaverunt aliquot abhinc annis physici quidam celeberrimi.', dansk: 'Forsøgene så ud til at vise, at et batteri kan flytte en magnetnål, men når kredsen er lukket, ikke når den er åben, som nogle meget berømte fysikere forgæves prøvede for nogle år siden.' },
+      { side: 's1', linjer: 'Linje 2-5', latin: 'His experimentis monstrari videbatur, acum magneticam ope apparatus galvanici e situ moveri; idque circulo galvanico cluso, non aperto, ut frustra tentaverunt aliquot abhinc annis physici quidam celeberrimi.', dansk: 'Forsøgene så ud til at vise, at et batteri kan flytte en magnetnål, men kun når kredsen er lukket, ikke når den er åben, som nogle meget berømte fysikere forgæves prøvede for nogle år siden.' },
       { side: 's1', linjer: 'Linje 5-9', latin: 'Cum autem hæc experimenta apparatu minus efficaci instituta essent, ideoque phænomena edita pro rei gravitate non satis luculenta viderentur, socium adscivi amicum Esmarch, regi a consiliis justitiæ, ut experimenta cum magno apparatu galvanico, a nobis conjunctim instructo, repeterentur et augerentur.', dansk: 'Men de blev lavet med et svagt batteri, og det, man så, var ikke tydeligt nok til så vigtig en sag. Derfor fik jeg min ven, justitsråd Esmarch, med, så vi kunne gentage forsøgene og lave flere med et stort batteri, som vi byggede sammen.' },
       { side: 's1', linjer: 'Linje 9-10', latin: 'Etiam vir egregius Wleugel, eques auratus ord. Dan. et apud nos præfectus rei gubernatoriæ, experimentis interfuit, nobis socius et testis.', dansk: 'Også den udmærkede Wleugel, ridder af Dannebrog og leder af navigationen her i landet, var med til forsøgene som hjælper og vidne.' },
       { side: 's1', linjer: 'Linje 10-15', latin: 'Præterea testes fuerunt horum experimentorum vir excellentissimus et a rege summis honoribus decoratus Hauch, cujus in rebus naturalibus scientia jam diu inclaruit, vir acutissimus Reinhardt, Historiæ naturalis Professor, vir in experimentis instituendis sagacissimus Jacobsen, Medicinæ Professor, et Chemicus experientissimus Zeise, Philosophiæ Doctor.', dansk: 'Disse mænd så også forsøgene: Hauch, som kongen har givet de højeste æresbevisninger, og som længe har været kendt for sin viden om naturen, den skarpe Reinhardt, professor i naturhistorie, Jacobsen, professor i medicin og meget dygtig til at lave forsøg, og den erfarne kemiker Zeise, doktor i filosofi.' },
@@ -383,14 +383,15 @@ export const OM = {
   },
   hvorfor: [
     {
-      // Ørsteds egen beretning (1830) og Hansteens brev til Faraday 30. december 1857
+      // Ørsteds egne beretninger (1821 og 1830), Gilbert i Annalen der Physik 66 (1820) s. 292 og Hansteens brev til Faraday 30. december
+      // 1857. Hansteen flyttede til Norge i 1814. Alle fire er læst (docs/fakta-videnskabsfolk/oersted.md afsnit 3)
       spørgsmål: 'Var det et tilfælde?',
-      svar: 'Ikke helt. Han havde ledt i mange år, og han fortalte selv senere, at forsøget var planlagt. Men han vidste ikke, om det ville virke, da han prøvede det midt i en time. Historien om et rent tilfælde kendes især fra et brev, som nordmanden Christopher Hansteen skrev næsten 40 år efter.',
+      svar: 'Ikke helt. Ørsted havde længe troet, at strøm og magneter hører sammen, og han fortalte selv, at han gjorde forsøget klar samme dag, som han skulle undervise. Men han vidste ikke, om det ville virke. En tysk redaktør skrev i 1820, at det var et tilfælde. Året efter svarede Ørsted, at han havde sagt det på forhånd, så alle hans tilhørere hørte det. Næsten 40 år efter skrev nordmanden Christopher Hansteen igen om et tilfælde. Men han boede i Norge dengang, så han så det nok ikke selv.',
     },
     {
       // Gazzetta di Trento 3. august 1802, oversat hos Fahie (1884), s. 257-262
       spørgsmål: 'Var han den første?',
-      svar: 'Italieneren Gian Domenico Romagnosi fik en nål til at flytte sig med et batteri allerede i 1802. Men han brugte kun den ene ende af batteriet, så der løb ingen strøm rundt. Det var nok elektrisk ladning, ligesom når en ballon, du har gnedet, trækker i dit hår. Det er noget andet.',
+      svar: 'Ja, så vidt vi ved. Italieneren Gian Domenico Romagnosi fik en nål til at flytte sig med et batteri allerede i 1802. Men han brugte kun den ene ende af batteriet, så der løb ingen strøm rundt. Det var nok elektrisk ladning, ligesom når en ballon, du har gnedet, trækker i dit hår. Det er noget andet.',
     },
     {
       spørgsmål: 'Hvorfor skrev han på latin?',
@@ -422,13 +423,13 @@ export const OM = {
     punkter: [
       'Der er ingen tegninger i skriftet. Alle billeder i turen og gåden er vores egne.',
       'De første forsøg var tidligt i 1820 og de store i juli. Den præcise dag for det første kender vi ikke sikkert.',
-      'Hvad der præcis skete i timen, er man ikke enige om. Ørsteds egen fortælling og Hansteens brev passer ikke helt sammen, og begge er skrevet flere år efter.',
+      'Hvad der præcis skete i timen, er man ikke enige om. Ørsted skrev, at nålen kun rørte sig svagt, og det følger vi. Hansteen skrev, at den svingede meget. Om tråden glødede i timen, ved vi ikke. I trin 1 er den mørk.',
       'Tråden gløder for pænt, og kasserne virker én for én. I et rigtigt batteri som hans skulle alle kasser i rækken være fyldt, før strømmen løb. Og batterier fra dengang blev hurtigt svagere.',
-      'Ørsted skrev ikke, hvilket metal han lagde imellem. Vi har valgt kobber. En jernplade ændrer svaret, fordi jern selv bliver magnetisk.',
+      'Ørsted skrev ikke, hvilket metal han lagde imellem. Vi har valgt kobber.',
       'I laboratoriet har vi selv valgt, hvor nålen ender med jern imellem. I virkeligheden kommer det an på pladen, og hvordan den ligger.',
       'I gåden står der fire nåle om tråden på samme tid. Ørsted flyttede tråden rundt om én nål.',
       'I gåden drejer nålen 45° i alle fire svar. Ørsted skrev kun det tal, da tråden var over nålen. De andre steder skrev han bare, hvilken vej den drejede.',
-      'Ringene i gåden viser kun trådens kraft. Jordens eget magnetfelt er der hele tiden, men det er ikke tegnet med.',
+      'Ringene i gåden viser kun trådens kraft. Jordens eget magnetfelt er der hele tiden, men det er ikke tegnet med. Lysene på ringen viser, hvilken vej kraften peger. Der er ikke noget, der løber rundt.',
       'Ørsted beskrev mange flere forsøg, end der er i turen. Gåden viser fire af dem.',
       'Oversættelsen fra latin er vores egen. Vi har sammenlignet den med en dansk oversættelse fra 1820, men ingen, der er uddannet i latin, har læst den.',
       'Portrættet er malet to år efter forsøget. Vi har lagt det samme filter over som de andre, så alle personerne i bogreolen ligner hinanden.',
