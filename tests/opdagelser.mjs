@@ -3538,6 +3538,14 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Einsteins tur har lærredet plads (mindst 140 px) i alle fire trin, knapperne, skyderen og tallene er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målE.length === 4 && målE.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målE));
+  // En lille telefon på langs: skyderen står under tegningen i trin 4 (ved siden af blev lærredet 22 px bredt, 25. december 2026)
+  const størrelse = page.viewportSize();
+  if (størrelse.width > størrelse.height && størrelse.height < 500) {
+    await page.setViewportSize({ width: 667, height: 375 });
+    const bredt = await vent(page, () => document.querySelector('#opdBog canvas').getBoundingClientRect().width >= 200, null, 5000);
+    tjek(`${navn}: tegningen med GPS-uret er mindst 200 px bred på en lille telefon på langs (667×375)`, bredt, String(await O(() => document.querySelector('#opdBog canvas').getBoundingClientRect().width)));
+    await page.setViewportSize(størrelse);
+  }
   await ctx.close();
 }
 

@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (25. december 2026): Rømers bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/roemer.md)). Alle otte er tjekket igen og rettet: Rømer satte ikke de første gadelygter op (de kom i 1681), "Hele teksten" fra 1677 har ingen huller, trin 3 siger ikke nej til et svar på forhånd, og gåden spørger, om Rømer havde ret, med et gæt om de 22 minutter. Einstein er den sidste med samme [prompt](../prompt-eftersyn-ret.md) (uden fund 1 og 2, de venter på jer).
+
 **Senest lavet (25. december 2026): Curies bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/curie.md)). Alle 11 er tjekket igen i originalerne. Ti er rettet: Det gule glas stråler *for meget* (uran stråler altid), jagten begynder i foråret, "Det så du" røber ikke, at der er to stoffer, og det stærke glas står ikke altid til højre. Bémont kommer med i C8. Rømer og Einstein rettes med samme [prompt](../../prompt-eftersyn-ret.md), Rømer er den næste.
 
 **Senest lavet (25. december 2026): Ørsteds bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/oersted.md)). Alle 12 er tjekket igen i originalerne og rettet: Historien om tilfældet er fra 1820, og Ørsted svarede selv i 1821. Batteriet virker *kun*, når kredsen er lukket, og tykke tråde virkede bedre end de tynde, der glødede. Bohr, Galilei, Huygens, Newton og Tycho er også færdige. De tre sidste rettes med samme [prompt](../../prompt-eftersyn-ret.md), Curie er den næste.

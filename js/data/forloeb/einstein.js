@@ -46,7 +46,7 @@ export const LIGE_HURTIGT = {
       // af lysets fart (Alväger, Farley, Kjellman og Wallin, Physics Letters 1964, DOI 10.1016/0031-9163(64)91095-9): Lyset
       // var ikke hurtigere (fakta-videnskabsfolk/faktatjek-b20.md, session 8)
       mereSpørg: 'Hvorfor er lyset ikke som en bold?',
-      mere: 'En bold, man kaster fremad fra toget, får togets fart med. Lyset gør ikke: Det farer lige hurtigt, uanset hvordan lampen bevæger sig. Det er Einsteins regel om lyset. I 1964 målte man lys fra partikler, der fløj med næsten lysets fart, og det var ikke hurtigere end andet lys.',
+      mere: 'En bold, man kaster fremad fra toget, får togets fart med. Lyset gør ikke: Einsteins regel siger, at det farer lige hurtigt, uanset hvordan lampen bevæger sig. I 1964 målte man lys fra partikler, der fløj med næsten lysets fart, og det var ikke hurtigere end andet lys.',
       ord: [],
     },
     {
