@@ -179,7 +179,7 @@ async function hel() {
   tjek('stregkoden: røret er slukket først, og så står hydrogens streger på væggen', kode[0].vist === null && kode[1].vist === 'hydrogen' && kode[1].væg > 0.95 && kode[1].koder === 0, JSON.stringify(kode));
   // Gåderne: alle lysene er tændt, og kameraet følger stien fra den første til den sidste
   await scene(side, 'gaaderne');
-  const gåder = await spol('gaaderne', 11.5, () => { const s = atomlabTest.gåder.skinne(); return { pos: +s.pos().toFixed(1), række: s.række().length, tændte: s.tændte().length, vist: s.vist() }; });
+  const gåder = await spol('gaaderne', 11.5, () => { const s = atomlabTest.gaader.skinne(); return { pos: +s.pos().toFixed(1), række: s.række().length, tændte: s.tændte().length, vist: s.vist() }; });
   tjek('gåderne: alle lysene er tændt, og kameraet kommer fra den første til den sidste', gåder.every((g) => g.vist && g.række >= 11 && g.tændte === g.række) && gåder[0].pos < 0.5 && gåder[1].pos > gåder[1].række - 1.5, JSON.stringify(gåder));
   const slut = await vent(side, () => atomlabTest.introtur.tilstand().fase === 'slut', null, 120000);
   const efter = await rum();
