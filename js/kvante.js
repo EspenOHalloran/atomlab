@@ -8,8 +8,7 @@
 // Scenen "Bakken" (forløb 3 "Gennem bakken", js/kvante-bakke.js) står i samme del: Listen øverst i venstre panel skifter
 // mellem bænken og bakken (en toning, stilguiden A10), og så får bakken opdateringen, skiltet og panelerne. Scenen
 // "Strengen og trappen" (forløb 2 "Atomets toner", js/kvante-toner.js, T1) skiftes til på samme måde. Scenen "Kuglen"
-// (forløb 4 "Pilen på kuglen", js/kvante-kugle.js, K1) hentes først med import(), når den skal bruges, og ses kun med
-// ?kugle i adressen, til turen er hel (K3, stilguiden A9).
+// (forløb 4 "Pilen på kuglen", js/kvante-kugle.js) hentes først med import(), når den skal bruges.
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -73,8 +72,7 @@ let serie = 0; // skud, der venter på, at bølgepakken foran er nået forbi bag
 const stråle = new THREE.Raycaster();
 // Scenerne i delen: bænken (forløb 1), strengen og trappen (forløb 2) og bakken (forløb 3). Listen øverst i venstre panel
 // skifter mellem dem.
-const VIS_KUGLEN = new URLSearchParams(location.search).has('kugle');
-const SCENER = VIS_KUGLEN ? ['baenk', 'toner', 'bakke', 'kugle'] : ['baenk', 'toner', 'bakke'];
+const SCENER = ['baenk', 'toner', 'bakke', 'kugle'];
 const STI = { baenk: 'Prikker bliver til striber', toner: 'Atomets toner', bakke: 'Gennem bakken', kugle: 'Pilen på kuglen' };
 const TITLER = { baenk: 'Bænken med de to sprækker', toner: 'Strengen og trappen: hvorfor atomet har trin', bakke: 'Bakken: kan en partikel komme om på den anden side?', kugle: 'Kuglen: hvad er en qubit?' };
 const TONING = 260; // ms for hver halvdel af toningen mellem scenerne (som i Ild)
@@ -177,8 +175,7 @@ export function lav() {
   lavTryk();
   lavTurSkyd();
   const TUR_SCENE = { [BAKKEN.id]: 'bakke', [TONER.id]: 'toner', [KUGLEN.id]: 'kugle' };
-  lavTurKnap($('kvante'), [STRIBER, TONER, BAKKEN, ...(VIS_KUGLEN ? [KUGLEN] : [])], (t) => (TUR_SCENE[t.id] ? startAndenTur(TUR_SCENE[t.id]) : startTur()));
-  if (VIS_KUGLEN) document.querySelector('[data-kv-scene="kugle"]').hidden = false;
+  lavTurKnap($('kvante'), [STRIBER, TONER, BAKKEN, KUGLEN], (t) => (TUR_SCENE[t.id] ? startAndenTur(TUR_SCENE[t.id]) : startTur()));
   // Når 3D-billedet får en ny størrelse (fx tabletten vendes), stilles kameraet igen (for den scene, der er fremme)
   new ResizeObserver(() => {
     const r = $('kvanteVindue').getBoundingClientRect();
@@ -243,6 +240,7 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
     }
     if (id === 'bakke' && !efter && !kørerForløb() && starterSelv(BAKKEN)) return bakkeDel.startTur();
     if (id === 'toner' && !efter && !kørerForløb() && starterSelv(TONER)) return tonerDel.startTur();
+    if (id === 'kugle' && !efter && !kørerForløb() && starterSelv(KUGLEN)) return kugleDel.startTur();
     efter?.();
   };
   if (straks || ROLIG || id === scene) return gør();
@@ -299,10 +297,10 @@ export function start() {
   // Ellers starter turen af sig selv første gang, og når man kommer fra "Din fremgang" eller turens link.
   // Bakkens tur fra et link (?forloeb=bakken, "Din fremgang" eller kortet i Stjerneovnen) skifter først til bakken.
   const slags = tagVentKvante();
-  const vent = tagVentForløb([STRIBER.id, TONER.id, BAKKEN.id]);
+  const vent = tagVentForløb([STRIBER.id, TONER.id, BAKKEN.id, KUGLEN.id]);
   if (vent === BAKKEN.id) vælgScene('bakke', { straks: true, efter: () => bakkeDel.startTur() });
   else if (vent === TONER.id) vælgScene('toner', { straks: true, efter: () => tonerDel.startTur() });
-  else if (VIS_KUGLEN && !vent && !slags) vælgScene('kugle', { straks: true }); // ?kugle: lige til kuglen (K1, til K3)
+  else if (vent === KUGLEN.id) vælgScene('kugle', { straks: true, efter: () => kugleDel.startTur() });
   else if (vent || (!slags && starterSelv(STRIBER))) startTur();
   else if (slags) vis(slags, { straks: true });
 }

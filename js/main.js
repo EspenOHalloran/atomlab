@@ -271,7 +271,7 @@ function fremgangPrDel() {
   // Begyndelsen har ingen opgaver endnu, kun turen (L5)
   ud.begyndelsen = { løst: fremgang.forløbTaget('begyndelsen') ? 1 : 0, ialt: 1, slags: 'ture' };
   // Kvantefysik har ingen opgaver endnu, kun turen "Prikker bliver til striber"
-  ud.kvante = { løst: ['striber', 'toner', 'bakken'].filter((id) => fremgang.forløbTaget(id)).length, ialt: 3, slags: 'ture' };
+  ud.kvante = { løst: ['striber', 'toner', 'bakken', 'kuglen'].filter((id) => fremgang.forløbTaget(id)).length, ialt: 4, slags: 'ture' };
   // Lys og farver har ingen opgaver endnu, kun turen
   ud.lys = { løst: fremgang.forløbTaget('stregkode') ? 1 : 0, ialt: 1, slags: 'ture' };
   // Strøm og magneter har ingen opgaver endnu, kun turen

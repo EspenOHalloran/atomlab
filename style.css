@@ -1309,7 +1309,15 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.rør0 { color: #8fe9ff; }
 #kvante .kvb-mærke.kvk.en, #kvante .kvb-mærke.kvk.rør1 { color: #eab0ff; }
 #kvante .kvb-mærke.kvk.spids, #kvante .kvb-mærke.kvk.vandret { color: #ffe2a0; font-weight: 700; }
-#kvante.qubit #kvHvorfor:empty { display: none; }
+#kvante [data-kvk-kun][hidden], #kvante .kvk-kasse[hidden], #kvante .kvk-tilbage[hidden] { display: none; }
+#kvante .kvb-mærke.kvk.rad { color: #cfe0ff; }
+#kvante .kvb-mærke.kvk.sluk { color: #a9bdd8; font-weight: 500; animation: kv-ind 0.4s ease; }
+#kvante .kvk-kasse { position: absolute; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 56px; min-height: 46px; padding: 2px 8px; transform: translateX(-50%); border: 1px solid rgba(124, 199, 255, 0.55); border-radius: 10px; background: rgba(8, 12, 28, 0.82); color: #e8eefc; font: inherit; line-height: 1.1; cursor: pointer; pointer-events: auto; }
+#kvante .kvk-kasse b { font-size: 18px; }
+#kvante .kvk-kasse small { font-size: 12px; color: #a9bdd8; font-variant-numeric: tabular-nums; }
+#kvante .kvk-kasse.valgt { border-color: #ffd166; color: #ffe2a0; }
+#kvante .kvk-kasse.peg { border-color: #ffd166; box-shadow: 0 0 12px rgba(255, 209, 102, 0.45); }
+#kvante .kvk-tilbage { position: absolute; z-index: 1; left: 12px; bottom: 12px; pointer-events: auto; }
 #kvante .kv-skilt.kulde { width: 470px; background: rgba(8, 12, 28, 0.84); } /* Turen ned gennem maskinen (js/kvante/nedtur.js): fast bredde, og sammenligningen har altid sin linje */
 #kvante .kv-skilt.kulde .kv-skilt-tal:not([hidden]) { display: grid; justify-items: center; line-height: 1.2; }
 #kvante .kv-skilt.kulde .kv-skilt-tal b { font-size: 30px; }

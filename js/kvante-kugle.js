@@ -1,7 +1,9 @@
 // Kvantefysik, scenen "Kuglen" (forløb 4 "Pilen på kuglen", K1 i docs/drejebog-kvantecomputer.md): én qubit som en pil på en
 // glaskugle. Man trækker i pilen eller drejer den med knapperne, og en måling giver altid 0 eller 1, som falder ned i to rør.
 // Tegningen står i js/kvante/kugle.js, regnestykkerne og teksterne i js/data/kvantecomputer.js.
-// js/kvante.js henter filen med import(), når scenen skal bruges (kun med ?kugle i adressen, til turen er hel i K3).
+// js/kvante.js henter filen med import(), når scenen skal bruges.
+// Scenen har fire måder (MÅDER, valgt øverst i venstre panel): maskinen, man ser frit (js/kvante/nedtur.js), én qubit (denne fil), to qubits
+// (js/kvante/par.js) og fire kasser (js/kvante/kasser.js). Turens trin vælger selv måden.
 // "Mål" måler én gang, og pilen bliver ved svaret. "Mål 20 gange" stiller pilen igen før hver måling (20 ens qubits).
 // Noget, man selv finder (stilguiden C3): kvart omgang, halv omgang rundt og kvart omgang giver altid 0 og ikke 1.
 
@@ -11,17 +13,23 @@ import { lyd } from './lyd.js';
 import { øvelse } from './paneler.js';
 import { lavKugle } from './kvante/kugle.js';
 import { lavNedtur } from './kvante/nedtur.js';
+import { lavPar } from './kvante/par.js';
+import { lavKasser } from './kvante/kasser.js';
+import { HVORFOR } from './data/hvorfor.js';
+import { åbnBog } from './gaa.js';
 import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb } from './forloeb.js';
 import { KUGLEN } from './data/forloeb/kvante-kuglen.js';
 import {
   nyTilstand, drej, AKSE, KVART, pil, fraPil, mål, vinkelFraTop, erVandret, tilfældig, MÅL_TRIN2, MÅL_TRIN3, RØR_PLADS, TUR_FRØ,
-  VANDRET_FANG, SKILT, tælTekst, MÆRKER, chanceTal, panelNøgle, PANEL,
+  VANDRET_FANG, SKILT, tælTekst, MÆRKER, chanceTal, panelNøgle, PANEL, MÅL_PAR, PAR_FRØ, MASKINE_PANEL,
 } from './data/kvantecomputer.js';
 
 const $ = (id) => document.getElementById(id);
 const GREB_PX = 46; // så tæt på pilens spids (i px på skærmen) kan man tage fat
 const DREJ_TID = ROLIG ? 0.35 : 0.95; // s for en kvart omgang (en halv tager lidt længere)
 const KØ_HØJST = 4;
+const MÅDER = ['maskine', 'en', 'to', 'kasser'];
+const KORT = ['kvanteGodTil', 'kvanteLangt', 'kvanteFejl', 'kvanteUdseende']; // spørgsmålene i højre panel (js/data/hvorfor.js)
 // Hvor længe der går mellem målingerne i en serie: langsomt først, så man ser pilen springe, og så hurtigere
 const mellemrum = (nr) => Math.max(0.17, 0.85 * 0.8 ** nr);
 const blød = (u) => u * u * (3 - 2 * u);
@@ -43,6 +51,9 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   let træk = null; // { id, bag }
   let trukket = false; // har man trukket i pilen (så går mærket "Træk i pilen" væk)
   let turTrin = null;
+  let måde = 'en';
+  let par = null; // laves, første gang de skal bruges
+  let kasser = null;
   let omgange = 0; // kvarte omgange i turens trin 3
   let panelTegnet = '';
 
@@ -70,9 +81,61 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
       }
       kugle.gruppe.scale.setScalar(0.4 + 0.6 * blød(x));
     },
+    fremme: () => { if (!turTrin) sætMåde('en', { fraMaskinen: true }); }, // laboratoriet: helt nede er man ved den ene kugle
     rørt: () => { if (forløbVenter()) forløbRørt(); },
   });
-  const iMaskinen = () => turTrin === 'maskine' && nedtur.fremme();
+  const iMaskinen = () => måde === 'maskine' && nedtur.fremme();
+  const anden = () => (måde === 'to' ? par : måde === 'kasser' ? kasser : null); // den måde, der tegnes af sin egen fil
+
+  // ---------- De fire måder ----------
+  function sætMåde(ny, { fraMaskinen = false } = {}) {
+    if (!MÅDER.includes(ny)) return;
+    slipTræk();
+    stands();
+    if (måde === 'maskine' && !fraMaskinen) udAfMaskinen();
+    if (måde === 'kasser') kasser.luk();
+    if (måde === 'to') par.gruppe.visible = false;
+    måde = ny;
+    for (const el of Object.values(mærker)) el.hidden = true;
+    for (const el of løse.values()) el.hidden = true;
+    kugle.gruppe.visible = måde === 'en';
+    if (måde === 'maskine') nedtur.start();
+    if (måde === 'to') {
+      if (!par) { par = lavPar({ rng: () => rng }); verden.scene.add(par.gruppe); }
+      par.gruppe.visible = true;
+      par.forfra();
+    }
+    if (måde === 'kasser') {
+      if (!kasser) { kasser = lavKasser({ vindue, rng: () => rng, aktiv: () => aktiv && måde === 'kasser', påGem: () => { if (forløbVenter()) { forløbRørt(); forløbVink(''); } } }); verden.scene.add(kasser.gruppe); }
+      kasser.forfra();
+      kasser.åbn();
+    }
+    if (måde !== 'maskine') grænser();
+    visMåde();
+    if (!fraMaskinen) forfra();
+    else tegnAlt();
+  }
+  function visMåde() {
+    for (const b of document.querySelectorAll('[data-kvk-maade]')) {
+      b.classList.toggle('valgt', b.dataset.kvkMaade === måde);
+      b.setAttribute('aria-pressed', String(b.dataset.kvkMaade === måde));
+    }
+    for (const el of document.querySelectorAll('[data-kvk-kun]')) el.hidden = el.dataset.kvkKun !== måde;
+    tilKugle.hidden = måde !== 'maskine' || Boolean(turTrin);
+  }
+  // Vejen tilbage fra maskinen (stilguiden B7), også når venstre panel er foldet
+  const tilKugle = document.createElement('button');
+  tilKugle.type = 'button';
+  tilKugle.className = 'knap lille kvk-tilbage';
+  tilKugle.textContent = 'Til kuglen ›';
+  tilKugle.hidden = true;
+  tilKugle.addEventListener('click', () => { lyd.klik(); vælgMåde('en'); });
+  vindue.append(tilKugle);
+  function vælgMåde(ny) {
+    if (!aktiv || ny === måde) return;
+    sætMåde(ny);
+    kamera({ straks: true });
+  }
 
   // ---------- Venstre panel ----------
   const knap = (id, gør) => $(id).addEventListener('click', () => { lyd.klik(); gør(); });
@@ -81,16 +144,24 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   knap('kvkMål', () => gør({ mål: 1 }));
   knap('kvkMål20', () => gør({ mål: MÅL_TRIN2 }));
   knap('kvkForfra', () => forfra());
+  for (const b of document.querySelectorAll('[data-kvk-maade]')) b.addEventListener('click', () => { lyd.klik(); vælgMåde(b.dataset.kvkMaade); });
+  const ledig = (d, gør) => () => { if (d() && !d().iGang()) { gør(d()); panel(true); } };
+  knap('kvkParKvart', ledig(() => par, (d) => d.gør('kvart')));
+  knap('kvkBind', ledig(() => par, (d) => d.gør('bind')));
+  knap('kvkParMål', ledig(() => par, (d) => d.gør({ mål: MÅL_PAR })));
+  knap('kvkParForfra', () => forfra());
+  knap('kvkKig', ledig(() => kasser, (d) => d.kig()));
+  knap('kvkTidligt', ledig(() => kasser, (d) => d.kig({ forTidligt: true })));
+  knap('kvkKasseForfra', () => forfra());
   lavTræk();
 
   function start() {
     aktiv = true;
-    kugle.gruppe.visible = true;
-    grænser();
-    $('kvHvorfor').innerHTML = ''; // spørgsmålene med dato kommer i K3
+    panelTegnet = '';
+    $('kvHvorfor').innerHTML = KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join('');
     rng = tilfældig(nytFrø());
     trukket = false;
-    forfra();
+    sætMåde('en');
     kamera({ straks: true });
   }
   function grænser() {
@@ -111,7 +182,11 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     kugle.visMål(false);
     kugle.visGreb(false);
     kugle.gruppe.visible = false;
-    for (const el of Object.values(mærker)) el.hidden = true;
+    if (par) par.gruppe.visible = false;
+    kasser?.luk();
+    måde = 'en';
+    tilKugle.hidden = true;
+    for (const el of [...Object.values(mærker), ...løse.values()]) el.hidden = true;
     øvelse('kvante', false);
   }
 
@@ -119,9 +194,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   function udAfMaskinen() {
     nedtur.stop();
     kugle.gruppe.scale.setScalar(1);
-    if (!aktiv) return;
-    kugle.gruppe.visible = true;
-    grænser();
+    if (aktiv) grænser();
   }
 
   function stands() {
@@ -135,6 +208,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   }
   function forfra() {
     stands();
+    anden()?.forfra();
     rydSvar();
     tilstand = nyTilstand();
     svaret = null;
@@ -154,7 +228,8 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     kø.push(hvad);
     return true;
   }
-  const iGang = () => Boolean(nu || serie || kø.length || kugle.falder());
+  const iGang = () => (anden() ? anden().iGang() : egenIGang());
+  const egenIGang = () => Boolean(nu || serie || kø.length || kugle.falder());
 
   function næste() {
     const hvad = kø.shift();
@@ -220,6 +295,12 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     if (!aktiv) return;
     nedtur.opdater(dt);
     if (iMaskinen()) return;
+    if (anden()) {
+      if (vilKigge && måde === 'kasser' && !kasser.iGang() && kasser.klar() && kasser.kig()) vilKigge = false;
+      anden().opdater(dt, tid, verden.kamera);
+      visLedig();
+      return tegnRamme(dt);
+    }
     // Et langt billede (en langsom enhed) deles, så ingen måling bliver sprunget over
     for (let rest = dt; rest > 1e-6; rest -= 0.05) skridt(Math.min(0.05, rest));
     // Den gule ring og grebet: kun til pilen er lagt vandret, og ikke igen, når svaret er kommet
@@ -227,6 +308,9 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     kugle.visMål(skalTrækkes);
     kugle.visGreb(skalTrækkes);
     kugle.opdater(dt, tid, verden.kamera);
+    tegnRamme(dt);
+  }
+  function tegnRamme(dt) {
     øvelse('kvante', iGang());
     tegnSkilt();
     tegnMærker();
@@ -234,14 +318,57 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     if (panelTid > 0.25) { panelTid = 0; panel(); }
   }
 
+  // Knapperne i laboratoriet er grå, mens der sker noget, og "Kig" også, til stjernen er gemt
+  function visLedig() {
+    const optaget = iGang();
+    const sæt = (id, fra) => { const b = $(id); if (b.disabled !== fra) b.disabled = fra; };
+    if (måde === 'to') {
+      for (const id of ['kvkBind', 'kvkParMål']) sæt(id, optaget);
+      sæt('kvkParKvart', optaget || par.bundet());
+    } else for (const id of ['kvkKig', 'kvkTidligt']) sæt(id, optaget || kasser.gemt() == null);
+  }
+
   function tegnSkilt() {
+    if (aktiv && anden()) return skilt.sæt({ stille: true, ...anden().skilt() });
     if (aktiv && !iMaskinen()) skilt.sæt({ titel: SKILT, tal: tælTekst(antal), stille: turTrin === 'maskine' });
   }
 
   // Mærkerne følger scenen og holdes inden for den (stilguiden B18). 0 står over kuglen og 1 under den.
   const tV = new THREE.Vector3();
+  const løse = new Map(); // mærkerne ved de to qubits og kasserne: navn → element
+  const tilPx = (x, y, z) => {
+    const r = vindue.getBoundingClientRect();
+    const c = verden.renderer.domElement.getBoundingClientRect();
+    tV.set(x, y, z).project(verden.kamera);
+    return { x: c.left - r.left + ((tV.x + 1) / 2) * c.width, y: c.top - r.top + ((1 - tV.y) / 2) * c.height };
+  };
+  function tegnLøse() {
+    const liste = anden().mærker(tilPx);
+    const med = new Set();
+    for (const [navn, tekst, p, hvor] of liste) {
+      let el = løse.get(navn);
+      if (!el) {
+        el = document.createElement('p');
+        el.className = `kvb-mærke kvk ${navn}`;
+        el.dataset.mærke = navn;
+        el.textContent = tekst;
+        vindue.append(el);
+        løse.set(navn, el);
+      }
+      med.add(navn);
+      el.hidden = false;
+      const [b, h] = [el.offsetWidth, el.offsetHeight];
+      const x = hvor === 'venstre' ? p.x - b - 4 : p.x - b / 2;
+      const y = hvor === 'over' ? p.y - h - 3 : hvor === 'under' ? p.y + 3 : p.y - h / 2;
+      el.style.left = `${Math.min(vindue.clientWidth - b - 4, Math.max(4, x))}px`;
+      el.style.top = `${Math.min(vindue.clientHeight - h - 4, Math.max(4, y))}px`;
+    }
+    for (const [navn, el] of løse) if (!med.has(navn)) el.hidden = true;
+    if (måde === 'kasser') kasser.stilKnapper(tilPx);
+  }
   function tegnMærker() {
     if (!aktiv || iMaskinen()) return;
+    if (anden()) return tegnLøse();
     const iMål = turTrin === 'maal' && kugle.ringe().mål;
     const vis = { nul: true, en: true, rør0: true, rør1: true, vandret: iMål, spids: turTrin ? kugle.ringe().greb && !træk : !trukket && !iGang() };
     const r = vindue.getBoundingClientRect();
@@ -275,13 +402,14 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     const e = THREE.MathUtils.degToRad(15);
     ret.set(0, Math.sin(e), Math.cos(e));
     op.set(0, Math.cos(e), -Math.sin(e));
-    const k = kugle.kasse();
+    const k = (anden() ?? kugle).kasse();
     const midt = k.getCenter(new THREE.Vector3());
     const str = k.getSize(new THREE.Vector3());
     const hh = (str.y / 2) * Math.cos(e) + (str.z / 2) * Math.sin(e);
-    kugle.gruppe.localToWorld(midt);
-    midt.addScaledVector(op, hh * 0.13); // plads øverst til skiltet
-    return { mål: midt, kasse: [(str.x / 2) * 1.06, hh * 1.17] };
+    if (!anden()) kugle.gruppe.localToWorld(midt);
+    const luft = måde === 'kasser' ? 0.24 : måde === 'to' ? 0.19 : 0.13; // plads øverst til skiltet (kassernes har en linje mere)
+    midt.addScaledVector(op, hh * luft);
+    return { mål: midt, kasse: [(str.x / 2) * 1.06, hh * (1.04 + luft)] };
   }
   function kamera({ straks = false, blødt = false } = {}) {
     if (!aktiv) return;
@@ -320,7 +448,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     return kugle.retningFra(stråle.ray, bag);
   }
   // I turens trin 3 drejes pilen kun med knappen, til svaret er kommet (ellers passer "to kvarte omgange" ikke)
-  const måTrække = () => aktiv && !iMaskinen() && !(turTrin === 'kvart' && forløbVenter());
+  const måTrække = () => aktiv && måde !== 'to' && måde !== 'kasser' && !iMaskinen() && !(turTrin === 'kvart' && forløbVenter());
   const nær = (h) => { const g = grebPå(); return Math.hypot(h.clientX - g.x, h.clientY - g.y) <= GREB_PX; };
   function lavTræk() {
     const lærred = verden.renderer.domElement;
@@ -381,11 +509,11 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
   }
   function trinStart(id) {
     turTrin = id;
-    udAfMaskinen();
     omgange = 0;
-    slipTræk();
-    rng = tilfældig(TUR_FRØ);
-    forfra();
+    vilKigge = false;
+    rng = tilfældig(id === 'to' ? PAR_FRØ : TUR_FRØ);
+    udAfMaskinen();
+    sætMåde({ maskine: 'maskine', to: 'to', kasser: 'kasser' }[id] ?? 'en');
   }
   const målt = (n) => antal[0] + antal[1] >= n && !iGang();
   // Trin 2: "Mål" virker, når pilen er vandret (ellers et vink)
@@ -396,15 +524,24 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     lyd.klik();
     gør({ mål: MÅL_TRIN2 });
   }
+  // Trin 4: bindes sammen, og så måles der af sig selv
+  function bind() {
+    if (par.iGang()) return;
+    par.gør('bind');
+    par.gør({ mål: MÅL_PAR });
+  }
+  // Trin 5: "Kig" virker, når stjernen er gemt (ellers et vink). Lander stjernen stadig, kigges der lige bagefter.
+  let vilKigge = false;
+  function turKig() {
+    lyd.klik();
+    if (kasser.gemt() == null) return forløbVink('Gem først stjernen: Tryk på en af de fire kasser.');
+    forløbVink('');
+    vilKigge = true;
+  }
   const DEL = {
     trin: {
       maskine: {
-        start: () => {
-          trinStart('maskine');
-          kugle.gruppe.visible = false;
-          for (const el of Object.values(mærker)) el.hidden = true;
-          nedtur.start();
-        },
+        start: () => trinStart('maskine'),
         færdig: () => nedtur.færdig(),
         visMig: () => nedtur.selv(),
       },
@@ -430,33 +567,58 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
         færdig: () => omgange >= 2 && målt(MÅL_TRIN3),
         visMig: () => { for (let i = omgange + kø.length + (nu ? 1 : 0); i < 2; i++) gør('kvart'); },
       },
+      to: {
+        start: () => trinStart('to'),
+        knapper: [{ id: 'bind', tekst: 'Bind sammen', aktiv: () => !par?.iGang(), gør: () => { lyd.klik(); bind(); } }],
+        færdig: () => par.bundet() && par.svarene().length >= MÅL_PAR && !par.iGang(),
+        mærke: `${MÅL_PAR} gange ens`,
+        visMig: () => bind(),
+      },
+      kasser: {
+        start: () => trinStart('kasser'),
+        knapper: [{ id: 'kig', tekst: 'Kig', aktiv: () => !kasser?.iGang(), gør: turKig }],
+        færdig: () => kasser.fase() === 'vist',
+        visMig: () => { if (kasser.gemt() == null) kasser.gem(2); vilKigge = true; },
+      },
     },
     layout: () => kamera({ blødt: true }),
-    veje: [{ tekst: 'Leg frit med kuglen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) }],
+    veje: [
+      { tekst: 'Leg frit med kuglen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+      { tekst: 'Kan de have aftalt svaret? Prøv Bells leg', gør: () => åbnBog('bohr', 'sedlerne') },
+    ],
     slut: () => {
       turTrin = null;
+      vilKigge = false;
       udAfMaskinen();
-      slipTræk();
       rng = tilfældig(nytFrø());
-      if (aktiv) forfra();
+      if (aktiv) sætMåde('en');
       efterTur();
     },
   };
 
   // ---------- Højre panel: titel, tekst og chancen for 0 og 1 ----------
   function panel(straks = false) {
-    if (!aktiv || (serie && !straks)) return; // (det skifter ikke for hver måling i en serie)
+    if (!aktiv) return;
+    if (anden() || måde === 'maskine') {
+      const a = måde === 'maskine' ? MASKINE_PANEL : anden().panel();
+      return skrivPanel(a.titel, a.tekst, a.tal ?? []);
+    }
+    if (serie && !straks) return; // (det skifter ikke for hver måling i en serie)
     const p = PANEL[panelNøgle(pil(tilstand), svaret)];
     const tal = chanceTal(tilstand);
-    const tegn = `${p.titel}|${tal}`;
-    if (tegn === panelTegnet && !straks) return;
+    skrivPanel(p.titel, p.tekst, [['Chancen for 0', tal[0]], ['Chancen for 1', tal[1]]]);
+  }
+  function skrivPanel(titel, tekst, tal) {
+    const tegn = JSON.stringify([titel, tekst, tal]);
+    if (tegn === panelTegnet) return;
     panelTegnet = tegn;
-    $('kvTitel').textContent = p.titel;
-    $('kvTekst').textContent = p.tekst;
+    $('kvTitel').textContent = titel;
+    $('kvTekst').textContent = tekst;
     const dl = $('kvTal');
-    dl.hidden = false;
-    dl.innerHTML = '<div><dt>Chancen for 0</dt><dd></dd></div><div><dt>Chancen for 1</dt><dd></dd></div>';
-    dl.querySelectorAll('dd').forEach((dd, i) => { dd.textContent = tal[i]; });
+    dl.hidden = !tal.length;
+    dl.innerHTML = tal.map(() => '<div><dt></dt><dd></dd></div>').join('');
+    dl.querySelectorAll('dt').forEach((dt, i) => { dt.textContent = tal[i][0]; });
+    dl.querySelectorAll('dd').forEach((dd, i) => { dd.textContent = tal[i][1]; });
   }
 
   return {
@@ -477,8 +639,12 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
       greb: () => grebPå(),
       ringe: () => kugle.ringe(),
       nedtur: nedtur.testAdgang(),
+      måde: () => måde,
+      vælgMåde: (m) => vælgMåde(m),
+      par: () => (par ? { svarene: par.svarene(), pile: par.pile(), bånd: par.bånd(), bundet: par.bundet(), iGang: par.iGang() } : null),
+      kasser: () => kasser?.testAdgang(),
       styring: () => verden.styring.enabled,
-      mærkeKasser: () => Object.values(mærker).filter((el) => !el.hidden).map((el) => { const b = el.getBoundingClientRect(); return { hvad: el.dataset.mærke, left: b.left, right: b.right, top: b.top, bottom: b.bottom }; }),
+      mærkeKasser: () => [...vindue.querySelectorAll('.kvb-mærke.kvk, .kvk-kasse')].filter((el) => !el.hidden && el.offsetWidth).map((el) => { const b = el.getBoundingClientRect(); return { hvad: el.dataset.mærke ?? `knap ${el.textContent}`, left: b.left, right: b.right, top: b.top, bottom: b.bottom }; }),
       spol(sek) { for (let t = 0; t < sek; t += 0.05) opdater(0.05, t); },
     }),
   };

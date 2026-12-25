@@ -43,7 +43,8 @@ export function drej(t, q, akse, vinkel) {
 export const AKSE = { op: [0, 1, 0], rundt: [0, 0, 1] };
 export const KVART = Math.PI / 2;
 // "Kvart omgang": altid om den samme akse. Derfor betyder det noget, hvor pilen peger hen rundt om kuglen.
-export const kvartOmgang = (t, q = 0) => drej(t, q, AKSE.op, KVART);
+// del: en del af den (0-1), mens den drejer.
+export const kvartOmgang = (t, q = 0, del = 1) => drej(t, q, AKSE.op, KVART * del);
 // "Halv omgang rundt": om den lodrette akse. Chancen for 0 og 1 er den samme bagefter.
 export const halvRundt = (t, q = 0) => drej(t, q, AKSE.rundt, -Math.PI);
 
@@ -106,11 +107,24 @@ export function målAlle(t, rng) {
   return { svar, tilstand: t };
 }
 
-// ---------- To qubits (bruges fra K3) ----------
+// ---------- To qubits (turens trin 4) ----------
 // "Bind sammen": den ene drejes en kvart omgang, og den anden vendes, når den første er 1. Svarene er så altid ens.
 export const bindSammen = () => styretVend(kvartOmgang(nyTilstand(2), 0), 0, 1);
+// Vejen derhen, u fra 0 (begge pile op) til 1 (som bindSammen): Begge pile bliver kortere og kortere og ender med længden 0
+export function bindDelvist(u) {
+  const a = (Math.max(0, Math.min(1, u)) * Math.PI) / 4;
+  return [[Math.cos(a), 0], nul(), nul(), [Math.sin(a), 0]];
+}
+// Hvor sammenfiltrede de to er, fra 0 (hver sin pil) til 1 (concurrence)
+export function sammenfiltring(t) {
+  const [a, b] = gange(t[0], t[3]);
+  const [c, d] = gange(t[1], t[2]);
+  return 2 * Math.hypot(a - c, b - d);
+}
+// Chancen for, at de to giver det samme svar
+export const chanceEns = (t) => iAnden(t[0]) + iAnden(t[3]);
 
-// ---------- De fire kasser (Grover med to qubits, bruges fra K3) ----------
+// ---------- De fire kasser (Grover med to qubits, turens trin 5) ----------
 // Trinene, som bølgernes højder over de fire kasser: (1) lige høje, (2) kigget vender stjernens bølge på hovedet, (3)
 // bølgerne spejles i deres gennemsnit, så de tre forkerte bliver præcis 0.
 export function kassetrin(stjerne) {
@@ -139,6 +153,10 @@ export const TUR_FRØ = 5; // turens svar er trukket med et fast frø (testen tj
 export const VANDRET_FANG = 14;
 export const erVandret = (p) => Math.abs(p[2]) < 0.02;
 
+// Trin 4: så mange par måles der. Turens frø giver begge slags svar (testen tjekker det)
+export const MÅL_PAR = 10;
+export const PAR_FRØ = 3;
+
 export const SKILT = 'En qubit';
 export const tælTekst = ([n0, n1]) => [{ tal: String(n0), enhed: 'gav 0' }, { tal: String(n1), enhed: 'gav 1' }];
 // Mærkerne i scenen (stilguiden B9 og B18)
@@ -161,5 +179,37 @@ export const PANEL = {
   svar0: { titel: 'Målingen gav 0', tekst: 'Efter målingen peger pilen på svaret. Måler du igen med det samme, får du 0 hver gang.' },
   svar1: { titel: 'Målingen gav 1', tekst: 'Efter målingen peger pilen på svaret. Måler du igen med det samme, får du 1 hver gang.' },
 };
+
+
+// To qubits (js/kvante/par.js)
+export const PAR = {
+  skilt: 'To qubits',
+  mærker: { venstre: 'Venstre', højre: 'Højre' },
+  tal: (målt, ens) => [{ tal: String(målt), enhed: 'par målt' }, { tal: String(ens), enhed: 'ens' }],
+  panel: {
+    op: { titel: 'To qubits', tekst: 'Hver qubit har sin egen pil. De peger begge op, så de svarer 0 hver gang.' },
+    løse: { titel: 'To løse qubits', tekst: 'Begge pile er vandrette, og de ved ikke noget om hinanden. Mål, og se, hvor tit svarene er ens.' },
+    ned: { titel: 'To qubits', tekst: 'Hver qubit har sin egen pil. De peger begge ned, så de svarer 1 hver gang.' },
+    bundet: { titel: 'Sammenfiltrede', tekst: 'De to har ikke hver sin pil mere. Hver af dem svarer tilfældigt, men svarene er altid ens.' },
+  },
+  chance: { ens: 'Chancen for ens svar', nul: 'Chancen for 0 (hver)' },
+};
+// Fire kasser (js/kvante/kasser.js). To qubits kan svare 00, 01, 10 og 11: ét svar for hver kasse
+export const KASSER = {
+  skilt: 'Fire kasser',
+  svar: ['00', '01', '10', '11'],
+  trin: ['1: Fire lige høje bølger', '2: Kigget vender stjernens bølge', '3: Bølgerne mødes'],
+  slukket: 'Slukket',
+  tal: (kig, rigtige) => [{ tal: String(kig), enhed: 'kig' }, { tal: String(rigtige), enhed: kig === 1 ? 'rigtigt' : 'rigtige' }],
+  knap: (i) => `Gem stjernen i kasse ${i + 1}`,
+  panel: {
+    tom: { titel: 'Gem stjernen', tekst: 'Tryk på en kasse. To qubits kan svare 00, 01, 10 eller 11, så der er ét svar for hver kasse.' },
+    gemt: { titel: 'Stjernen er gemt', tekst: 'Tryk på Kig, og hold øje med de fire bølger over kasserne.' },
+    fundet: { titel: 'Fundet med ét kig', tekst: 'De tre forkerte bølger blev helt flade, så svaret kunne kun blive stjernens kasse. Gem den et andet sted, og prøv igen.' },
+    tidligt: { titel: 'Målt for tidligt', tekst: 'Alle fire bølger var stadig lige store, så svaret blev en tilfældig kasse. Denne gang var den tom.' },
+    held: { titel: 'Målt for tidligt', tekst: 'Alle fire bølger var stadig lige store, så svaret blev en tilfældig kasse. Denne gang var det held.' },
+  },
+};
+export const MASKINE_PANEL = { titel: 'Kvantecomputeren', tekst: 'Træk ringen ned langs den gule pil. Nederst sidder chippen med qubits, og går du helt ned, kommer du til kuglen.' };
 
 export { tilfældig } from './kvante.js';
