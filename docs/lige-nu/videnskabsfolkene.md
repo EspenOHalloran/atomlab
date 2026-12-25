@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Rømers bog rettet).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Einsteins bog rettet).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (25. december 2026): Rømers bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/roemer.md)). Alle otte er tjekket igen og rettet: Rømer satte ikke de første gadelygter op (de kom i 1681), "Hele teksten" fra 1677 har ingen huller, trin 3 siger ikke nej til et svar på forhånd, og gåden spørger, om Rømer havde ret, med et gæt om de 22 minutter. Einstein er den sidste med samme [prompt](../prompt-eftersyn-ret.md) (uden fund 1 og 2, de venter på jer).
+**Senest lavet (25. december 2026): Einsteins bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/einstein.md)). Fund 3-10 er tjekket igen og rettet: Turen siger nu, at en i toget måler samme fart, G er kun en del af krumningen, Merkurs bane var en gammel gåde, og Einstein var to år for ung til prøven. Tegningen i trin 4 kan ses på en lille telefon på langs. **To ting venter på jer:** GPS-sætningen (fund 1, tre valg med kilder, A anbefales) og kernesætningens slutning (fund 2). Alle ni bøger er dermed gennemgået.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).

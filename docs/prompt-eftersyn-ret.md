@@ -23,4 +23,4 @@
 - [x] Ørsted (25. december 2026, alle 12)
 - [x] Curie (25. december 2026, ti af 11, nr. 11 kommer med i C8)
 - [x] Rømer (25. december 2026, alle otte)
-- [ ] Einstein (uden fund 1 og 2)
+- [x] Einstein (25. december 2026, fund 3-10. Fund 1 og 2 venter på brugeren)

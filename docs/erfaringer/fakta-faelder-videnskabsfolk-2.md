@@ -73,3 +73,8 @@
 - **"Glasset stråler stadig, så der må være noget nyt i."** Uran stråler altid. Er der uran i, er beviset først, at det stråler *mere*, end uranet kan forklare (Curies gåde, rettet 25. december 2026).
 - **"Uranet i stenen er blevet til radium."** Kun lidt af det: ca. 1,5 % er væk efter 100 mio. år. Skriv "lidt af uranet" (Curies tur, rettet 25. december 2026).
 - **En formel med krystalvand** (fx uranylnitrat) er en antagelse, når kilden kun nævner navnet. Regn yderpunkterne ud, og skriv kun det, der holder i dem alle.
+- **"GPS ville tage 10 km fejl om dagen."** Omstridt: 38 µs er ca. 11 km i *afstanden til hver satellit*, men er alle ure lige meget forkerte, finder modtageren det som en fejl i sit eget ur, og stedet bliver næsten rigtigt. Kilderne og valget står i [eftersynet af Einstein](../eftersyn-boeger/einstein.md), fund 1 (25. december 2026, venter på brugeren).
+- **"G_im siger, hvor krum rumtiden er."** Ricci-tensoren er kun en del af krumningen. Den er 0 i det tomme rum om Solen, hvor rumtiden stadig krummer (Einstein, rettet 25. december 2026).
+- **"Einstein regnede, og målingerne kom bagefter."** Ikke Merkur: De 43″ var en gammel gåde (Le Verrier 1859, Newcomb 1882).
+- **"Lyset bliver ikke hurtigere af, at toget kører, derfor går urene forskelligt."** Det første gælder også lyd. Det afgørende er, at en i toget måler *samme fart* som en på perronen.
+- **"Et år før man plejede"** om Einsteins optagelsesprøve: Han var 16½, og grænsen var 18.

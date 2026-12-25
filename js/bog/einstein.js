@@ -1239,7 +1239,9 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     tegnSatellit(m.xS, y, k);
     lommeur(m.uxS, y, m.rUr, { timer: 7, minutter: 0 });
     // Tallet ved satellitten: + foran, − bagud (gult, når det er foran)
-    tekst(`${t.iAlt > 0 ? '+' : ''}${dansk(t.iAlt)} µs`, m.uxS, y + m.rUr + 13 * k, { str: 13 * k + 2, kursiv: true, vægt: 'bold', farve: t.iAlt > 0 ? GUL_MØRK : BLÆK });
+    // Med ord og ikke "µs", som ingen har forklaret (eftersynet, fund 9). Teksten holdes inde på lærredet
+    const iAltTekst = `${t.iAlt > 0 ? '+' : ''}${dansk(t.iAlt)} milliontedele s`, str = 13 * k + 2;
+    tekst(iAltTekst, Math.min(m.uxS, W - str * 4.4 - 4), y + m.rUr + 13 * k, { str, kursiv: true, vægt: 'bold', farve: t.iAlt > 0 ? GUL_MØRK : BLÆK });
     // Kortet uden rettelse: GPS'ens prik glider ca. 10 km væk på et døgn
     if (s.uden) tegnKort(m);
   }
