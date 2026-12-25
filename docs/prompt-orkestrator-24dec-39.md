@@ -20,3 +20,10 @@ Navngiv chatten "Orkestrator (39)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Lyde og musik 3** (Opus, xhigh, grenen `claude/introtur-lyd`, prompten `docs/prompt-introtur-lyd-3.md` på grenen): bygger lyden ind i turen med "Gongen" indtil videre. Må startes, når hylden er færdig. Ingen PR og intet merge før valget, og Tjajkovskijs licens skal bekræftes først.
 - **Hylden:** årsagen er fundet (to lamper talt to gange). Reolen må tegnes efter bøgerne (valgt af orkestratoren, kun hvis billederne er ens pixel for pixel).
 - **Den stillere dock** kører (`claude/dock-stille`, kun trin 1: billeder).
+- **Docken, billeder klar** (brugeren mangler at vælge): https://claude.ai/artifact/S4e7Y7BG1FJkSKai59tem6. Grad 1, dæmpede farver (anbefalet), eller grad 2, grå. Session session_01VDmQu9QF8AaEsayuKCX7g4 venter og laver trin 2 efter valget. Tures tre knapper har ingen boble.
+- **Kører kl. 03.29:** hylden (test), "lyde og musik 3" (session_01VDmQu98DTnNn9VorCRDksr) og "Ret Galileis bog" (`claude/ret-galilei`). Derefter Huygens, Newton, Tycho, Ørsted, Curie, Rømer og Einstein.
+
+## Morgenlisten til brugeren (tilføj løbende)
+- **Merget i nat:** portalen ved Ture (#1056) og Bohrs bog, alle 14 fund (#1059).
+- **Valg, der kan ændres:** (1) Hylden: reolen tegnes efter bøgerne (ens billeder). (2) Bohr: "Kan man se lyset?" har et kort svar i trin 1, og sætningen om den halve centimeter er flyttet til "Ærligt talt" (linjen rullede på en telefon på langs). (3) Bohr: "næsten alle de andre er usynlige" og ikke "alle". (4) Bohr: "så vidt vi ved" ved ordet København (1955).
+- **Mangler svar:** sammenstødets lyd, docken, drejebogen om kvantecomputeren og kryptering, og Einsteins to steder.
