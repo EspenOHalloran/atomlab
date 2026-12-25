@@ -63,8 +63,8 @@ export async function hentMaskine() {
     guld: lav({ metalness: 1, roughness: 0.2 }),
     blank: lav({ metalness: 1, roughness: 0.24 }),
     bro: lav({ metalness: 1, roughness: 0.28, envMap: rumPlader }),
-    holder: lav({ metalness: 1, roughness: 0.3, envMap: rumPlader }),
-    chip: lav({ metalness: 0, roughness: 0.16, color: 0x6f8296 }, 'lak'),
+    holder: lav({ metalness: 1, roughness: 0.3, envMap: rumPlader, color: new THREE.Color(0.62, 0.74, 0.98) }),
+    chip: lav({ metalness: 0, roughness: 0.16, color: 0x9ab0ca }, 'lak'),
     lys: new THREE.MeshBasicMaterial({ color: new THREE.Color(0.30, 0.46, 0.62) }),
     qubit: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), // (farven er i hver plads)
   };
