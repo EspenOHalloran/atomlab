@@ -1,5 +1,7 @@
 # Historik: Småting
 
+**Flyttet fra sporets fil 25. december 2026 (Hakkene ved hylden):** **Senest lavet (24. december 2026): Navnene på hylden og toningen på månerne.** Alle navne på hylden står nu helt fra 320 px bredde, og på en lille telefon på langs (561-720 px) går titlerne ikke længere ud over omslagene. `maaner-staa` læser toningen i samme kald som trykket (fejlen er genskabt, og programmet havde den ikke). Einsteins "↻ Se det igen" kunne ikke genskabes i ca. 100 forsøg, så der er intet rettet, men en ny fejl skriver nu, hvad der skete ([Åbne punkter](aabne-punkter.md)).
+
 **Flyttet fra sporets fil 24. december 2026 (Navnene på hylden):** **Senest lavet (24. december 2026): Slutkortets slør og fire ustabile tests.** Sløret bag "Det så du" går nu helt ud til skærmens kant i alle ture (`.færdig-lag.tur-slut::before`). Set på pc, tablet og telefon på begge leder: Europas lyse is, Ceres, Ild og Huygens' bog. I det frie spil bliver sløret i scenen, for panelerne står ved siden af. De fire tests (`stjerneovn`, `reaktor`, `aarstider-forloeb`, `lys`) målte på det forkerte tidspunkt. Hver fejl er genskabt før rettelsen, og programmet havde ingen af fejlene ([årsagerne](../../erfaringer/tests-under-belastning.md)).
 
 **Flyttet fra Åbne punkter 24. december 2026 (Navnene på hylden; de tre første er løst, det sidste er skrevet om i Åbne punkter):**

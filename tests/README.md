@@ -36,7 +36,7 @@ Hvad hver test tjekker, står i filerne i `tests/docs/`, delt efter emne. Læs k
 
 | Emne | Tests |
 |---|---|
-| [Fælles: skærmene, menuen, turene og grafikken](docs/faelles.md) | `roeg`, `sti`, `skaermliste`, `henter`, `hentning`, `karrusel`, `lag`, `pause`, `fuldskaerm`, `beskeder`, `beskeder-2`, `guide`, `forloeb`, `forloeb-plads`, `ordforklaring`, `ordbog`, `maaler`, `grafik`, `introtur` |
+| [Fælles: skærmene, menuen, turene og grafikken](docs/faelles.md) | `roeg`, `sti`, `skaermliste`, `henter`, `hentning`, `karrusel`, `lag`, `pause`, `fuldskaerm`, `beskeder`, `beskeder-2`, `guide`, `forloeb`, `forloeb-plads`, `ordforklaring`, `ordbog`, `maaler`, `grafik`, `introtur`, `introtur-hylde` |
 | [Atomer og energi](docs/atomer-og-energi.md) | `henfaldsregler`, `orbitaler`, `vaerksted`, `henfald`, `system`, `system-mobil`, `kategorier`, `stjerneovn`, `stjerneovn-mus`, `reaktor`, `batteri`, `batteri-forloeb`, `lys`, `lys-blender`, `strom`, `strom-blender`, `kvante-blender` |
 | [Kemi og liv](docs/kemi-og-liv.md) | `molekyler`, `byttebors`, `byg-molekyler`, `molekyler-forloeb`, `ild`, `ild-forloeb`, `ild-forloeb2`, `ild-forloeb3`, `ild-knaldgas`, `ild-blender`, `liv`, `liv-forloeb`, `liv-kopien`, `liv-fejlen`, `begyndelsen` |
 | [Kvantefysik](docs/kvantefysik.md) | `kvante`, `kvante-forloeb`, `kvante-bakke`, `kvante-bakken`, `kvante-trappe`, `kvante-dal`, `kvante-toner` |

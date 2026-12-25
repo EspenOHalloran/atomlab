@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (navnene på hylden).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (hakkene ved hylden).*
 
-**Senest lavet (24. december 2026): Navnene på hylden og toningen på månerne.** Alle navne på hylden står nu helt fra 320 px bredde, og på en lille telefon på langs (561-720 px) går titlerne ikke længere ud over omslagene. `maaner-staa` læser toningen i samme kald som trykket (fejlen er genskabt, og programmet havde den ikke). Einsteins "↻ Se det igen" kunne ikke genskabes i ca. 100 forsøg, så der er intet rettet, men en ny fejl skriver nu, hvad der skete ([Åbne punkter](aabne-punkter.md)).
+**Senest lavet (25. december 2026): Hakkene ved boghylden i introturen.** Hyldens lamper blev talt to gange, da shaderne blev lavet på forhånd, så de var forkerte, og de rigtige kom midt i scenen. Nu er alle shadere og billeder klar, før hylden vises, og FXAA er klar fra startkortet. Hylden ser ud præcis som før (otte billeder ens pixel for pixel), og ventetiden er den samme. Hakkene kan ikke måles rigtigt i testbrowseren, så jeres måling på Iris Xe mangler (nr. 87). Reolen tegnes nu efter bøgerne, så hylden er ca. en tredjedel billigere at tegne i testbrowseren med helt ens billede (valgt af orkestratoren, kan ændres af jer, [målingen](../maalinger/introtur-iris-xe-2026-12-24.md)).
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (nr. 71). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 
