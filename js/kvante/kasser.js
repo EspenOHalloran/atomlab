@@ -51,7 +51,8 @@ void main() {
   float inde = step(0.0, vP.y * sign(y)) * step(abs(vP.y), abs(y));
   vec3 c = mix(vec3(0.30, 0.80, 1.25), vec3(1.15, 0.45, 1.25), smoothstep(0.04, -0.04, y));
   float ende = smoothstep(${(AFSTAND * 2).toFixed(2)}, ${(AFSTAND * 2 - 0.35).toFixed(2)}, abs(vP.x));
-  vec3 f = c * (exp(-d * d * 2600.0) * 1.05 + exp(-d * 13.0) * 0.26);
+  float taendt = 0.1 + 0.9 * smoothstep(0.0, 0.16, abs(y) + abs(haeld) * 0.12); // (en flad bølge er slukket)
+  vec3 f = c * (exp(-d * d * 2600.0) * 1.05 + exp(-d * 13.0) * 0.26) * taendt;
   f += c * inde * (0.06 + 0.24 * abs(vP.y) / ${BØLGE_H.toFixed(2)});
   f += vec3(0.25, 0.4, 0.6) * exp(-vP.y * vP.y * 9000.0) * 0.5;
   gl_FragColor = vec4(f * uVis * ende, 1.0);
@@ -116,8 +117,8 @@ export function lavKasser({ vindue, rng, aktiv, påGem }) {
   };
   async function hent() {
     const [form, rum] = await Promise.all([former(lavMappe('kvante'), 'kasse'), rummet()]);
-    const lav = (p, slags) => bagt(new THREE.MeshStandardMaterial({ envMap: rum, ...p }), slags, { uLampe: { value: 1 }, uSelv: { value: 0.25 }, uBlod: { value: 0 }, uRumMat: { value: 1.6 }, uRumGlans: { value: 1 } }, { navn: NAVN, lys: LYS });
-    return { form, M: { lak: lav({ metalness: 0, roughness: 0.28 }, 'lak'), metal: lav({ metalness: 1, roughness: 0.28 }, 'metal') } };
+    const lav = (p, slags, glans = 1) => bagt(new THREE.MeshStandardMaterial({ envMap: rum, ...p }), slags, { uLampe: { value: 1 }, uSelv: { value: 0.25 }, uBlod: { value: 0 }, uRumMat: { value: 1.6 }, uRumGlans: { value: glans } }, { navn: NAVN, lys: LYS });
+    return { form, M: { lak: lav({ metalness: 0, roughness: 0.28 }, 'lak'), metal: lav({ metalness: 1, roughness: 0.3, color: new THREE.Color(1.0, 1.12, 1.25) }, 'metal', 1.3) } };
   }
   function simple() {
     const lak = new THREE.MeshStandardMaterial({ color: 0x23508a, roughness: 0.4 });
@@ -241,7 +242,7 @@ export function lavKasser({ vindue, rng, aktiv, påGem }) {
         s.position.set(kasseX(i0), 0.25 + 1.0 * u, 0.1 + 0.35 * u);
         s.scale.setScalar(0.9 + 0.7 * u);
         lys.position.set(kasseX(i0), 1.0, 0.5);
-        lys.intensity = 5 * u;
+        lys.intensity = 1.8 * u;
       }
       if (t >= ÅBN_TID + 0.5) { fase = 'vist'; visKnapper(); }
     }
@@ -312,7 +313,7 @@ export function lavKasser({ vindue, rng, aktiv, påGem }) {
       if (fase !== 'åbner' && fase !== 'vist') lys.intensity *= Math.exp(-dt * 6);
       if (fase === 'gemmer') uBølge.uVis.value *= Math.exp(-dt * 6);
     },
-    skilt: () => ({ titel: KASSER.skilt, ekstra: KASSER.trin[trinNr()] ?? '\u00a0', tal: KASSER.tal(...antal), stille: true }),
+    skilt: () => ({ titel: KASSER.skilt, ekstra: KASSER.trin[trinNr()] ?? '', tal: KASSER.tal(...antal), stille: true }),
     panel: () => KASSER.panel[fase === 'tom' ? 'tom' : fase !== 'vist' ? 'gemt' : !tidligt ? 'fundet' : fundet === i0 ? 'held' : 'tidligt'],
     mærker(ud) {
       const slukkede = !tidligt && (fase === 'åbner' || fase === 'vist');

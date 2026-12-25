@@ -11,10 +11,8 @@ const p = await c.newPage();
 p.setDefaultTimeout(90000);
 p.on('pageerror', (e) => console.log('pageerror', e.message));
 p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
-await p.goto(`${ADRESSE}/?test&kugle${ekstra ? `&${ekstra}` : ''}#kvante`);
-await p.waitForFunction(() => atomlabTest.kvante?.kugle?.synlig(), null, { polling: 100 });
-await p.evaluate(() => document.querySelector('#kvante .tur-knap').click());
-await p.locator('.tur-liste button', { hasText: 'Pilen på kuglen' }).click();
+await p.goto(`${ADRESSE}/?test&forloeb=kuglen${ekstra ? `&${ekstra}` : ''}#kvante`);
+await p.waitForFunction(() => atomlabTest.kvante?.kugle?.nedtur, null, { polling: 100 });
 await p.waitForFunction(() => atomlabTest.kvante.kugle.nedtur.fase() === 'ned', null, { polling: 100 });
 await p.waitForTimeout(1500);
 for (const s of steder.split(',')) {

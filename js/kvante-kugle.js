@@ -536,7 +536,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     lyd.klik();
     if (kasser.gemt() == null) return forløbVink('Gem først stjernen: Tryk på en af de fire kasser.');
     forløbVink('');
-    vilKigge = true;
+    vilKigge = kasser.fase() === 'gemt' || kasser.fase() === 'gemmer' || kasser.fase() === 'vist'; // (ikke midt i et kig)
   }
   const DEL = {
     trin: {
@@ -569,14 +569,14 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
       },
       to: {
         start: () => trinStart('to'),
-        knapper: [{ id: 'bind', tekst: 'Bind sammen', aktiv: () => !par?.iGang(), gør: () => { lyd.klik(); bind(); } }],
+        knapper: [{ id: 'bind', tekst: 'Bind sammen', gør: () => { lyd.klik(); bind(); } }],
         færdig: () => par.bundet() && par.svarene().length >= MÅL_PAR && !par.iGang(),
         mærke: `${MÅL_PAR} gange ens`,
         visMig: () => bind(),
       },
       kasser: {
         start: () => trinStart('kasser'),
-        knapper: [{ id: 'kig', tekst: 'Kig', aktiv: () => !kasser?.iGang(), gør: turKig }],
+        knapper: [{ id: 'kig', tekst: 'Kig', gør: turKig }],
         færdig: () => kasser.fase() === 'vist',
         visMig: () => { if (kasser.gemt() == null) kasser.gem(2); vilKigge = true; },
       },

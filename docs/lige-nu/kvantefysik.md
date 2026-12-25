@@ -29,7 +29,7 @@ B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter pr
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
-**K3: trin 4-5, opsamlingen og links** ([prompt](../prompt-kvantecomputer-3.md), Opus, effort høj, ny session). Så er turen hel og kan ses uden `?kugle`. Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
+**K3 er bygget på grenen `claude/kvantecomputer-k3`, men ikke færdigtestet eller merget** (25. december 2026). Resten står i [prompten til K3b](../prompt-kvantecomputer-3b.md) (Opus, effort høj, ny session på samme gren). Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
 
