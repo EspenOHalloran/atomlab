@@ -577,6 +577,23 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     RADIUMLYS[2] > RADIUMLYS[1] && RADIUMLYS[1] > RADIUMLYS[0] && GAMMELT_LYS[0] > GAMMELT_LYS[1] && /Farven på lyset: svagt blåligt/.test(fakta) && Math.max(...GLAS.filter((g) => g.gammel).map((g) => g.lys)) < 0.6
     && GLAS.filter((g) => g.nr === 1 && !g.bred).length === 1 && GLAS.filter((g) => g.nr === 2 && !g.bred).length === 2 && GLAS.filter((g) => !g.nr).length > 10 && /blåligt/.test(S.alt.mørke));
 }
+// Curies splint (C6, docs/drejebog-curie.md afsnit 8): formlen og krydset, alle veje gennem spillet, og teksterne og tallene fra kilderne
+{
+  const { SPLINT: S, SPLINTER, STEDER, nytSpil, muligt, gør } = await import('../js/data/opdagelser/curie-splint.js'), G = await import('../js/data/splint.js');
+  const læs = (f) => readFileSync(PROJEKT + f, 'utf8'), bog = læs('docs/drejebog-curie.md'), otte = bog.slice(bog.indexOf('## 8. Opslag 5'), bog.indexOf('## 9. Opslag 6')), fakta = læs('docs/fakta-videnskabsfolk/curie.md');
+  const x = SPLINTER.map((p) => { const [a, b] = STEDER.map((r) => G.skygge(r, p)); return { h: p.h, d: (a - b) / G.GANGE, k: G.kryds(STEDER[0], a, STEDER[1], b), x: p.x, i: p.h < p.tyk }; });
+  tjek('Curies splint: 2, 5 og 10 cm flytter skyggen 0,34, 0,91 og 2 cm (faktafilen), de to snore krydser præcis dér, hvor splinten sidder, også når flytningen er tegnet 3 gange så stor, og dybden kan regnes tilbage',
+    [2, 5, 10].map((h) => G.flytning(h).toFixed(2)).join() === '0.34,0.91,2.00' && /2 cm giver 0,34 cm, 5 cm giver 0,91 cm, og 10 cm giver 2 cm/.test(fakta) && G.GANGE === 3 && STEDER[1] - STEDER[0] === 30
+    && x.every((p) => p.i && Math.abs(p.k.x - p.x) < 1e-9 && Math.abs(p.k.h - p.h) < 1e-9 && Math.abs(p.d - G.flytning(p.h)) < 1e-9 && Math.abs(G.dybde(p.d) - p.h) < 1e-9) && G.kryds(-15, 1, 15, 1) === null && new Set(x.map((p) => p.h)).size === 3, JSON.stringify(x));
+  let s = nytSpil(), skridt = 0; // den sidste mulighed hver gang: snor 2 før snor 1
+  while (s.fase !== 'slut' && skridt < 40) { s = gør(s, ...muligt(s).at(-1)); skridt++; }
+  const alt = JSON.stringify(S);
+  tjek('Curies splint: tre splinter fører til slutningen, og man kan ikke sætte krydset før begge snore. Forordet er drejebogens, og tallene (18 vogne, ca. 150 kvinder, 10.000 og over en million i hele hæren) står i faktafilen',
+    s.fase === 'slut' && skridt === 16 && gør({ nr: 0, fase: 'snore', snore: [true, false] }, 'kryds').fase === 'snore' && S.forord.tekst.split('. ').every((l) => otte.includes(l.replace(/^Der er krig/, 'Der er krig'))) && /3 gange så stor/.test(S.note)
+    && /18 vogne/.test(S.slut) && /ca\. 150 kvinder/.test(S.slut) && /Hele den franske hær lavede over en million/.test(S.bokse[0][1]) && /\*\*18\*\* de ces voitures/.test(fakta) && !/blod|dødelig/i.test(alt), `${skridt} skridt`);
+  tjek('Curies røntgenvogn: fotoet er under 125 KB, og kilden og BnF\'s linje står ved billedet og i KILDER.md',
+    readFileSync(PROJEKT + S.foto.fil).length < 125 * 1024 && /Source gallica\.bnf\.fr \/ Bibliothèque nationale de France/.test(S.foto.kilde) && /`curie-vogn\.webp`.*1921.*planche IV.*Source gallica\.bnf\.fr/.test(læs('billeder/biblioteket/KILDER.md')) && /'vogn':/.test(læs('billeder/biblioteket/lav_bogsider.py')));
+}
 // Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
 // teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
 {
@@ -3126,14 +3143,87 @@ for (const [width, height, rolig, touch] of [[375, 667, false, true], [844, 390,
   t = await gør('tænd', 0, 2); krav('lampen er tændt', t.fase === 'fare' && !t.lys.length && /kan man ikke mærke/.test(t.linje), t); await plads('fare');
   const skjult = await page.evaluate(() => [...document.querySelectorAll('#opdBog .cs-nu')].map((e) => e.getAttribute('aria-hidden')).join());
   for (const i of [1, 0, 2]) { t = await gør('se', i, 0.1); krav(`par ${i}`, await page.evaluate((i) => document.getElementById(`csNu${i}`).getAttribute('aria-hidden') === 'false', i), t); }
-  krav('slutningen', skjult === 'true,true,true' && t.fase === 'slut' && /^De var ikke dumme/.test(t.efter), { skjult, ...t }); await plads('slut');
+  krav('slutningen og vejen videre (C6)', skjult === 'true,true,true' && t.fase === 'slut' && /^De var ikke dumme/.test(t.efter) && await page.evaluate(() => /^Så kom krigen/.test(document.querySelector('#opdBog .tg-videre')?.textContent)), { skjult, ...t }); await plads('slut');
   if (rolig) krav('tegningen står stille', await page.waitForFunction(() => !atomlabTest.opdagelser.scene().tilstand().kører, null, { timeout: 4000, polling: 100 }).then(() => true, () => false), t);
   t = await gør('sluk', 0, 13); krav('lampen kan slukkes igen', t.fase === 'mørke' && t.lys.every((x) => x > 0.1), t);
   t = await gør('tænd', 0, 2); krav('og tændes uden at begynde forfra', t.fase === 'slut' && t.set.every(Boolean), t);
+  await page.click('#opdBog .tg-videre'); krav('vejen til "Find splinten"', await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'splinten' && atomlabTest.opdagelser.scene?.()?.visSpillet), t);
   tjek(`Curies skur på ${width}×${height}${rolig ? ' med "reducer bevægelse"' : ''}: læsset og tallet, bogen bliver mørk, ${rolig ? 'alle glas toner frem' : 'først ét glas, så tre og så alle lyser'} blåligt, hånden dækker for et glas, og de tre par og slutlinjen kommer. Alt kan ses uden at rulle`,
     !fejlS.length && !ude.length, JSON.stringify({ fejlS, ude: [...new Set(ude)] }));
   await ctx.close();
 }
+// Curies splint (C6): med fingeren på 375×667 (røret slippes for tidligt, snoren lægges på den forkerte skygge, og krydset sættes forkert,
+// og hver gang kommer et vink) og med tastaturet på 844×390 med "reducer bevægelse". Fotoet hentes først på siden
+await Promise.all([[375, 667, false], [844, 390, true]].map(async ([width, height, rolig]) => {
+  const { page, ctx } = await nySide({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: rolig ? 'reduce' : 'no-preference' }, '#opdagelser');
+  const hentet = [];
+  page.on('request', (r) => { if (r.url().includes('curie-vogn')) hentet.push(r.url()); });
+  await vent(page, () => atomlabTest.opdagelser?.åbn, null, 20000);
+  await page.evaluate(async () => { await atomlabTest.opdagelser.åbn('curie'); for (let i = 0; i < 3; i++) atomlabTest.opdagelser.bladr(1); });
+  await vent(page, () => atomlabTest.opdagelser.scene?.()?.visSkuret, null, 15000);
+  await ståStille(page);
+  const før = hentet.length;
+  await page.evaluate(() => atomlabTest.opdagelser.bladr(1));
+  await vent(page, () => atomlabTest.opdagelser.scene?.()?.visSpillet && document.querySelector('#opdBog .ct-foto img')?.naturalWidth === 900, null, 15000);
+  const S = (f, ...a) => page.evaluate(([f, a]) => atomlabTest.opdagelser.scene()[f](...a), [f, a]), T = () => S('tilstand');
+  const fejlS = [], ude = [], krav = (navn, ok, t) => { if (!ok) fejlS.push(`${navn}: ${JSON.stringify(t).slice(0, 300)}`); };
+  const plads = async (hvor) => { // alt, man skal læse eller trykke på, kan ses uden at rulle
+    await ståStille(page);
+    ude.push(...await page.evaluate((hvor) => { const r = document.querySelector('#opdBog .bog-ramme').getBoundingClientRect(), f = [document.querySelector('#opdBog .bog-scene'), document.querySelector('#opdBog .tg-side')].filter((e) => e?.offsetParent);
+      return [...f.filter((e) => e.scrollHeight > e.clientHeight + 1).map((e) => `${hvor}: ${e.className} ruller`), ...[...document.querySelectorAll('#opdBog .bog-scene :is(button, summary, .tg-linje, .ct-note, .ct-boks p, figcaption)')].filter((e) => { const x = e.getBoundingClientRect(); return x.width && (x.bottom > r.bottom + 0.5 || x.right > r.right + 0.5 || x.left < 0 || (/BUTTON|SUMMARY/.test(e.tagName) && x.height < 43.5) || e.scrollWidth > e.clientWidth + 1); }).map((e) => `${hvor}: ${e.textContent.slice(0, 20)}`)]; }, hvor));
+  };
+  krav('fotoet hentes først her', før === 0 && hentet.length === 1, { før, hentet }); await plads('forord');
+  await page.tap('#opdBog .ag-forord-knap');
+  await vent(page, () => atomlabTest.opdagelser.scene().tilstand().W > 0);
+  const cdp = await ctx.newCDPSession(page);
+  const spol = async () => { for (let i = 0; i < 8; i++) { await S('spol', 1); if (!(await T()).an) break; } await S('spol', 2); return T(); };
+  const træk = async (fra, til) => {
+    await ståStille(page);
+    const l = await page.evaluate(() => { const r = document.querySelector('#opdBog canvas').getBoundingClientRect(); return [r.left, r.top]; });
+    const p = (type, u) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: l[0] + fra[0] + (til[0] - fra[0]) * u, y: l[1] + fra[1] + (til[1] - fra[1]) * u }] });
+    await p('touchStart', 0);
+    for (let i = 1; i <= 5; i++) await p('touchMove', i / 5);
+    await p('touchEnd');
+    return spol();
+  };
+  const tast = async (n, i = 0) => { await page.focus(`#opdBog .cg-knap[data-goer="${n}"][data-i="${i}"]`); await page.keyboard.press('Enter'); return spol(); };
+  let t = await T(); krav('begyndelsen', t.fase === 'klar' && t.eks.join() === '0,0', t); await plads('klar');
+  t = await tast('tag'); krav('ét billede siger ikke hvor dybt', t.fase === 'et' && t.eks.join() === '1,0' && /hvor dybt/.test(t.linje), t); await plads('et');
+  for (let nr = 0; nr < 3; nr++) {
+    if (rolig) t = await tast('flyt');
+    else {
+      let p = await S('steder');
+      if (!nr) { t = await træk(p.rør, [(p.rør[0] + p.sted2[0]) / 2, p.rør[1]]); krav('røret halvvejs', t.fase === 'et' && /helt hen til 2/.test(t.linje), t); p = await S('steder'); }
+      t = await træk(p.rør, [p.sted2[0] - 3, p.sted2[1] + 8]);
+    }
+    krav(`to billeder ${nr}`, t.fase === 'snore' && t.eks.join() === '1,1' && Math.abs(t.kam - 1) < 0.05, t); await plads(`snore ${nr}`);
+    for (const i of [1, 0]) {
+      if (rolig) { t = await tast('snor', i); continue; }
+      let p = await S('steder');
+      if (!nr && i) { t = await træk(p.ender[1], [p.skygger[0][0] + 14, p.skygger[0][1]]); krav('den forkerte skygge', t.fase === 'snore' && !t.snore[1] && /det andet sted/.test(t.linje), t); p = await S('steder'); }
+      t = await træk(p.ender[i], [p.skygger[i][0] + (i ? -5 : 5), p.skygger[i][1] - 4]);
+    }
+    krav(`begge snore ${nr}`, t.fase === 'kryds', t); await plads(`kryds ${nr}`);
+    if (rolig) t = await tast('kryds');
+    else {
+      await ståStille(page);
+      const p = await S('steder'), l = await page.evaluate(() => { const r = document.querySelector('#opdBog canvas').getBoundingClientRect(); return [r.left, r.top]; });
+      if (!nr) { await page.touchscreen.tap(l[0] + p.kryds[0] + 80, l[1] + p.kryds[1]); t = await T(); krav('et forkert kryds', t.fase === 'kryds' && /begge snore/.test(t.linje), t); }
+      await page.touchscreen.tap(l[0] + p.kryds[0] + 6, l[1] + p.kryds[1] - 6); t = await spol();
+    }
+    krav(`fundet ${nr}`, t.fase === 'fundet' && t.åben === 1 && t.linje.includes(`${[5, 2, 10][nr]} cm`), t); await plads(`fundet ${nr}`);
+    t = await tast('næste');
+    if (nr < 2) krav(`næste ${nr}`, t.fase === 'et' && t.vistNr === nr + 1 && t.eks.join() === '1,0' && t.rør === 0 && t.åben === 0, t);
+  }
+  const slut = await page.evaluate(() => ({ link: document.querySelector('#opdBog .ct [data-gaa]')?.dataset.gaa, bokse: [...document.querySelectorAll('#opdBog .ct-boks summary')].filter((e) => e.offsetParent).length }));
+  krav('slutningen', t.slut && /18 vogne/.test(t.linje) && slut.link === 'opdagelser:tycho' && slut.bokse === 2, { ...t, ...slut }); await plads('slut');
+  await page.tap('#opdBog .ct-boks:nth-of-type(2) summary'); await plads('boks 2');
+  if (rolig) krav('tegningen står stille', await page.waitForFunction(() => !atomlabTest.opdagelser.scene().tilstand().kører, null, { timeout: 4000, polling: 100 }).then(() => true, () => false), t);
+  await page.tap('#opdBog .ct [data-gaa]'); krav('Tychos bog', await vent(page, () => atomlabTest.opdagelser.vist()?.bog === 'tycho'), slut);
+  tjek(`Curies splint ${rolig ? 'med tastaturet og "reducer bevægelse"' : 'med fingeren'} på ${width}×${height}: fotoet hentes først her, ét billede siger ikke hvor dybt, og efter to billeder krydser snorene ved 5, 2 og 10 cm. Alt kan ses uden at rulle, og linket går til Tychos bog`,
+    !fejlS.length && !ude.length, JSON.stringify({ fejlS, ude: [...new Set(ude)] }));
+  await ctx.close();
+}));
 // Galileis tur (G2, test 5): starter efter "Begynd" med "Padova, 7. januar 1610". Ringen trækkes med musen hen over Jupiter,
 // og kikkerten zoomer ind på tre stjerner, og rækken på papiret kommer af sig selv. Trin 2 starter den 8. (med den 7.
 // som spøgelse), og efter 7. og 8. januar kommer rækken "O * * *",

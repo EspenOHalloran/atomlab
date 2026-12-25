@@ -21,6 +21,8 @@ import { lavSten } from './curie-sten.js';
 export { lavGåde } from './curie-gaade.js';
 // Skuret (C5): opslaget 'skuret'
 export { lavSkur } from './curie-skur.js';
+// "Find splinten" (C6) for opslaget 'splinten' med lavSplint
+export { lavSplint } from './curie-splint.js';
 
 const BLÆK = [23, 21, 26], PAPIR = [241, 233, 216], STRÅL = [118, 186, 62];
 const BLÅ = '#5cc4f2', BLÅ_KANT = '#0f5678';

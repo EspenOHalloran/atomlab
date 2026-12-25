@@ -85,6 +85,8 @@ export function overraskBlandt(taget) {
 // man ikke har taget og er klar til. Er alle taget, er det den næste i rækkefølgen.
 export function næsteTur(id, taget) {
   const nr = FORLØB.findIndex((f) => f.id === id);
+  // En tur, der ikke er på listen endnu (Kvantecomputeren til K3, js/data/forloeb/kvante-kuglen.js): den første, man ikke har taget
+  if (nr < 0) return FORLØB.find((f) => !taget(f.id) && turKlar(f, taget)) ?? FORLØB[0];
   const efter = [...FORLØB.slice(nr + 1), ...FORLØB.slice(0, nr)]; // rundt fra turen, uden den selv
   const nye = efter.filter((f) => !taget(f.id) && turKlar(f, (x) => x === id || taget(x)));
   const verden = verdenFor(FORLØB[nr]);
