@@ -447,7 +447,8 @@ export const OM = {
     linje: 'Det, vi har gjort enklere eller selv har fundet på.',
     punkter: [
       'I turen begynder elektronen længere ude end i et almindeligt hydrogenatom, så du kan se farverne. Fra den normale størrelse ville lyset være usynligt hele vejen.',
-      'Faldet er meget langsommere end efter de gamle regler, og elektronen når kun nogle få omgange. Kernen og elektronen er tegnet alt for store.',
+      // Regnet i faktafilen afsnit 1: 1,6 · 10⁻¹¹ s fra a₀, og lyset når 4,7 mm imens
+      'Faldet er meget langsommere end efter de gamle regler. Efter dem ville et almindeligt hydrogenatom være væk, før lyset nåede en halv centimeter. Elektronen når også kun nogle få omgange, og både den og kernen er tegnet alt for store.',
       'De tre regler er vores måde at vise det på. Bohr skrev dem ikke op på den måde.',
       'I tegningen tager den samme elektron alle hoppene. I et rigtigt rør er det mange atomer på én gang, og det lyser også svagt i andre farver.',
       'Hydrogen har flere streger end de fire, men næsten alle de andre er usynlige for øjet. De passer også med Bohrs regel.',

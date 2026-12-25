@@ -85,7 +85,7 @@
 - **Hvor:** turens første spørgsmål (`js/data/forloeb/bohr.js`, trinet med "Hvad burde der så ske?", linje 46-52).
 - **Hvad:** Brugeren spurgte: "Hvad er det for noget lys elektronen udsender? Kan jeg se det med det blåtte øje?" Svaret står kun i "Om Bohr" (`js/data/opdagelser/bohr.js:447`).
 - **Rettelse, sagt ja til:** en kort linje i trinet, fx "Kun noget af lyset kan ses. Resten er usynligt for øjet." Den må ikke røbe svaret på gættet, så sæt den i `så` eller `mere`. Tjek, at den passer på lave skærme.
-- **Status 25. december 2026:** Rettet. Den står under "Kan man se lyset?" i trin 1, som først kommer efter gættet.
+- **Status 25. december 2026:** Rettet. Den står under "Kan man se lyset?" i trin 1, som først kommer efter gættet. Den er målt på syv skærme. Sætningen om, at atomet ville være væk, før lyset nåede en halv centimeter, er flyttet til "Ærligt talt", ellers rullede linjen på en telefon på langs.
 
 ### 13. "Men du er her endnu!" er ikke til at forstå (brugerens spørgsmål, 24. december 2026)
 - **Hvor:** `js/data/forloeb/bohr.js:49`, svaret efter faldet.

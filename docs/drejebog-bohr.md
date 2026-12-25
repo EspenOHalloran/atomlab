@@ -61,7 +61,7 @@ Tre trin, **to gæt** (trin 1 og 3), højst fem minutter. **Turens `om`:** "En t
 - Trin 3: *Alle steder:* "Så kan den også falde jævnt, og lyset bliver en regnbue igen." *Én ring:* "Så falder den ikke. Men så kommer der heller ikke noget lys." *Bestemte ringe:* "Rigtigt. Hvert hop giver én streg."
 
 **Hvorfor …? (`mereSpørg` og `mere`):**
-- Trin 1, "Kan man se lyset?" (det første er jeres spørgsmål 24. december 2026): "Kun noget af det. Resten er usynligt for øjet. Et almindeligt hydrogenatom ville være væk, før lyset nåede en halv centimeter. Her går det meget langsommere."
+- Trin 1, "Kan man se lyset?" (det første er jeres spørgsmål 24. december 2026): "Kun noget af det. Resten er usynligt for øjet, både i begyndelsen og til sidst." *(At et almindeligt hydrogenatom ville være væk, før lyset nåede en halv centimeter, er flyttet til "Ærligt talt" 25. december 2026, så svaret passer på lave telefoner.)*
 - Trin 2, "Hvad er det for et rør?": "Det er et lukket glasrør med en lille smule hydrogen i, næsten som i et neonskilt. Når der er strøm på, farer løse elektroner gennem røret og støder ind i hydrogenatomerne. Stødet giver atomets elektron ekstra energi, og den energi kommer ud igen som lys. Du kan se flere rør i Lys og farver." *(Sig ikke, at elektronen hopper: Det er svaret i trin 3.)*
 - Trin 3, "Var det bare et heldigt gæt?": "Nej. Bohr regnede stregernes plads ud fra tal, andre havde målt på helt andre måder. Han ramte ca. 6 % ved siden af, og så usikre var målingerne også dengang."
 
