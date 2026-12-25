@@ -98,7 +98,8 @@ export function stop() {
   boks = el = null;
   if (!LAV_KVALITET) lånGrafik(null);
   vedStart = null;
-  for (const slip of forudShadere.splice(0)) slip();
+  for (const slip of forudShadere) slip();
+  forudShadere = [];
   glemForud();
   verden.styring.enabled = true;
   verden.kamera.up.set(0, 1, 0);
