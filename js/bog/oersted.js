@@ -169,7 +169,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   function geoBred() {
     const kreds = s.trin === 'kreds';
     const pub = kreds ? klem(H * 0.21, 40, 120) : 0; // tilhørerne nederst i trin 1
-    const lille = !kreds && W < 380; // den lille telefon: smallere batteri og margen, så kompasset får pladsen
+    const lille = W < (kreds ? 240 : 380); // den lille telefon: smallere margen (og batteri), så kompasset får pladsen, og batteriet i trin 1 ikke skæres af (640×360)
     const bb = kreds ? klem(W * 0.17, 62, 120) : klem(W * 0.3, lille ? 104 : 112, 230);
     const luft = klem(W * 0.1, lille ? 26 : 34, 100), ord = lille ? 34 : 38, h = H - pub;
     const R = Math.max(30, Math.min((W - bb - luft - 2 * ord - 12) / 2, (h - 58) / 2, 200));
