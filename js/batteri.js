@@ -18,6 +18,7 @@ import { hentSkærm } from './skaerme.js';
 import { BATTERI_1 } from './data/forloeb/batteri.js';
 import { lavKontakt } from './kontakt.js';
 import { OPGAVER_BATTERI } from './data/opgaver.js';
+import { lavHentBord } from './batteri/hent-bord.js';
 
 const ANTAL_LI = 24; // så mange lithium-ioner viser vi (24 = 100 %)
 const REJSETID = 1.8; // sekunder for en ion gennem elektrolytten
@@ -54,6 +55,8 @@ function spændingVed(andel) {
 
 // ---------- Tilstand ----------
 let rod = null;
+let bord = null; // skitsen med ?batteri=blender: hentningen af bordet (js/batteri/hent-bord.js), ellers null
+let pynt = null; // … og bordet, når det er på (js/batteri/bord-blender.js)
 let effekter = null;
 let aktiv = false;
 let tilstand = 'pause'; // 'oplad', 'aflad' eller 'pause'
@@ -186,7 +189,8 @@ export function lavBatteri() {
     return new THREE.Mesh(new THREE.TubeGeometry(vej, stykker, 0.2, 12, false), ledningMat);
   };
   ledningMidte = rør(2, 3, 8);
-  rod.add(rør(0, 2, 60), ledningMidte, rør(3, 5, 60));
+  const rørV = rør(0, 2, 60), rørH = rør(3, 5, 60);
+  rod.add(rørV, ledningMidte, rørH);
 
   // Lader (en mørk kasse med en gul kant), lampe (en glødende kugle) og afbryder (en arm, der kan vippes op)
   lader = new THREE.Group();
@@ -303,6 +307,13 @@ export function lavBatteri() {
   røg.frustumCulled = false;
   røg.userData.partikler = Array.from({ length: 120 }, () => ({ p: new THREE.Vector3(), v: new THREE.Vector3() }));
   rod.add(nålMesh, røg);
+
+  // Kun skitsen: Bordet, pladerne, afbryderen og lampen fra Blender tager de simple formers plads, når de er hentet
+  bord = lavHentBord({
+    gruppe: rod, aktiv: () => aktiv,
+    klæd: (p) => { p.klæd({ rod, kobber, aluminium, kant, lader, lampe, lampeLys, afbryder, arm, rør: [rørV, ledningMidte, rørH] }); pynt = p; tegn(0); },
+    vis: () => visBord(true),
+  });
 
   nulstil();
   lavPanel();
@@ -486,9 +497,16 @@ function nulstil() {
 }
 
 // ---------- Skærmen ----------
+// Mens bordet fra Blender hentes, er scenen tom, turens skilte er skjult, og tiden står stille (se opdater)
+function visBord(klar) {
+  rod.visible = klar;
+  $('batteri').classList.toggle('henter-bord', !klar);
+}
+
 export function startBatteri() {
   aktiv = true;
   rod.visible = true;
+  if (bord) visBord(bord.åbn());
   // Opgaverne kan være startet forfra i værkstedet
   if (!fremgang.erLøst('b-lampe')) afladet = 0;
   lavOpgaveliste();
@@ -519,6 +537,7 @@ export function stopBatteri() {
     tidsFaktor = 1;
     tilstand = 'pause';
   }
+  bord?.luk();
   rod.visible = false;
   hulStørrelse.disconnect();
   verden.opdateringer.delete(opdater);
@@ -723,13 +742,16 @@ function opdaterPanel() {
   snydKontakt.sæt(snyd);
   // Midt på ledningen sidder laderen, lampen eller en slukket afbryder
   lader.visible = tilstand === 'oplad' && !død;
-  lampe.visible = tilstand === 'aflad'; // også her, så den er rigtig fra start, før første billede er tegnet
+  lampe.visible = lampeSes(); // også her, så den er rigtig fra start, før første billede er tegnet
   afbryder.visible = tilstand === 'pause' || død;
   ledningMidte.visible = !afbryder.visible;
   skilte.lader.visible = lader.visible;
   skilte.lampe.visible = tilstand === 'aflad' && !død;
   skilte.afbryder.visible = afbryder.visible;
 }
+
+// På bordet fra Blender sidder lampen i kredsen hele tiden, også når den er slukket (laderen tager dens plads)
+const lampeSes = () => (pynt ? !lader.visible : tilstand === 'aflad');
 
 // ---------- Grafen over spændingen ----------
 // Den står i "Næste skridt" i scenen, kun mens der aflades, og mens spændingen kryber op bagefter.
@@ -1041,6 +1063,7 @@ function kortslutning(nål) {
 
 // ---------- Hvert billede ----------
 function opdater(dt) {
+  if (bord && !bord.klar()) return; // (bordet hentes, så intet sker uset)
   dt *= tidsFaktor;
   skilteStørrelse();
   for (const ion of ioner) if (ion.stil && (ion.stil.t += dt / STIL_TID) >= 1) ion.stil = null;
@@ -1195,7 +1218,8 @@ function tegn(dt) {
   const forskud = ((kædeVej % kædeAfstand) + kædeAfstand) % kædeAfstand;
   for (let i = 0; i < kædeAntal; i++) {
     ledning.getPointAt(Math.min(1, (i * kædeAfstand + forskud) / kædeLængde), hjælpV);
-    if (afbryder.visible && Math.abs(hjælpV.x) < 1.4 && hjælpV.y > 8.5) hjælpV.set(0, -9999, 0);
+    if (pynt) pynt.elektron(hjælpV, afbryder.visible);
+    else if (afbryder.visible && Math.abs(hjælpV.x) < 1.4 && hjælpV.y > 8.5) hjælpV.set(0, -9999, 0);
     pos[i * 3] = hjælpV.x; pos[i * 3 + 1] = hjælpV.y; pos[i * 3 + 2] = hjælpV.z;
   }
   elektronPunkter.geometry.attributes.position.needsUpdate = true;
@@ -1205,9 +1229,10 @@ function tegn(dt) {
 
   // Lampen lyser, når elektronerne løber gennem den
   const lys = tilstand === 'aflad' ? Math.min(1, strøm / IONER_PR_AMPERE / 1.25) : 0; // fuldt lys fra 1,25 A
-  lampe.visible = tilstand === 'aflad';
+  lampe.visible = lampeSes();
   lampe.material.emissiveIntensity = 0.2 + 2.5 * lys;
   lampeLys.material.opacity = lys * 0.6;
+  pynt?.opdater(dt, { lukket: !afbryder.visible, lader: lader.visible, lys, død });
 
   // Lithium-nåle
   let n = 0;
@@ -1602,6 +1627,7 @@ export function testAdgang() {
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
     tilstand: (t) => { tilstand = t; },
+    blender: () => (bord ? { klar: bord.klar(), på: Boolean(pynt), synlig: rod.visible, ...pynt?.tilstand() } : null), // skitsen med ?batteri=blender
     // Højre panel (Mindre på skærmen, PR 3): titlen, sætningen, og om panelet er tonet ned under en øvelse
     panel: () => ({ titel: $('batteriFase').textContent, tekst: $('batteriTekst').textContent, tonet: $('batteri').classList.contains('højre-tonet') }),
     mission: () => $('batteriMissionTekst').textContent,
