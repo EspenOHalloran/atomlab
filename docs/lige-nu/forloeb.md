@@ -2,7 +2,7 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (25. december 2026, efter demoen): Introens rester** på `claude/introtur-rester` (status prøve):
+**Senest lavet (25. december 2026, efter demoen): Introens rester** på `claude/introtur-rester`. **Ikke merget:** `--ændret`, `/faerdig`, PR og merge mangler ([prompt-introtur-9.md](../prompt-introtur-9.md)):
 - **Den lange sorte pause før Gåderne:** Lysbøjningens shader blev lavet på forhånd i en forkert udgave, så siden frøs, mens den rigtige blev lavet (1.680 ms hos jer). Det skete også før det sorte hul, og når man går direkte til Sort hul eller Gåderne. Nu er udgaven rigtig, og i turen laves de to store shadere i baggrunden fra den anden scene. I en efterligning af en Windows-pc: før 2 × 2,7 s frys, nu 0, og skiftet til Gåderne tog 1,5 s i stedet for 5,1.
 - **Bøgerne** (548 ms): Siderne og træet pakkes ud uden for hovedtråden, og ens billeder deles. De 59 billeder tog 393 ms i stedet for 513 i testbrowseren. Resten er omslagene.
 - **Det sorte hul i Høj:** 41 % mindre arbejde pr. billede (målt i testbrowseren) med samme billede.
