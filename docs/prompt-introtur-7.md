@@ -1,6 +1,6 @@
 # Introturens to nye scener: færdige og på `main`
 
-*Skrevet 25. december 2026. Grenen er `claude/introtur-4`. Merget 25. december 2026 før demoen med brugerens ja (#1128 og #1129). Resten står i [prompt-introtur-8.md](prompt-introtur-8.md).*
+*Skrevet 25. december 2026. Grenen er `claude/introtur-4`. Merget 25. december 2026 før demoen med brugerens ja (#1128 og #1129). Resten står i [prompt-introtur-8.md](arkiv/prompt-introtur-8.md).*
 
 - **Billeder:** [de to scener, skiftene og tablet](introtur/stregkoden-gaaderne.jpg), [hele turen på pc](introtur/hele-turen-pc.jpg) og i fuld 4K [stregkoden](introtur/stregkoden-4k.jpg) og [gåderne](introtur/gaaderne-4k.jpg).
 - **Længden:** 174 s med slutkortet (før 146 s).

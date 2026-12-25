@@ -47,5 +47,6 @@
 - **J. Farten på tabletten (dig alene, ca. 15 min)** (nr. 1, 10, 69, 80, 81, 88)
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem: Stå på månerne og Stå på Mars. Så `?maal#kvante`, `?maal#ild` og `?maal#kosmos:supernova`.
   - *Også (25. december 2026):* `?maal&batteri=blender#batteri` og `?maal#batteri`: Kører batteriet på bordet lige så glat som det gamle, og er det pænere?
+  - *Introturen på pc'en (25. december 2026):* `?maal#introtur` med Høj på 4K-skærmen, hele turen. Er den sorte pause før Gåderne og bøgerne kortere (før 1.680 og 548 ms), og kører det sorte hul glattere (før 42 billeder/s)?
   - *Gør:* Tryk "Nulstil" hvert sted, drej i 10 sekunder, tryk "Kopiér", og send teksten.
   - *Hold øje med:* Under ca. 30 billeder i sekundet, eller hak, du kan mærke.
