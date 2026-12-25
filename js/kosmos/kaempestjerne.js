@@ -13,7 +13,6 @@ import { ROLIG } from '../scene3d.js';
 import { efterTrin } from '../grafiktrin.js';
 import { STJERNE_STØJ } from './stjernestoej.js';
 
-const UD = 2.4; // disen tegnes ud til så mange radier
 const FART = ROLIG ? 0.3 : 1; // "reducer bevægelse"
 
 // Fælles for overfladen og disen: formen og de store bobler. Navnene er ASCII (shaderregel).
@@ -170,7 +169,7 @@ const DIS_FRAGMENT = `
     klump = smoothstep(0.22, 0.86, klump);
     float taet = exp(-x / 0.035);
     float vid = exp(-x / 0.30) * (0.35 + 1.15 * klump);
-    float ud = 1.0 - smoothstep(0.55 * UDE, UDE, b);
+    float ud = 1.0 - smoothstep(0.68 * UDE, UDE, b);
     vec3 c = vec3(0.26, 0.022, 0.002) * taet + vec3(0.17, 0.024, 0.005) * vid;
     c *= ud * smoothstep(0.86, 0.95, b) * uStyrke;
     float korn = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453); // (mod striber i de svage overgange)
@@ -186,12 +185,13 @@ const DIS_FRAGMENT = `
 export function lavKæmpestjerne(radius, { inde = '#ff9a4a' } = {}) {
   const uniforms = { uTid: { value: 0 }, uUjaevn: { value: 0.10 }, uInde: { value: new THREE.Color(inde) }, uR: { value: radius }, uChok: { value: 0 } };
   const defines = efterTrin({ LAV: '' }, {});
+  const ud = efterTrin(1.8, 2.05); // disen tegnes ud til så mange radier
   const materiale = new THREE.ShaderMaterial({ name: 'kaempestjerne', defines, uniforms, vertexShader: VERTEX, fragmentShader: FRAGMENT, side: THREE.DoubleSide });
   const disen = new THREE.ShaderMaterial({
-    name: 'kaempestjernens dis', defines: { ...defines, UDE: UD.toFixed(2) }, uniforms, vertexShader: DIS_VERTEX, fragmentShader: DIS_FRAGMENT,
+    name: 'kaempestjernens dis', defines: { ...defines, UDE: ud.toFixed(2) }, uniforms, vertexShader: DIS_VERTEX, fragmentShader: DIS_FRAGMENT,
     transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
   });
-  const flade = new THREE.PlaneGeometry(2 * UD, 2 * UD);
+  const flade = new THREE.PlaneGeometry(2 * ud, 2 * ud);
   const [b, h] = efterTrin([80, 56], [144, 100]);
   return {
     kugle(bue = Math.PI * 2) {

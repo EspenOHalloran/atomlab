@@ -51,7 +51,9 @@ Solpletter som Solens og buer er ikke nævnt i dem, så de er ikke tegnet.
 
 | Testbrowseren, tid pr. billede (kun til at sammenligne) | Før | Efter | Solen |
 |---|---|---|---|
-| Pc 1280 × 720, hel / skåret op / tæt på | TAL_PC | |
-| Tablet 1340 × 800, hel / skåret op / tæt på | TAL_TAB | |
+| Pc 1280 × 720, hel / skåret op / tæt på | 173 / 195 / 177 ms | 199 / 221 / 233 ms | 261 ms |
+| Tablet 1340 × 800, hel / skåret op / tæt på | 138 / 163 / 151 ms | 160 / 187 / 191 ms | 174 ms |
+
+I introturens scene laves der ingen nye shadere (43 fra det første billede til efter braget, før 42), og det første billede er ikke længere end de næste. Der er ét program mere (disen), og det laves, før scenen vises.
 
 **Tab A11 og Iris Xe er ikke målt** (nr. 88 i [Ikke afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md)). Er den for tung: sæt `LAV` også i Normal, eller fjern disens anden støj. Billeder og tid: `tests/vaerktoejer/supernova-stjerne.mjs`. Testadgang: `overflade()` giver `{ tid, chok, trin }`.
