@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (25. december 2026): Ørsteds bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/oersted.md)). Alle 12 er tjekket igen i originalerne og rettet: Historien om tilfældet er fra 1820, og Ørsted svarede selv i 1821. Batteriet virker *kun*, når kredsen er lukket, og tykke tråde virkede bedre end de tynde, der glødede. Bohr, Galilei, Huygens, Newton og Tycho er også færdige. De tre sidste rettes med samme [prompt](../../prompt-eftersyn-ret.md), Curie er den næste.
+
 **Senest lavet (25. december 2026): Tychos bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/tycho.md)). Alle 12 er tjekket igen, nu i Tychos eget store værk fra 1602, og rettet: hans instrument, månederne til marts 1574, tjenerne og bønderne, jernet i blodet og gåden, der siger, når et sted ligger uden for kortet. Bohr, Galilei, Huygens og Newton er også færdige. De andre fire bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Ørsted er den næste.
 
 **Senest lavet (25. december 2026): Newtons bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/newton.md)). Alle ti er tjekket igen og rettet: Jupiters måner regnes med rigtige målinger, Euler skrev om æblet i hovedet, gåden siger ikke svaret, før man leder, og turen siger, at tyngden er svagere ude ved Månen. Bohr, Galilei og Huygens er også færdige. De andre fem bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Tycho er den næste.

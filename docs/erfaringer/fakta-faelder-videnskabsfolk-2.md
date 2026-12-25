@@ -67,4 +67,6 @@
 - **"Radioaktivt lyser grønt."** Det gør det ikke. Tegner vi stråling med en farve, så giv stoffet dets egen farve (gult salt, grønt oxid, gråt uran), og sæt skiltet "Strålingen er tegnet" ved skæret (Curie C2).
 - **"Radium lyser grønt."** Radiums eget lys er svagt blåligt og bliver mere violet med tiden. Det grønne lys på gamle ure kommer fra maling med zinksulfid. Og helt rent radiumbromid lyser kun svagt: Det var saltet med meget barium, der lyste stærkest (Curie C5).
 - **"Det gjorde ikke ondt."** Pierre skriver "à peine douloureuse": næsten ikke. Slå det franske ord op, før en smerte bliver til ingen smerte (Curie C5).
+- **"Glasset stråler stadig, så der må være noget nyt i."** Uran stråler altid. Er der uran i, er beviset først, at det stråler *mere*, end uranet kan forklare (Curies gåde, rettet 25. december 2026).
+- **"Uranet i stenen er blevet til radium."** Kun lidt af det: ca. 1,5 % er væk efter 100 mio. år. Skriv "lidt af uranet" (Curies tur, rettet 25. december 2026).
 - **En formel med krystalvand** (fx uranylnitrat) er en antagelse, når kilden kun nævner navnet. Regn yderpunkterne ud, og skriv kun det, der holder i dem alle.
