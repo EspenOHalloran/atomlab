@@ -46,7 +46,7 @@
 - **Musikken følger turens ur:** Scenen og dens tid giver et sted i turen (`Tp`), regnet med 1,2 s mellem to scener (`GAB`), og det giver stykket og stedet i det. Derfor virker "Næste", tilbage og "Se den igen" uden særlige regler. Når en scene begynder, flyttes musikken kun, hvis den er over 1 s bagud eller for langt foran (`FORAN`: 8 s, i solopgangen 1,5 s).
 - **Sammenstødet i Stjernen er Glasset** (jeres valg 25. december 2026). Tonen vokser op før slaget, så filen begynder 0,7 og 1,6 s før (`nul`). **Skift det:** Lav filerne med `lav_filer.py <arbejdsmappe> <VCSL> <bud> kun`, sæt linjen, den skriver, ind i `STØD`, ret `SAMMENSTØD` og `ned` (sidste to tal i `OVER` i `lav_sammenstoed.py`), og slet de gamle `stoed-*.mp3`. Vælges tordenen, skal National Park Service nævnes i "Om AtomLab".
 - **En ny scene eller en ny længde:** Stykkerne er bundet til en scene og et sekund i den (`ved`), så chokket bliver ved med at falde på `bum`. Men overgangene mellem stykkerne er valgt efter musikken, så lyt turen igennem igen.
-- **Den korte tur** har sin egen liste (`MUSIK.kort`). Stederne er valgt efter målinger af styrke og toner. Ingen har hørt den endnu.
+- **Den korte tur** har sin egen liste (`MUSIK.kort`). Stederne er valgt efter målinger af styrke og toner. Ingen har hørt den korte endnu (brugeren har hørt hele turen 25. december 2026).
 - **Eget `AudioContext`**, lavet i trykket på Start, så turens pause og en skjult fane kan stoppe det hele (`suspend`). `stop()` toner ud over 0,3 s og lukker det. Er lyden slukket, hentes intet.
 - **De gamle lyde** fra Web Audio (`js/lyd.js`) er stille i turen: flammen, sammenstødene, supernovaen og den nye stjerne.
 - **Loftet til sidst** (`DynamicsCompressorNode`) skruer selv 1,7 dB op, og det tages fra igen (målt).
