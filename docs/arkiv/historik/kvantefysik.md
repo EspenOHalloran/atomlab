@@ -1,5 +1,13 @@
 # Historik: Kvantefysik
 
+Flyttet 25. december 2026 (efter kvantecomputeren K3, hvor turen kom frem for alle):
+
+**Kvantecomputeren K2, turen ned gennem maskinen (25. december 2026, ses kun med `?kugle#kvante`):** Turens trin 1. Man trækker en gul ring ned, kameraet kører ned gennem de gyldne plader, og skiltet viser kulden. Til sidst går kameraet ind i en qubit, og kuglen kommer ud af skæret ([arket](../../blender-proeve/kvantecomputer-browser.jpg), [koden](../../kode/kvante-4.md)).
+- **Wow-øjeblikket:** Guldet. Pladerne spejler nu ledningerne og hinanden, og det følger med på vej ned.
+- **Valgt af sessionen, kan ændres af jer:** Kun −238 °C og 20 °C står også i Celsius. Hele vejen ned tager mindst knap to sekunder, også ved et hurtigt træk.
+- **Orkestratorens go** til formen 25. december 2026. Skiltet står nu til venstre på pc og tablet, og stien kan læses over guldet.
+- **Ikke målt:** Om spejlingen kører glat på Tab A11 (tabletten får en lettere udgave).
+
 **Kvantecomputeren K1, kuglen med pilen (25. december 2026, ikke fremme endnu):** Regnestykkerne, scenen, turens trin 2 og 3 og laboratoriet med én qubit. Den ses kun med `?kugle#kvante` i adressen, til turen er hel (K3). Koden: [kode/kvante-4.md](../../kode/kvante-4.md). Drejebogen er [drejebog-kvantecomputer.md](../../drejebog-kvantecomputer.md), og I har svaret på alt.
 - **Wow-øjeblikket:** Målingen. Pilen springer til 0 eller 1, kuglen lyser op i svarets farve, og svaret flyver ned i sit rør. Første udgave brændte ud i hvidt, så gløden er skruet ned.
 - **Billeder** (pc, tablet og telefon): [kvantekuglen.jpg](../../blender-proeve/kvantekuglen.jpg).

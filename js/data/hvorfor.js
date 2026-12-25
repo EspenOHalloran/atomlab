@@ -436,7 +436,7 @@ export const HVORFOR = {
     nørd: 'Werner Heisenberg skrev det i 1927: Usikkerheden på stedet gange usikkerheden på bevægelsesmængden er mindst ħ/2 (Δx · Δp ≥ ħ/2). Hans første forklaring var, at målingen skubber til partiklen. I dag ses det som en egenskab ved selve bølgen.',
   },
   // Kvantefysik, Kvantecomputeren (forløb 4 "Pilen på kuglen", K3, 25. december 2026). Tallene er fra docs/fakta-kvantefysik/kvantecomputeren.md
-  // og bliver gamle: Slå kvanteLangt op igen, når kortet rettes (Magne: kun set i søgeresultater).
+  // og bliver gamle: Slå kvanteLangt op igen, når kortet rettes (Magne: Novo Nordisk Fonden 1. juli 2026, "deploy Magne in 2027").
   kvanteGodTil: {
     emne: 'Kvantefysik',
     spørgsmål: 'Hvad kan den blive god til?',
@@ -447,8 +447,8 @@ export const HVORFOR = {
   kvanteLangt: {
     emne: 'Kvantefysik',
     spørgsmål: 'Hvor langt er man?',
-    svar: 'Kvantecomputere findes, men de er små og laver fejl. I december 2026 har kendte maskiner fra IBM, Google og Quantinuum mellem 98 og 156 qubits. De har vundet over almindelige computere i opgaver, der er lavet til dem. Om de har løst noget nyttigt, som ingen anden computer kan, er forskerne ikke enige om.\n\nI København bliver en maskine, der hedder Magne, samlet. Den skal have over 1.200 atomer som qubits, og de første forsøg ventes i 2027.',
-    nørd: 'Magne skal samle sine atomer til 50 fejlrettede qubits. IBM har en plan om 200 fejlrettede qubits i 2029. Det er planer, og sådan nogle bliver tit forsinkede.',
+    svar: 'Kvantecomputere findes, men de er små og laver fejl. I december 2026 har kendte maskiner fra IBM, Google og Quantinuum mellem 98 og 156 qubits. De har vundet over almindelige computere i opgaver, der er lavet til dem. Om de har løst noget nyttigt, som ingen anden computer kan, er forskerne ikke enige om.\n\nI København kommer der en maskine, der hedder Magne. Den skal have over 1.200 atomer som qubits. I juli 2026 var planen, at den tages i brug i 2027.',
+    nørd: 'Magne skal samle sine atomer til 50 fejlrettede qubits. IBM har en plan om 200 fejlrettede qubits i 2029. Det er planer, og de kan blive forsinkede: Magne skulle først have været klar omkring nytår 2026/27.',
     næste: 'kvanteFejl',
   },
   kvanteFejl: {
@@ -461,7 +461,7 @@ export const HVORFOR = {
   kvanteUdseende: {
     emne: 'Kvantefysik',
     spørgsmål: 'Ser alle kvantecomputere sådan ud?',
-    svar: 'Nej. Den gyldne maskine er til qubits, der er små kredsløb, og de skal være iskolde. Andre bruger enkelte atomer, der holdes fast af laserlys, eller ioner (atomer med en elektrisk ladning), der holdes svævende af elektriske felter. De ligner mere et bord fyldt med lasere og spejle.\n\nIngen ved endnu, hvilken slags der bliver bedst.',
+    svar: 'Nej. Den gyldne maskine er til qubits, der er små kredsløb, og de skal være iskolde. Andre bruger enkelte atomer, der holdes fast af laserlys, eller ioner (atomer med en elektrisk ladning), der holdes svævende af elektriske felter. De ligner tit mere et bord fyldt med lasere og spejle.\n\nIngen ved endnu, hvilken slags der bliver bedst.',
     nørd: 'Den danske Magne bruger atomer i laserlys. I 2025 viste forskere i USA, at de kunne holde 6.100 atomer fast på én gang som qubits. Det var ikke en computer endnu, men et skridt på vejen.',
     næste: 'kvanteGodTil',
   },

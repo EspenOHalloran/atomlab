@@ -224,6 +224,20 @@ for (const [w, h] of [[844, 390], [1024, 768], [390, 844]]) for (const måde of 
 }
 tjek('mærkerne står inden for scenen og ikke oven i hinanden på 844×390, 1024×768 og 390×844', !ude.length, ude.join(' | '));
 
+// Den gule pil i laboratoriet på en lav telefon, hvor højre panel er foldet: Fanen "Om forsøget" må ikke ligge oven på den
+await p.setViewportSize({ width: 844, height: 390 });
+await T(() => { const f = document.querySelector('#kvante .panel-fane.højre'); if (!f.classList.contains('foldet')) f.click(); atomlabTest.kvante.kugle.vælgMåde('maskine'); });
+await nedKlar(p);
+await p.waitForTimeout(900);
+const lane = await T(() => {
+  const pil = document.querySelector('#kvante .kvm-pil');
+  const b = document.querySelector('#kvante .kvm-bane').getBoundingClientRect();
+  const dækket = [0, 0.25, 0.5, 0.75, 1].filter((u) => !pil.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height * u)));
+  return { dækket, foldet: Boolean(document.querySelector('#kvante .panel-fane.højre.foldet')?.offsetWidth) };
+});
+tjek('laboratoriets maskine på 844×390 med foldet panel: hele den gule pil kan rammes med fingeren', lane.foldet && !lane.dækket.length, JSON.stringify(lane));
+await T(() => { document.querySelector('#kvante .panel-fane.højre').click(); atomlabTest.kvante.kugle.vælgMåde('en'); });
+
 // Til bænken og et skærmskift midt i et træk
 await p.setViewportSize({ width: 1024, height: 768 });
 await p.waitForTimeout(1500);
