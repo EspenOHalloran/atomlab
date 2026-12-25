@@ -3513,7 +3513,6 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 .menu-ikon { position: relative; flex: 0 1 auto; width: 44px; min-width: 32px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: transparent; cursor: pointer; }
 .menu-ikon .kort-ikon, .fremgang-ikon .kort-ikon { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px 0 0 -26px; }
 .menu-ikon .kort-ikon { transform: scale(0.48); opacity: 0.72; filter: saturate(0.45); transition: transform 0.25s, opacity 0.25s, filter 0.25s; }
-.dok-2 .menu-ikon .kort-ikon { opacity: 0.62; filter: grayscale(1) brightness(1.15); }
 #menu .menu-ikon.valgt .kort-ikon { transform: scale(0.62); opacity: 1; filter: drop-shadow(0 0 9px rgba(127, 247, 255, 0.75)); }
 #menu .menu-ikon:not(.valgt):focus-visible .kort-ikon { opacity: 1; filter: none; }
 @media (hover: hover) { #menu .menu-ikon:not(.valgt):hover .kort-ikon { transform: scale(0.54); opacity: 1; filter: none; } }

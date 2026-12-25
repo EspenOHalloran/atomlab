@@ -9,7 +9,7 @@
 // ✓ på delene og verdenerne sættes også her (startKarrusel).
 
 import { lyd } from './lyd.js';
-import { ROLIG, LAV_KVALITET, centrerVindue, passerTil } from './scene3d.js';
+import { ROLIG, centrerVindue, passerTil } from './scene3d.js';
 import { lavMenuBaggrund, startMenuBaggrund, stopMenuBaggrund, baggrundTest } from './menubaggrund.js';
 import { VERDENER } from './skaerme.js';
 import { givBoble, lavMenuboble, skjulBoble, skjulBobleI } from './menuboble.js';
@@ -142,9 +142,6 @@ export function lavKarrusel({ fremgang, radius }) {
   atomRadius = radius;
   menu = document.getElementById('menu');
   menu.classList.add('karrusel-tilstand');
-  if (!LAV_KVALITET) menu.classList.add('karrusel-glas');
-  // PRØVE (trin 1, docs/prompt-dock-stille.md): ?dok=2 viser den stilleste grad. Fjernes, når I har valgt
-  menu.classList.toggle('dok-2', new URLSearchParams(location.search).get('dok') === '2');
   const bane = menu.querySelector('.menukort');
   lavMenuboble(menu);
   kort = VERDENER.map((v) => lavVerden(v, bane));

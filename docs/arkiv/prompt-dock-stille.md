@@ -2,6 +2,8 @@
 
 *Skrevet 25. december 2026 af orkestrator (38). **Model: Opus. Effort: high.** Spor: Menuen. Gren: `claude/dock-stille` fra `origin/main`.*
 
+*Færdig 25. december 2026: grad 1 (dæmpede farver) er valgt og merget, se [sporets fil](../lige-nu/menuen.md). Stierne nedenfor er skrevet ud fra roden af repoet.*
+
 **Brugerens ord:** "forvirrer / roder denne mere end den gavner?" (om docken), og derefter "Vis stillere ikoner" og "også mouse over skal med". Det ophæver "Vent med det" om tekst ved musen (24. december).
 
 ## Trin 1: Vis den (stop bagefter)

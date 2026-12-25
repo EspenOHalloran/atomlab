@@ -227,6 +227,44 @@ for (const [navn, opts] of størrelser) {
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 
+  // Den stille dok og boblen (js/menuboble.js, 25. december 2026): kun verdenen forrest lyser, og navnene kommer ved musen og Tab, ikke ved touch
+  const boble = () => p.evaluate(() => { const e = document.querySelector('.menu-boble'); return getComputedStyle(e).visibility === 'visible' ? e.textContent : ''; });
+  await p.click('.menu-ikon[data-verden="atomer"]');
+  await venMidt('atomer');
+  await ro();
+  await p.waitForFunction(() => !document.querySelector('.menu-ikoner').getAnimations({ subtree: true }).length, null, { timeout: RINGEN }).catch(() => {});
+  const dok = await p.evaluate(() => ({
+    lyser: [...document.querySelectorAll('.menu-ikon')].filter((k) => getComputedStyle(k.querySelector('.kort-ikon')).opacity === '1').map((k) => k.dataset.verden).join(),
+    navne: [...document.querySelectorAll('.menu-ikon')].every((k) => k.getAttribute('aria-label') && !k.title),
+    linjer: [...document.querySelectorAll('a.verden-knap')].every((a) => document.getElementById(a.getAttribute('aria-describedby'))?.textContent.length > 5),
+  }));
+  tjek(`${navn}: kun Atomers ikon lyser i docken`, dok.lyser === 'atomer', dok.lyser);
+  tjek(`${navn}: ikonernes navne og delenes linjer kan læses op, og browserens egen title er væk`, dok.navne && dok.linjer, JSON.stringify(dok));
+  if (navn === 'pc') {
+    await p.hover('.menu-ikon[data-verden="kemi"]');
+    const overIkon = await p.evaluate(() => { const r = (s) => document.querySelector(s).getBoundingClientRect(), b = r('.menu-boble'), k = r('.menu-ikon[data-verden="kemi"]'); return b.bottom < k.top + k.height / 2 && Math.abs(b.left + b.width / 2 - k.left - k.width / 2) < 2; });
+    tjek('pc: musen på et ikon viser verdenens navn over ikonet', (await boble()) === 'Kemi' && overIkon, await boble());
+    await p.mouse.move(5, 400);
+    tjek('pc: boblen forsvinder, når musen går væk', (await boble()) === '', await boble());
+    await p.hover('.verden.midt a[href="#system"]');
+    tjek('pc: musen på en del viser delens korte linje', (await boble()) === await p.evaluate(() => document.querySelector('a[href="#system"] .kort-tekst small').textContent) && (await boble()).length > 5, await boble());
+    await p.keyboard.press('ArrowRight');
+    await venMidt('kemi');
+    const rest = await boble();
+    tjek('pc: boblen hænger ikke fast, når ringen drejer', rest === '' || await p.evaluate((t) => [...document.querySelectorAll('.verden.midt a .kort-tekst small')].some((x) => x.textContent === t), rest), rest);
+    await p.mouse.move(5, 400);
+    await p.focus('.menu-ikon[data-verden="liv"]');
+    await p.keyboard.press('Tab');
+    const tab = await boble();
+    await p.keyboard.press('Escape');
+    tjek('pc: Tab viser også navnet, og Esc skjuler det', tab === 'Elektricitet' && (await boble()) === '', tab);
+  } else {
+    await p.tap('.menu-ikon[data-verden="kemi"]');
+    await venMidt('kemi');
+    await ro();
+    tjek(`${navn}: et tryk med fingeren viser ingen boble`, (await boble()) === '', await boble());
+  }
+
   // Turlinjen (js/turlinje.js)
   const linje = () => p.evaluate(() => document.querySelector('.tl-tekst').textContent);
   const landet = () => p.waitForFunction(() => window.atomlabTest.karrusel.stille() && !window.atomlabTest.karrusel.ture().løber, null, { timeout: RINGEN }).catch(() => {});

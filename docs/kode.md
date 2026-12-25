@@ -19,7 +19,7 @@
 | [kode/forloeb.md](kode/forloeb.md) | Forløb-klodsen (`js/forloeb.js`): linjen under scenen, faserne, hvad delen leverer, og hvornår et forløb starter af sig selv. |
 | [kode/forloeb-plads.md](kode/forloeb-plads.md) | Forløb-klodsen, pladsen: linjen i en kolonne på lave skærme (M1), `fokus`, overskriften og `mereBagKnap`. |
 | [kode/forloeb-slut.md](kode/forloeb-slut.md) | Forløb-klodsen, introduktionen (`om`), skilte i scenen (`skilte`), "✓" pr. trin, kortet "Det så du" og `opsamling`. |
-| [kode/menu.md](kode/menu.md) | Menuen som en ring af runde vinduer, ét pr. verden (`karrusel.js`, "Din fremgang"), turlinjen med "Alle ture" og "Nulstil …" (`turlinje.js`), Ture med "Overrask mig" (`turekort.js`) og baggrunden bag den (`menubaggrund.js`). |
+| [kode/menu.md](kode/menu.md) | Menuen som en ring af runde vinduer, ét pr. verden (`karrusel.js`, "Din fremgang"), boblen ved musen (`menuboble.js`), turlinjen med "Alle ture" og "Nulstil …" (`turlinje.js`), Ture med "Overrask mig" (`turekort.js`) og baggrunden bag den (`menubaggrund.js`). |
 | [kode/ild.md](kode/ild.md) | Ild og verdenen Kemi (`ild.js`, den fælles flamme `flamme.js`, bordet `js/ild/bord.js`, gryden `js/ild/gryde.js`, bordet fra Blender `js/ild/bord-blender.js`, luppens atomer `js/ild/atomer.js` og teksterne `js/data/ild.js`). |
 | [kode/ild-ture.md](kode/ild-ture.md) | Ilds ture 2 og 3 ("Flammens form og farve" og "Sluk den!": `DEL_2` og `DEL_3` i `ild.js`, luftens prikker, gashanen, glasset med vand og ildtrekanten). |
 | [kode/kvante.md](kode/kvante.md) | Kvantefysik i verdenen Atomer (`kvante.js`, bænken `js/kvante/baenk.js`, skiltet øverst i midten `js/kvante/skilt.js` og modellen og teksterne `js/data/kvante.js`). |
