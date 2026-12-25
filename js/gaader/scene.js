@@ -8,8 +8,7 @@
 // kontakt.js), passer(halvBredde, halvHøjde) (kameraet ser lige ind på planet z = 0, så kassen passer i hullet, over
 // linjen nederst) og ROLIG.
 // Scenen kan have ned(p) (true = den tager trækket), træk(p), op(p) og tryk(p) med p på planet z = 0, opdater(dt, tid),
-// drejer (må kameraet drejes), egetKamera (scenen styrer selv afstanden), iLag (materialer, der tegnes i et lag for sig og
-// ikke i scenen, fx linsens, så shaderne kan laves på forhånd), test() og fjern().
+// drejer (må kameraet drejes), egetKamera (scenen styrer selv afstanden), test() og fjern().
 
 import * as THREE from 'three';
 import { verden, passerTilBoks, centrerVindue, ROLIG } from '../scene3d.js';
@@ -195,27 +194,17 @@ const ctx = () => ({ gruppe, linje, knapper, passer, ROLIG });
 // i ca. 3 s hakkede det). Kan browseren oversætte i baggrunden (KHR_parallel_shader_compile, fx Chrome på tablet),
 // skjules scenen, til shaderne er klar (højst VENT_SHADERE sekunder), mens billedet tones op fra sort. Så venter
 // hovedtråden ikke på dem. Uden (fx testbrowseren) vises scenen med det samme som før, og shaderne laves første gang,
-// den tegnes. Det, scenen laver senere (fx LISA i Sort hul), er ikke med.
+// den tegnes. Det, scenen laver senere (fx LISA i Sort hul), er ikke med. En stor shader, der kan tage flere sekunder, venter
+// scenen selv på uden at skjule resten (linsen i Sort hul, visNårKlar i js/kosmos/linse.js).
 export const VENT_SHADERE = 1;
-let lagMål = null; // et lille mål til shaderne, der tegnes i et lag (samme udgave som i laget: et mål uden tonemapping)
-let firkant = null;
 function shadereFørst(mit) {
   const { renderer } = verden;
   if (!renderer?.extensions.has('KHR_parallel_shader_compile')) return;
   const g = gruppe;
   const aktivNu = () => mit === nr;
-  let mangler = 1;
-  const klar = () => { if (--mangler === 0 && aktivNu()) g.visible = true; };
-  lavShadereFørst(g, aktivNu, { færdig: klar });
-  if (nu.iLag?.length) {
-    mangler++;
-    lagMål ??= new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType });
-    firkant ??= new THREE.PlaneGeometry(1, 1);
-    const iLag = new THREE.Group();
-    for (const m of nu.iLag) iLag.add(new THREE.Mesh(firkant, m));
-    lavShadereFørst(iLag, aktivNu, { mål: lagMål, færdig: klar });
-  }
-  if (mangler <= 0) return;
+  let færdig = false;
+  lavShadereFørst(g, aktivNu, { færdig: () => { færdig = true; if (aktivNu()) g.visible = true; } });
+  if (færdig) return;
   g.visible = false; // (efter renderer.compile, som kun tager det synlige med)
   setTimeout(() => { if (aktivNu()) g.visible = true; }, VENT_SHADERE * 1000);
 }
