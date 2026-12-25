@@ -4,6 +4,7 @@
 // Skiltene: kun i hele turen, væk med "Skjul teksten" og aldrig oven på sætningen.
 // Hele turen (#introtur): grafikvalget på startkortet er kun lånt, alle scener vises, og "Hvor vil du hen?" fører videre.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { langsomOversættelse } from './vaerktoejer/langsom-oversaettelse.mjs';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
 const b = await chromium.launch({ args: ARGS });
@@ -22,10 +23,11 @@ const verdenNu = (side) => side.evaluate(async () => {
 });
 const almindelig = (v) => v.lag === 0 && !v.krop && !v.helSkærm && !v.stille && v.styring;
 
-async function åbn(hash, { stille = false, mangler = '', ...valg } = {}) {
+async function åbn(hash, { stille = false, mangler = '', først = null, ...valg } = {}) {
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, ...valg });
   const side = await ctx.newPage();
   side.setDefaultTimeout(60000);
+  if (først) await side.addInitScript(...først);
   if (stille) await side.addInitScript(() => localStorage.setItem('atomlabLyd', 'fra'));
   if (mangler) await side.route(`**/${mangler}`, (r) => r.fulfill({ status: 404 }));
   const filer = [];
@@ -278,7 +280,41 @@ async function skilte() {
   tjek('"Skjul teksten" skjuler også skiltet', før && await synlig('0'));
   await Promise.all([luk(), kort.luk()]);
 }
-await Promise.all([heleTuren(), udAfTuren(), hel(), lyden(), skilte()]);
+// 6: en skjult fane tegner ikke, så ventetiden må ikke tælle dér. Fanen skjules midt i et skift, længere end der ellers ventes på en scene
+async function skjultFane() {
+  const { side, luk } = await åbn('introtur:kort', { først: [() => {
+    const kø = [], raf = window.requestAnimationFrame.bind(window);
+    window.requestAnimationFrame = (f) => (window.erSkjult ? kø.push(f) : raf(f));
+    Object.defineProperty(document, 'hidden', { get: () => Boolean(window.erSkjult) });
+    window.skjul = (til) => { window.erSkjult = til; document.dispatchEvent(new Event('visibilitychange')); if (!til) for (const f of kø.splice(0)) raf(f); };
+  }] });
+  await tilStart(side);
+  await side.click('.intro-stor');
+  await scene(side, 'flammen');
+  await side.evaluate(async () => { (await import('/js/introtur.js')).VENT.maks = 8; atomlabTest.introtur.næste(); window.skjul(true); });
+  await side.waitForTimeout(9000);
+  const imens = await tilstand(side);
+  await side.evaluate(() => window.skjul(false));
+  tjek('en skjult fane springer ikke scenen over: turen venter og fortsætter, når den kan ses igen', imens.id === 'dna' && imens.fase === 'skifter' && await scene(side, 'dna'), JSON.stringify([imens, await tilstand(side)]));
+  await luk();
+}
+
+// 7: på en pc, der oversætter shadere i baggrunden (Windows), må ingen shader blive brugt, før den er klar, for så fryser siden. Linsen om det
+// sorte hul tager her 1,5 s og er en anden i Gåderne end i Sort hul (25. december 2026: 1,7 s sort skærm før Gåderne)
+async function shadere() {
+  const { side, luk } = await åbn('introtur', { først: [langsomOversættelse, { linse: 1500, andre: 20 }] });
+  await vent(side, () => atomlabTest.introtur);
+  await side.evaluate(async () => { const { LISTER } = await import('/js/data/introtur.js'); LISTER.hel.splice(0, 99, ...LISTER.hel.filter((s) => ['flammen', 'sorthul', 'gaaderne'].includes(s.id))); for (const s of LISTER.hel) s.sek = 3; });
+  await side.click('.intro-start [data-trin="hoej"]');
+  await side.click('.intro-stor');
+  const slut = await vent(side, () => atomlabTest.introtur.tilstand().fase === 'slut', null, 90000);
+  const [hak, log] = await side.evaluate(() => [window.langsomHak, atomlabTest.introtur.log().map((l) => l.id).join()]);
+  tjek('ingen shader fryser siden, når browseren oversætter i baggrunden (det sorte hul og Gåderne)', slut && log === 'flammen,sorthul,gaaderne' && !hak.length, JSON.stringify([log, hak]));
+  await luk();
+}
+
+// Én del ad gangen: Kørte de samtidig, var der ni sider med 3D på én gang, og så blev scener forsinket og sprunget over
+for (const del of [heleTuren, udAfTuren, hel, lyden, skilte, skjultFane, shadere]) if (!process.argv[2] || process.argv.slice(2).includes(del.name)) await del();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();

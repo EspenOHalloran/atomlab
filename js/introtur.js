@@ -21,7 +21,7 @@ import { lavIntrolyd } from './introlyd.js';
 import { grafiktrin, lånGrafik } from './grafiktrin.js';
 import { LISTER, SLUT } from './data/introtur.js';
 
-const VENT_MAKS = 30; // sekunder: er en scene ikke klar så længe efter, springes den over (den sidste vises, som den er)
+export const VENT = { maks: 30 }; // sekunder, mens fanen kan ses: er en scene ikke klar så længe efter, springes den over (den sidste vises, som den er). Testen ændrer den
 const HENTER_EFTER = 2.5; // sekunder: så længe ventes der, før "Henter …" vises
 const KNAPPER_TID = 3; // sekunder uden bevægelse, før knapperne toner væk
 const IKON = {
@@ -42,6 +42,7 @@ let fase = 'start'; // 'start', 'skifter', 'kører', 'slut'
 let tid = 0; // sekunder i scenen
 let skiftNr = 0; // så et gammelt skift ikke rører et nyt
 let vedStart = null; // den første scene er bygget (eller bygges) bag startkortet og venter på et tryk
+let skjultFra = 0, skjultTid = 0; // hvornår fanen blev skjult (0 = den kan ses), og hvor længe den i alt har været det (ms)
 let ventetSiden = 0; // hvornår ventetiden begyndte (ms)
 let sidstRørt = 0;
 let tegnede = 0; // billeder, der er begyndt på, siden turen startede
@@ -75,6 +76,7 @@ export function start({ kort = false, åbn }) {
   addEventListener('keydown', vedTast, true);
   addEventListener('pointermove', rørt);
   document.addEventListener('visibilitychange', vedSkjult);
+  skjultFra = document.hidden ? performance.now() : 0;
   skift(0, new Promise((r) => { vedStart = r; }));
 }
 
@@ -227,7 +229,12 @@ function sætTekster(til) {
 }
 
 // Er fanen skjult, tegner browseren ikke, så scenens ur står selv stille. Skærmlåsen skal tages igen bagefter.
-function vedSkjult() { if (!document.hidden && fase !== 'start') holdSkærmen(); }
+function vedSkjult() {
+  if (document.hidden) { skjultFra ||= performance.now(); return; }
+  if (skjultFra) skjultTid += performance.now() - skjultFra;
+  skjultFra = 0;
+  if (fase !== 'start') holdSkærmen();
+}
 function holdSkærmen() {
   navigator.wakeLock?.request('screen').then((l) => { if (boks) lås = l; else l.release(); }).catch(() => {});
 }
@@ -265,6 +272,13 @@ const tegnet = (n) => new Promise((klar) => {
   se();
 });
 const vent = (sek) => new Promise((r) => setTimeout(r, sek * 1000)).then(() => false);
+// Venter sek sekunder, hvor fanen kan ses. I en skjult fane (eller et vindue, der er minimeret) tegner browseren ikke, så dér bliver en scene aldrig klar
+const synligTid = () => performance.now() - skjultTid - (skjultFra ? performance.now() - skjultFra : 0);
+async function ventSynlig(sek) {
+  const slut = synligTid() + sek * 1000;
+  while (boks && synligTid() < slut) await vent((slut - synligTid()) / 1000);
+  return false;
+}
 // Kun de dele, der ses: renderer.compile tager ellers alt i 3D-verdenen, også de andre deles materialer. (Lamperne findes i verden.scene,
 // så traverseVisible er tom. Ellers blev de talt to gange, og det gav en forkert udgave af shaderne)
 // Det, der er skjult inde i en del, tages med, for det kan komme frem i scenen (fx eksplosionen). kunSynligt: døren siger, at intet kommer frem
@@ -310,7 +324,7 @@ async function skift(ny, tryk = null) {
   const t2 = performance.now();
   const del3 = []; // tiden til døren er klar, til shaderne er lavet, og til de tre billeder er tegnet (ms)
   const mål = () => del3.push(Math.round(performance.now() - t2));
-  const klar = await Promise.race([Promise.all([greb.klar?.(), Promise.race([skrift, vent(4)])]).then(mål).then(() => (greb?.egneShadere ? null : shadere())).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), vent(VENT_MAKS)]);
+  const klar = await Promise.race([Promise.all([greb.klar?.(), Promise.race([skrift, vent(4)])]).then(mål).then(() => (greb?.egneShadere ? null : shadere())).then(mål).then(() => tegnet(3)).then(mål).then(() => true, () => false), ventSynlig(VENT.maks)]);
   if (tryk) hentPåForhånd();
   if (!gælder()) return;
   if (!klar && ny + 1 < liste.length) return videre(ny, tryk);
