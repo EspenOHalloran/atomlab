@@ -167,4 +167,6 @@
 5. **Nyheden fra december 2026** (AI fandt svagheder i noget af den kryptering, der bruges i dag): (a) Én sætning med dato i "Ærligt talt" uden firmanavne. (b) Slet ikke. *Jeg anbefaler (a), når NSA's egen side er læst. Uden den siger vi for lidt om, hvorfor man skynder sig. Jeg er lavet af et af firmaerne bag nyheden, så det er bedst, at I vælger.*
 
 ## Jeres svar
-*(Skrives ind her.)*
+1. **De to forløb: "byg begge"** (25. december 2026). Kvantecomputeren først.
+
+*(Spørgsmål 2-5 stilles ét ad gangen og skrives ind her. K1 starter ikke før.)*
