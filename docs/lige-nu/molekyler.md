@@ -1,8 +1,19 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ilds bord til alle).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (den nye celle i Liv).*
 
-**Senest lavet (24. december 2026): Alle får Ilds bord fra Blender**, også på tabletten (jeres valg samme dag: "Ilds bord til alle"). `?ildbord=gammel` viser det gamle, og det kommer også, hvis modellen mangler eller er langsom. Studsen på brænderens fod går nu ind i en støbt knast og ligner ikke en spids mere. Introturens første scene er på det nye bord og viser ikke "Henter bordet …". Farten på Tab A11 er ikke målt (nr. 80 i [Ikke afprøvet](../ikke-afproevet.md)). Kode: [ild.md](../kode/ild.md).
+**Senest lavet (25. december 2026): Den nye celle i Liv (PR 1)**. **Godkendt til alle** (jeres svar 25. december 2026: "Ja, det var Tab A11, og den føltes lige så glat"). Alle får cellen fra Blender, og den gamle er nødløsning (`?celle=gammel`). Tryk på tingene giver navne, og fire nye ord er i Ordbogen. Tablet-udgaven er gjort lettere: 72.000 trekanter mod skitsens 107.000, og 17 % tungere end den gamle i testbrowseren mod skitsens 30 % (pc: 21 %). Kode og tal: [liv-cellen.md](../kode/liv-cellen.md). Fakta: [cellen.md](../fakta-liv/cellen.md).
+
+**Jeres målinger af cellen (25. december 2026, begge med tablet-udgaven):**
+
+| Enhed | I dag | Den nye |
+|---|---|---|
+| Telefon, 666 × 1240 punkter | 120 billeder/s, ca. 3,0 ms pr. billede, længste ventetid 9 ms | 120 billeder/s, ca. 4,0 ms, 9 ms |
+| Tab A11, 2258 × 1020 punkter | 74 billeder/s, ca. 7,4 ms, 33 ms | 67 billeder/s, ca. 9,7 ms, 67 ms |
+
+Begge er over kravet på 50 billeder/s. Målesiden tegner lige så mange punkter i alt som hele skærmen (1920 × 1200 på Tab A11), men i rammens form, så lærredet kan være bredere end skærmen.
+
+**Næste i Liv:** Væsken og cellekernen, PR 2 ([prompt](../prompt-liv-vaeske.md), jeres ja 25. december). PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
 

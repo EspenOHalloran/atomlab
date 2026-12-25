@@ -14,3 +14,6 @@ Fortsætter [tests-under-belastning.md](tests-under-belastning.md), som er næst
   - **Et skilt sættes først i næste billede** (`asteroider-tur`): `hurtigFrem` flytter takten uden at tegne, og skiltet ved hullet blev læst, før der var tegnet et billede. Med billederne holdt tilbage fejlede den gamle test med `hul: false`, den nye består. Testen venter nu på to billeder.
   - **En fast pause, mens kameraet zoomer** (`stjerneovn`, "ovnen mindst 330 px", set i beviset): Zoomet går et stykke pr. billede, så efter 1,5 s med ca. 43 billeder var ovnen 326 px og først 341, da det var slut. Testen venter nu på `verden.målAfstand == null`.
   - **Beviset:** `forloeb-plads` og `asteroider-tur` bestod 5 af 5 runder ved siden af 3 travle CPU-løkker, og de rettede tjek i `stjerneovn` det samme.
+- **To kapløb i `liv-celle`** (25. december 2026):
+  - **Noget kører ind foran, før der trykkes:** Testen fandt et punkt på Golgi og trykkede 0,2-0,5 s senere, og så var en pakke kommet i vejen (ca. 1 af 25-60 tryk). Et punkt længere fra kanten hjalp ikke. Nu står `verden.opdateringer` stille, mens punktet findes og trykkes.
+  - **Starten læses for sent:** "Cellen kommer hel" blev læst, da to andre sider var færdige, og så var den allerede åben. Nu husker siden selv det laveste `åbnet` fra første billede.
