@@ -28,6 +28,7 @@ Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkive
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
+**K1 er ikke merget endnu** (25. december 2026, slet linjen ved merge): Grenen `claude/kvantecomputer-k1` er færdig og pushet. Den venter på resten af `--ændret`, svar på billedarket og orkestratorens besked om, at demoen er overstået.
 **K2: kvantecomputeren i Blender og trin 1** ([prompt](../prompt-kvantecomputer-2.md), Opus, effort høj, ny session, skitsen først). Derefter K3 (trin 4-5, opsamling og links). Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
