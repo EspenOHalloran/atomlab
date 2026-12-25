@@ -42,6 +42,8 @@
 - **I afhandlingen** er tallene lidt anderledes (uran 2,3, chalcolit 5,2 i 10⁻¹¹ ampere). Bogen bruger dem fra 1898.
 - **Det sorte oxid (27) slog det rene uran (24).** Tabellen skriver U₂O₅ (85,6 % uran). Hendes uran var ikke helt rent: "légèrement carburé", altså med lidt kulstof i. Hun skriver ikke, at det er grunden. Reglen gælder altså "i almindelighed", som hun skriver.
 
+**Til siderne fra 1898 (C7, 25. december 2026):** Afskriften af de fire sider er læst på billederne og holdt op mod OCR-teksten ord for ord. De eneste forskelle er OCR-fejl (fx 14, 400 og 250-300, som er set på siden). *Comptes rendus hebdomadaires* kom hver uge (titlen). Hvidt fosfor får luften til at lede strøm, fordi det ilter, og det er ikke radioaktivt (Afh. siger det samme, sikker). Lyset fra radium får sin energi fra atomernes kerner (sikker). Cerium, niobium og tantal regnes ikke for radioaktive i dag (efter hukommelsen, ret sikker).
+
 ## 2. Hvorfor stenen strålede mere end uranet i den
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
