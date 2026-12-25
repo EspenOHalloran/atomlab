@@ -1078,18 +1078,20 @@ export default {
       return bedst[1];
     }
     let modJupiterT = 0;
+    // Ringen tegnes både på kloden og på landskabet (på Enceladus dækker landskabet kloden, så snart man flyver ned).
+    // ring: vinkelradius og synlighed nu, og synligheden, da man forlod kredsløbet
+    const ring = { r: 0.05, a: 0, fra: 0 };
+    const visRing = (a) => { klode?.ring(ring.r, a, tid); land?.ring?.(ring.r, a, tid); };
     function opdaterScenen(dt) {
       // Ringen og dens knap (kun i kredsløb, når stedet vender mod kameraet)
       const iKredsløb = tilstand === 'kredsløb';
-      let ringA = 0;
       if (iKredsløb && vist && klode) {
         const D = kamM.distanceTo(midt);
         const s = synsfelt();
-        const r = klem((30 * (D - Rc())) / (s.f * Rc()), 0.02, 0.14);
+        const r = ring.r = klem((30 * (D - Rc())) / (s.f * Rc()), 0.02, 0.14);
         const vender = tP.copy(kamM).normalize().y; // (stedet står i 0, og dets "op" er y)
-        ringA = glat(klem((vender - 0.05) / 0.2));
-        klode.ring(r, ringA, tid);
-        const p = ringA > 0.3 ? påSkærm(tP.set(0, 0, 0).sub(off).multiplyScalar(k)) : null;
+        ring.a = ring.fra = glat(klem((vender - 0.05) / 0.2));
+        const p = ring.a > 0.3 ? påSkærm(tP.set(0, 0, 0).sub(off).multiplyScalar(k)) : null;
         ringKnap.hidden = !p;
         if (p) {
           const d = Math.max(56, 2.4 * r * Rc() * s.f / (D - Rc()));
@@ -1097,8 +1099,13 @@ export default {
         }
       } else {
         ringKnap.hidden = true;
-        klode?.ring(0.05, flyvning && tilstand === 'ned' ? Math.max(0, 1 - flyvning.t * 4) : 0, tid);
+        // Den toner ud med samme størrelse: i flyvningens første fjerdedel, og på 0,8 s, når man rejser til en anden måne
+        // (med "reducer bevægelse" følger den tæppet)
+        if (flyvning && tilstand === 'ned') ring.a = ring.fra * Math.max(0, 1 - flyvning.t * 4);
+        else if (tilstand === 'rejse') ring.a = Math.max(0, ring.a - dt / (ROLIG ? REJSE_TID.ton : 0.8));
+        else ring.a = 0;
       }
+      visRing(ring.a);
       // Højden under flyvningerne og hoppet (øverst i midten). Under hoppet: fødderne over isen med en pil ned, og under
       // banetegningen, hvis den står der (jeres fund 7. december 2026)
       const hopH = hop && !hop.rolig ? kamera.position.y * 1000 - ØJE : 0;
@@ -1689,6 +1696,32 @@ export default {
         scenen: () => ({ landskab: Boolean(land?.gruppe.visible), ring: !ringKnap.hidden, højde: højdeSkilt.hidden ? null : højdeSkilt.textContent, modJupiter: !modJupiter.hidden, navne: navneSkilte.map((e) => !e.hidden), flyver: Boolean(flyvning), rejse: rejse?.fase ?? null, kappe: klode ? !land?.gruppe.visible : null }),
         // Står planetens midte inden for hullet mellem panelerne?
         jupiterSes: () => Boolean(påSkærm(tP.copy(kamera.position).addScaledVector(tilJ, 300))),
+        // Hvor meget den gule ring kan ses: tegner billedet med og uden den (med pulsen på sit højeste) og giver middel af
+        // forskellen (0-255) i 72 punkter på cirklen, og om det er landskabet, der ses
+        ringPrøve: () => {
+          const r = verden.renderer, gl = r.getContext(), px = new Uint8Array(4), v = new THREE.Vector3();
+          const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, rk = RK * Math.sin(ring.r), fald = RK * (1 - Math.cos(ring.r));
+          kamera.updateMatrixWorld();
+          const læs = () => {
+            r.render(verden.scene, kamera);
+            return Array.from({ length: 72 }, (_, i) => {
+              v.set(rk * Math.cos((i * Math.PI) / 36), -fald, rk * Math.sin((i * Math.PI) / 36)).sub(off).multiplyScalar(k).project(kamera);
+              if (Math.abs(v.x) > 0.98 || Math.abs(v.y) > 0.98) return null;
+              gl.readPixels(Math.round((v.x * 0.5 + 0.5) * W), Math.round((v.y * 0.5 + 0.5) * H), 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+              return [px[0], px[1], px[2]];
+            });
+          };
+          const tidNu = tid;
+          tid = Math.PI / 6;
+          visRing(ring.a);
+          const med = læs();
+          visRing(0);
+          const uden = læs();
+          tid = tidNu;
+          visRing(ring.a);
+          const d = med.flatMap((p, i) => (p ? [(Math.abs(p[0] - uden[i][0]) + Math.abs(p[1] - uden[i][1]) + Math.abs(p[2] - uden[i][2])) / 3] : []));
+          return { forskel: d.reduce((x, y) => x + y, 0) / Math.max(1, d.length), antal: d.length, a: ring.a, r: ring.r, landskab: Boolean(land?.gruppe.visible) };
+        },
         ringPå: () => { const r = ringKnap.getBoundingClientRect(); return ringKnap.hidden ? null : [r.left + r.width / 2, r.top + r.height / 2, r.width]; },
         land1, op1, trykRing, pusleOp: lavPusleLab, pusleNed,
         rejsTil: (m) => rejsTil(m),
@@ -1749,7 +1782,7 @@ export default {
           }
           const læs = () => punkter.map(([x, y]) => { gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); return [px[0], px[1], px[2]]; });
           const før = land.gruppe.visible;
-          klode.ring(0.05, 0, 0); // (uden den gule ring, som kun tegnes på kloden; næste billede sætter den igen)
+          visRing(0); // (uden den gule ring; næste billede sætter den igen)
           land.gruppe.visible = false; klode.visKappe(true);
           r.render(verden.scene, kamera);
           const a = læs();

@@ -48,7 +48,7 @@ for (const k of kl.split(',').map(Number)) {
     const prøve = f.skiftPrøve();
     const { land, klode, verden } = f.__dele();
     const pr = globalThis.__pr; const gl = verden.renderer.getContext();
-    const tegn = (l) => { land.gruppe.visible = l; klode.visKappe(!l); klode.ring(0.05, 0, 0); verden.komponist.render(1 / 60); const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, d = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, d); return { W, H, d, url: gem ? verden.renderer.domElement.toDataURL('image/png') : null }; };
+    const tegn = (l) => { land.gruppe.visible = l; klode.visKappe(!l); klode.ring(0.05, 0, 0); land.ring?.(0.05, 0, 0); verden.komponist.render(1 / 60); const W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, d = new Uint8Array(W * H * 4); gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, d); return { W, H, d, url: gem ? verden.renderer.domElement.toDataURL('image/png') : null }; };
     return await new Promise((res) => requestAnimationFrame(() => {
       const før = land.gruppe.visible; pr(1);
       const a = tegn(false), b = tegn(true);

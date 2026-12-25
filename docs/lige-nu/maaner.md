@@ -9,13 +9,13 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**24. december 2026: Skiftet mellem kloden og landskabet i "Stå på månerne"** (det åbne punkt fra 22. december er lukket). Før og efter: [billedet](../skitser/maane-skiftet-24dec.jpg).
-- **Svaret:** På Enceladus var der et lille spring, og det var det samme ved alle klokkeslæt, også ved ankomsten. Lys og farve var ens, men de fine streger flyttede sig ca. en kvart pixel i ét billede, mens kameraet næsten stod stille. Tydeligst ved kanten af en revne. På Europa var der næsten intet at se.
-- **Årsagen:** Landskabet ligger op til ca. en halv km over klodens kugle, og kloden ses skråt. **Rettet:** Det ligger nu på kuglen, når det slås til, og rejser sig i løbet af de første sekunder.
-- **Målt som på skærmen** (pixel, der ændrer sig over 8 af 255): Enceladus på pc ca. 3.600 → 380 og på tablet ca. 3.500 → 860, Europa 4-12 → 0. Op i kredsløb er det som ned. Tallene: [maaner-enceladus.md](../kode/maaner-enceladus.md).
-- **Tests:** alle 48 berørte tests består. `maaner-staa` har fået to tjek, som fejler uden rettelsen.
-- **Ikke afprøvet:** på en rigtig skærm. Målt i testbrowseren uden grafikkort.
-- **Set, ikke rettet:** På Enceladus forsvinder den gule ring i ét hug, når man trykker på den, for landskabet dækker den. På Europa toner den ud. Forslag: lad landskabet tegne ringen, mens den toner ud (lille opgave, kræver et go).
+**25. december 2026: Den gule ring på Enceladus toner blødt ud** (jeres go). Før og efter: [billedet](../skitser/maane-ring-25dec.jpg).
+- **Før:** Landskabet dækker kloden fra flyvningens første billede, og ringen blev kun tegnet på kloden, så den var væk i ét hug. **Nu** tegner landskabet den også, mens den toner ud. På den hvide is kan den ses i ca. 1,5 sekund.
+- **Også rettet:** Ringen skiftede størrelse i det øjeblik, man trykkede (også på Europa), og den forsvandt i ét hug, når man rejste til en anden måne. Nu beholder den sin størrelse og toner ud på 0,8 sekund.
+- **"Reducer bevægelse":** Ringen bliver stående, mens billedet toner til sort.
+- **Test:** `maaner-staa` har fået et tjek for hver måne, og det på Enceladus fejler uden rettelsen.
+- **Set, ikke rettet:** Når man kommer op i kredsløb igen, er ringen der med det samme uden at tone ind.
+- **Ikke afprøvet:** på en rigtig skærm.
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
