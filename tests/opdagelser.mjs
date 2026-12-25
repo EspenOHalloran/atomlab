@@ -161,7 +161,9 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Curie, Einstein og Bohr 
   const op = t.måling(t.højestVed(t.NY_STJERNE)), ned = t.måling(t.højestVed(t.NY_STJERNE) + 180);
   const forskel = (op.spøgelse - ned.spøgelse) * 60;
   if (Math.abs(op.højde - 82) > 1 || Math.abs(ned.højde - 30.2) > 1 || t.grader(op.afstand) !== '7° 55′' || forskel < 45 || forskel > 65) fejlT.push(`himlen ${op.højde} ${ned.højde} ${forskel}`);
-  if (t.MÅNEDER[0].navn !== 'november 1572' || !/1574/.test(t.MÅNEDER[t.MÅNED_MÅL].navn) || t.MÅNEDER.some((m, i) => i && m.mag < t.MÅNEDER[i - 1].mag)) fejlT.push('månederne');
+  // Tycho selv (Progymnasmata): i februar 1574 som de svageste stjerner, og væk i marts (eftersynet, fund 3)
+  const månedMed = (navn) => t.MÅNEDER.find((m) => m.navn === navn);
+  if (t.MÅNEDER[0].navn !== 'november 1572' || !(månedMed('februar 1574')?.mag < 6) || t.MÅNEDER.at(-1).navn !== 'marts 1574' || !/^Væk/.test(t.MÅNEDER.at(-1).tekst) || !/1574/.test(t.MÅNEDER[t.MÅNED_MÅL].navn) || t.MÅNEDER.some((m, i) => i && m.mag < t.MÅNEDER[i - 1].mag)) fejlT.push('månederne');
   tjek('Tychos tur: fem trin (stjernen, tommelfingeren, Jorden og Månen, højt og lavt, stjernen falmer) med korte tekster og ordene i Ordbogen, og himlen over Herrevad giver 7° 55′ hele vejen og et spøgelse, der er næsten en grad anderledes',
     !fejlT.length, fejlT.join('; '));
 }
@@ -190,7 +192,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Curie, Einstein og Bohr 
     opslag === 'forside,fortaelling,gaaden,bogen,om' && t.VEJE.veje.find((v) => v.primær)?.opslag === 'gaaden' && t.BOGEN.sider.map((x) => x.id).join() === 'a,b1b,brevet,d2'
     && t.BOGEN.linjer.rækker.every((x) => t.BOGEN.sider.some((y) => y.id === x.side)) && t.OM.knap.gaa === 'kosmos:hviddvaerg' && t.OM.knap.linje
     && t.OM.ekstra?.gaa === 'kosmos:betelgeuse' && /Betelgeuse ?$/.test(t.OM.ekstra.tekst) && /type Ia/.test(t.OM.ekstra.linje) && /kæmpestjerne/.test(t.OM.ekstra.linje) && /ingen ved/.test(t.OM.ekstra.linje) && (t.OM.ekstra.linje.match(/[.!?](\s|$)/g) ?? []).length === 1
-    && /passer/.test(ærligt) && /Klostertaget/.test(ærligt) && /60 jordradier/.test(ærligt) && /21\. november/.test(ærligt) && /tredje tal/.test(ærligt)
+    && /passer/.test(ærligt) && /Klostertaget/.test(ærligt) && /60 gange Jordens radius/.test(ærligt) && /21\. november/.test(ærligt) && /tredje tal/.test(ærligt)
     && CITATER.tycho?.bog?.id === 'tycho',
     opslag);
 }
@@ -3706,6 +3708,26 @@ for (const [navn, opsætning] of [
     && tre.møder.filter(Boolean).length === 1 && /alle tre cirkler/.test(tre.linje) && !forkert.fundet && /kun to/.test(forkert.linje)
     && løst.fundet && løst.linje === 'Alle tre passer.' && /tycho/.test(løst.gemt ?? '') && /7°\s50′/.test(løst.idag) && løst.ny === 1,
     JSON.stringify({ forord, start, én, to, begge, tre, forkert, løst }));
+  // De to første tal i alle seks rækkefølger: Linjen siger kun "To steder passer", når begge er på kortet (G og D). Ellers
+  // ligger det andet uden for kortet, og det siger linjen, også ved et tryk (eftersynet, fund 2)
+  const rækkefølger = [];
+  for (const [a, b] of ['BG', 'BD', 'GB', 'GD', 'DB', 'DG']) {
+    await page.click('#opdBog .tg-igen');
+    for (const x of [a, b]) await page.click(`#opdBog .tg-tal-knap[data-tycho="${x}"]`);
+    const efterTo = await g();
+    // Uden musen: Med D og G er det første mødested det lige ved Schedir, og dér ligger Schedirs knap øverst
+    await O(() => document.querySelector('#opdBog .tg-møde-knap').click());
+    const tryk = (await g()).linje;
+    const tredje = ['B', 'G', 'D'].find((x) => x !== a && x !== b);
+    await page.click(`#opdBog .tg-tal-knap[data-tycho="${tredje}"]`);
+    await page.click('#opdBog .tg-møde-knap[data-rigtig="ja"]');
+    const forventet = a !== 'B' && b !== 'B';
+    const ok = efterTo.møder.length === (forventet ? 2 : 1) && /To steder passer/.test(efterTo.linje) === forventet && /uden for kortet/.test(efterTo.linje) !== forventet
+      && /begge steder/.test(tryk) === forventet && /uden for kortet/.test(tryk) !== forventet && (await g()).fundet;
+    if (!ok) rækkefølger.push({ rækkefølge: a + b, efterTo, tryk });
+  }
+  tjek('Tychos gåde: i alle seks rækkefølger passer linjen med kortet (to steder ved G og D, ellers ét og et uden for kortet), og det tredje tal giver altid løsningen',
+    !rækkefølger.length, JSON.stringify(rækkefølger));
   // "Se tallene i bogen fra 1573 ›" bladrer til bogen, og brevet har "O crassa ingenia"
   await page.click('#opdBog .tg-videre');
   const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);

@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (25. december 2026): Newtons bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/newton.md)). Alle ti er tjekket igen og rettet: Jupiters måner regnes med rigtige målinger, Euler skrev om æblet i hovedet, gåden siger ikke svaret, før man leder, og turen siger, at tyngden er svagere ude ved Månen. Bohr, Galilei og Huygens er også færdige. De andre fem bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Tycho er den næste.
+
 **Senest lavet (25. december 2026): Huygens' bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/huygens.md)). Alle 12 er tjekket igen og rettet: Turen viser ikke længere svaret på gåden, "kl. 12" er midnat, Huygens' eget tal for Titan er med, og ringen vender rigtigt i 1655. Bohr og Galilei er også færdige. De andre seks bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Newton er den næste.
 
 **Senest lavet (25. december 2026): Galileis bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/galilei.md)). Alle ti er tjekket igen og rettet: måner i 1632, Saturns tre kugler, Marius' omstridte dato, linjen på skrå og 20-30 gange. Datoen i gåden løber ikke længere forbi februar. Bohr er også færdig. De andre syv bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Huygens er den næste.

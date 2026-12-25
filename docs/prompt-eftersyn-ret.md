@@ -19,7 +19,7 @@
 - [x] Galilei (25. december 2026, alle 10)
 - [x] Huygens (25. december 2026, alle 12)
 - [x] Newton (25. december 2026, alle 10)
-- [ ] Tycho
+- [x] Tycho (25. december 2026, alle 12)
 - [ ] Ørsted
 - [ ] Curie
 - [ ] Rømer
