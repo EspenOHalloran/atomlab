@@ -49,6 +49,7 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
   let rør = 0, kam = 0; // røret fra sted 1 (0) til sted 2 (1), og zoomet
   let eks = [0, 0], ender = [null, null], åben = 0; // de to billeder på pladen, snorenes ender [x, y], og hvor gennemsigtigt benet er
   let tag = null; // det, fingeren trækker i: { nr, hvad, i, dx, dy }
+  let tryk = null; // et tryk på tegningen, når krydset skal sættes: { nr, x, y }
   let vist = [0, 0], prøvet = null; // et forkert kryds: { x, h, ved }
 
   felt.classList.add('tg-felt');
@@ -460,6 +461,7 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
   const ned = (h) => {
     if (!h.isPrimary || h.target !== lærred) return;
     const [x, y] = lokal(h), v = ved(x, y);
+    tryk = s.fase === 'kryds' && !an ? { nr: h.pointerId, x, y } : null;
     if (!v) return;
     tag = { nr: h.pointerId, ...v, dx: v.x0 - x, dy: v.y0 - y };
     lærred.setPointerCapture?.(h.pointerId);
@@ -472,7 +474,21 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
     else ender[tag.i] = [klem(q.ix(x + tag.dx), q.ix(10), q.ix(W - 10)), klem(q.iy(y + tag.dy), 0, q.iy(20))];
     tegnIgen();
   };
+  // Krydset sættes, når fingeren slipper, og ikke ved 'click': Den kommer ikke altid, når trykket er lige efter et hurtigt træk
+  function sætVed(x, y) {
+    const q = geo(), p = P().kryds;
+    if (Math.hypot(x - q.X(p.x), y - q.Y(p.h)) < Math.max(28, 1.1 * q.z)) { udfør('kryds'); return; }
+    prøvet = { x: q.ix(x), h: q.iy(y), ved: ur };
+    skriv(T.vink.kryds);
+    tegnIgen();
+  }
   const op = (h) => {
+    if (tryk?.nr === h.pointerId) {
+      const [x, y] = lokal(h), t = tryk;
+      tryk = null;
+      if (h.type === 'pointerup' && s.fase === 'kryds' && !an && Math.hypot(x - t.x, y - t.y) < 16) sætVed(x, y);
+      return;
+    }
     if (tag?.nr !== h.pointerId) return;
     const t = tag, q = geo();
     tag = null;
@@ -494,10 +510,6 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
       lyd.klik();
       fjern();
       Object.assign(api, lavSplint(felt, { rolig, lav, tekster, påVidere, medForord: false }));
-    } else if (h.target === lærred && s.fase === 'kryds' && !an) {
-      const [x, y] = lokal(h), q = geo(), p = P().kryds;
-      if (Math.hypot(x - q.X(p.x), y - q.Y(p.h)) < Math.max(28, 1.1 * q.z)) udfør('kryds');
-      else { prøvet = { x: q.ix(x), h: q.iy(y), ved: ur }; skriv(T.vink.kryds); tegnIgen(); }
     }
   };
   const lyttere = { pointerdown: ned, pointermove: flyt, pointerup: op, pointercancel: op, click: klik };
