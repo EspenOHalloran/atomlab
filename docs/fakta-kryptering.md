@@ -92,7 +92,7 @@
 - Lille RSA (til laboratoriet): 61 · 53 = 3233, offentlig nøgle 17, hemmelig nøgle 2753. Tallet 65 bliver til 2790 og tilbage til 65.
 
 ## 8. Teksterne i trin 4 og 5 (L2a)
-*Slået op igen 25. december 2026. Teksterne er valgt af orkestratoren 25. december 2026, kan ændres af jer. Trin 4 er bygget, trin 5 er teksten, der skal bygges.*
+*Slået op igen 25. december 2026. Teksterne er valgt af orkestratoren 25. december 2026, kan ændres af jer. Begge trin er bygget samme dag. Svarene på gættet og panelets tekster i trin 5 følger de samme kilder.*
 
 | Tekst | Kilde | |
 |---|---|---|
@@ -102,6 +102,7 @@
 | Trin 5: "En låst kasse kan gemmes, til nogen en dag kan åbne den" | blog.cloudflare.com, "2026 Radar Year in Review": "Traffic encrypted now can be recorded and decrypted later" | S |
 | Trin 5: "ca. tre ud af fire besøg fra mennesker en ny slags lås i slutningen af 2026" | samme: "73% of human HTTPS connections" (forbindelser, ikke personer) | S |
 | Trin 5: "Den bruges sammen med en gammel, så begge skal åbnes" | samme: X25519MLKEM768, "the connection stays secure as long as either holds" | S |
+| Trin 5 (panelet): "Ingen ved, om og hvornår det sker i virkeligheden, og ingen har bevist, at den nye lås holder" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure". At der ingen er i dag: punkt 3 øverst | RS |
 | Trin 5: "et andet regnestykke, som ingen kender en genvej til" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure" | RS |
 
 - **Den grønne lås bliver siddende på hylden,** men ingen tekst må sige eller antyde, at den aldrig kan åbnes. Årene har intet tal, for ingen ved hvornår.

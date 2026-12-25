@@ -16,21 +16,20 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026). Turen lavet om fra bunden 6. december 2026 efter prøven.
 
 ## Senest lavet
-**Låsen L2a, trin 4 (25. december 2026, på grenen `claude/laasen-l2`, ikke merget):** Kransen fra Blender med seks lamper, rytmen 6 og låsen 21. Trin 5 mangler: [prompten](../prompt-kvantecomputer-laasen-2a2.md). Laboratoriet og resten er L2b: [prompten](../prompt-kvantecomputer-laasen-2b.md).
+**Låsen L2a, turens trin 4 og 5 (25. december 2026, ses kun med `?laas#kvante`, til L2b er lavet):** Trin 4: Kransen med seks lamper, hvor rytmen 6 åbner låsen 21. Trin 5: Man skifter den gamle lås med en ny og sender kassen. Nogen på vejen gemmer en kopi, årene går, og de gamle låse springer op ([arket](../blender-proeve/laasen-trin-5.jpg), [koden](../kode/kvante-5.md)).
+- **Wow-øjeblikket:** De fem gemte kasser åbner sig én efter én med lys ud af kasserne, og den grønne lås bliver siddende.
+- **Valgt af orkestratoren, kan ændres af jer:** Teksterne og de to svar på gættet.
+- **Valgt af Claude, kan ændres af jer:** Kopien kommer ud af kassen, mens kassen selv rejser videre. Årene vises som tre nætter og dage uden noget tal.
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`), især trin 5 med de seks kasser.
 
-**Låsen L1, turens trin 1-3 (25. december 2026, ses kun med `?laas#kvante`, til L2 er lavet):** Man smækker en hængelås, som kun vennen kan åbne, ganger 11 og 13 til låsens tal og prøver sig frem til 17 og 23 ([arket](../blender-proeve/laasen-tur.jpg), [koden](../kode/kvante-5.md)).
-- **Wow-øjeblikket:** Man trækker i låsen, man selv har smækket, og den sidder fast. Så rejser kassen forbi alle, og vennens nøgle åbner den.
-- **Valgt af Claude, kan ændres af jer:** 2 er prøvet fra starten i trin 3. Knappen "Gang dem" gør det samme som trækket. På rejsen står kassen stille, og bordet glider forbi.
-- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`) og trækkene med rigtige fingre.
-
-K3 (hele turen "Pilen på kuglen", fremme for alle, status prøve), K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
+L1 (trin 1-3), K3 (hele turen "Pilen på kuglen", fremme for alle, status prøve), K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 Det ældre (B1, B2, T1-T3, W2, "To steder" og bænken fra Blender, nr. 69) står også dér.
 
 **Stadig åbent fra "Atomets toner" (i arkivet):** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
 *Hele samlingen 25. december 2026: alle 110 tests er grønne (fem først efter rettelser eller alene).*
-**Låsen L2** (trin 4-5, laboratoriet, og turen kommer frem for alle): [prompten](../prompt-kvantecomputer-laasen-2.md). Opus, effort høj, ny session. Bed først om `www.nsa.gov`.
+**Låsen L2b** (laboratoriet, opsamlingen, og turen kommer frem for alle): [prompten](../prompt-kvantecomputer-laasen-2b.md). Opus, effort høj, ny session. Bed først om `www.nsa.gov`.
 **Prøven af "Pilen på kuglen"** med jeres søn (punkt K i [Ikke afprøvet](../ikke-afproevet.md)). Tag gerne "Atomets toner" og "Gennem bakken" først.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
