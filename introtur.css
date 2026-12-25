@@ -21,7 +21,7 @@ body.introtur .hentebjaelke { display: none; } /* (delenes "Henter bordet …": 
 }
 .intro-skilt.nede { left: auto; right: calc(max(24px, 3.4vw) + env(safe-area-inset-right)); top: auto; bottom: calc(max(20px, 4vh) + env(safe-area-inset-bottom)); }
 @media (orientation: portrait) { .intro-skilt.nede { left: 24px; right: auto; bottom: max(11vh, 84px); } } /* (over knapperne) */
-@media (max-height: 500px) and (orientation: landscape) { .intro-skilt.nede { max-width: 9.4em; } } /* (smallere, så det går fri af knapperne) */
+@media (max-height: 500px) and (orientation: landscape) { .intro-skilt.nede { max-width: 9em; right: calc(14px + env(safe-area-inset-right)); text-wrap: balance; } } /* (smallere, så det går fri af knapperne) */
 .intro-skilt b, .intro-skilt span { display: block; }
 .intro-skilt b { font-size: 1.32em; font-weight: inherit; }
 .intro-skilt b::after { content: ""; display: block; width: 1.9em; margin: 0.22em 0 0.34em; border-top: 1px solid rgba(255, 255, 255, 0.7); }
