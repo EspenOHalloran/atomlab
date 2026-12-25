@@ -18,7 +18,7 @@ Navngiv chatten "Orkestrator (40)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Teksterne er færdige som skitse** (`claude/introtur-tekster`, sessionen er arkiveret): skilte, tre skrifter og reviewet af historien på https://claude.ai/artifact/JVTCQJA3J7jwhyCjnyBC4F. Forslagene står i `docs/prompt-introtur-tekster.md` på grenen (afsnit 3).
 
 ## Spørgsmål til brugeren, ét ad gangen
-1. **Cellen i Liv** (stillet, ikke besvaret): Skal den nye celle og væsken bygges ind? Anbefalet ja til PR 1 og 2, `docs/prompt-liv-celle.md` på `claude/liv-review` (Opus, xhigh), når en plads er fri. Skitsen: https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ. Farten på Tab A11 er ikke målt.
+1. **Besvaret: cellen i Liv.** "Ja, byg cellen og væsken ind i Liv" (PR 1 og PR 2). PR 1 kører i "Molekyler · Liv: den nye celle" (`claude/liv-review`, Opus, xhigh) og **stopper før merge**, til brugeren har målt farten på Tab A11. Åbnet celle, farverne og detaljerne er valgt af orkestratoren efter reviewet, kan ændres. PR 2 (væsken) bagefter i sin egen session, `docs/prompt-liv-vaeske.md`.
 2. **Besvaret: introturens skrift og tekster.** "Brug skrift c, byg de nye skilte og alle ændringerne": C, Cormorant Garamond, skiltene og alle ændringerne.
 3. **Go til byggeriet:** [prompt-introtur-tekster.md](prompt-introtur-tekster.md) (valgene står i den) i en ny session (Opus, high), så snart lyden er merget. Ingen nye spørgsmål først.
 4. **Hylden i Opdagelserne:** Må den få introturens bøger? Anbefalet ja ([review-visuelt.md](review-visuelt.md)).
