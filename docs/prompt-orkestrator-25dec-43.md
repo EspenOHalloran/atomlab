@@ -21,7 +21,7 @@ Brugeren sagde kl. 11.11 "Go" (introen) og "Fortsæt med resten".
 1-2. Skiltene er merget (#1109). Hylden kører (se ovenfor).
 3. **Væsken i Liv** (`docs/prompt-liv-vaeske.md`), når cellen er merget.
 4. **Curies bog C6, C7 og C8** ([C6](prompt-curie-7.md)). Har brugerens go fra 23. december. Bogen mangler tre dele.
-5. Drejebogen om kvantecomputeren og kryptering kører (se ovenfor). Byg først, når brugeren har set den.
+5. **Næste ledige plads: Kvantecomputeren K1** ([prompten](prompt-kvantecomputer-1.md)), så K2 og K3 og derefter Låsen L1-L3. Svarene står i [drejebogen](drejebog-kvantecomputer.md) under "Jeres svar".
 6. **Kog [Ikke afprøvet](ikke-afproevet.md) ned** fra ca. 80 til ca. 10 punkter, resten til arkivet (kun dokumenter, Småting, Opus, medium). Lovet brugeren 25. december. Kan tage enhver fri plads, helst når nr. 1-3 er merget.
 7. **Blender-skitse af Batteriet, brugerens go 25. december** (Batteriet, Opus, xhigh, efter nr. 1 og 2). Et opskåret batteri på et bord med plader af kobber og aluminium, ledninger, en rigtig afbryder og en lampe. Krystallerne, ionerne og elektronerne bliver i koden. Vises først med en adresse og før- og efter-billeder. Sig ærligt, at atomerne er tegnet alt for store, og lad ikke batteriet tage blikket fra ionerne. Prompten er ikke skrevet. **Bagefter, også med go 25. december, én Blender-opgave ad gangen:** "Atomets toner", så "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og til sidst Millers glasopstilling med en kort drejebog, brugeren ser først ( [køen](plan-grafisk-loeft.md)).
 8. **FØRST: stjernen, der eksploderer, skal være lige så flot som Solen** (Solsystemet og Kosmos, Opus, xhigh, [prompten](prompt-supernova-stjerne.md)). **Brugerens go 25. december: "go til stjernen, lav det først. kan du genbruge solen?"**
@@ -38,3 +38,5 @@ Ingen åbne lige nu. De næste kommer fra cellen (målingen på Tab A11) og drej
 
 ## Version 1
 Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og derefter [Før vi deler](foer-vi-deler.md). De tre ekstra scener i introturen ([prompt](prompt-introtur-6.md)) og resten af [det visuelle eftersyn](review-visuelt.md) (Tid, Formørkelser og Big Bang) er ikke i køen. Start dem ikke uden et ja.
+
+**Spørg brugeren, når version 1 er færdig:** Skal det store 3D-forløb om sammenfiltring bygges? (Brugerens ønske 25. december, skitsen er i [drejebogen](drejebog-kvantecomputer.md) afsnit 5.)
