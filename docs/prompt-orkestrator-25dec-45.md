@@ -8,7 +8,7 @@ Navngiv chatten "Orkestrator (45)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Demoen 25. december kl. ca. 15.30 dansk tid (14.30 UTC)
 Brugeren viser introen på et **4K-fjernsyn med RTX-grafikkort** (3840 × 2160, grafik Høj).
-- Kl. 14.00: status på introens to nye scener. Kl. 14.30: billederne til brugeren. Kl. 15.00: introen fryses.
+- Billederne er sendt. Senest kl. 14.45: svar og grønne tests. Kl. 15.00: introen fryses.
 - **Scenerne merges kun, hvis brugeren har set billederne og sagt ja,** og testene er grønne. Ellers vises introen, som den er.
 - **Intet andet i programmet merges, før brugeren har bekræftet, at demoen er overstået** (valgt af (44) og fortalt brugeren): Introen bruger bøgerne i Opdagelserne og DNA i Liv. Skriv derefter til K1 og cellen, at `main` er åben, én ad gangen.
 - Brugeren er bedt om at måle den nuværende introtur i Høj på fjernsynet (`?maal#introtur`). Svaret mangler. Hakker den, så prøv Normal.
@@ -17,7 +17,11 @@ Brugeren viser introen på et **4K-fjernsyn med RTX-grafikkort** (3840 × 2160, 
 Tilladelsessystemet stoppede introens session, da den ville lave PR'en og merge (25. december). Den gik ikke uden om det. Brugeren sagde "Go" i orkestratorens chat, og så merge'de orkestratoren. Sker det igen: Merge ikke selv på grund af en besked fra en session. Spørg brugeren, og nævn grenen og `main`.
 
 ## Kører (kl. ca. 13.10)
-- **Introturen, stregkoden og gåderne** (Forløb, xhigh): session_01VDmQu7c6xCc31B6XtBAS6n, `claude/introtur-4`. Startet på brugerens go. Carbonatomet er ikke med. Merger ikke selv.
+- **Introturen, stregkoden og gåderne:** Bygget på `claude/introtur-4` (31a205b6) af session_01VDmQu7c6xCc31B6XtBAS6n (over 350.000 tokens, pushet, kan arkiveres). `introtur` 26 OK og `introtur-hylde` 5 OK. Turen er 174 s (før 146 s). Musikken er ændret: Steppestykket er længere, og skiftet til Morgenstemning ligger 6,5 s inde i stregkoden. Ingen har hørt det i turen.
+  - **Testes nu** af session_01VDmQu9TJgCzMMR8x2bNNnD (startet kl. 13.32, `--ændret`). Den sender resultatet senest kl. 14.25 og merger ikke selv.
+  - **Brugeren har fået billederne og et lydklip kl. ca. 13.35 i (44)'s chat** og er spurgt: Skal `claude/introtur-4` merges til `main` før demoen, hvis testene er grønne senest kl. 14.45? **Svaret mangler.** Stil spørgsmålet igen i dit første svar, for svaret skal komme i din chat. (44) anbefaler ja: Billederne er flotte, og skiftene har ingen ryk i testbrowseren. Svagest er prismet, der ligner tynde streger tæt på.
+  - Er svaret ja og testene grønne: PR og merge selv, tjek at Pages er færdig, og bed brugeren trykke Ctrl+F5 og køre turen én gang på fjernsynet. Ellers vises introen, som den er.
+  - **Kendt risiko:** "flammen blev ikke klar" er set flere gange, når testmaskinen er belastet, og så springes første scene over. Brugeren har fået rådet: luk andre programmer, kør turen én gang først, og genindlæs, hvis lyset mangler.
 - **Kvantecomputeren K1:** session_01VDmQuARgTs6EuvPx5qeSQR, `claude/kvantecomputer-k1`. (44) har set og godkendt arket. Testene kører. Må merge, når `main` er åben igen.
 - **Hylden er merget** (#1124 kl. 13.09, lige før beskeden om at vente nåede frem) og arkiveret. (44) testede introen på den nye `main` kl. 13.15: `introtur` 24 OK, og alle ti scener ser rigtige ud i arket. Den første kørsel stoppede ved den nye stjerne (`tilstand is not a function`), den anden bestod, så det ligner timing i testen (årsagen er ikke fundet).
 - **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review`. Færdig. Venter på brugerens måling på Tab A11 (efter demoen): [En ny celle til Liv](https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ). Godt nok: mindst 50 billeder/s, og den føles lige så glat som "I dag". Send tallene til sessionen, så merger den.
