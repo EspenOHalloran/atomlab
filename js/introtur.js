@@ -17,6 +17,7 @@ import { lavShadereFørst } from './solsystem/shadere.js';
 import { hentForud, glemForud } from './hentning.js';
 import { sætIntro } from './introflag.js';
 import { lyd, lydErTændt, skiftLyd } from './lyd.js';
+import { lavIntrolyd } from './introlyd.js';
 import { grafiktrin, lånGrafik } from './grafiktrin.js';
 import { LISTER, SLUT } from './data/introtur.js';
 
@@ -48,6 +49,7 @@ let visTekster = true;
 let fart = 0; // hvor hurtigt kameraet zoomer ind lige nu (andel pr. sekund), så kopien fortsætter med den fart
 let lås = null; // skærmen må ikke slukke (wake lock)
 let forhånd = false; // er alt hentet på forhånd?
+let filmlyd = null; // musikken og lydene (js/introlyd.js)
 const log = []; // til testene og måleren: hvert skifts tider i ms
 
 // ---------- Start og stop ----------
@@ -61,6 +63,8 @@ export function start({ kort = false, åbn }) {
   nr = -1; greb = null; del = null; fase = 'start'; tid = 0; fart = 0;
   log.length = 0;
   forhånd = false;
+  filmlyd = lavIntrolyd(liste, hel);
+  filmlyd.hentFørst();
   document.body.classList.add('introtur');
   verden.helSkærm = true;
   lavLag();
@@ -74,6 +78,7 @@ export function start({ kort = false, åbn }) {
 export function stop() {
   if (!boks) return;
   skiftNr++;
+  filmlyd.stop();
   greb?.slut?.();
   greb = null;
   verden.stille = false;
@@ -115,6 +120,7 @@ function lavLag() {
       <div class="intro-raekke"><button data-hvad="fuld">Fuld skærm</button><button data-hvad="lyd"></button></div>
       ${LAV_KVALITET ? '' : `<div class="intro-raekke intro-grafik" role="group" aria-label="Grafik"><span>Grafik</span>${GRAFIK.map(([id, navn]) => `<button data-hvad="grafik" data-trin="${id}">${navn}</button>`).join('')}</div>
       <p class="intro-lille">Høj er til en pc med et godt grafikkort.</p>`}
+      <p class="intro-lille">I rummet er der ingen luft til at bære lyden. Lydene her er filmlyd.</p>
     </div>
     <div class="intro-slut" hidden>
       <h1 class="logo">Atom<span>Lab</span></h1>
@@ -152,7 +158,7 @@ function lavLag() {
     if (b.dataset.hash) { lyd.klik(); location.hash = b.dataset.hash; return; } // (data-gaa klarer js/gaa.js selv)
     const gør = {
       fuld: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}),
-      lyd: () => { skiftLyd(); visLyd(); lyd.klik(); },
+      lyd: () => { if (skiftLyd()) filmlyd.hentResten(); visLyd(); lyd.klik(); },
       grafik: () => { lånGrafik(b.dataset.trin); visGrafik(); lyd.klik(); },
       pause: () => pause(!verden.stille), næste: () => næste(), tekst: () => sætTekster(!visTekster),
       stop: () => ud(), videre: () => ud(), igen: () => begynd(),
@@ -194,6 +200,7 @@ function vedTast(h) {
 function pause(til) {
   if (fase === 'start' || fase === 'slut') return;
   verden.stille = til;
+  filmlyd.pause(til);
   boks.classList.toggle('pause', til);
   const b = boks.querySelector('[data-hvad="pause"]');
   b.innerHTML = ikon(til ? 'spil' : 'pause');
@@ -215,6 +222,7 @@ function holdSkærmen() {
 // ---------- Gangen ----------
 // fra: et andet nummer end 0 kun fra testene
 function begynd(fra = 0) {
+  filmlyd.start();
   holdSkærmen();
   el.start.hidden = true;
   el.slut.hidden = true;
@@ -382,6 +390,7 @@ function opdater(dt) {
   if (boks.classList.contains('rørt') && !verden.stille && performance.now() - sidstRørt > KNAPPER_TID * 1000) boks.classList.remove('rørt');
   el.henter.textContent = fase === 'skifter' && performance.now() - ventetSiden > HENTER_EFTER * 1000 ? 'Henter …' : '';
   if (nr < 0) return;
+  filmlyd.følg(fase, nr, tid);
   const s = liste[nr];
   if (fase === 'kører') {
     tid += dt;
@@ -430,7 +439,7 @@ function tegnKamera(s, t, dt = 0) {
 
 // ---------- Hentning på forhånd ----------
 // Delene hentes og bygges, når den første scene står klar bag startkortet (og videre under de første scener), én ad gangen i pauserne.
-// Så hentes de store billeder til Enceladus og Jorden, to ad gangen. De bliver liggende som filer og kommer først i grafikkortet i deres scene
+// Så hentes lyden (hvis den er tændt) og de store billeder til Enceladus og Jorden, to ad gangen. De bliver liggende som filer og kommer først i grafikkortet i deres scene
 const pause0 = () => new Promise((r) => (globalThis.requestIdleCallback ? requestIdleCallback(r, { timeout: 400 }) : setTimeout(r, 60)));
 async function hentPåForhånd() {
   for (const id of [...new Set(liste.map((s) => s.del))]) {
@@ -438,6 +447,7 @@ async function hentPåForhånd() {
     if (!boks) return;
     await hentSkærm(id).catch(() => {});
   }
+  await filmlyd.hentResten();
   const filer = [];
   for (const s of liste) filer.push(...(await hentSkærm(s.del).then((m) => m.introFiler?.(s.sted) ?? [], () => [])));
   const næsteFil = async () => { while (boks && filer.length) await hentForud(filer.shift()); };
@@ -452,6 +462,8 @@ export function testAdgang() {
     forhånd: () => forhånd,
     begynd, næste, pause, log: () => [...log], sekunder: () => liste.reduce((n, s) => n + s.sek, 0) + SLUT.sek,
     ider: () => liste.map((s) => s.id),
+    lyd: () => filmlyd.tilstand(),
+    udgang: () => filmlyd.udgang(),
     // Går til et tidspunkt i scenen (sekunder) og tegner det
     tilTid: (t) => { for (let i = 0; i < 400 && tid < t && fase === 'kører'; i++) for (const f of [...verden.opdateringer]) f(0.05, performance.now() / 1000); },
   };

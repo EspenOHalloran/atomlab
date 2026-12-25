@@ -13,17 +13,18 @@ await page.evaluate(async (scene) => {
   atomlabTest.introtur.begynd(HEL.findIndex((x) => x.id === scene));
 }, id);
 await page.waitForFunction(() => atomlabTest.introtur.tilstand().fase === 'kører', null, { timeout: 90000, polling: 30 });
-const { sek, vist } = await page.evaluate(async () => {
+const { sek, vist, tid } = await page.evaluate(async () => {
   const { verden } = await import('/js/scene3d.js');
   const { HEL } = await import('/js/data/introtur.js');
   verden.renderer.setAnimationLoop(null); // herfra tegnes kun de billeder, der gemmes
   window.optag = { verden, tid: performance.now() / 1000 };
-  const vist = atomlabTest.introtur.tilstand().id;
-  return { vist, sek: HEL.find((x) => x.id === vist).sek };
+  const { id: vist, tid } = atomlabTest.introtur.tilstand();
+  return { vist, tid, sek: HEL.find((x) => x.id === vist).sek };
 });
 if (vist !== id) { console.log(`FEJL: ${vist} vises i stedet for ${id}`); process.exit(1); }
 const n = Math.round((sek + +mere) * +fps);
 const t0 = Date.now();
+console.log(`${id}: det første billede er ${(tid + 1 / +fps).toFixed(3)} s inde i scenen (så langt skal lyden flyttes)`);
 for (let i = 0; i < n; i++) {
   const data = await page.evaluate((dt) => {
     const { verden } = optag;

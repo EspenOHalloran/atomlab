@@ -1248,7 +1248,6 @@ export function tilIntro({ møde = 3.2, carbon = 5 } = {}) {
           kerner[0].levetid = Infinity;
           effekter.glimt(midt, 2.6, new THREE.Color(1.7, 1.3, 2.2), 0.9);
           effekter.bølge(midt, 5, new THREE.Color(1.6, 1.2, 2.2), 1.1);
-          lyd.fusion?.(1);
         }
       }
       if (trin < 2) {
@@ -1259,7 +1258,6 @@ export function tilIntro({ møde = 3.2, carbon = 5 } = {}) {
           kerner = [helt('c12', midt)];
           kerner[0].spin = 0.45;
           startØjeblik(midt, REAKTIONER.at(-1), 'c12', false);
-          lyd.fusion?.(3);
         }
       }
     },

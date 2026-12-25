@@ -21,14 +21,16 @@ const verdenNu = (side) => side.evaluate(async () => {
 });
 const almindelig = (v) => v.lag === 0 && !v.krop && !v.helSkærm && !v.stille && v.styring;
 
-async function åbn(hash, valg = {}) {
+async function åbn(hash, { stille = false, mangler = '', ...valg } = {}) {
   const ctx = await b.newContext({ viewport: { width: 960, height: 540 }, ...valg });
   const side = await ctx.newPage();
   side.setDefaultTimeout(60000);
+  if (stille) await side.addInitScript(() => localStorage.setItem('atomlabLyd', 'fra'));
+  if (mangler) await side.route(`**/${mangler}`, (r) => r.fulfill({ status: 404 }));
   const filer = [];
   side.on('request', (r) => filer.push(new URL(r.url()).pathname));
   side.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
-  side.on('console', (m) => { if (['error', 'warning'].includes(m.type())) fejl.push(`${m.type()}: ${m.text()}`); });
+  side.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/lyd-flammen/.test(m.location().url)) fejl.push(`${m.type()}: ${m.text()}`); });
   await side.goto(`${ADRESSE}/?test#${hash}`);
   return { side, filer, luk: () => ctx.close() };
 }
@@ -172,7 +174,56 @@ async function hel() {
   tjek('"Hvor vil du hen?" har ni veje, "Det sorte hul" åbner det, og grafikken er brugerens egen igen', veje === 9 && await side.evaluate(() => atomlabTest.kosmos.valgt()) === 'sorthul' && (await trin()).join() === 'normal,auto' && almindelig(await verdenNu(side)), JSON.stringify([veje, await trin()]));
   await luk();
 }
-await Promise.all([heleTuren(), udAfTuren(), hel()]);
+
+// 4: musikken og lydene (js/introlyd.js). En af filerne mangler (lyd-flammen), og på den anden side er lyden slukket
+async function lyden() {
+  const [{ side, luk }, tavs] = await Promise.all([åbn('introtur:kort', { mangler: 'lyd-flammen.mp3' }), åbn('introtur:kort', { stille: true })]);
+  const lyd = () => side.evaluate(() => atomlabTest.introtur.lyd());
+  await vent(side, () => atomlabTest.introtur);
+  const før = await lyd();
+  await side.click('.intro-stor');
+  await scene(side, 'flammen');
+  const spiller = await vent(side, () => atomlabTest.introtur.lyd().stykke === 'musik-lys');
+  // Der kommer virkelig lyd ud (og ikke kun et stykke, der er sat i gang)
+  const styrke = await side.evaluate(async () => {
+    const { ctx, hoved } = atomlabTest.introtur.udgang(), a = ctx.createAnalyser(), x = new Float32Array(2048);
+    window.introCtx = ctx;
+    hoved.connect(a);
+    let top = 0;
+    for (let i = 0; i < 40 && top < 0.005; i++) { await new Promise((r) => setTimeout(r, 100)); a.getFloatTimeDomainData(x); top = Math.max(top, ...x.map(Math.abs)); }
+    return top;
+  });
+  tjek('musikken begynder først efter Start, og der kommer lyd ud', før.ctx === 'ingen' && spiller && styrke >= 0.005, JSON.stringify([før, styrke]));
+
+  await side.evaluate(() => atomlabTest.introtur.pause(true));
+  const holdt = await vent(side, () => atomlabTest.introtur.lyd().ctx === 'suspended');
+  const a = await lyd();
+  await side.waitForTimeout(400);
+  const c = await lyd();
+  await side.evaluate(() => atomlabTest.introtur.pause(false));
+  const videre = await vent(side, (sted) => { const l = atomlabTest.introtur.lyd(); return l.ctx === 'running' && l.sted > sted + 0.2; }, c.sted);
+  tjek('turens pause stopper musikken, og den fortsætter samme sted', holdt && a.sted === c.sted && videre, JSON.stringify([a, c]));
+
+  // Frem til supernovaen: musikken springer med, og eksplosionen får sin lyd, selv om flammens fil mangler
+  await side.evaluate(() => { for (let i = 0; i < 3; i++) atomlabTest.introtur.næste(); });
+  await scene(side, 'supernova');
+  await vent(side, () => { const { spillet } = atomlabTest.introtur.lyd(); return spillet.includes('musik-chok') && spillet.includes('lyd-supernova'); }, null, 15000);
+  const s = await lyd();
+  tjek('en fil, der mangler, stopper ikke turen, og "næste" flytter musikken med', s.spillet.join() === 'musik-lys,musik-chok,lyd-supernova' && s.stykke === 'musik-chok' && s.sted >= 1.5, JSON.stringify(s));
+
+  await side.evaluate(() => { location.hash = '#menu'; });
+  tjek('Stop lukker lyden', await vent(side, () => !atomlabTest.introtur && window.introCtx.state === 'closed', null, 15000));
+  await luk();
+
+  await vent(tavs.side, () => atomlabTest.introtur);
+  await tavs.side.click('.intro-stor');
+  await scene(tavs.side, 'flammen');
+  await vent(tavs.side, () => atomlabTest.introtur.forhånd());
+  const t = await tavs.side.evaluate(() => atomlabTest.introtur.lyd());
+  tjek('er lyden slukket, er der stille, og ingen lydfiler hentes', t.ctx === 'ingen' && !tavs.filer.some((f) => /\.mp3$/.test(f)), JSON.stringify(t));
+  await tavs.luk();
+}
+await Promise.all([heleTuren(), udAfTuren(), hel(), lyden()]);
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
