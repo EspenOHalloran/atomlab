@@ -57,9 +57,17 @@ const pl = await page.evaluate(async () => {
   const farve = (T) => { f.temperatur(T); return f.plasma().traad; };
   const kold = farve(1), sol = farve(15), varm = farve(120);
   f.temperatur(15);
-  const t0 = f.plasma().tid;
-  f.spolAlt(1);
-  const t1 = f.plasma().tid;
+  // Trådene følger ovnens tid. Smelter to kerner selv sammen til noget nyt lige i målingen, går tiden næsten i stå i et øjeblik
+  // (W3), og trådene med (0,17 i stedet for 1,0: 1 af 250 målinger, 25. december 2026). Så måles der i et sekund uden fusion.
+  let t0, t1, om = -1;
+  do {
+    om++;
+    const e0 = f.energi(), iØjeblik = Boolean(f.øjeblik());
+    t0 = f.plasma().tid;
+    f.spolAlt(1);
+    t1 = f.plasma().tid;
+    if (!iØjeblik && f.energi() === e0) break;
+  } while (om < 40);
   document.querySelector('#fusTid [data-tid="pause"]').click();
   f.spolAlt(1);
   const t2 = f.plasma().tid;
@@ -72,7 +80,7 @@ const pl = await page.evaluate(async () => {
   const glimt = { lamper: lamper(), styrke: f.lampe().styrke, ringe: f.plasma().ringe, vist: f.plasma().vist };
   verden.renderer.render(verden.scene, verden.kamera);
   const nye = shadere() - før;
-  return { ro, kold, sol, varm, gik: t1 - t0, stod: t2 - t1, glimt, nye };
+  return { ro, kold, sol, varm, gik: t1 - t0, om, stod: t2 - t1, glimt, nye };
 });
 const hvid = ([r, , b]) => b / r; // blåt delt med rødt: 0 er rødt, 1 er hvidt
 tjek('plasma: rødt, når det er koldt, og mod hvidt, når det er varmt', hvid(pl.kold) < hvid(pl.sol) && hvid(pl.sol) < 0.1 && hvid(pl.varm) > 0.2 && pl.varm[1] > 2 * pl.sol[1], JSON.stringify(pl));
