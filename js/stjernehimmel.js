@@ -152,6 +152,9 @@ export function solsystemHimmel(til) {
   solsystem = til;
 }
 export const erSolsystemHimmel = () => solsystem;
+// Slukker hele himlen, når noget andet dækker den helt (cellen i Liv står i væske). Mælkevejen er det dyreste i et billede uden grafikkort
+// (21 af 76 ms), også når den ikke ses. Den, der slukker, tænder igen
+export function visHimmel(til) { himmel.visible = til; }
 
 // Stjernehimlen kan drejes med et planetsystem (js/solsystem/rejse.js drejer systemet, når kameraet er ved et sted
 // på en planet), så stjernerne står fast i forhold til planeten. null = ingen drejning.

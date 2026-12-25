@@ -16,9 +16,9 @@ export const HBB_START = HBB.dna.slice(0, 30);
 export const NIVEAUER = [
   {
     id: 'celle', knap: 'Cellen', titel: 'En af dine celler',
-    tekst: 'Du er bygget af billioner af celler, og det her er én af dem. I dens cellekerne (den violette kugle) ligger næsten hele opskriften på dig: dit DNA. Zoom ind mod cellekernen.',
+    tekst: 'Du er bygget af billioner af celler, og det her er én af dem. I dens cellekerne (den violette kugle) ligger næsten hele opskriften på dig: dit DNA. Tryk på tingene i cellen, og se, hvad de er.',
     tal: [['Celler i en voksen', 'ca. 30 billioner'], ['Cellekernens bredde', 'ca. 0,006 mm']],
-    nørd: { tekst: 'Et barn har færre celler end en voksen. Røde blodlegemer har ingen cellekerne, og de er langt de fleste af dine celler. 0,006 mm er 6 µm (mikrometer).' },
+    nørd: { tekst: 'Et barn har færre celler end en voksen. Røde blodlegemer har ingen cellekerne, og de er langt de fleste af dine celler. 0,006 mm er 6 µm (mikrometer). De små gule pakker kører omtrent så hurtigt som i en rigtig celle: ca. 1 µm i sekundet.' },
   },
   {
     id: 'kerne', knap: 'Cellekernen', titel: 'Cellekernen',
