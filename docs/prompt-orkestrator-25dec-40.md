@@ -15,12 +15,12 @@ Navngiv chatten "Orkestrator (40)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Kører
 - **Lyden:** "Forløb · Introturen: lyde og musik 4", session_01VDmQuAok2Pixak7q23zRfY, `claude/introtur-lyd`. Bygger Glasset ind, tjekker Tjajkovskijs licens og laver en prøve af hele turen med lyd. **Merges først, når brugeren har hørt den og sagt ja.** Spørg derefter, ét ad gangen: styrken, svage lyde i de stille scener (er med nu, anbefalet ja) og en lydknap, mens turen kører (anbefalet ja, ikke bygget).
 - **Docken:** "Menuen · Stillere dock, trin 2", session_01VDmQu7woNeNP74wFGNDvb3, `claude/dock-stille`. Merger selv.
-- **Teksterne:** "Forløb · Introturen: skitse af tekster og skrift", session_01VDmQu867SYLj44cobmbEEm, `claude/introtur-tekster` (over 250.000 tokens). Skitsen er klar: https://claude.ai/artifact/JVTCQJA3J7jwhyCjnyBC4F. Reviewet af de nuværende sætninger var ikke med i dens melding. Den fik besked om det, mens den arbejdede. Får du ikke svar, så lad en ny session lave det ud fra grenen. Arkivér den, når reviewet er pushet.
+- **Teksterne er færdige som skitse** (`claude/introtur-tekster`, sessionen er arkiveret): skilte, tre skrifter og reviewet af historien på https://claude.ai/artifact/JVTCQJA3J7jwhyCjnyBC4F. Forslagene står i `docs/prompt-introtur-tekster.md` på grenen (afsnit 3).
 
 ## Spørgsmål til brugeren, ét ad gangen
 1. **Cellen i Liv** (stillet, ikke besvaret): Skal den nye celle og væsken bygges ind? Anbefalet ja til PR 1 og 2, `docs/prompt-liv-celle.md` på `claude/liv-review` (Opus, xhigh), når en plads er fri. Skitsen: https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ. Farten på Tab A11 er ikke målt.
-2. **Introturens skrift:** A Marcellus (anbefalet), B Jost eller C Cormorant Garamond. Stil det først, når reviewet er på siden.
-3. **De fire ændrede skilte og reviewets forslag** (skiltene: DNA "læs i opskriften på dig", supernovaen "Få en stjerne til at eksplodere", Enceladus "Land på en måne dækket af is", bøgerne "Åbn forskernes bøger, og gør opdagelserne selv"). Byggeriet: `docs/prompt-introtur-tekster.md` på grenen, i en ny session, når lyden er merget og valgene er skrevet ind.
+2. **Introturens skrift og tekster** (stillet samlet 25. december, ikke besvaret): A Marcellus, de ændrede skilte og alle ændringerne i historien, anbefalet ja til det hele. Andre skrifter: B Jost, C Cormorant Garamond.
+3. **Efter svaret på 2:** Skriv valgene øverst i `docs/prompt-introtur-tekster.md` på grenen, og start byggeriet i en ny session (Opus, high), når lyden er merget. Skiltet ved bøgerne er nu "Åbn forskernes bøger, og gør dem kunsten efter".
 4. **Hylden i Opdagelserne:** Må den få introturens bøger? Anbefalet ja ([review-visuelt.md](review-visuelt.md)).
 5. **Drejebogen om kvantecomputeren og kryptering** (kun dokumenter): Må den komme i køen?
 6. **Einsteins kernesætning,** anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
