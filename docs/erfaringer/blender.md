@@ -108,3 +108,5 @@
 - **Sæt et skilt ved den ting, det handler om:** "Afbryder: slukket" stod ved siden af pæren. Det var lettere at bytte om på tingene i modellen end at flytte skiltet, for kortet dækker den anden side.
 - **Skal to billeder sammenlignes med tal, så stil alt ens:** Nyt batteri og samme frø lige før. Ionernes lysstyrke svingede 15 op og ned, før de sad ens. Kører flere sider på én gang, kan et tal stadig være forkert, så tag det om alene.
 - **Lyse flader, der peger op mod lampen, brænder ud** (hjulets tal og papiret i Låsen L1b): Giv dem en mørkere farve i materialet i stedet for at skrue ned for lampen.
+- **Nat på et bagt bord** (Låsen, trin 5, 25. december 2026): Dæmpes kun lampen, bliver messingen ved med at være lys, for den lever af spejlingen af rummet. Lad lampens farve og `uLampe` (ét fælles tal for alle materialerne) følges ad.
+- **Den samme model flere gange:** `InstancedMesh` virker med shaderen i `bagt.js`, også i skyggen. Tag formen og dens plads (`matrix`, for den pakkede `.glb` har sin egen skala) fra den, der allerede er i scenen, og giv kopierne deres eget materiale med de samme `onBeforeCompile` og `customProgramCacheKey`.

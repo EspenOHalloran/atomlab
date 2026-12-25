@@ -1,5 +1,12 @@
 # Historik: Kvantefysik
 
+Flyttet 25. december 2026 (efter låsen L2a):
+
+**Låsen L1, turens trin 1-3 (25. december 2026, ses kun med `?laas#kvante`, til L2 er lavet):** Man smækker en hængelås, som kun vennen kan åbne, ganger 11 og 13 til låsens tal og prøver sig frem til 17 og 23 ([arket](../../blender-proeve/laasen-tur.jpg), [koden](../../kode/kvante-5.md)).
+- **Wow-øjeblikket:** Man trækker i låsen, man selv har smækket, og den sidder fast. Så rejser kassen forbi alle, og vennens nøgle åbner den.
+- **Valgt af Claude, kan ændres af jer:** 2 er prøvet fra starten i trin 3. Knappen "Gang dem" gør det samme som trækket. På rejsen står kassen stille, og bordet glider forbi.
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`) og trækkene med rigtige fingre.
+
 Flyttet 25. december 2026 (efter låsen L1):
 
 **Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([arket](../../blender-proeve/kvantecomputer-tur.jpg), [koden](../../kode/kvante-4.md)).
