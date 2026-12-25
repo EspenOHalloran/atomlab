@@ -466,6 +466,11 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
   - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
   - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Se også efter billeder/s ved den åbne bog (før ca. 33). Hylden er blevet billigere at tegne, men hvor meget det giver på Iris Xe, ved vi ikke.
+- **88. Hylden i Opdagelserne med introturens bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
+  - *Gør:* Se på hylden, tryk på et par bøger, og gå tilbage med "Opdagelserne" øverst. Vend tabletten og telefonen.
+  - *Se efter:* Kan titlerne læses på telefonen? **Bogen, der åbner sig, er kun set på stillbilleder:** Åbner den glat på en rigtig tablet, eller hakker det?
+  - *Godt nok:* Han har lyst til at tage en bog, alle titler kan læses, og bogen åbner uden ventetid.
 - **88. Stjernen, der eksploderer (pc og Tab A11, ca. 3 min):** *Status prøve. Se først [før og efter](../supernova-stjerne/foer-efter.jpg).*
   - Åbn Kosmos › Supernova. Er stjernen nu lige så flot som Solen? Zoom helt ind, og se boblerne skifte.
   - Tryk "Vis lagene", og drej. Tryk "Lad stjernen eksplodere": Er skiftet fra stjerne til brag glidende?

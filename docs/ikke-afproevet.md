@@ -24,9 +24,9 @@
   - *Hvor:* Kvantefysik › "Atomets toner" og Batteriet › "Hvor kommer strømmen fra?". Tag dem hver sin aften.
   - *Hold øje med:* Ved han, hvad han skal trække i? Er han klogere bagefter, eller mere forvirret?
   - *Spørg:* Hvorfor er lyset kun bestemte farver? Hvad flytter sig inde i batteriet?
-- **E. En bog fra hylden** (nr. 46, 75, 85)
+- **E. En bog fra hylden** (nr. 46, 75, 85, 88)
   - *Hvor:* Biblioteket › Opdagelserne. Han vælger selv. Er han i tvivl, så Newton, "Stenen og Månen".
-  - *Hold øje med:* Hvor i bogen stopper han? Finder han selv på at kaste stenen? Kan den gamle skrift læses?
+  - *Hold øje med:* Åbner bogen glat, når han trykker (nyt, ikke prøvet på en rigtig tablet)? Hvor i bogen stopper han? Finder han selv på at kaste stenen? Kan den gamle skrift læses?
   - *Spørg (Newton):* Hvorfor falder Månen ikke ned?
 - **F. Stå på månerne** (nr. 4)
   - *Hvor:* Solsystemet › Saturn › Forsøg › "Stå på månerne", hele turen.

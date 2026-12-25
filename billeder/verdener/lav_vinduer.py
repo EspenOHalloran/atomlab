@@ -18,7 +18,7 @@ V = {
     'liv': dict(x=.5, y=.5, r=.27, fyld=1.5, drej=-32, sort=.02, styrke=1.08, mæt=1.1),
     'elektricitet': dict(x=.5, y=.455, r=.37, fyld=.80, sort=.03, styrke=1.1, mæt=1.0),
     'rummet': dict(x=.622, y=.447, r=.355, fyld=1.08, sort=.01, styrke=1.0, mæt=1.2, væk=[(.86, .1, .05)]),
-    'biblioteket': dict(x=.346, y=.300, r=.148, fyld=.84, sort=.01, styrke=.9, mæt=1.15),
+    'biblioteket': dict(x=.443, y=.249, r=.145, fyld=.86, sort=.01, styrke=1.0, mæt=1.0),
 }
 
 def lav(navn, v, ind):

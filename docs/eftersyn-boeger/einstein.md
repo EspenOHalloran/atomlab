@@ -7,7 +7,7 @@
 
 **Kort sagt:** Tallene holder. Én oplysning er forkert (fund 6), to steder modsiger bogen sig selv (fund 4 og 5), og turens vigtigste "derfor" mangler et led (fund 3). GPS-fejlen på 10 km (fund 1) står i mange kilder, men passer ikke, når man regner efter.
 
-**Status 25. december 2026:** Fund 3-10 er tjekket igen og rettet (gren `claude/ret-einstein`). **Fund 1 og 2 venter på jer.** Kilderne til fund 1 er slået op, og valget står dér.
+**Status 25. december 2026:** Fund 3-10 er tjekket igen og rettet (gren `claude/ret-einstein`). Fund 1 og 2 er rettet samme dag med jeres ja (gren `claude/hylden-opdagelser`).
 
 ## Fundene, det værste først
 
@@ -17,7 +17,7 @@
 - **Kilde:** Regnet i Python med otte satellitter: Er alle ure 38,5 µs foran, bliver stedet under 1 meter forkert og modtagerens ur 11,5 km (i lysvej). Er urene rettet på forskellige tidspunkter i løbet af et døgn, bliver stedet flere km forkert. Kilderne er uenige: Physics Today skriver over 11 km navigationsfejl på et døgn, og GPS World skriver, at stedet ikke bliver påvirket (begge kun set som søgeresultat, gpsworld.com er lukket i miljøet).
 - **Forslag:** "Uden rettelse ville afstanden til satellitterne blive målt ca. 10 km forkert for hver dag." Tegningen kan blive, hvis "Ærligt talt" siger, at prikken viser fejlen i afstanden.
 - **Skal rettes med:** `js/kosmos/rumtid.js` 18 og 46, `js/data/ordbog.js` 578 og kommentarerne i data:106-108 og 128. Bør afgøres af jer eller en session med tid til at læse kilderne, for den står flere steder.
-- **Status 25. december 2026: Jeres valg er A ("ja, ret GPS-sætningen alle tre steder"). Ikke rettet endnu.** Kilderne er slået op igen:
+- **Status 25. december 2026: Rettet efter jeres valg A** ("ja, ret GPS-sætningen alle tre steder") i Einsteins bog, Rumtid og Ordbogen, og "Ærligt talt" siger, hvad prikken viser. Kilderne:
 
 | Kilde | Hvad den siger | Hvordan set |
 |---|---|---|
@@ -39,7 +39,7 @@
 - **Står:** Kernesætningen slutter: "Du har selv læst de tre ligninger på hans egne sider."
 - **Galt:** Den står i "Det så du" lige efter turen (`js/forloeb.js` 399 og 669). Ligningerne kommer først på de næste sider, og kortet spørger lige efter: "Men hvordan skrev han det?" (data:56).
 - **Forslag:** Slet sætningen, eller skriv: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem." Kernesætningen er jeres valg, så spørg først.
-- **Status 25. december 2026: Venter på jer.** Intet er rettet.
+- **Status 25. december 2026: Rettet med jeres ja:** "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
 
 ### 3. Turens "derfor" mangler et led (forløb:41 og 65)
 - **Står:** Trin 1: "Lyset bliver ikke hurtigere af, at toget kører". Trin 2: "Når lyset er lige hurtigt for alle, kan tiden ikke være det."

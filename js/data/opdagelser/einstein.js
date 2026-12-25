@@ -104,8 +104,8 @@ export const solensTabTon = () => SOLEN_W / LYSETS_FART ** 2 / 1000; // ton pr. 
 // og et ur på jorden (svag tyngde, Jordens drejning er ikke regnet med, den giver ca. 0,1 milliontedel sekund pr. døgn):
 //   højden  GM/V² · (1/R − 1/r) pr. sekund (uret højt oppe går hurtigere)
 //   farten  v²/(2V²) med v² = GM/r (uret, der farer af sted, går langsommere, s. 904 for små farter)
-// Ved GPS-højden (ca. 20.200 km) giver det +45,7 og −7,2, i alt ca. 38 milliontedele sekund foran pr. døgn, og fejlen er ca. 10 km
-// om dagen uden rettelse (38,5 µs gange lysets fart er 11,5 km). Lavt nede (fx rumstationen, ca. 400 km) vinder farten, og
+// Ved GPS-højden (ca. 20.200 km) giver det +45,7 og −7,2, i alt ca. 38 milliontedele sekund foran pr. døgn. Uden rettelse
+// bliver afstanden til hver satellit målt ca. 10 km forkert efter en dag (38,5 µs gange lysets fart er 11,5 km). Lavt nede (fx rumstationen, ca. 400 km) vinder farten, og
 // uret er bagud. De to er lige store ved ca. 3.200 km (r = 1,5 R).
 export const GM_JORDEN = 3.986004418e14; // m³/s²
 export const JORDENS_RADIUS = 6371; // km (middelradius)
@@ -125,7 +125,7 @@ export function gpsTal(højdeKm) {
   const højde = Math.trunc(u.højde), fart = Math.trunc(u.fart);
   return { højde, fart, iAlt: højde - fart };
 }
-// Hvor langt GPS'en tager fejl efter et døgn uden rettelse (km): uret går forkert, og signalet farer med lysets fart
+// Fejlen i afstanden til en satellit efter et døgn uden rettelse (km): uret går forkert, og signalet farer med lysets fart
 export const gpsFejlKm = (µs = gpsUr(GPS_HØJDE).iAlt) => (µs * 1e-6 * LYSETS_FART) / 1000;
 
 // Tal på dansk: 1.079 og 0,5 (n decimaler)
@@ -881,6 +881,8 @@ export const OM = {
       // 0,99 · 299.792 km/s · 20 s = 5,9 millioner km
       'Under rundturen viser urene tiden, som man regner den på perronen, ikke det, øjet ville se. Kun ved afgang og hjemkomst, når urene står side om side, er alle enige. Banen er heller ikke i rigtig størrelse: Ved 99 % af lysets fart ville turen på 20 sekunder være næsten 6 millioner km lang.',
       'Satellitten, Jorden og højden er ikke i rigtig størrelse, og Jordens drejning er ikke regnet med i GPS-uret.',
+      // Eftersynet, fund 1 (jeres valg A, 25. december 2026). Ashby 2003: modtageren finder både stedet og fejlen i sit eget ur
+      'Prikken på kortet viser fejlen i afstanden til satellitterne, ikke hvor langt væk telefonen ville tro, du er. Når alle satellitternes ure går lige meget forkert, kan modtageren selv rette det meste.',
       // E1: lav_portraet.py med samme filter som de andre
       'Portrættet er et foto fra 1921. Vi har lagt det samme filter over som de andre, så alle personerne i bogreolen ligner hinanden. Tegningerne, fortælleren og oversættelserne fra tysk er vores egne.',
     ],
