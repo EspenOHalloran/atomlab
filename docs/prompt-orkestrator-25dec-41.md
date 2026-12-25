@@ -16,10 +16,10 @@ Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestra
 2. **Hylden i Opdagelserne** ([prompt](prompt-hylden-opdagelser.md), Opus, high), på den næste frie plads. Må køre samtidig med nr. 1. Brugerens go 25. december.
 3. **Væsken i Liv** (`docs/prompt-liv-vaeske.md`), når cellen er merget.
 4. **Curies bog C6, C7 og C8** ([C6](prompt-curie-7.md)). Har brugerens go fra 23. december. Bogen mangler tre dele.
-5. **Drejebogen om kvantecomputeren og kryptering** (kun dokumenter, Opus, xhigh), hvis brugeren siger ja.
+5. **Drejebogen om kvantecomputeren og kryptering** ([prompt](prompt-kvantecomputer-drejebog.md), kun dokumenter, Opus, xhigh). Brugerens go 25. december: "Go til kvantecomputer og krypro." Kan tage enhver fri plads. Byg først, når brugeren har set drejebogen.
 
 ## Spørgsmål til brugeren, ét ad gangen
-1. **Stillet 25. december, ikke besvaret:** Må drejebogen om kvantecomputeren og kryptering komme i køen? Anbefalet ja.
+1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
 2. **Einsteins kernesætning,** anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
 3. **GPS,** anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
 4. **En lydknap, mens introturen kører,** anbefalet ja, ikke bygget.
