@@ -37,8 +37,8 @@ async function åbn(hash, { stille = false, mangler = '', ...valg } = {}) {
 }
 const tilStart = async (side, liste = 'kort') => {
   await vent(side, () => atomlabTest.introtur);
-  // Korte scener (stjernen beholder sin længde: der måles i den)
-  await side.evaluate(async (l) => { const { LISTER } = await import('/js/data/introtur.js'); for (const s of LISTER[l]) if (l === 'hel' || s.id !== 'stjernen') s.sek = 1.2; }, liste);
+  // Korte scener. De, der måles i, beholder deres længde, så de ikke er forbi, før målingen når frem på en travl maskine
+  await side.evaluate(async (l) => { const { LISTER } = await import('/js/data/introtur.js'); for (const s of LISTER[l]) if (!(l === 'hel' ? ['nystjerne', 'stregkoden', 'gaaderne'] : ['stjernen']).includes(s.id)) s.sek = 1.2; }, liste);
 };
 const scene = (side, id) => vent(side, (x) => { const t = atomlabTest.introtur?.tilstand(); return t?.fase === 'kører' && t.id === x; }, id);
 
