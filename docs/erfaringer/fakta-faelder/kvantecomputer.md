@@ -12,3 +12,4 @@
 - "Al kryptering bruger primtal." Mange rigtige låse bruger andre regnestykker.
 - "Magne er i drift" eller "klar ved årsskiftet 2026/27." Novo Nordisk Fonden skrev 1. juli 2026, at den tages i brug i 2027. Måneden og "den er ved at blive samlet" er kun set i søgeresultater. Skriv planen med dato, og slå det op igen.
 - **En kernesætning skal vises i et trin:** Det gamle forløb 4 sagde, at forkerte svar slukker hinanden, men intet trin viste det.
+- **"At finde tilbage tog syv forsøg."** Det passer kun, når man begynder med 2 og går opad. Drejer man hjulet baglæns, møder man 23 først. Skriv betingelsen med ("når man begynder med 2"), når et tal afhænger af, hvad man selv gør (Låsen L1c).

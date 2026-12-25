@@ -54,3 +54,4 @@
 - **K. Kvantecomputeren** (ny, 25. december 2026)
   - *Hvor:* Atomer › Kvantefysik › "Pilen på kuglen", hele turen. Så `?maal&forloeb=kuglen#kvante` alene: Kører maskinen og kasserne glat?
   - *Hold øje med / spørg:* Går han i stå ved "Bind sammen"? Hvordan finder den stjernen med ét kig?
+  - *Farten (dig alene, 25. december 2026):* `?maal&laas#kvante` på tabletten: Kører kassen og rejsen glat? Turen om låsen er ikke hel endnu, så sønnen venter med den.

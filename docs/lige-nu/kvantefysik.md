@@ -12,25 +12,23 @@
 ## Forløb 2 og 3 (jeres go 2. december 2026)
 Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle anbefalingerne (svarene står under "Jeres svar" dér): forløb 2 bygges nu, og Kvantefysik bygger trappen (hydrogen), som Lys' kort genbruger, forløb 3 først, den korte kernesætning for forløb 2, ingen energistige i Værkstedet nu ([ideer.md](../ideer.md)), og farveskyderen går ud i ultraviolet (lilla, "kan ikke ses"). Effort xhigh er tilladt. Fem PR'er:
 1. ✅ **B1 "Bakken"** (2. december 2026, [arkivet](../arkiv/historik/kvantefysik.md)).
-2. ✅ **B2 turen "Gennem bakken"** og linkene (2. december 2026): se "Senest lavet".
+2. ✅ **B2 turen "Gennem bakken"** og linkene (2. december 2026).
 3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026). Turen lavet om fra bunden 6. december 2026 efter prøven.
 
 ## Senest lavet
-**Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([arket](../blender-proeve/kvantecomputer-tur.jpg), [koden](../kode/kvante-4.md)).
-- **Wow-øjeblikket:** De tre forkerte bølger falder sammen, og låget på stjernens kasse springer op.
-- **Noget, man selv finder:** "Mål for tidligt" i laboratoriet giver en tilfældig kasse.
-- **Magne:** Kun det, Novo Nordisk Fonden selv skriver, står i programmet (tages i brug i 2027, planen i juli 2026). Tallene i "Hvor langt er man?" skal slås op igen, når kortet rettes.
-- **Ikke målt:** Farten på Tab A11.
+**Låsen L1, turens trin 1-3 (25. december 2026, ses kun med `?laas#kvante`, til L2 er lavet):** Man smækker en hængelås, som kun vennen kan åbne, ganger 11 og 13 til låsens tal og prøver sig frem til 17 og 23 ([arket](../blender-proeve/laasen-tur.jpg), [koden](../kode/kvante-5.md)).
+- **Wow-øjeblikket:** Man trækker i låsen, man selv har smækket, og den sidder fast. Så rejser kassen forbi alle, og vennens nøgle åbner den.
+- **Valgt af Claude, kan ændres af jer:** 2 er prøvet fra starten i trin 3. Knappen "Gang dem" gør det samme som trækket. På rejsen står kassen stille, og bordet glider forbi.
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`) og trækkene med rigtige fingre.
 
-K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
-B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
-**Bænken fra Blender (23. december 2026, status prøve, nr. 69)** er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
+K3 (hele turen "Pilen på kuglen", fremme for alle, status prøve), K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
+Det ældre (B1, B2, T1-T3, W2, "To steder" og bænken fra Blender, nr. 69) står også dér.
 
-"Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
+**Stadig åbent fra "Atomets toner" (i arkivet):** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
 *Hele samlingen 25. december 2026: alle 110 tests er grønne (fem først efter rettelser eller alene).*
-**L1, låsen** (forløb 5, "Låsen, alle kan smække"): [prompten](../prompt-kvantecomputer-laasen-1.md). Opus, effort høj, ny session.
+**Låsen L2** (trin 4-5, laboratoriet, og turen kommer frem for alle): [prompten](../prompt-kvantecomputer-laasen-2.md). Opus, effort høj, ny session. Bed først om `www.nsa.gov`.
 **Prøven af "Pilen på kuglen"** med jeres søn (punkt K i [Ikke afprøvet](../ikke-afproevet.md)). Tag gerne "Atomets toner" og "Gennem bakken" først.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).

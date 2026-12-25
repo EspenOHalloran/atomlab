@@ -1,5 +1,13 @@
 # Historik: Kvantefysik
 
+Flyttet 25. december 2026 (efter låsen L1):
+
+**Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([arket](../../blender-proeve/kvantecomputer-tur.jpg), [koden](../../kode/kvante-4.md)).
+- **Wow-øjeblikket:** De tre forkerte bølger falder sammen, og låget på stjernens kasse springer op.
+- **Noget, man selv finder:** "Mål for tidligt" i laboratoriet giver en tilfældig kasse.
+- **Magne:** Kun det, Novo Nordisk Fonden selv skriver, står i programmet (tages i brug i 2027, planen i juli 2026). Tallene i "Hvor langt er man?" skal slås op igen, når kortet rettes.
+- **Ikke målt:** Farten på Tab A11.
+
 Flyttet 25. december 2026 (efter kvantecomputeren K3, hvor turen kom frem for alle):
 
 **Kvantecomputeren K2, turen ned gennem maskinen (25. december 2026, ses kun med `?kugle#kvante`):** Turens trin 1. Man trækker en gul ring ned, kameraet kører ned gennem de gyldne plader, og skiltet viser kulden. Til sidst går kameraet ind i en qubit, og kuglen kommer ud af skæret ([arket](../../blender-proeve/kvantecomputer-browser.jpg), [koden](../../kode/kvante-4.md)).
