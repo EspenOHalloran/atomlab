@@ -7,8 +7,9 @@
 //   tæl     Man tæller de nye perler: et tryk på snoren giver den næste gyldne perle et tal, eller man vælger tallet med − og
 //           +. "Svar" med 10 er rigtigt (det, man selv finder, stilguiden C3). Et forkert tal ryster bare lidt (B5)
 //   løst1   "10 minutter, som Rømer sagde." og knappen "Hele vejen fra H til E"
-//   he      Jorden står ved H (tættest på Jupiter). Man trækker den over på den anden side af Solen til E (begge veje rundt)
-//   tæller  Ved E tælles de nye perler af sig selv: 16½. Så kommer "Og i dag?" og "Se det hele i tidsskriftet fra 1677 ›"
+//   he      Jorden står ved H (tættest på Jupiter). Man gætter, om Rømers 22 var for mange, for få eller rigtigt (tre knapper,
+//           men man kan også bare gå i gang), og trækker Jorden over på den anden side af Solen til E (begge veje rundt)
+//   tæller  Ved E tælles de nye perler af sig selv: 16½. Så kommer svaret på gættet, "Og i dag?" og "Se det hele i tidsskriftet fra 1677 ›"
 // Antallet af perler er regnet ud fra JPL Horizons i august og november (PERLER i js/data/opdagelser/roemer.js) og fra
 // runde baner fra H til E (HELE_BANEN, 2 AE). Perlerne lægges jævnt på den tegnede snor.
 //
@@ -56,6 +57,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   let dag = AUGUST; // Jordens dato i del ét
   let vinkel = 0; // Jordens vinkel fra H i del to (grader, plus er mod uret)
   let talt = 0; // de gyldne perler, der har fået et tal
+  let gæt = -1; // gættet i del to (nummeret i T.gæt, -1: ikke gættet)
   let ramme = 0, gåRamme = 0, tælTimer = 0;
   let mål = { b: 0, h: 0, k: 1, bred: true, sol: [0, 0] }; // tegningens størrelse i px
 
@@ -70,6 +72,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     + '<output class="rg-tal" aria-live="polite">0</output>'
     + `<button class="knap rg-plus" aria-label="${esc(T.flere ?? '+')}">+</button>`
     + `<button class="knap rg-svar">${esc(T.svar ?? 'Svar')}</button></div>`
+    + `<div class="rg-gæt" role="group" hidden>${(T.gæt ?? []).map((v, i) => `<button class="knap" data-gæt="${i}" aria-pressed="false">${esc(v.tekst)}</button>`).join('')}</div>`
     + `<button class="knap rg-del-to" hidden>${esc(T.delTo ?? '')} ›</button>`
     + `<p class="rg-perle"><span class="rg-perle-prik" aria-hidden="true"></span> ${esc(T.perle ?? '')}</p>`
     + '<div class="tg-efter" hidden></div>'
@@ -83,6 +86,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   const tæl = felt.querySelector('.rg-tæl');
   const tal = felt.querySelector('.rg-tal');
   const delTo = felt.querySelector('.rg-del-to');
+  const gætFelt = felt.querySelector('.rg-gæt');
   const efter = felt.querySelector('.tg-efter');
 
   // Introduktionen før gåden (som Tychos): en side bogtekst med det store forbogstav og "Prøv gåden ›"
@@ -267,14 +271,18 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     for (const k of tæl.querySelectorAll('button')) k.hidden = fase !== 'tæl';
     tal.textContent = fase === 'tæl' ? String(talt) : (fase === 'tæller' || fase === 'løst') ? talTekst() : '';
     delTo.hidden = fase !== 'løst1';
+    gætFelt.hidden = fase !== 'he';
+    for (const k of gætFelt.children) k.setAttribute('aria-pressed', String(Number(k.dataset.gæt) === gæt));
     if (fase === 'aug') { sætLinje(L.aug); sætUnder(null); }
     else if (fase === 'tæl') { sætLinje(L.tæl); sætUnder(L.tælHjælp); }
     else if (fase === 'løst1') { sætLinje(L.løst1); sætUnder(L.løst1Under); }
-    else if (fase === 'he') { sætLinje(L.he); sætUnder(null); }
+    else if (fase === 'he') { sætLinje(L.he); sætUnder(L.heUnder); }
     else if (fase === 'tæller') { sætLinje(L.he); sætUnder(L.vedE); }
-    else if (fase === 'løst') { sætLinje(L.løst); sætUnder(L.vedE); }
+    else if (fase === 'løst') { sætLinje(L.løst); sætUnder([gætSvar(), L.vedE].filter(Boolean).join(' ')); }
     tegn();
   }
+  // Svaret på gættet, når man har set det ("Dit gæt: For mange. Rigtigt gættet!")
+  const gætSvar = () => (T.gæt?.[gæt] ? `${T.ditGæt ?? ''}: ${T.gæt[gæt].tekst}. ${T.gæt[gæt].svar}` : '');
   const talTekst = () => (talt > Math.floor(HELE_BANEN) ? `${Math.floor(HELE_BANEN)}½` : String(talt));
 
   // Jorden er nået frem: til tællingen (9. november) eller til E (tælles af sig selv)
@@ -416,6 +424,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     fase = 'he';
     vinkel = 0;
     talt = 0;
+    gæt = -1;
     visFase();
     jordKnap.focus({ preventScroll: true });
   }
@@ -427,6 +436,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k.classList.contains('rg-plus')) sætTal(talt + 1);
     else if (k.classList.contains('rg-svar')) svar();
     else if (k.classList.contains('rg-del-to')) startDelTo();
+    else if (k.dataset.gæt != null) { if (fase === 'he') { gæt = Number(k.dataset.gæt); visFase(); } }
     else if (k.classList.contains('tg-videre')) påVidere?.();
     else if (k.classList.contains('tg-igen')) {
       fjern();
@@ -462,7 +472,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       tilstand: () => {
         const p = perler();
         return {
-          fase, dag: Math.round(dag), vinkel: Math.round(vinkel), talt, løst: erLøst,
+          fase, gæt, under: under.textContent, dag: Math.round(dag), vinkel: Math.round(vinkel), talt, løst: erLøst,
           perler: p.filter((x) => !x.halv).length, gyldne: p.filter((x) => x.guld && !x.halv).length, halv: p.some((x) => x.halv),
           minutter: Math.round(snorMinutter() * 10) / 10, linje: linje.textContent, tal: tal.textContent,
           forord: Boolean(felt.querySelector('.ag-forord')), bred: mål.bred,

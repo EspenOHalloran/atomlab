@@ -235,7 +235,9 @@ export const GÅDE = {
   forord: {
     sted: 'Paris, december 1676',
     tekst: 'Et blad fortæller om Rømers opdagelse og viser hans tegning: Solen er A, Jupiter er B, og E, F, G, H, K og L er Jorden på sin vej rundt om Solen. Rømer har regnet ud, at lyset er ca. 22 minutter om at krydse hele Jordens bane, fra H til E. I dag ved vi præcis, hvor langt lyset farer på et minut: 18 millioner km.',
-    lille: 'Kan du tælle dig frem til hans 10 minutter?',
+    // Ikke "tæl dig frem til hans 10 minutter": Svaret er sagt fire gange, så gåden er en prøve af Rømer (eftersynet,
+    // 25. december 2026)
+    lille: 'Havde Rømer ret? Tæl efter.',
     knap: 'Prøv gåden',
   },
   alt: 'Rømers tegning tegnet om: Solen A i midten af Jordens bane med bogstaverne E, F, G, H, K og L, og Jupiter B langt ude. Fra Jupiter til Jorden går en snor af perler, én for hvert minut, lyset er om vejen.',
@@ -248,10 +250,19 @@ export const GÅDE = {
     forkert: 'Tæl igen: Det er kun de gyldne perler, der er nye.',
     løst1: '10 minutter, som Rømer sagde.',
     løst1Under: `Jorden var ${Math.round(FORSKEL_MIO_KM)} millioner km længere væk fra Jupiter i november end i august.`,
-    he: 'Rømer sagde 22 minutter for hele vejen fra H til E. Træk Jorden fra H, tættest på Jupiter, over på den anden side af Solen til E, og se, hvor mange perler der kommer til.',
+    he: 'Rømer sagde 22 minutter for hele vejen fra H til E. Var det for mange, for få eller helt rigtigt?',
+    heUnder: 'Træk Jorden fra H, tættest på Jupiter, over på den anden side af Solen til E, og se, hvor mange perler der kommer til.',
     løst: '16½ minut. Rømers 22 var for mange, men han var den første, der viste, at lyset bruger tid.',
     vedE: 'Herfra kan man ikke se Jupiter. Solen er i vejen.',
   },
+  // Gættet i del to (stilguiden B4: svaret overrasker, ét er rigtigt, og perlerne viser det lige efter). Man kan trække
+  // Jorden uden at gætte
+  gæt: [
+    { tekst: 'For mange', svar: 'Rigtigt gættet!' },
+    { tekst: 'For få', svar: 'Det var lige omvendt.' },
+    { tekst: 'Helt rigtigt', svar: 'Nej, ikke denne gang.' },
+  ],
+  ditGæt: 'Dit gæt',
   datoer: { aug: '14. aug.', nov: '9. nov.' },
   svar: 'Svar',
   færre: 'Én færre',

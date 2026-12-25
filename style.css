@@ -2103,6 +2103,10 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #opdagelser .rg-tæl.ryster { outline: 2px solid #a33; border-radius: 6px; }
 #opdagelser .rg-del-to { justify-self: start; min-height: 44px; padding: 0 16px; background: var(--bog-blaek); color: var(--bog-papir); border-color: transparent; }
 #opdagelser .rg-del-to[hidden] { display: none; }
+#opdagelser .rg-gæt { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+#opdagelser .rg-gæt[hidden] { display: none; }
+#opdagelser .rg-gæt .knap { min-height: 44px; padding: 0 14px; font-size: 16px; background: rgba(226, 189, 85, 0.3); color: var(--bog-blaek); border-color: #8a6a2e; }
+#opdagelser .rg-gæt .knap[aria-pressed="true"] { background: #e2bd55; box-shadow: inset 0 0 0 1px #5c3d06; } /* Gættet i del to: gult som de andre gæt (stilguiden B13) */
 #opdagelser .rg-perle { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; opacity: 0.8; }
 #opdagelser .rg-perle-prik { flex: none; width: 9px; height: 9px; border-radius: 50%; background: #e2bd55; border: 1px solid #8a6a2e; }
 #opdagelser .rg.fundet .rg-perle { display: none; }
