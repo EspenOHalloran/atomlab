@@ -60,8 +60,8 @@ for (const b of byggede()) {
     const sider = t.BOGEN?.sider ?? [];
     const steder = sider.flatMap((s) => s.steder);
     // Højst fire sider og seks steder. Galilei har fem sider (jeres svar 20. december 2026) og otte steder (tabellen i drejebogen
-    // afsnit 7), Newton har fire sider og otte steder og Ørsted fire og ni (deres drejebøger afsnit 7)
-    const [højstSider, højstSteder] = { galilei: [5, 8], newton: [4, 8], oersted: [4, 9] }[b.id] ?? [4, 6];
+    // afsnit 7), Newton har fire sider og otte steder og Ørsted fire og ni (deres drejebøger afsnit 7). Curie har fire og elleve (drejebogen afsnit 9)
+    const [højstSider, højstSteder] = { galilei: [5, 8], newton: [4, 8], oersted: [4, 9], curie: [4, 11] }[b.id] ?? [4, 6];
     if (!sider.length || sider.length > højstSider || sider.some((s) => (s.ark ? !t.BOGEN.mærke : !existsSync(PROJEKT + s.fil) || !s.alt || !s.b || !s.h))) fejlListe.push(`${b.id}: siderne`);
     if (!steder.length || steder.length > højstSteder || steder.some((x) => !x.latin || !x.dansk || (!x.felter.length && !sider.every((s) => s.ark)) // på Bohrs ark er stederne selv knapper (B7)
       || x.felter.some(([v, o, br, h]) => v < 0 || o < 0 || br <= 0 || h <= 0 || v + br > 100 || o + h > 100))) fejlListe.push(`${b.id}: de glødende steder`);
@@ -593,6 +593,22 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     && /18 vogne/.test(S.slut) && /ca\. 150 kvinder/.test(S.slut) && /Hele den franske hær lavede over en million/.test(S.bokse[0][1]) && /\*\*18\*\* de ces voitures/.test(fakta) && !/blod|dødelig/i.test(alt), `${skridt} skridt`);
   tjek('Curies røntgenvogn: fotoet er under 125 KB, og kilden og BnF\'s linje står ved billedet og i KILDER.md',
     readFileSync(PROJEKT + S.foto.fil).length < 125 * 1024 && /Source gallica\.bnf\.fr \/ Bibliothèque nationale de France/.test(S.foto.kilde) && /`curie-vogn\.webp`.*1921.*planche IV.*Source gallica\.bnf\.fr/.test(læs('billeder/biblioteket/KILDER.md')) && /'vogn':/.test(læs('billeder/biblioteket/lav_bogsider.py')));
+}
+// Curies sider (C7, docs/drejebog-curie.md afsnit 9): stederne står ordret i "Linje for linje", tallene er PRØVER fra turen, BnF's linje og
+// billederne med kilde og størrelse, og vejen fra splinten
+{
+  const t = await bogMed('curie').tekster(), B = t.BOGEN, læs = (f) => readFileSync(PROJEKT + f, 'utf8'), kilder = læs('billeder/biblioteket/KILDER.md').split('\n');
+  const steder = B.sider.flatMap((x) => x.steder.map((y) => ({ ...y, side: x.id }))), fransk = (side) => B.linjer.rækker.filter((q) => q.side === side).map((q) => q.latin).join(' '), sted = (id) => steder.find((x) => x.id === id), tal = (id) => t.PRØVER.find((p) => p.id === id).tal;
+  const bog = læs('docs/drejebog-curie.md'), ni = bog.slice(bog.indexOf('## 9. Opslag 6'), bog.indexOf('## 10. Opslag 7')).replaceAll('*', '');
+  tjek('Curies sider: fire sider med elleve steder, og hvert stykke fransk står ordret i "Linje for linje" på den samme side, alle linjer har fransk og dansk, og de tre citater, der står helt i drejebogen, er oversat som dér',
+    B.sider.map((x) => `${x.id}:${x.steder.length}`).join() === 's1101:3,s1102:4,s177:2,s1217:2' && steder.every((x) => x.latin.split(' … ').every((d) => fransk(x.side).includes(d))) && B.sider.every((x) => fransk(x.id).length > 900) && B.sprog === 'fr'
+    && B.linjer.rækker.every((q) => q.latin && q.dansk && q.linjer && B.sider.some((x) => x.id === q.side)) && [sted('fund'), sted('polonium')].every((x) => ni.includes(x.latin) && ni.includes(x.dansk)) && /at give navnet radium/.test(sted('radium').dansk), JSON.stringify(steder.map((x) => x.id)));
+  tjek('Curies sider: tallene er dem fra turen (24, 27, 9, 83 og 52), "jeg har undersøgt" står ved side 1101 og "vi" ved side 177, og splinten fører til siderne',
+    [['uran', 'uran'], ['oxid', 'sortoxid'], ['egen', 'sten-egen'], ['begblende', 'begblende-de'], ['bjerget', 'sten-bjerg']].every(([id, p]) => sted(id).navn.endsWith(`: ${tal(p)}`) && sted(id).dansk.endsWith(`: ${tal(p)}.`) && sted(id).latin.includes(`… ${tal(p)} `))
+    && /"jeg har undersøgt"/.test(B.sider[0].om) && /Maries alene/.test(B.sider[0].om) && /"vi"/.test(B.sider[2].om) && t.SPLINT.videre === 'Læs siderne fra 1898' && t.OPSLAG[t.OPSLAG.findIndex((o) => o.id === 'splinten') + 1]?.id === 'bogen');
+  const linje = 'Source gallica.bnf.fr / Bibliothèque nationale de France';
+  tjek('Curies sider: BnF\'s linje står i bogen og ved hver side i KILDER.md, og siderne er under 150 KB hver',
+    B.kilde === linje && B.sider.every((x) => kilder.find((l) => l.startsWith(`| \`curie-${x.id}.webp\``))?.includes(linje) && readFileSync(PROJEKT + x.fil).length < 150 * 1024));
 }
 // Bohrs tur (B2, docs/drejebog-bohr.md afsnit 5): lysets farve ved hver afstand regnet fra naturens konstanter, faldet, stregerne og
 // teksterne, der hverken må røbe reglen (B3) eller sige, at Bohr forklarede noget
@@ -3219,8 +3235,35 @@ await Promise.all([[375, 667, false], [844, 390, true]].map(async ([width, heigh
   krav('slutningen', t.slut && /18 vogne/.test(t.linje) && slut.link === 'opdagelser:tycho' && slut.bokse === 2, { ...t, ...slut }); await plads('slut');
   await page.tap('#opdBog .ct-boks:nth-of-type(2) summary'); await plads('boks 2');
   if (rolig) krav('tegningen står stille', await page.waitForFunction(() => !atomlabTest.opdagelser.scene().tilstand().kører, null, { timeout: 4000, polling: 100 }).then(() => true, () => false), t);
+  const sider = () => page.evaluate(() => performance.getEntriesByType('resource').filter((x) => /curie-s\d/.test(x.name)).length);
+  krav('siderne er ikke hentet endnu', await sider() === 0, slut);
   await page.tap('#opdBog .ct [data-gaa]'); krav('Tychos bog', await vent(page, () => atomlabTest.opdagelser.vist()?.bog === 'tycho'), slut);
-  tjek(`Curies splint ${rolig ? 'med tastaturet og "reducer bevægelse"' : 'med fingeren'} på ${width}×${height}: fotoet hentes først her, ét billede siger ikke hvor dybt, og efter to billeder krydser snorene ved 5, 2 og 10 cm. Alt kan ses uden at rulle, og linket går til Tychos bog`,
+  // Vejen videre til siderne fra 1898 (C7): BnF's linje står ved hver side, og et tryk på siden viser fransken og oversættelsen
+  await page.evaluate(async () => { await atomlabTest.opdagelser.åbn('curie'); while (atomlabTest.opdagelser.vist().opslag !== 'splinten' && atomlabTest.opdagelser.bladr(1)); });
+  await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'splinten' && atomlabTest.opdagelser.scene?.()?.visSpillet && !document.querySelector('#opdBog .bog-blad'));
+  await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(), g = (n, i) => { s.selv(n, i); s.spol(5); }; s.visSpillet(); g('tag'); for (let k = 0; k < 3; k++) { g('flyt'); g('snor', 0); g('snor', 1); g('kryds'); g('næste'); } });
+  krav('vejen videre', await vent(page, () => document.querySelector('#opdBog .ct .tg-videre')?.textContent.startsWith('Læs siderne fra 1898')), slut); await plads('slut med vejen videre');
+  await page.tap('#opdBog .ct .tg-videre');
+  krav('siderne er åbnet', await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene?.()?.hentet?.() && !document.querySelector('#opdBog .bog-blad'), null, 15000), slut);
+  const lys = []; let kilde = 0;
+  for (let k = 0; k < 4; k++) {
+    await page.tap(`#opdBog .bs-fane >> nth=${k}`);
+    await vent(page, () => atomlabTest.opdagelser.scene().hentet(), null, 15000);
+    lys.push(await page.evaluate(() => document.querySelectorAll('#opdBog .bs-glød').length));
+    kilde += await page.evaluate(() => { const e = document.querySelector('#opdBog .bs-kilde'); return Number(e?.offsetHeight > 0 && e.textContent === 'Source gallica.bnf.fr / Bibliothèque nationale de France'); });
+  }
+  // Et tryk midt på en linje vælger den, også når nabolinjens trykfelt ligger over (tabellen på side 1101)
+  const trykSted = async (nr, id) => {
+    await page.tap(`#opdBog .bs-fane >> nth=${nr}`); await vent(page, () => atomlabTest.opdagelser.scene().hentet(), null, 15000);
+    const p = await page.evaluate((id) => { const e = document.querySelector(`#opdBog .bs-glød[data-sted="${id}"]`); e.scrollIntoView({ block: 'center' }); const f = e.getBoundingClientRect(); return [f.left + f.width / 2, f.top + f.height / 2]; }, id);
+    await page.touchscreen.tap(...p);
+    return vent(page, (id) => atomlabTest.opdagelser.scene().sted() === id, id, 4000);
+  };
+  krav('et tryk på uran i tabellen', await trykSted(0, 'uran'), await page.evaluate(() => atomlabTest.opdagelser.scene().sted()));
+  krav('et tryk på radium', await trykSted(3, 'radium'), await page.evaluate(() => atomlabTest.opdagelser.scene().sted()));
+  const radium = await page.evaluate(() => ({ f: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.textContent, sprog: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.lang, d: document.querySelector('#opdBog .bs-forklaring .bs-dansk')?.textContent }));
+  krav('de fire sider', lys.join() === '3,8,5,6' && kilde === 4 && radium.sprog === 'fr' && /le nom de radium/.test(radium.f) && /navnet radium/.test(radium.d), { lys, kilde, radium });
+  tjek(`Curies splint ${rolig ? 'med tastaturet og "reducer bevægelse"' : 'med fingeren'} på ${width}×${height}: fotoet hentes først her, ét billede siger ikke hvor dybt, og efter to billeder krydser snorene ved 5, 2 og 10 cm. Alt kan ses uden at rulle, linket går til Tychos bog, og vejen videre til de fire sider fra 1898, som først hentes dér, med BnF's linje ved hver`,
     !fejlS.length && !ude.length, JSON.stringify({ fejlS, ude: [...new Set(ude)] }));
   await ctx.close();
 }));

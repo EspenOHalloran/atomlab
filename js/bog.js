@@ -24,6 +24,7 @@
 //   'sider'    (en side med ark i stedet for fil sættes op af bogens lavArk(side, …), Bohr B7)
 //              bogen selv (H4): de rigtige sider fra personens bog (tekster.BOGEN) med faner, glødende steder, der viser
 //              latinen og vores oversættelse, og "Linje for linje". BOGEN.intro står øverst ved siden af siden, og
+//              BOGEN.kilde er skanningens linje om kilden, der skal stå ved hver side (Curie C7).
 //              BOGEN.næste/sidst er en sti: "Næste side ›", og på den sidste side bladrer den videre (18. november 2026). Siderne hentes med hentBillede (js/hentning.js),
 //              første gang opslaget åbnes, og toner ind
 //   'ligning'  en side med en ligning (Einstein, E3 22. november 2026, js/bog-ligning.js): forordet, siden som skanning
@@ -394,7 +395,7 @@ function siderHTML(o, b) {
   return `<div class="bog-opslag bog-sider-opslag"><h3 class="bog-kapitel">${esc(o.titel)}</h3>`
     + `<div class="bs-faner" role="group" aria-label="Siderne">${b.sider.map((s, i) => `<button class="bs-fane" data-side="${i}" aria-pressed="false">${esc(s.fane)}</button>`).join('')}</div>`
     + '<div class="bs-krop"><div class="bs-billede"><p class="bs-henter">Henter siden …</p></div>'
-    + `<div class="bs-tekst" data-naeste-plads>${b.intro ? `<p class="bs-intro">${esc(b.intro)}</p>` : ''}<p class="bs-om"></p><div class="bs-steder"></div><div class="bs-forklaring" aria-live="polite"></div>`
+    + `<div class="bs-tekst" data-naeste-plads>${b.intro ? `<p class="bs-intro">${esc(b.intro)}</p>` : ''}<p class="bs-om"></p>${b.kilde ? `<p class="bs-kilde">${esc(b.kilde)}</p>` : ''}<div class="bs-steder"></div><div class="bs-forklaring" aria-live="polite"></div>`
     + `${b.næste ? '<button class="knap bs-videre"></button>' : ''}${b.sidst ? `<p class="bs-sidst lg-videre" hidden>${esc(b.sidst)}</p>` : ''}</div></div></div>`;
 }
 
@@ -487,9 +488,17 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false, lavArk = null
     });
   }
 
+  // Glødende linjer lige under hinanden (Curies tabel) har trykfelter, der overlapper, når siden er lille: Den linje, trykket er
+  // tættest på, vinder. Uden en plads (tastaturet: detail 0) er det knappen selv
+  const nærmest = (k, h) => {
+    if (!k.matches('.bs-glød') || !h.detail) return k;
+    const væk = (e) => { const f = e.getBoundingClientRect(); return Math.hypot(Math.max(f.left - h.clientX, 0, h.clientX - f.right), Math.max(f.top - h.clientY, 0, h.clientY - f.bottom)); };
+    return [...billede.querySelectorAll('.bs-glød')].reduce((a, e) => (væk(e) < væk(a) ? e : a), k);
+  };
   const klik = (h) => {
-    const k = h.target.closest('button');
+    let k = h.target.closest('button');
     if (!k) return;
+    k = nærmest(k, h);
     if (k.dataset.side) visSide(Number(k.dataset.side));
     else if (k.classList.contains('bs-videre')) {
       if (husk.side < b.sider.length - 1) visSide(husk.side + 1);
