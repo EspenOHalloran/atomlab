@@ -1,10 +1,10 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Ilds bord til alle).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (den nye celle i Liv).*
 
-**Senest lavet (24. december 2026): Alle får Ilds bord fra Blender**, også på tabletten (jeres valg samme dag: "Ilds bord til alle"). `?ildbord=gammel` viser det gamle, og det kommer også, hvis modellen mangler eller er langsom. Studsen på brænderens fod går nu ind i en støbt knast og ligner ikke en spids mere. Introturens første scene er på det nye bord og viser ikke "Henter bordet …". Farten på Tab A11 er ikke målt (nr. 80 i [Ikke afprøvet](../ikke-afproevet.md)). Kode: [ild.md](../kode/ild.md).
+**Senest lavet (25. december 2026): Den nye celle i Liv (PR 1)**, på grenen `claude/liv-review`. **Ikke merget: Den venter på målingen på Tab A11** (nr. 88 i [Ikke afprøvet](../ikke-afproevet.md)) og orkestratorens go. Alle får cellen fra Blender, og den gamle er nødløsning (`?celle=gammel`). Tryk på tingene giver navne, og fire nye ord er i Ordbogen. Tablet-udgaven er gjort lettere: @@KORT@@. Kode og tal: [liv-cellen.md](../kode/liv-cellen.md). Fakta: [cellen.md](../fakta-liv/cellen.md).
 
-**Venter på jeres ja (25. december 2026): Livs grafik.** [Reviewet](../review-liv.md) er skrevet, og en skitse af en ny celle ligger på grenen `claude/liv-review` (`?celle=ny`, ikke merget). Anbefaling: den nye celle (PR 1, [prompt](../prompt-liv-celle.md)) og væsken og cellekernen (PR 2) nu, proteinet og ribosomet bagefter.
+**Næste i Liv:** (1) Tallene fra Tab A11 og merge ([prompt](../prompt-liv-celle-merge.md)). (2) Væsken og cellekernen, PR 2 ([prompt](../prompt-liv-vaeske.md), jeres ja 25. december). PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
 

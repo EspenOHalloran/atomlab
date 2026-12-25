@@ -57,6 +57,7 @@
 
 - **Organiske former kan skæres over i browseren** (skitsen af en ny celle, 25. december 2026, `js/liv/celle-ny.js`): Lad formerne være hele, smid alt over et plan væk i shaderen, og tegn bagsiderne i én flad, lys farve. Så ligner det en rigtig snitflade, og snittet kan åbne sig langsomt. Det gav det største wow.
 - **Dybde i en væske:** Regn, hvor langt lyset går gennem kuglen fra punktet til øjet, og bland farven derefter. Så er det dybe sløret, uanset hvor kameraet står.
+- **Mål del for del, før noget gøres lettere** (cellen i Liv, 25. december 2026): Skjul én ting ad gangen, og mål igen. Færre trekanter gav intet, men stjernehimlen bag væsken kostede 21 af 76 ms og kunne ikke ses. Tricksene står i [liv-cellen.md](../kode/liv-cellen.md).
 - **En sløret baggrund tegnes én gang** til et billede på 1024 × 512. Regnet i hver pixel gjorde den hele scenen 2½ til 3½ gange langsommere.
 
 ## Faldgruber

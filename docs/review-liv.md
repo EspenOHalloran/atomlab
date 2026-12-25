@@ -1,6 +1,6 @@
 # Review af Livs grafik og en skitse af en ny celle
 
-*Lavet 25. december 2026 af Opus (xhigh) efter jeres ønske: "skal vi løfte "liv" grafisk? Evt. med blender?" og "Sæt Liv i køen". **Intet er ændret i programmet.** Skitsen ligger på grenen `claude/liv-review` og vises kun med `?celle=ny`. Den venter på jeres ja.*
+*Lavet 25. december 2026 af Opus (xhigh) efter jeres ønske: "skal vi løfte "liv" grafisk? Evt. med blender?" og "Sæt Liv i køen". "Ja, byg cellen og væsken ind i Liv" (jeres svar samme dag): PR 1 (cellen) er bygget og venter på målingen på Tab A11, og PR 2 (væsken) har sin [prompt](prompt-liv-vaeske.md). Teksten herunder er skrevet før, så `?celle=ny` og skitsens tal gælder ikke mere. De nye tal står i [liv-cellen.md](kode/liv-cellen.md).*
 
 **Sådan læses det:** **Set** = prøvet i testbrowseren (pc 1440×810, tablet 1340×800 og 800×1340, telefon 390×844 og 844×390). **Regnet** = regnet ud fra koden. **Smag** = min vurdering. Fart og fingre kan kun mærkes på Tab A11.
 
@@ -84,12 +84,12 @@ Hver i sin egen session. Cellen først, for den giver mest, og de andre genbruge
 
 **Min anbefaling:** Sig ja til PR 1 og 2 nu. De hører sammen og ændrer hele indtrykket af Liv. Tag PR 3, når I har set cellen på tabletten. PR 4 kan vente. Skal I kun vælge én, så tag **PR 1**.
 
-**Det, jeg er i tvivl om:**
+**Det, jeg er i tvivl om** (valgt af orkestratoren 25. december 2026 efter anbefalingen, kan ændres af jer: Cellen er åbnet, farverne er som i skitsen, og intet er fjernet. På telefonen er de tynde blå rør set og beholdt, for den er ikke urolig dér):
 1. **Åbnet eller hel?** Jeg anbefaler åbnet. Den hele celle er smuk, men netværket dækker kernen, som turen beder om at trykke på.
 2. **Farverne.** Blågrønt netværk, orange mitokondrier og lyserød hinde er valgt, så violet står alene. De kan skiftes på et øjeblik.
 3. **Er der for meget på?** Skitsen er tættere end i dag, men stadig meget tommere end en rigtig celle. Synes I, den er urolig, er de tynde blå rør det første, jeg vil fjerne.
 
 ## Prøv den selv
 - **Den private side** (kun brugeren kan se den): https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ. Dér kan cellen drejes, og siden viser, hvor mange billeder i sekundet skærmen når. Den er også god til Tab A11.
-- Lokalt: `python -m http.server 8000` på grenen `claude/liv-review` og `http://localhost:8000/?celle=ny#liv`.
-- Billederne laves med `node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [skærm]` (`NY=1` tager skitsen).
+- Lokalt: `python -m http.server 8000` på grenen `claude/liv-review` og `http://localhost:8000/#liv` (`?celle=gammel#liv` for den gamle).
+- Billederne laves med `node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [skærm]` (`GAMMEL=1` tager den gamle celle).

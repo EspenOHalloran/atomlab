@@ -1,6 +1,6 @@
-# Cellens faste former til skitsen af en ny celle (?celle=ny, docs/review-liv.md): netværket om kernen (ER), Golgi og mitokondrierne.
+# Cellens faste former til cellen i Liv (docs/kode/liv-cellen.md): netværket om kernen (ER), Golgi og mitokondrierne.
 # Hver form tegnes som en afstandsfunktion i et gitter, gøres til en overflade, gøres enklere i Blender og får sine kroge (AO) regnet med
-# stråler. Formerne er ikke skåret over: Snittet laves i browseren (js/liv/celle-ny.js), så det kan åbne sig.
+# stråler. Formerne er ikke skåret over: Snittet laves i browseren (js/liv/celle-blender.js), så det kan åbne sig.
 # Målestok: 1 µm = 2,35 enheder (cellekernen er 6 µm = 14 enheder). Netværkets lag, Golgi og hinderne er gjort tykkere, end de er.
 #   celle.glb / celle-lille.glb   former: net, golgi, mito0-2 (åbne, med folder) og bean0-1 (enkle, til dem, der ikke er skåret)
 #                                 punkternes farve: r = kroge (AO), g = 1 på folderne inde i mitokondriet, b = tyndt (lyset går igennem)
@@ -26,7 +26,7 @@ from skimage.measure import marching_cubes  # noqa: E402
 rng = np.random.default_rng(11)
 KERNE = np.array([-2.0, 1.0, 0.0])  # som i js/liv/celle.js
 R_KERNE = 7.0
-SNIT = 4.0  # snittets højde over cellens midte (z), som i js/liv/celle-ny.js
+SNIT = 4.0  # snittets højde over cellens midte (z), som i js/liv/celle-blender.js
 
 
 def støj(form, størrelse, frø):
