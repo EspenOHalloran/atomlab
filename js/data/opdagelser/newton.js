@@ -243,13 +243,13 @@ export const GÅDE = {
     svar: ['294 meter! Så ville Månen falde langt mere, end den gør. Tyngden må være svagere.', '60 · 60 = 3.600 gange svagere. Dobbelt så langt væk er tyngden fire gange så svag, og tre gange så langt væk er den ni gange så svag.', 'Kun 8 centimeter. Så ville Månen næsten ikke falde. Så svag er tyngden ikke.'],
   },
   // Broen til del 2 (N4b). jordradier forklares her, for ordet står på linealen
-  bro: { tekst: 'Men det passer kun, hvis Månen er 60 jordradier væk (60 gange så langt fra Jordens midte som os). Var den det? Astronomerne var ikke enige.', knap: 'Hvor langt væk er Månen?' },
+  bro: { tekst: 'Vi regnede med, at Månen er 60 jordradier væk (60 gange så langt fra Jordens midte som os). Passer det? Astronomerne var ikke enige.', knap: 'Hvor langt væk er Månen?' },
   del2: {
     alt: 'Månen ligger på en lineal med fem afstande. Under den hænger to streger, og kun enderne kan ses: så langt falder Månen på ét minut, og så langt ville tyngden trække den.',
     greb: 'Månen på linealen',
     enhed: 'jordradier væk',
     skilte: { måne: ['Så langt falder', 'Månen på ét minut'], tyngde: ['Så langt ville', 'tyngden trække den'], snyd: 'Kun stregernes ender er vist, forstørret', jord: 'Jorden' },
-    start: 'I Newtons bog står der fem afstande. Træk Månen langs linealen. Hvor er de to streger lige lange?',
+    start: 'I Newtons bog står der fem afstande. Er de to streger også lige lange ved nogen af de andre? Træk Månen langs linealen.',
     // Linjen, når Månen ligger stille: ved et mærke (som STEDER), mellem dem (før og efter 60), og når stregerne mødes
     svar: {
       0: 'Tycho sagde 56½. Så ville tyngden trække Månen længere ned, end den falder.',
@@ -258,7 +258,8 @@ export const GÅDE = {
       4: 'Kircher sagde 62½. Så ville tyngden slet ikke trække så langt, som Månen falder.',
       før: 'Her ville tyngden trække Månen længere ned, end den falder.',
       efter: 'Her ville tyngden ikke trække så langt, som Månen falder.',
-      mødes: 'Ved 60 mødes de. Og i dag ved vi, at Månen i gennemsnit er 60,3 jordradier væk.',
+      // Med tal fra i dag: Trækker kun Jorden, giver 27,32 døgn 60,1 jordradier. Med Månens masse 60,4. Målt 60,3
+      mødes: 'Kun ved 60 mødes de. I dag ved vi, at Månen i gennemsnit er 60,3 jordradier væk, så Kopernikus var tættest på. Forskellen kommer mest af, at Månen også trækker i Jorden.',
     },
   },
   // "Se regnestykket" (N4b): Newtons tal fra s. 406-407 og tal fra i dag. linje er i opmærkningen til matte(), hvor \l{nøgle}{…}
@@ -278,7 +279,7 @@ export const GÅDE = {
           { linje: '\\b{\\l{fart}{188.000} · 188.000}{2 · 1.177.000.000} \\l{lig}{≈} \\l{fald}{\\f{svar}{15 fod}}', tekst: 'Så langt falder Månen på det minut: vejen gange sig selv, delt med to gange afstanden til Jordens midte.' },
           { linje: '\\l{fald}{\\f{svar}{15 fod}} \\l{lig}{=} \\f{svar}{4,9 m}', tekst: 'En sten falder også 15 fod, men på ét sekund. På ét minut ville den nå 60 · 60 gange så langt. Ude ved Månen er tyngden 60 · 60 gange svagere, så det går lige op.' },
         ],
-        note: 'Helt ærligt: Månens fald bliver 4,88 meter og stenens 4,90, så de er næsten ens. Newton regnede, som om Jorden står stille. Men Månen trækker også lidt i Jorden, og regner man det med, passer det bedst lidt længere ude end 60. Det skrev han selv.',
+        note: 'Helt ærligt: Månens fald bliver 4,88 meter og stenens 4,90, så de er næsten ens. Newton regnede, som om Jorden står stille. Men Månen trækker også lidt i Jorden, og regner man det med, bliver afstanden 60½ jordradier. Det skrev han selv på s. 407.',
       },
       {
         navn: 'Tal fra i dag',
@@ -289,7 +290,7 @@ export const GÅDE = {
           { linje: '\\b{\\l{fart}{1.023} · 1.023}{2 · 384.400.000} \\l{lig}{≈} \\l{fald}{\\f{svar}{0,00136 m}}', tekst: 'Så langt falder den på ét sekund: kun 1,4 millimeter.' },
           { linje: '\\l{fald}{\\f{svar}{0,00136 m}} · 60 · 60 \\l{lig}{≈} \\f{svar}{4,9 m}', tekst: 'Et minut er 60 sekunder, og så falder den 60 · 60 gange så langt. Det er lige så langt, som en sten falder på ét sekund.' },
         ],
-        note: 'Helt ærligt: Månens bane er ikke en helt rund cirkel. Afstanden skifter mellem ca. 356.000 og 407.000 km.',
+        note: 'Helt ærligt: Månens bane er ikke en helt rund cirkel, så nogle gange er den tættere på og andre gange længere væk.',
       },
     ],
   },
@@ -324,7 +325,7 @@ export const BOGEN = {
         {
           id: 'tabellen', navn: 'De fire måner', felter: [[30.9, 7.9, 36.7, 2.9], [6.5, 12.4, 87, 3.3], [26.5, 17.1, 45.9, 3], [2.4, 21.4, 94.1, 20.5]],
           latin: 'Satellitum tempora periodica. … Distantiae Satellitum a centro Jovis.',
-          dansk: 'Månernes omløbstider … Månernes afstand fra Jupiters midte. Den første tid er Io: 1 døgn, 18 timer og 28⅗ minut. I dag måler man næsten det samme.',
+          dansk: 'Månernes omløbstider (så lang tid er de om en omgang) … Månernes afstand fra Jupiters midte. Den første tid er Io: 1 døgn, 18 timer og 28⅗ minut. I dag måler man næsten det samme.',
           gaa: 'opdagelser:galilei', knap: 'Læs Galileis bog',
         },
         {
@@ -400,7 +401,7 @@ export const BOGEN = {
     rækker: [
       { side: 's403', linjer: 'Øverst', latin: 'Satellitum tempora periodica. 1d. 18h. 28′⅗. 3d. 13h. 17′ 9⁄10. 7d. 3h. 59′⅗. 16d. 18h. 5′⅕.', dansk: 'Månernes omløbstider: 1 døgn, 18 timer og 28⅗ minut. 3 døgn, 13 timer og 17 9⁄10 minut. 7 døgn, 3 timer og 59⅗ minut. 16 døgn, 18 timer og 5⅕ minut. (Det er Io, Europa, Ganymedes og Callisto.)' },
       { side: 's403', linjer: 'Tabellen', latin: 'Distantiae Satellitum a centro Jovis. Ex Observationibus Cassini 5 · 8 · 13 · 23. Borelli 5⅔ · 8⅔ · 14 · 24⅔. Tounlei per Micromet. 5,51 · 8,78 · 13,47 · 24,72. Flamstedii per Microm. 5,31 · 8,85 · 13,98 · 24,23. Flamst. per Eclips. Satel. 5,578 · 8,876 · 14,159 · 24,903. Ex temporibus periodicis. 5,578 · 8,878 · 14,168 · 24,968. Semidiam. Jovis.', dansk: 'Månernes afstand fra Jupiters midte, målt i Jupiter-radier. Hver række er en astronoms målinger: Cassini, Borelli, Towneley og Flamsteed, der både målte dem i kikkerten og brugte månernes formørkelser. Den nederste række er regnet ud fra omløbstiderne, og den passer næsten præcis med den lige over.' },
-      { side: 's403', linjer: 'Under tabellen, linje 1-2', latin: 'Hypoth. VI. Planetas quinque primarios Mercurium, Venerem, Martem, Jovem & Saturnum Orbibus suis Solem cingere.', dansk: 'Hypotese 6. De fem hovedplaneter Merkur, Venus, Mars, Jupiter og Saturn går i deres baner rundt om Solen.' },
+      { side: 's403', linjer: 'Under tabellen, linje 1-2', latin: 'Hypoth. VI. Planetas quinque primarios Mercurium, Venerem, Martem, Jovem & Saturnum Orbibus suis Solem cingere.', dansk: 'Hypotese 6 (noget, Newton går ud fra). De fem hovedplaneter Merkur, Venus, Mars, Jupiter og Saturn går i deres baner rundt om Solen.' },
       { side: 's403', linjer: 'Linje 3-6', latin: 'Mercurium & Venerem circa Solem revolvi ex eorum phasibus lunaribus demonstratur. Plena facie lucentes ultra Solem siti sunt, dimidiata e regione Solis, falcata cis Solem; per discum ejus ad modum macularum nonnunquam transeuntes.', dansk: 'At Merkur og Venus går rundt om Solen, ses på deres faser, der er som Månens. Når de er fulde, står de bag Solen, når de er halve, står de ud for den, og når de er et segl, står de foran den. Nogle gange går de hen over dens skive som pletter.' },
       { side: 's403', linjer: 'Linje 6-9', latin: 'Ex Martis quoque plena facie prope Solis conjunctionem, & gibbosa in quadraturis, certum est quod is Solem ambit. De Jove etiam & Saturno idem ex eorum phasibus semper plenis demonstratur.', dansk: 'Mars er fuld, når den på himlen står tæt ved Solen, og lidt mindre end fuld, når den står en kvart omgang fra Solen, så det er sikkert, at den går rundt om Solen. For Jupiter og Saturn ses det samme på, at de altid er fulde.' },
       { side: 's403', linjer: 'Linje 10-12', latin: 'Hypoth. VII. Planetarum quinque primariorum, & (vel Solis circa Terram vel) Terrae circa Solem tempora periodica esse in ratione sesquialtera mediocrium distantiarum a Sole.', dansk: 'Hypotese 7. De fem hovedplaneters omløbstider, og (enten Solens om Jorden eller) Jordens om Solen, vokser som middelafstanden til Solen i halvanden potens. (Omløbstiden gange sig selv følger altså afstanden gange sig selv to gange.)' },
@@ -411,7 +412,7 @@ export const BOGEN = {
       { side: 's406', linjer: 'Linje 7-9', latin: 'Restat igitur ut vis illa, quae ad Terram spectat, sit reciproce ut D²; id quod etiam plenius constabit, conferendo hanc vim cum vi gravitatis, ut fit in Propositione sequente.', dansk: 'Altså må den kraft, der peger mod Jorden, aftage med D gange sig selv. Det bliver endnu tydeligere, når man sammenligner den med tyngden, og det sker i den næste sætning.' },
       { side: 's406', linjer: 'Sætning 4', latin: 'Prop. IV. Theor. IV. Lunam gravitare in terram, & vi gravitatis retrahi semper a motu rectilineo, & in orbe suo retineri.', dansk: 'Sætning 4. Månen er tung mod Jorden, og tyngdens kraft trækker den hele tiden væk fra den lige bevægelse og holder den i dens bane.' },
       { side: 's406', linjer: 'Under sætning 4, linje 1-4', latin: 'Lunae distantia mediocris a centro Terrae est semidiametrorum terrestrium, secundum plerosque Astronomorum 59, secundum Vendelinum 60, secundum Copernicum 60⅓, secundum Kircherum 62½, & secundum Tychonem 56½.', dansk: 'Månens middelafstand fra Jordens midte er i jordradier: 59 efter de fleste astronomer, 60 efter Vendelin, 60⅓ efter Kopernikus, 62½ efter Kircher og 56½ efter Tycho.' },
-      { side: 's406', linjer: 'Linje 4-9', latin: 'Ast Tycho, & quotquot ejus Tabulas refractionum sequuntur, constituendo refractiones Solis & Lunae (omnino contra naturam Lucis) majores quam fixarum, idque scrupulis quasi quatuor vel quinque, auxerunt Parallaxin Lunae scrupulis totidem, hoc est quasi duodecima vel decima quinta parte totius parallaxeos.', dansk: 'Men Tycho, og alle, der følger hans tabeller over lysets brydning, regnede med, at luften bøjer lyset fra Solen og Månen mere end lyset fra fiksstjernerne (helt imod lysets natur), ca. fire eller fem bueminutter. Så blev Månens parallakse lige så meget for stor, altså ca. en tolvtedel eller en femtendedel. (Parallaksen er, hvor meget Månen ser ud til at flytte sig, når man ser den fra to steder. Den bruger man til at regne afstanden ud.)' },
+      { side: 's406', linjer: 'Linje 4-9', latin: 'Ast Tycho, & quotquot ejus Tabulas refractionum sequuntur, constituendo refractiones Solis & Lunae (omnino contra naturam Lucis) majores quam fixarum, idque scrupulis quasi quatuor vel quinque, auxerunt Parallaxin Lunae scrupulis totidem, hoc est quasi duodecima vel decima quinta parte totius parallaxeos.', dansk: 'Men Tycho, og alle, der følger hans tabeller over lysets brydning, regnede med, at luften bøjer lyset fra Solen og Månen mere end lyset fra fiksstjernerne (helt imod lysets natur), ca. fire eller fem bueminutter (et bueminut er 1/60 af en grad). Så blev Månens parallakse lige så meget for stor, altså ca. en tolvtedel eller en femtendedel. (Fiksstjerner er de almindelige stjerner. Parallaksen er, hvor meget Månen ser ud til at flytte sig, når man ser den fra to steder. Den bruger man til at regne afstanden ud.)' },
       { side: 's406', linjer: 'Linje 9-11', latin: 'Corrigatur iste error, & distantia evadet quasi 61 semidiametrorum terrestrium, fere ut ab aliis assignatum est.', dansk: 'Ret den fejl, og afstanden bliver ca. 61 jordradier, næsten som de andre har fundet.' },
       { side: 's406', linjer: 'Linje 11-15', latin: 'Assumamus distantiam mediocrem sexaginta semidiametrorum; & Lunarem periodum respectu fixarum compleri diebus 27, horis 7, minutis primis 43, ut ab Astronomis statuitur; atque ambitum Terrae esse pedum Parisiensium 123249600, uti a Gallis mensurantibus nuper definitum est:', dansk: 'Lad os sige, at middelafstanden er 60 jordradier, at Månen er 27 døgn, 7 timer og 43 minutter om en omgang i forhold til fiksstjernerne, som astronomerne har fundet, og at der er 123.249.600 Paris-fod rundt om Jorden, som franskmændene for nylig har målt.' },
       { side: 's406', linjer: 'Linje 15-18', latin: '& si Luna motu omni privari fingatur, ac dimitti ut, urgente vi illa omni qua in Orbe suo retinetur, descendat in terram; haec spatio minuti primi cadendo describet pedes Parisienses 15 1⁄12.', dansk: 'Forestil dig så, at Månen mistede al sin fart og blev sluppet, så hele den kraft, der holder den i banen, trak den ned mod Jorden. Så ville den på ét minut falde 15 1⁄12 Paris-fod.' },
@@ -449,14 +450,15 @@ export const OM = {
   sætninger: 'Newton viste, at en sten, Månen, planeterne og Jupiters måner følger den samme regel. Den bruger man stadig, når man sender rumskibe af sted. Men hvad tyngden egentlig er, vidste han ikke, og det skrev han selv.',
   knap: {
     tekst: 'Se planeterne falde rundt om Solen', gaa: 'solsystem:overblik',
-    // Merkur: 87,97 døgn, så 4,15 omgange på et år. Skyderen nederst går et år frem
-    linje: 'Træk i tidsskyderen nederst. Hver planet er som stenen: Den falder mod Solen hele tiden og rammer aldrig. Merkur er tættest på, hvor tyngden trækker hårdest, så den når fire omgange, mens Jorden går én.',
+    // Merkur: 87,97 døgn, så 4,15 omgange på et år: 1,6 gange Jordens fart og en vej, der er 2,6 gange kortere. Skyderen nederst går et år frem
+    linje: 'Træk i tidsskyderen nederst. Hver planet er som stenen: Den falder mod Solen hele tiden og rammer aldrig. Merkur er tættest på. Dér trækker tyngden hårdest, så den går hurtigst, og vejen rundt er kortest. Derfor når den fire omgange, mens Jorden går én.',
   },
   hvorfor: [
     {
-      // Stukeleys håndskrift (1752), blad 15, om en samtale 15. april 1726. Newton satte selv tanken til 1660'erne
+      // Stukeleys håndskrift (1752), blad 15, om en samtale 15. april 1726. Newton satte selv tanken til 1660'erne. Hovedet:
+      // Euler, Lettres à une princesse d'Allemagne, brev 52, 3. september 1760 ("une pomme tomba sur sa tête")
       spørgsmål: 'Fik han et æble i hovedet?',
-      svar: 'Det står ingen steder. Som gammel fortalte Newton selv, at tanken kom, da han så et æble falde: Hvorfor falder det altid lige ned mod Jorden? Det var omkring 60 år efter, så vi ved ikke, hvor godt han huskede det.',
+      svar: 'Ikke så vidt vi ved. Over 30 år efter hans død skrev matematikeren Euler, at æblet ramte ham i hovedet. Men Newton fortalte som gammel kun, at tanken kom, da han så et æble falde: Hvorfor falder det altid lige ned mod Jorden? Det var omkring 60 år efter, så vi ved ikke, hvor godt han huskede det.',
     },
     {
       // Willughby, De Historia piscium (1686). "sold poorly", og Halleys løn på 50 pund blev til bøger (Kusukawa 2000 og Birch)
@@ -479,10 +481,9 @@ export const OM = {
     titel: 'Vil du vide mere?',
     linje: 'Jupiters måner, kalenderen og en svær bog.',
     punkter: [
-      // 5,578³ / 1,770² = 55,4 (testes i Node med tabellen på s. 403)
-      'Jupiters fire måner: Gang afstanden med sig selv to gange, og del med tiden gange tiden. Med Newtons tal fra s. 403 (afstandene 5,578 · 8,878 · 14,168 · 24,968 og tiderne 1,77 · 3,55 · 7,17 · 16,75 døgn) giver det ca. 55,4 for alle fire. Det er Keplers regel, og derfra kommer 60 · 60.',
-      // S. 407: Jorden og Månen går om deres fælles tyngdepunkt, og afstanden er så ca. 60½
-      '60 eller 60,3? På s. 407 skriver Newton selv, at regnestykket lader, som om Jorden står stille. Men Månen trækker også i Jorden, og regner man det med, bliver afstanden ca. 60½ jordradier.',
+      // Flamsteeds målte række (per Eclips. Satel.): 55,4 · 55,4 · 55,3 · 55,0. Ikke rækken under den ("Ex temporibus
+      // periodicis"): Den er regnet ud fra tiderne med Keplers regel, så den må give det samme tal. Testes i Node
+      'Jupiters fire måner: Gang afstanden med sig selv to gange, og del med tiden gange tiden. Med astronomen Flamsteeds målinger fra s. 403 (afstandene 5,578 · 8,876 · 14,159 · 24,903 og tiderne 1,77 · 3,55 · 7,17 · 16,75 døgn) giver det ca. 55 for alle fire. Det er Keplers regel, og derfra kommer 60 · 60.',
       'Newton blev født 1. juledag 1642 i England. I vores kalender var det den 4. januar 1643, for England brugte stadig en ældre kalender, der var 10 dage bagud.',
       'Bogen er svær med vilje: På s. 401 skriver Newton, at han først skrev den sidste del, så mange kunne læse den. Men han lavede den om til matematik for at undgå skænderier med folk, der ikke havde forstået begyndelsen.',
       'Samuel Pepys står på titelbladet, fordi han var formand for Royal Society. I dag kendes han mest for sin dagbog.',
@@ -495,7 +496,7 @@ export const OM = {
     linje: 'Det, vi har gjort enklere eller selv har fundet på.',
     punkter: [
       'Newton skrev om en sten. Kanonen, som mange tegner i dag, har andre fundet på.',
-      'Tegningen af bjerget står ikke i bogen fra 1687, men i den lette udgave, der blev trykt i 1728, året efter hans død.',
+      'Tegningen af bjerget står ikke i selve bogen fra 1687, men i en lettere udgave fra 1728.',
       'Så højt et bjerg findes ikke: I turen er det ca. 500 km, og på Newtons tegning er det endnu højere. Der er ingen luft, og Jorden drejer ikke. Farterne er regnet ud for bjerget på 500 km.',
       'Stenen er tegnet alt for stor, og alt går meget hurtigere end i virkeligheden. En omgang fra bjerget tager næsten to timer.',
       'I "Ud til Månen" følger man kun banerne. Newton skrev ikke noget om at trække en sten derud i ét træk. Månen er kun en prik derude, så den er vist i et forstørrelsesglas.',

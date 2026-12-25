@@ -11,7 +11,7 @@
 
 const GÆT_8 = {
   valg: [
-    // 7 km/s når 6.200 km (56° rundt), så "den anden side af Jorden" passer ikke på nogen fart. Den lander under 7,46 km/s
+    // 7 km/s når 6.200 km (56° rundt), så "den anden side af Jorden" passer ikke på nogen hel fart (7,45 når 146° rundt). Den lander under 7,46 km/s
     { tekst: 'Den lander på den anden side af Jorden', svar: 'Ved 7 km i sekundet lander den stadig. Men med 8 når Jorden at runde væk under den.' },
     { tekst: 'Den kommer tilbage til bjerget', svar: 'Den kom bagfra, og den havde lige så meget fart på som i begyndelsen.' },
     // Over 10,76 km/s flyver den væk
@@ -67,10 +67,11 @@ export const STENEN_OG_MÅNEN = {
       spørg: 'Nu kaster du med 8 km i sekundet. Hvad sker der med stenen?',
       gæt: GÆT_8,
       gør: 'Tryk Kast, og hold øje med bjerget.',
-      så: 'Stenen kom hele vejen rundt og tilbage til bjerget! Den falder stadig, men Jorden runder væk under den lige så hurtigt.',
+      // Ikke "lige så hurtigt": Banen er en ellipse (510 km oppe ved bjerget og 2.122 km på den anden side), ikke en cirkel
+      så: 'Stenen kom hele vejen rundt og tilbage til bjerget! Den falder stadig, men Jorden når hele tiden at runde væk under den.',
       mereSpørg: 'Hvorfor rammer den aldrig?',
       // I 510 km højde falder stenen 4,2 m det første sekund (4,9 m ved jorden), og jorden runder 5,0 m på 8 km
-      mere: 'På ét sekund falder stenen 4-5 meter. Men den når også 8 km frem, og på 8 km runder Jorden ca. 5 meter nedad. Så stenen kommer ikke tættere på.',
+      mere: 'I det første sekund falder stenen 4-5 meter. Men den når også 8 km frem, og på 8 km runder Jorden ca. 5 meter nedad. Så stenen rammer ikke jorden.',
       ord: [],
     },
     {
@@ -94,10 +95,10 @@ export const STENEN_OG_MÅNEN = {
       gør: 'Tryk Slip begge, og se de to ure.',
       // Principia (1687), bog 3, sætning 4: Månen falder 15 1/12 fod på et minut, og en sten det samme på et sekund, så det er
       // "den samme kraft", der hedder tyngde (docs/fakta-videnskabsfolk/newton.md)
-      så: 'Lige så langt: 4,9 meter! Månens minut passer med stenens sekund, og derfor sagde Newton, at det er den samme kraft.',
+      så: 'Lige så langt: 4,9 meter! Newton regnede efter: Det er den samme kraft, men så langt ude er den svagere.',
       mereSpørg: 'Hvorfor et minut og et sekund?',
       // Siger ikke, hvor meget svagere: Det er gådens del 1 (N4, valgt af orkestratoren 23. december 2026, kan ændres af jer)
-      mere: 'Så langt væk er tyngden meget svagere, og derfor skal Månen bruge længere tid på at falde lige så langt. Hvor meget svagere? Det finder du ud af i Månetesten.',
+      mere: 'På ét sekund falder Månen kun 1,4 millimeter. Derfor skal den have et helt minut for at nå lige så langt som stenen. Hvor meget svagere er tyngden så derude? Det finder du ud af i Månetesten.',
       ord: ['tyngdekraft'],
     },
   ],
