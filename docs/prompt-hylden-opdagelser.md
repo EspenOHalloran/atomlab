@@ -6,7 +6,7 @@ Navngiv chatten "Videnskabsfolkene · Hylden i Opdagelserne". Tjek først, at in
 
 **Læs:** nr. 1 i [review-visuelt.md](review-visuelt.md), afsnit 1 og "PR 1" og "Tests" i afsnit 3 i [prompt-hylden-blender.md](prompt-hylden-blender.md), stilguiden afsnit A, tjekliste D og E, og af koden `js/opdagelser.js`, `js/bog/intro-hylde.js` (kun læses) og `.opd-`-reglerne i `style.css`.
 
-**Det nye i forhold til planen:** Ingen Blender. Billederne af omslagene tages af introturens egne bøger (`js/bog/intro-hylde.js`) med et lille værktøj, der kan køres igen, når der kommer en ny bog. Resten af planens PR 1 gælder.
+**Det nye i forhold til planen:** Ingen Blender, selvom det er standard for nye ting (25. december 2026), fordi brugeren har valgt introturens bøger, og de er lavet i koden. Billederne af omslagene tages af introturens egne bøger (`js/bog/intro-hylde.js`) med et lille værktøj, der kan køres igen, når der kommer en ny bog. Resten af planens PR 1 gælder.
 
 1. **Før-billeder** på pc, tablet og telefon.
 2. **Prøveark:** Galileis og Bohrs omslag sat ind på siden med to rækker, før og efter ved siden af hinanden på pc og telefon. Send det til orkestratoren, og vent på svar, før resten laves.
