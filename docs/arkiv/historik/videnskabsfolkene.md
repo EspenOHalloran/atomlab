@@ -2,6 +2,10 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/videnskabsfolkene.md](../../lige-nu/videnskabsfolkene.md) flyttes hertil ordret, nyeste øverst (fra 16. november 2026).*
 
+**Senest lavet (25. december 2026): Galileis bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/galilei.md)). Alle ti er tjekket igen og rettet: måner i 1632, Saturns tre kugler, Marius' omstridte dato, linjen på skrå og 20-30 gange. Datoen i gåden løber ikke længere forbi februar. Bohr er også færdig. De andre syv bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Huygens er den næste.
+
+**Senest lavet (25. december 2026): Bohrs bog rettet efter eftersynet** ([fundene med status](../../eftersyn-boeger/bohr.md)). Alle 14 er tjekket igen og rettet, også jeres tre spørgsmål fra 24. december (lyset, "du er her endnu" og røret). Et tryk på kassen i 1930 virker nu altid, og lyset fryser ikke fast i "Svarsedlerne". De andre otte bøger rettes med samme [prompt](../../prompt-eftersyn-ret.md), Galilei er den næste.
+
 **Senest lavet (24. december 2026): Curie C5, Skuret** ([koden](../../kode/opdagelser-curie.md)). Et ton sten bliver til et lille glas, tallet klatrer fra 138 til 226,45, og når lampen slukkes, lyser glassene ét efter ét ([billede](../../curie/skuret-efter.jpg)). Bagefter står "Det vidste de" ved siden af "Det ved vi nu". Orkestratoren har godkendt wow 2. Status prøve (Ikke afprøvet).
 
 **Senest lavet (24. december 2026): Curie C4, gåden "Følg strålingen"** ([koden](../../kode/opdagelser-curie.md), Opus høj). Man deler stenen op, måler begge glas og følger det stærke til polonium (400). Så stråler et af de glas, man stillede fra sig, stadig (60 og 900), og en streg uden makker er radium ([billede](../../curie/foelg-straalingen.jpg)). "Begblende" er i Ordbogen. Status prøve (Ikke afprøvet).

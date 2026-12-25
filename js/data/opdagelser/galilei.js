@@ -237,6 +237,12 @@ export const NÆTTER = [
 // Timer efter 7. januar kl. 0 UT for en nat (skyerne: kl. 17 som de andre)
 export const nattensTimer = (nat) => (nat.dag - 7) * 24 + (nat.time ?? 17);
 export const datoKort = (nat) => `${nat.dag}. jan.`;
+// Datoen et antal timer efter kl. 0 en dag i januar 1610, når månerne slippes løs i gåden (fx "3. feb.", også efter februar)
+const MÅNEDER = ['jan.', 'feb.', 'marts', 'april', 'maj', 'juni', 'juli', 'aug.', 'sep.', 'okt.', 'nov.', 'dec.'];
+export const datoEfter = (dag, timer) => {
+  const d = new Date(Date.UTC(1610, 0, dag) + timer * 3600000);
+  return `${d.getUTCDate()}. ${MÅNEDER[d.getUTCMonth()]}`;
+};
 
 
 // ---------- Gåden "Hvem er hvem?" (G3, drejebogen afsnit 6) ----------
@@ -276,7 +282,7 @@ export function tjekNat(nat, valg) {
 export const GÅDE = {
   forord: {
     sted: 'Padova, marts 1610',
-    // Navnene er Simon Marius' (Mundus Iovialis, 1614). Galilei kaldte dem stjerner og planeter, aldrig måner
+    // Navnene er Simon Marius' (Mundus Iovialis, 1614). I bogen fra 1610 kalder Galilei dem stjerner og planeter
     tekst: 'Galilei kaldte de fire bare stjerner. Navnene Io, Europa, Ganymedes og Callisto kom først fire år senere. Men vi kan finde ud af, hvem der var hvem, for hver måne har sin snor: Den kommer aldrig længere væk fra Jupiter end sin bane. Io har den korteste snor, Callisto den længste.',
     lille: 'Kan du sætte navn på prikkerne?',
     knap: 'Prøv gåden',
@@ -401,7 +407,7 @@ export const BOGEN = {
     {
       id: 's28f', fane: 'Slutningen', fil: 'billeder/biblioteket/galilei-s28f.webp', b: 1000, h: 1648,
       alt: 'Blad 28 forside: en tæt side latin uden tegninger. Nogle linjer nævner det kopernikanske system.',
-      om: 'På bogens sidste blad bruger han månerne som et argument for Kopernikus: Kan Jupiter have fire måner med rundt om Solen, kan Jorden også have Månen med.',
+      om: 'På bogens sidste blad bruger han månerne som et argument for Kopernikus, der 67 år før havde skrevet, at Jorden går rundt om Solen. Kan Jupiter have fire måner med rundt om Solen, kan Jorden også have Månen med.',
       steder: [{
         id: 'kopernikus', navn: 'Ligesom Månen om Jorden', felter: [[87, 86.4, 7.6, 2.1], [6.4, 89, 88.6, 2.1], [6.5, 91.6, 88, 2.1], [6.6, 94.1, 88, 2.1]],
         latin: 'nunc enim nedum Planetam unum circa alium convertibilem habemus, dum ambo magnum circa Solem perlustrant orbem; verum quatuor circa Iovem instar Lunae circa Tellurem, sensus nobis vagantes offert Stellas, dum omnes simul cum Iove 12. annorum spacio magnum circa Solem permeant orbem',
@@ -434,7 +440,7 @@ export const BOGEN = {
       { side: 's18f', linjer: 'Linje 17-20', latin: 'quod tandem luce meridiana clarius in aliis postmodum compluribus inspectionibus observatum est; ac non tantum tres, verum quatuor esse vaga Sydera circa Iovem suas circumvolutiones obeuntia;', dansk: 'Flere senere iagttagelser gjorde det til sidst klarere end dagslys. Og der er ikke kun tre, men fire vandrende stjerner, der går rundt om Jupiter.' },
       { side: 's18f', linjer: 'Linje 20-27', latin: 'quorum permutationes exactius consequenter observatas subsequens narratio ministrabit; interstitia quoque inter ipsa per Perspicillum, superius explicata ratione, dimetitus sum: horas insuper observationum, praesertim cum plures in eadem nocte habitae fuerunt apposui; adeo enim celeres horum Planetarum extant revolutiones, ut horarias quoque differentias plerunque liceat accipere.', dansk: 'Resten af beretningen viser, hvordan de skiftede plads, nu iagttaget mere nøjagtigt. Jeg har også målt afstandene mellem dem med kikkerten på den måde, jeg har forklaret. Og jeg har skrevet timerne ned, især når jeg så dem flere gange samme nat, for disse planeter går så hurtigt rundt, at man som regel kan se forskel fra time til time.' },
       { side: 's18f', linjer: 'Linje 28-29', latin: 'Die igitur duodecima, hora sequentis noctis prima hac ratione disposita Sydera vidi. Erat orientalior', dansk: 'Den 12., i nattens første time, så jeg stjernerne stå sådan: Den østligste stjerne var … (sætningen fortsætter på næste side)' },
-      { side: 's18b', linjer: 'Linje 1-3', latin: 'Stella occidentaliori maior, ambae tamen valde conspicuae, ac splendidae: utra quae distabat a Iove scrupulis primis duobus;', dansk: '… større end den vestligste, men begge var meget tydelige og klare. De stod hver to bueminutter fra Jupiter.' },
+      { side: 's18b', linjer: 'Linje 1-3', latin: 'Stella occidentaliori maior, ambae tamen valde conspicuae, ac splendidae: utra quae distabat a Iove scrupulis primis duobus;', dansk: '… større end den vestligste, men begge var meget tydelige og klare. De stod hver to bueminutter fra Jupiter. (Et bueminut er et lille mål på himlen. Fuldmånen er ca. 30 bueminutter bred.)' },
       { side: 's18b', linjer: 'Linje 3-7', latin: 'tertia quoque Stellula apparere caepit hora tertia prius minime conspecta, quae ex parte orientali Iovem fere tangebat, eratque admodum exigua. Omnes fuerunt in eadem recta, & secundum Eclypticae longitudinem coordinatae.', dansk: 'I nattens tredje time dukkede også en tredje lille stjerne op, som slet ikke havde været at se før. Den rørte næsten Jupiter på østsiden og var meget lille. Alle stod på samme lige linje, langs ekliptika.' },
       { side: 's18b', linjer: 'Linje 8-12', latin: 'Die decimatertia primum a me quatuor conspectae fuerunt Stellulae in hac ad Iovem constitutione. Erant tres occidentales, & una orientalis; lineam proxime rectam constituebant; media enim occidentalium paululum a recta Septentrionem versus deflectebat.', dansk: 'Den 13. så jeg for første gang fire små stjerner. De stod sådan ved Jupiter: tre mod vest og én mod øst. De stod næsten på en lige linje, men den midterste af de vestlige stod lidt nord for linjen.' },
       { side: 's18b', linjer: 'Linje 12-17', latin: 'Aberat orientalior a Iove minuta duo: reliquarum, & Iovis intercapedines erant singulae unius tantum minuti. Stellae omnes eandem prae se ferebant magnitudinem; ac licet exiguam, lucidissimae tamen erant, ac fixis eiusdem magnitudinis longe splendidiores.', dansk: 'Den østlige stod to bueminutter fra Jupiter. Mellem de andre, og ind til Jupiter, var der kun ét bueminut hver gang. Alle stjernerne så lige store ud. De var små, men meget klare, og langt klarere end fiksstjerner af samme størrelse.' },
@@ -460,7 +466,7 @@ export const OM = {
   navn: 'Galileo Galilei (1564-1642)',
   tal: [
     { tal: '4 måner', tekst: 'så han for første gang samme nat, den 13. januar 1610' },
-    { tal: 'ca. 20 gange', tekst: 'så meget nærmere så tingene ud i hans kikkert' },
+    { tal: '20-30 gange', tekst: 'så meget nærmere så tingene ud i hans kikkert' },
   ],
   // Dommen 22. juni 1633 efter Dialog om de to største verdenssystemer (1632). Over 100 måner: 101 hos NASA i marts 2026
   sætninger: 'Galilei mente, ligesom Kopernikus, at Jorden går rundt om Solen, og Jupiters måner var et af hans argumenter. Det kom til at koste ham dyrt: I 1633 dømte kirkens domstol ham, efter at han havde skrevet en bog om det, og han levede resten af livet i husarrest. I dag kender vi over 100 måner om Jupiter, men de fire store kaldes stadig de galileiske måner.',
@@ -475,9 +481,10 @@ export const OM = {
       svar: 'Nej, og det skriver han selv i bogen: Han hørte et rygte om, at en nederlænder havde lavet en. Så byggede han sin egen og gjorde den meget bedre. Han var heller ikke den første, der kiggede på himlen med en, men han var den første, der udgav en bog om, hvad man ser.',
     },
     {
-      // Marius, Mundus Iovialis 1614, efter et forslag fra Kepler. Tilegnelsen (blad 3-4): han havde undervist Cosimo
+      // Datoen er omstridt: kun Marius selv har den (Zik m.fl. 2020 og Vanin 2022 imod, Pasachoff for), og Galilei svarede i
+      // Il Saggiatore (1623). Marius, Mundus Iovialis 1614, efter et forslag fra Kepler. Tilegnelsen (blad 3-4): han havde undervist Cosimo
       spørgsmål: 'Hvem gav månerne navne?',
-      svar: 'Galilei kaldte dem de mediceiske stjerner efter fyrsten i Firenze, Cosimo de\' Medici, som han havde undervist i matematik. Samme år fik han arbejde ved fyrstens hof. Navnene Io, Europa, Ganymedes og Callisto kom fra den tyske astronom Simon Marius i 1614. Hans første notat om dem er fra den 8. januar 1610, én nat efter Galilei.',
+      svar: 'Galilei kaldte dem de mediceiske stjerner efter fyrsten i Firenze, Cosimo de\' Medici, som han havde undervist i matematik. Samme år fik han arbejde ved fyrstens hof. Navnene Io, Europa, Ganymedes og Callisto kom fra den tyske astronom Simon Marius i 1614. Marius skrev selv, at han så dem den 8. januar 1610, én nat efter Galilei. Galilei beskyldte ham for at have stjålet opdagelsen, og forskerne er stadig uenige.',
     },
     {
       spørgsmål: 'Sagde han "Og dog bevæger den sig"?',
@@ -493,13 +500,13 @@ export const OM = {
     titel: 'Vil du vide mere?',
     linje: 'Kikkerten, papirstrimlen og omløbstiderne.',
     punkter: [
-      'Galileis første kikkert fik ting til at se 3 gange nærmere ud, og den, han brugte til bogen, "mere end tredive gange". Han skriver også "næsten tusind gange større", men det er fladen: 30 × 30 = 900.',
+      'Galileis første kikkert fik ting til at se 3 gange nærmere ud, og den, han brugte til bogen, "mere end tredive gange". I dag siger mange kilder ca. 20. Han skriver også "næsten tusind gange større", men det er fladen: 30 × 30 = 900.',
       'To af hans kikkerter står i Museo Galileo i Firenze (14 og 21 gange). Museet har også linsen fra den kikkert, han fandt månerne med. Den er 38 mm bred, revnet og sidder i en ramme af elfenben.',
       'Først ville han kalde månerne "Cosmica" efter Cosimo. I netop det eksemplar, du ser i "Bogen fra 1610", er der klistret en lille papirstrimmel med "MEDICEA" hen over ordet i overskriften på blad 5.',
       'Den 7. januar stod Io og Europa kun ca. 6 buesekunder fra hinanden (en tiendedel bueminut). Fuldmånen er ca. 30 bueminutter bred.',
       'Galilei skrev, at den yderste måne kommer tilbage efter ca. en halv måned, og at de inderste går hurtigst. I dag: Io 1,8 døgn, Europa 3,6, Ganymedes 7,2 og Callisto 16,7.',
       'Den sidste nat i bogen er den 2. marts 1610, brevet til Cosimo er fra den 12. marts, og bogen udkom den 13. marts.',
-      { tekst: 'Samme år så Galilei Saturn med to "ører". Hvad de var, fandt Christiaan Huygens ud af næsten 50 år senere.', gaa: 'opdagelser:huygens', knap: 'Læs Huygens\' bog' },
+      { tekst: 'Samme år så Galilei Saturn som tre kugler, der næsten rørte hinanden. Hvad det var, fandt Christiaan Huygens ud af næsten 50 år senere.', gaa: 'opdagelser:huygens', knap: 'Læs Huygens\' bog' },
     ],
   },
   ærligt: {
@@ -513,8 +520,11 @@ export const OM = {
       'Snorene findes ikke. De viser, hvor langt månens bane når ud. Det er Jupiters tyngdekraft, der holder på månerne.',
       'Den 7. januar stod der ingen måne ved Jupiter. Det kunne Galilei ikke vide, men det kan vi regne ud, så gåden siger det.',
       'Tiden går meget hurtigere end i virkeligheden, og kikkerten viser Jupiter, som den ses i en lille kikkert, ikke præcis som i hans.',
-      'Han kaldte dem aldrig måner, kun stjerner og planeter. Fortælleren siger måner, for det er det, de er.',
-      'Vi ved ikke, hvorfor Callisto ikke kom med på hans tegning den 8. januar. Den stod langt ude, lidt længere end natten før.',
+      // Dialogen (1632), Opere bind VII, tredje dag: "accompagnato da quattro Lune"
+      'I bogen fra 1610 kalder han dem stjerner og planeter, ikke måner. I en bog fra 1632 skriver han, at Jupiter har fire måner. Fortælleren siger måner hele vejen, for det er det, de er.',
+      // Regnet ud (astropy) for Padova: Jupiter 38° oppe i øst kl. 17 UT, linjen ca. 40° på skrå. Noterne: Longhin m.fl. 2025, tillæg D
+      'Linjen med stjernerne stod på skrå på himlen, for Jupiter stod i øst. I sine egne noter tegnede Galilei den på skrå de første nætter. I den trykte bog er den vandret, og sådan har vi også tegnet den.',
+      'Vi ved ikke, hvorfor Callisto ikke kom med på hans tegning den 8. januar. Den stod langt ude, lidt længere end natten før. De tre stjerner den 8. var altså ikke helt de samme tre som den 7., men det vidste Galilei ikke.',
       'Han tog også fejl: Månerne så nogle gange mere end dobbelt så store ud, og det forklarede han med en tæt luft om Jupiter. Den forklaring holder ikke.',
       'Månerne viste ikke, at Jorden går om Solen. De viste, at ikke alt går om Jorden. Galilei brugte det selv som et argument.',
       'Fortælleren er vores, og oversættelsen fra latin er vores egen. To andre AI\'er har tjekket den, men ingen, der er uddannet i latin, har læst den.',

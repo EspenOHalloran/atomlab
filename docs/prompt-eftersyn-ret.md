@@ -16,8 +16,8 @@
 
 ## Færdige
 - [x] Bohr (25. december 2026, alle 14)
-- [ ] Galilei
-- [ ] Huygens
+- [x] Galilei (25. december 2026, alle 10)
+- [x] Huygens (25. december 2026, alle 12)
 - [ ] Newton
 - [ ] Tycho
 - [ ] Ørsted
