@@ -189,8 +189,10 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     if (!aktiv) return;
     // Et langt billede (en langsom enhed) deles, så ingen måling bliver sprunget over
     for (let rest = dt; rest > 1e-6; rest -= 0.05) skridt(Math.min(0.05, rest));
-    kugle.visMål(turTrin === 'maal' && !erVandret(pil(tilstand)) && !serie);
-    kugle.visGreb(turTrin === 'maal' && forløbVenter() && !serie && !erVandret(pil(tilstand)));
+    // Den gule ring og grebet: kun til pilen er lagt vandret, og ikke igen, når svaret er kommet
+    const skalTrækkes = turTrin === 'maal' && forløbVenter() && !serie && !nu && antal[0] + antal[1] === 0 && !erVandret(pil(tilstand));
+    kugle.visMål(skalTrækkes);
+    kugle.visGreb(skalTrækkes);
     kugle.opdater(dt, tid, verden.kamera);
     øvelse('kvante', iGang());
     tegnSkilt();

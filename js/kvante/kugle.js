@@ -41,7 +41,7 @@ void main() {
   float kant = 1.0 - abs(dot(normalize(vN), normalize(vV)));
   float rand = pow(kant, 3.2);
   float hoej = pow(max(0.0, dot(normalize(vN), normalize(vec3(-0.5, 0.72, 0.5)))), 60.0) * uHoejlys;
-  vec3 f = uFarve * (rand * 0.95 + 0.025) * uStyrke + vec3(0.75, 0.9, 1.0) * hoej + uSvar * uPuls * (rand * 0.9 + 0.06);
+  vec3 f = uFarve * (rand * 0.55 + 0.012) * uStyrke + vec3(0.75, 0.9, 1.0) * hoej + uSvar * uPuls * (rand * 0.6 + 0.035);
   gl_FragColor = vec4(f, 1.0);
 }`;
 const lavGlas = (styrke, højlys = 0) => new THREE.ShaderMaterial({
@@ -61,17 +61,17 @@ export function lavKugle() {
   const plade = new THREE.Mesh(new THREE.CylinderGeometry(2.62, 2.72, 0.1, 72), mørk);
   plade.scale.z = 0.52;
   plade.position.y = 0.05;
-  const kant = new THREE.Mesh(new THREE.TorusGeometry(2.62, 0.012, 6, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.25, 0.6, 0.95) }));
+  const kant = new THREE.Mesh(new THREE.TorusGeometry(2.62, 0.012, 6, 96), new THREE.MeshBasicMaterial({ color: new THREE.Color(0.1, 0.3, 0.5) }));
   kant.rotation.x = Math.PI / 2;
   kant.scale.y = 0.52;
   kant.position.y = 0.105;
-  const lysPlet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.9), new THREE.MeshBasicMaterial({ map: blødTekstur(), color: new THREE.Color(0.1, 0.3, 0.52), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const lysPlet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.9), new THREE.MeshBasicMaterial({ map: blødTekstur(), color: new THREE.Color(0.04, 0.13, 0.24), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   lysPlet.rotation.x = -Math.PI / 2;
   lysPlet.position.y = 0.112;
   gruppe.add(plade, kant, lysPlet);
 
   // Glaskuglen med et tyndt net, og de to poler
-  const glas = lavGlas(1, 0.7);
+  const glas = lavGlas(1, 0.32);
   const kugle = new THREE.Mesh(new THREE.SphereGeometry(R, LAV_KVALITET ? 40 : 64, LAV_KVALITET ? 24 : 40), glas);
   kugle.renderOrder = 3;
   rum.add(kugle);
@@ -94,16 +94,16 @@ export function lavKugle() {
   const polGlød = [0, 1].map((s) => {
     const y = s ? -R : R;
     const c = new THREE.Color(...SVAR_FARVE[s]);
-    const prik = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 10), new THREE.MeshBasicMaterial({ color: c }));
+    const prik = new THREE.Mesh(new THREE.SphereGeometry(0.045, 16, 10), new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(0.8) }));
     prik.position.y = y;
-    const g = glød(c, 0.5, 0.5);
+    const g = glød(c, 0.45, 0.35);
     g.position.y = y;
     rum.add(prik, g);
     return g;
   });
 
   // Den gule ring, man lægger pilen ved (turens trin 2), og grebet om pilens spids
-  const gul = new THREE.Color(1.35, 1.0, 0.3);
+  const gul = new THREE.Color(1.0, 0.72, 0.16);
   const målRing = new THREE.Mesh(new THREE.TorusGeometry(R, 0.024, 8, 96), new THREE.MeshBasicMaterial({ color: gul, transparent: true, opacity: 0.95 }));
   målRing.rotation.x = Math.PI / 2;
   målRing.visible = false;
@@ -115,14 +115,14 @@ export function lavKugle() {
 
   // Pilen (længden følger regnestykket: Er qubitten sammenfiltret, er den kortere, K3)
   const pil = new THREE.Group();
-  const pilMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, emissive: 0xbfdcff, emissiveIntensity: 0.75, metalness: 0.1, roughness: 0.35 });
-  const HOVED = 0.27;
-  const skaft = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 1, 16).translate(0, 0.5, 0), pilMat);
-  const hoved = new THREE.Mesh(new THREE.ConeGeometry(0.105, HOVED, 24).translate(0, HOVED / 2, 0), pilMat);
+  const pilMat = new THREE.MeshStandardMaterial({ color: 0xf4f8ff, emissive: 0x9cc8ff, emissiveIntensity: 0.3, metalness: 0.15, roughness: 0.4 });
+  const HOVED = 0.36;
+  const skaft = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 1, 16).translate(0, 0.5, 0), pilMat);
+  const hoved = new THREE.Mesh(new THREE.ConeGeometry(0.135, HOVED, 28).translate(0, HOVED / 2, 0), pilMat);
   const nav = new THREE.Mesh(new THREE.SphereGeometry(0.075, 20, 14), pilMat);
   pil.add(skaft, hoved, nav);
   rum.add(pil);
-  const spidsGlød = glød(new THREE.Color(0.6, 0.85, 1.2), 0.6, 0.65);
+  const spidsGlød = glød(new THREE.Color(0.35, 0.65, 1.1), 0.5, 0.3);
   rum.add(spidsGlød);
 
   // Sporet efter spidsen, når pilen drejer
@@ -139,14 +139,14 @@ export function lavKugle() {
 
   // Rørene: 0 til venstre og 1 til højre
   const rørGlas = [0, 1].map((s) => {
-    const m = lavGlas(0.75);
+    const m = lavGlas(0.6);
     m.uniforms.uFarve.value.setRGB(...SVAR_FARVE[s]);
     const rør = new THREE.Mesh(new THREE.CylinderGeometry(RØR_R, RØR_R, RØR_TOP - RØR_BUND, 32, 1, true), m);
     rør.position.set(s ? RØR_X : -RØR_X, (RØR_TOP + RØR_BUND) / 2, 0);
     rør.renderOrder = 3;
     const fatning = new THREE.Mesh(new THREE.CylinderGeometry(RØR_R + 0.04, RØR_R + 0.07, 0.09, 32), mørk);
     fatning.position.set(rør.position.x, 0.13, 0);
-    const mund = new THREE.Mesh(new THREE.TorusGeometry(RØR_R, 0.014, 8, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(...SVAR_FARVE[s]).multiplyScalar(0.75) }));
+    const mund = new THREE.Mesh(new THREE.TorusGeometry(RØR_R, 0.014, 8, 40), new THREE.MeshBasicMaterial({ color: new THREE.Color(...SVAR_FARVE[s]).multiplyScalar(0.5) }));
     mund.rotation.x = Math.PI / 2;
     mund.position.set(rør.position.x, RØR_TOP, 0);
     gruppe.add(rør, fatning, mund);
@@ -245,7 +245,7 @@ export function lavKugle() {
         tV.y = RØR_TOP + 0.12 + (bund - RØR_TOP - 0.12) * u * u;
       }
       svarMesh.setMatrixAt(i, m4.makeTranslation(tV.x, tV.y, tV.z));
-      const lys = k.t < 1 ? 1.5 : 0.82;
+      const lys = k.t < 1 ? 1.15 : 0.5; // de lyser i luften og ligger roligt i røret
       svarMesh.setColorAt(i, farve.setRGB(...SVAR_FARVE[k.svar]).multiplyScalar(lys));
       if (k.t >= 1) {
         k.sat = true;
@@ -267,7 +267,7 @@ export function lavKugle() {
       lever = true;
       sporLiv[i] = Math.max(0, sporLiv[i] - dt / SPOR_TID);
       const k = sporLiv[i] * sporLiv[i];
-      sporFarve[i * 3] = 0.3 * k;
+      sporFarve[i * 3] = 0.16 * k;
       sporFarve[i * 3 + 1] = 0.62 * k;
       sporFarve[i * 3 + 2] = k;
     }
@@ -282,10 +282,10 @@ export function lavKugle() {
     const falm = Math.exp(-dt * 4.2);
     for (const m of [glas, ...rørGlas]) m.uniforms.uPuls.value *= falm;
     pop = Math.max(0, pop - dt / 0.25);
-    pilMat.emissiveIntensity = 0.75 + (ROLIG ? 0.3 : 1.1) * pop;
-    spidsGlød.scale.setScalar(0.6 + 0.35 * pop);
-    spidsGlød.material.opacity = 0.65 * Math.min(1, pilLængde * 2);
-    polGlød.forEach((g) => { g.material.opacity = 0.45 + (ROLIG ? 0 : 0.08 * Math.sin(tid * 1.7)); });
+    pilMat.emissiveIntensity = 0.3 + (ROLIG ? 0.25 : 0.9) * pop;
+    spidsGlød.scale.setScalar(0.5 + 0.5 * pop);
+    spidsGlød.material.opacity = (0.3 + 0.5 * pop) * Math.min(1, pilLængde * 2);
+    polGlød.forEach((g) => { g.material.opacity = 0.32 + (ROLIG ? 0 : 0.08 * Math.sin(tid * 1.7)); });
     // Ringene, man skal trække ved
     const puls = ROLIG ? 0 : 0.5 + 0.5 * Math.sin(tid * 4);
     målRing.material.opacity = 0.7 + 0.3 * puls;

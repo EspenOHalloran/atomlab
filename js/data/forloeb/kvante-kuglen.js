@@ -32,7 +32,7 @@ export const KUGLEN = {
         ],
       },
       gør: 'Tryk Kvart omgang to gange, og hold øje med pilen. Så måles der 10 gange.',
-      så: 'Altid 1! Pilen pegede bare til siden undervejs. Det tilfældige kommer først, når man måler.',
+      så: 'Altid 1, for pilen pegede bare til siden undervejs. Det tilfældige kommer først, når man måler.',
       mereSpørg: 'Hvad, hvis man måler imellem?',
       mere: 'Så springer pilen til 0 eller 1, og den næste kvarte omgang gør svaret tilfældigt igen. Det er ligesom måleren ved sprækkerne: At måle ændrer det, der sker bagefter.',
       ord: [],
