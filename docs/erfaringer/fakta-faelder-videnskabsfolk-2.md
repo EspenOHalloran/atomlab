@@ -37,6 +37,10 @@
 - "Newtons kanonkugle." Han skriver "a stone" og "a body", og der er ingen kanon på tegningen (*A Treatise of the System of the World*, 1728, s. 5-7). Tegningen står ikke i *Principia*.
 - "Halley spurgte Newton, hvilken kraft der styrer planeterne." Han spurgte, hvilken **bane** de får, når Solen trækker i dem (De Moivres notat, Newton Project `OTHE00034`). Stod forkert i drejebogen til N1.
 - "Kastes stenen hurtigt nok, flyver den ud i rummet." Kun over ca. 11 km/s. Mellem ca. 7,5 og 10,8 (fra et bjerg på 500 km) kommer den tilbage. Et gæt om stenen skal derfor sige farten, ellers er der to rigtige svar.
+- "Æblet i hovedet står ingen steder." Det står hos matematikeren Euler (3. september 1760). Newton selv fortalte kun, at han så et æble falde. Skriv aldrig "det står ingen steder" uden at have ledt (rettet 25. december 2026).
+- Et bevis, der går i ring: Den nederste række på s. 403 ("Ex temporibus periodicis") er regnet ud med Keplers regel, så den kan ikke vise, at reglen passer. Brug den målte række. Se altid, om et tal er målt eller regnet ud (rettet 25. december 2026).
+- "Jorden runder væk lige så hurtigt, som stenen falder." Kun i en cirkel. Med 8 km/s fra 510 km er banen en ellipse, og stenen er længere væk på den anden side.
+- "Merkur er hurtigst rundt, fordi tyngden er stærkest dér." Farten er kun 1,6 gange Jordens, men vejen er 2,6 gange kortere. Sig begge dele.
 *Ørsted (drejebogen 23. december 2026). Alle fælderne står i [fakta-videnskabsfolk/oersted.md](../fakta-videnskabsfolk/oersted.md) afsnit 7.*
 - "Intet kan stoppe magnetismen." Jern kan ændre den. Ørsted skrev kun "metal", så sig, hvilke ting der er prøvet, og nævn jern.
 - "Ørsted så ringene om ledningen." Han regnede dem ud af nålens retning over, under og ved siden af. Skriftet har ingen tegning.
