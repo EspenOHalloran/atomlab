@@ -19,7 +19,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 **Låsen L1, turens trin 1-3 (25. december 2026, ses kun med `?laas#kvante`, til L2 er lavet):** Man smækker en hængelås, som kun vennen kan åbne, ganger 11 og 13 til låsens tal og prøver sig frem til 17 og 23 ([arket](../blender-proeve/laasen-tur.jpg), [koden](../kode/kvante-5.md)).
 - **Wow-øjeblikket:** Man trækker i låsen, man selv har smækket, og den sidder fast. Så rejser kassen forbi alle, og vennens nøgle åbner den.
 - **Valgt af Claude, kan ændres af jer:** 2 er prøvet fra starten i trin 3. Knappen "Gang dem" gør det samme som trækket. På rejsen står kassen stille, og bordet glider forbi.
-- **Ikke målt:** Farten på Tab A11 (`?maal&laas#kvante`).
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`) og trækkene med rigtige fingre.
 
 K3 (hele turen "Pilen på kuglen", fremme for alle, status prøve), K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 Det ældre (B1, B2, T1-T3, W2, "To steder" og bænken fra Blender, nr. 69) står også dér.
