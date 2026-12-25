@@ -15,6 +15,18 @@
 | "Kvantefordel" (IBM m.fl., juli 2026) | Stadig ikke afgjort. Listen, IBM selv var med til at starte, kalder resultaterne "candidates" | søgeresultater | U |
 | Fejlrettede qubits | Quantinuum melder om 48 logiske qubits lavet af 98 fysiske | søgeresultater | U |
 
+**Temperaturerne ned gennem maskinen (K2, 25. december 2026):** målt i en rigtig, tom maskine hos ETH Zürich og kaldt typiske af forfatterne: **35 K, 2,85 K, 0,88 K, 0,082 K og 0,006 K** på de fem plader under den øverste, som har stuetemperatur (Krinner m.fl. 2019, tabel 1, [arXiv:1806.07862](https://arxiv.org/abs/1806.07862), læst i pdf'en, **S**). Pladerne kaldes 50K, 4K, Still, Cold plate og Mixing chamber, så navnene er ikke de målte tal. Med ledninger til 50 qubits regner de med **14 mK** nederst. Skriv derfor ca. 0,015 K ved chippen (2,7 K / 0,015 K = 180), ikke 0,006.
+
+**Faktatjek af trin 1 (K2, 25. december 2026):**
+| Påstand | Dom | Kilde |
+|---|---|---|
+| Ca. 35 grader over det koldeste er ca. −238 °C, "omtrent som på Pluto" | OK (35 − 273,15 = −238). NASA: −226 til −240 °C. NASA's ældre faktaark siger 24-38 K | science.nasa.gov/dwarf-planets/pluto/facts og nssdc.gsfc.nasa.gov, set i et søgeresultat |
+| "Omtrent som rummet mellem stjernerne" ved 2,85 K, "koldere" fra 0,88 K | OK. 2,7 K er strålingen fra Universets begyndelse, ikke gassen, og det står i "Vil du vide mere?" | tabellen nedenfor |
+| "Ca. 180 gange koldere" | OK: 2,725 / 0,015 = 182 | regnet |
+| Varme skubber til qubits, så de regner forkert | OK, forenklet: Varmestråling kan ramme en qubit og give fejl | quera.com (Dilution Refrigerator), set i et søgeresultat |
+| Maskinen er normalt lukket inde i en stor dåse | OK (en "vacuum can") | EPJ Quantum Technology 6, 2 (Krinner m.fl. 2019), set i et søgeresultat |
+| Tallene mellem pladerne | Vores egne: Kulden falder jævnt på en logaritmisk skala. Siges i "Ærligt talt" | – |
+
 **Regnet til drejebogen (S):**
 - **Fire kasser og ét kig** (Grover med to qubits): Fire lige høje bølger (½, ½, ½, ½). Kigget vender stjernens bølge (−½). Så spejles alle i gennemsnittet (¼): De tre forkerte bliver **præcis 0**, og stjernens bliver 1. Svaret er altså rigtigt hver gang, ikke kun næsten. Måler man lige efter kigget, får man en tilfældig kasse. En almindelig computer skal kigge 1-3 gange, 2,25 i gennemsnit.
 - Midt i tricket er de to qubits helt sammenfiltrede (concurrence 1).

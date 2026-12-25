@@ -59,6 +59,17 @@ export const ORDBOG = [
     former: ['superposition', 'superpositionen', 'superpositioner'],
     tekst: 'Når en kvantetings bølge er delt over flere muligheder på én gang, fx begge veje gennem to sprækker. Det ses som striber, når bølgerne mødes igen. Men måler man, finder man altid kun én af mulighederne.',
   },
+  // Kvantecomputeren (K2, 25. december 2026). Kilder: docs/fakta-kvantefysik/kvantecomputeren.md, fælderne i fakta-faelder/kvantecomputer.md
+  {
+    id: 'qubit', ord: 'Qubit',
+    former: ['qubit', 'qubitten', 'qubits', 'qubitterne', 'qubittene'],
+    tekst: 'Den mindste del, en kvantecomputer regner med. Den kan tegnes som en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En qubit kan fx være et lille, iskoldt kredsløb eller et enkelt atom.',
+  },
+  {
+    id: 'kvantecomputer', ord: 'Kvantecomputer',
+    former: ['kvantecomputer', 'kvantecomputeren', 'kvantecomputere', 'kvantecomputerne'],
+    tekst: 'En maskine, der regner med qubits i stedet for almindelige 0 og 1. Den er ikke en hurtigere computer til spil og film, men kan måske en dag løse nogle få slags opgaver meget hurtigere. I dag laver de stadig fejl.',
+  },
   // Bohrs bog, "Svarsedlerne" (B6, 24. december 2026). Kilder: docs/fakta-videnskabsfolk/bohr.md afsnit 3 og 7 og
   // docs/fakta-kvantefysik.md (fælden "Sammenfiltring sender beskeder hurtigere end lyset")
   {

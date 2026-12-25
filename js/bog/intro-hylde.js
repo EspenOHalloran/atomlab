@@ -40,10 +40,10 @@ function lavEjer() {
   const alt = new Set();
   return {
     tag: (x) => { alt.add(x); return x; },
-    farve: (kilde) => { const t = new THREE.Texture(kilde); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = LAV_KVALITET ? 4 : 16; t.needsUpdate = true; alt.add(t); return t; },
+    farve: (kilde) => { const t = new THREE.Texture(kilde); t.flipY = !kilde.vendt; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = LAV_KVALITET ? 4 : 16; t.needsUpdate = true; alt.add(t); return t; },
     tal: (kilde) => { const t = new THREE.Texture(kilde); t.anisotropy = LAV_KVALITET ? 2 : 8; t.needsUpdate = true; alt.add(t); return t; },
     billeder: () => [...alt].filter((x) => x.isTexture),
-    frigiv: () => { for (const x of alt) x.dispose(); alt.clear(); },
+    frigiv: () => { for (const x of alt) { x.dispose(); if (x.isTexture) x.image?.close?.(); } alt.clear(); }, // (et ImageBitmap lukkes)
   };
 }
 
@@ -564,8 +564,10 @@ export function lavIntroHylde() {
 
   async function byg() {
     const bøger = byggede(), W = TEST_HURTIG ? 256 : LAV_KVALITET ? 640 : 1024;
-    const [træ, sider, portrætter] = await Promise.all([
-      hentBillede(TRÆ), Promise.all(ÅBNE_SIDER.map((x) => hentBillede(x))), Promise.all(bøger.map((b) => hentBillede(b.portræt))),
+    // (vendt: pakkes ud uden for hovedtråden. Et almindeligt billede pakkes ud igen, når det lægges i grafikkortet. Portrætterne og side 47 tegnes på et lærred)
+    const vendt = { vendt: true };
+    const [træ, sider, portrætter, side47] = await Promise.all([
+      hentBillede(TRÆ, vendt), Promise.all(ÅBNE_SIDER.map((x) => hentBillede(x, vendt))), Promise.all(bøger.map((b) => hentBillede(b.portræt))), hentBillede(ÅBNE_SIDER[0]),
       ...["40px 'AtomLab Fell'", "40px 'AtomLab Old Standard'"].map((x) => document.fonts.load(x).catch(() => null)),
     ]);
     if (væk) return;
@@ -586,16 +588,17 @@ export function lavIntroHylde() {
       if (b.id === HOVED) hoved = bind;
     }
     // Huygens' bog: side 47 til højre, en side til venstre og tre blade, der blader
-    const kort = sider.map((x) => ejer.farve(x));
-    const spejl = kort.map((x) => { const t = ejer.tag(x.clone()); t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.needsUpdate = true; return t; }); // (bagsiden ses fra den anden side)
+    const kort = sider.map((x) => { const t = ejer.farve(x); t.wrapS = THREE.RepeatWrapping; return t; });
+    const spejl = (x) => { const t = ejer.tag(x.clone()); t.repeat.x = -1; t.needsUpdate = true; return t; }; // (bagsiden ses fra den anden side. Alt andet er ens, så de to deler ét billede i grafikkortet)
+    const bagsider = [spejl(kort[2]), spejl(kort[1])];
     const højre = lavSide(ting, kort[0]), venstre = lavSide(ting, kort[1], true);
     hoved.bag.add(højre);
     venstre.rotation.y = Math.PI;
     venstre.position.z = 0;
     hoved.for1.add(venstre);
-    blade = BLADE.map((_, i) => lavBlad(ting, kort[2], spejl[i === BLADE.length - 1 ? 1 : 2]));
+    blade = BLADE.map((_, i) => lavBlad(ting, kort[2], bagsider[i === BLADE.length - 1 ? 1 : 0]));
     for (const b of blade) hoved.bag.add(b.gruppe);
-    const uden = udenTegning(ejer, sider[0]);
+    const uden = udenTegning(ejer, side47);
     lap = new THREE.Mesh(ejer.tag(new THREE.PlaneGeometry(uden.b, uden.h)), materiale(ting, { map: uden.billede, transparent: true, opacity: 0, depthWrite: false, ruhed: 0.86, spejl: 0.3 }));
     lap.position.set(uden.x + 0.004, uden.y, 0.0275);
     lap.renderOrder = 1;

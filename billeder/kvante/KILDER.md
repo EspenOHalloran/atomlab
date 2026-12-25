@@ -8,3 +8,12 @@ Alt i mappen er lavet af `lav_baenk.py` i Blender 5.3.1 (Python-pakken `bpy`) me
 | `lys.webp` | Rummets bløde lys på bordet, uden lampens direkte lys |
 | `kontakt.webp` | Mørket på bordet: rød fra kilden (går væk ved vandet), grøn fra det faste |
 | `baenk-lille.glb`, `*-lille.webp` | Mindre udgaver til tablet og telefon (`LAV_KVALITET`). Modellen har færre punkter i de runde former |
+
+## Kvantecomputeren ("den gyldne lysekrone")
+Lavet af `lav_maskine.py` på samme måde (25. december 2026). Formen er vores egen og har ikke et firmas mærke.
+
+| Fil | Hvad |
+|---|---|
+| `maskine.glb` | Formerne og pladserne til det, der gentages |
+| `maskine-lys.webp` | Udsynet på pladernes over- og undersider |
+| `maskine-lille.glb`, `maskine-lys-lille.webp` | Mindre udgaver til tablet og telefon |
