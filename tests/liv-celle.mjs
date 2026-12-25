@@ -16,6 +16,8 @@ const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 30
 async function åbn(valg, { adresse = '', tur = false, bryd = null, langsom = null, godTid = false, sted = 'liv' } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript((tur) => { localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: tur ? {} : { opskriften: { taget: 1 } } })); }, tur);
+  // Siden husker selv, hvor lukket cellen var fra det første billede: På en travl maskine er den åben, før testen når at spørge
+  await ctx.addInitScript(() => { window.mindstÅbnet = Infinity; const se = () => { const c = window.atomlabTest?.liv?.celle?.(); if (c) window.mindstÅbnet = Math.min(window.mindstÅbnet, c.åbnet); requestAnimationFrame(se); }; requestAnimationFrame(se); });
   const side = await ctx.newPage();
   side.setDefaultTimeout(30000);
   const hentet = [];
@@ -52,8 +54,8 @@ const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpee
 
   // Cellen kommer hel og åbner sig, og tiden kan stå stille
   const { side, L } = pc;
-  const start = (await L('celle')).åbnet;
-  tjek('cellen åbner sig, når den er fremme', await vent(side, () => atomlabTest.liv.celle().åbnet === 1) && start < 1, start);
+  const start = await side.evaluate(() => window.mindstÅbnet);
+  tjek('cellen åbner sig, når den er fremme', await vent(side, () => atomlabTest.liv.celle().åbnet === 1) && start < 0.5, start);
   tjek('himlen bag væsken er slukket, og kameraet drejer ikke af sig selv', await vent(side, () => scene3d.verden.styring.autoRotateSpeed === 0) && !(await himmel(side)));
   await stille(side);
   const ens = await side.evaluate(() => { const T = atomlabTest.liv, t0 = T.celle().tid; for (const f of [...scene3d.verden.opdateringer]) f(0, 1); return T.celle().tid === t0; });

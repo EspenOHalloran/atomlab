@@ -601,6 +601,7 @@ export const LIGNINGER = {
         'I 1933 passede energien, når lithium og protoner blev til to heliumkerner, med formlen inden for en halv procent.',
         'I Stjerneovnen vejer heliumkernen ca. 0,7 % mindre end de fire protoner, den blev lavet af. Forskellen er sendt ud som den energi, Solen lyser med.',
         'Artiklens titel er et spørgsmål: "Ist die Trägheit eines Körpers von seinem Energieinhalt abhängig?" (Afhænger et legemes træghed af dets energiindhold?). Svaret på side 641 er ja.',
+        { tekst: 'Radium var nyt dengang. Marie og Pierre Curie fandt det i 1898.', gaa: 'opdagelser:curie', knap: 'Læs Marie Curies bog' }, // Curie C8
       ],
     },
     // Ærligt talt (faktafilen afsnit 3, 5 og 6, fælden med lampen i stikkontakten)

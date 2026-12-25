@@ -1,4 +1,4 @@
-// Batteriet på et bord fra Blender (skitse, docs/kode/batteri.md): bordet, bakken, pladerne af kobber og aluminium, klemmerne, broen med
+// Batteriet på et bord fra Blender, som alle får (docs/kode/batteri.md): bordet, bakken, pladerne af kobber og aluminium, klemmerne, broen med
 // afbryderen og lampen, og laderen, fra billeder/batteri/batteri.glb (billeder/batteri/lav_batteri.py). Krystallerne, ionerne, elektrolytten,
 // skillevæggen, ledningen, elektronerne og skiltene er js/batteri.js' egne, og de får præcis det samme lys som før.
 //

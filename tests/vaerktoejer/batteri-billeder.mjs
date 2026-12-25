@@ -1,8 +1,8 @@
-// Batteriet i dag og som skitse på et bord fra Blender (?batteri=blender), fra præcis samme vinkel, sat ved siden af hinanden.
+// Batteriet på bordet fra Blender, som alle får, og det gamle (?batteri=gammel), fra præcis samme vinkel, sat ved siden af hinanden (det gamle til venstre).
 // Brug: node tests/vaerktoejer/batteri-billeder.mjs [pc|tablet|hoejkant|telefon] [slukket taendt lader koe kort vinkler]   (tests/billeder/batteri, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. LILLE=1 halverer arket. MED_UI=1 viser også panelerne.
 // TAL=1 skriver ionernes lysstyrke (0-255) og lysstyrken lige omkring dem, tegnekald, trekanter og det, der er hentet. TID=1: også tiden pr. billede (én fane).
-// Tiden spoles, tilfældet har et fast frø, og alt står stille, når billedet tages. "vinkler" er tre vinkler på skitsen på ét ark.
+// Tiden spoles, tilfældet har et fast frø, og alt står stille, når billedet tages. "vinkler" er tre vinkler på bordet på ét ark.
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('batteri');
@@ -37,7 +37,7 @@ async function tag(navn, blender, vinkel = null) {
   p.on('response', (r) => { if (/billeder\/(strom|batteri)\//.test(r.url())) bytes += Number(r.headers()['content-length'] ?? 0); });
   p.on('pageerror', (e) => console.log(navn, 'pageerror:', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('willReadFrequently')) console.log(navn, m.type(), m.text().slice(0, 900)); });
-  await p.goto(`${ADRESSE}/?test${blender ? '&batteri=blender' : ''}#batteri`);
+  await p.goto(`${ADRESSE}/?test${blender ? '' : '&batteri=gammel'}#batteri`);
   await p.waitForFunction((bl) => { const T = globalThis.atomlabTest?.batteri; return T && (!bl || (T.blender()?.på && T.blender().synlig)); }, blender, { polling: 100 });
   if (!process.env.MED_UI) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } body > canvas { visibility: visible !important; }' });
   const { px, tal, felt } = await p.evaluate(async ([gør, vinkel, tid]) => {
@@ -82,7 +82,7 @@ async function tag(navn, blender, vinkel = null) {
       for (const [x, y] of px) { for (const [dx, dy] of [[0, 0], [2, 0], [-2, 0], [0, 2], [0, -2]]) ion += l(x + dx, y + dy) / 5; for (let q = 0; q < 24; q++) om += l(x + 16 * Math.cos(q * 0.262), y + 16 * Math.sin(q * 0.262)) / 24; n++; }
       return { ion: +(ion / n).toFixed(1), omkring: +(om / n).toFixed(1) };
     }, [billede.toString('base64'), px]);
-    console.log(størrelse, navn, blender ? 'Blender' : 'i dag', JSON.stringify({ ...lys, ...tal, hentetKB: Math.round(bytes / 1000) }));
+    console.log(størrelse, navn, blender ? 'Blender' : 'gammelt', JSON.stringify({ ...lys, ...tal, hentetKB: Math.round(bytes / 1000) }));
   }
   const ud = process.env.MED_UI ? billede : await p.screenshot({ type: 'png', clip: felt });
   await ctx.close();

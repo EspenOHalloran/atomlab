@@ -1348,6 +1348,8 @@
         <button class="liv-forløb kv-tur" data-kv-scene="toner"><span class="flueben">▶</span><span class="liv-forløb-navn">Atomets toner</span></button>
         <button class="liv-forløb kv-tur" data-kv-scene="bakke"><span class="flueben">▶</span><span class="liv-forløb-navn">Gennem bakken</span></button>
         <button class="liv-forløb kv-tur" data-kv-scene="kugle"><span class="flueben">▶</span><span class="liv-forløb-navn">Pilen på kuglen</span></button>
+        <!-- Låsen (forløb 5) ses kun med ?laas, til turen er hel (L2, docs/drejebog-kvantecomputer.md) -->
+        <button class="liv-forløb kv-tur" data-kv-scene="laas" hidden><span class="flueben">▶</span><span class="liv-forløb-navn">Låsen, alle kan smække</span></button>
       </div>
       <div class="kv-styr kv-kun-baenk">
         <div class="kv-gruppe">
@@ -1452,6 +1454,21 @@
           <button class="knap lille svag" id="kvtForfra">Forfra</button>
         </div>
       </div>
+      <!-- Låsen (js/kvante-laas.js, forløb 5 "Låsen, alle kan smække") -->
+      <div class="kv-styr kv-kun-laas">
+        <div class="kv-gruppe">
+          <h4 class="panel-overskrift">Vælg</h4>
+          <div class="kv-valg" role="group" aria-label="Vælg, hvad du vil se">
+            <button class="knap lille svag" data-kvl-maade="kasse">Kassen</button>
+            <button class="knap lille svag" data-kvl-maade="gange">Blokkene</button>
+            <button class="knap lille svag" data-kvl-maade="hjul">Hjulet</button>
+          </div>
+        </div>
+        <div class="kv-gruppe">
+          <button class="knap primær" id="kvlGør">Læg tegningen i</button>
+          <div class="kv-valg"><button class="knap lille svag" id="kvlForfra">Forfra</button></div>
+        </div>
+      </div>
       <!-- Kuglen (js/kvante-kugle.js, forløb 4 "Pilen på kuglen") -->
       <div class="kv-styr kv-kun-kugle">
         <div class="kv-gruppe">
@@ -1554,6 +1571,12 @@
         <p>Et knips giver strengen en spids form, men de høje toner dør som regel hurtigere ud end den dybeste, så den svinger mest i én bue. En rigtig guitarstreng klinger længere.</p>
       </details>
       <!-- Kuglen (fakta i docs/fakta-kvantefysik/kvantecomputeren.md) -->
+      <details class="forklaring-boks lag-boks kv-kun-laas" data-lag="kvl-ærligt" name="kvl-lag">
+        <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
+        <p>Hængelåsen er et billede. I virkeligheden er det kun regning med tal.</p>
+        <p>Mange rigtige låse bruger andre regnestykker end primtal. Primtal er den letteste slags at vise.</p>
+        <p>Ingen har bevist, at låsene holder. Der er bare ingen hurtig vej, som er offentligt kendt.</p>
+      </details>
       <details class="forklaring-boks lag-boks lag-mere kv-kun-kugle" data-lag="kvk-nørd" name="kvk-lag">
         <summary><strong>Vil du vide mere?</strong></summary>
         <p><strong>Superposition</strong> hedder det, når pilen ikke peger lige op eller lige ned. Den peger stadig i én bestemt retning.</p>

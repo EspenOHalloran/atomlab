@@ -9,6 +9,7 @@
 // mellem bænken og bakken (en toning, stilguiden A10), og så får bakken opdateringen, skiltet og panelerne. Scenen
 // "Strengen og trappen" (forløb 2 "Atomets toner", js/kvante-toner.js, T1) skiftes til på samme måde. Scenen "Kuglen"
 // (forløb 4 "Pilen på kuglen", js/kvante-kugle.js) hentes først med import(), når den skal bruges.
+// Scenen "Låsen" (forløb 5, js/kvante-laas.js) hentes på samme måde og ses kun med ?laas i adressen, til turen er hel (L2, stilguiden A9).
 
 import * as THREE from 'three';
 import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
@@ -24,6 +25,7 @@ import { STRIBER } from './data/forloeb/kvante.js';
 import { BAKKEN } from './data/forloeb/kvante-bakken.js';
 import { TONER } from './data/forloeb/kvante-toner.js';
 import { KUGLEN } from './data/forloeb/kvante-kuglen.js';
+import { LÅSEN } from './data/forloeb/kvante-laasen.js';
 import {
   STANDARD, GRÆNSER, SLAGS, SPRÆKKER, STRIBE_Y, SPRÆKKE_HØJDE, kugleForstørrelse, PANEL, PRIKKER, SKYDER, KVANTE_KORT,
   bølgelængde, nanometer, lysFarve, åbneSprækker, lavFordeling, tilfældig, histogram, toppe, mørkeStriber, panelNøgle, talTekst,
@@ -72,20 +74,23 @@ let serie = 0; // skud, der venter på, at bølgepakken foran er nået forbi bag
 const stråle = new THREE.Raycaster();
 // Scenerne i delen: bænken (forløb 1), strengen og trappen (forløb 2) og bakken (forløb 3). Listen øverst i venstre panel
 // skifter mellem dem.
-const SCENER = ['baenk', 'toner', 'bakke', 'kugle'];
-const STI = { baenk: 'Prikker bliver til striber', toner: 'Atomets toner', bakke: 'Gennem bakken', kugle: 'Pilen på kuglen' };
-const TITLER = { baenk: 'Bænken med de to sprækker', toner: 'Strengen og trappen: hvorfor atomet har trin', bakke: 'Bakken: kan en partikel komme om på den anden side?', kugle: 'Kuglen: hvad er en qubit?' };
+const VIS_LÅSEN = new URLSearchParams(location.search).has('laas');
+const SCENER = ['baenk', 'toner', 'bakke', 'kugle', ...(VIS_LÅSEN ? ['laas'] : [])];
+const STI = { baenk: 'Prikker bliver til striber', toner: 'Atomets toner', bakke: 'Gennem bakken', kugle: 'Pilen på kuglen', laas: 'Låsen, alle kan smække' };
+const TITLER = { baenk: 'Bænken med de to sprækker', toner: 'Strengen og trappen: hvorfor atomet har trin', bakke: 'Bakken: kan en partikel komme om på den anden side?', kugle: 'Kuglen: hvad er en qubit?', laas: 'Låsen: hvordan sender man en hemmelighed?' };
 const TONING = 260; // ms for hver halvdel af toningen mellem scenerne (som i Ild)
 let scene = 'baenk';
 let bakkeDel = null;
 let tonerDel = null;
-let kugleDel = null; // hentes af hentKugle()
-// Den scenes del, der ikke er bænken (bakken, strengen og trappen eller kuglen), ellers null
-const andenDel = (id) => (id === 'bakke' ? bakkeDel : id === 'toner' ? tonerDel : id === 'kugle' ? kugleDel : null);
-async function hentKugle() {
-  const { lavKugleDel } = await import('./kvante-kugle.js');
-  kugleDel ??= lavKugleDel({ vindue: $('kvanteVindue'), skilt, efterTur: () => visTure() });
-}
+let kugleDel = null; // hentes af HENT
+let låsDel = null;
+// Den scenes del, der ikke er bænken (bakken, strengen og trappen, kuglen eller låsen), ellers null
+const andenDel = (id) => (id === 'bakke' ? bakkeDel : id === 'toner' ? tonerDel : id === 'kugle' ? kugleDel : id === 'laas' ? låsDel : null);
+// De scener, hvis fil hentes første gang, de skal bruges
+const HENT = {
+  kugle: async () => { const { lavKugleDel } = await import('./kvante-kugle.js'); kugleDel ??= lavKugleDel({ vindue: $('kvanteVindue'), skilt, efterTur: () => visTure() }); },
+  laas: async () => { const { lavLåsDel } = await import('./kvante-laas.js'); låsDel ??= lavLåsDel({ vindue: $('kvanteVindue'), skilt, efterTur: () => visTure() }); },
+};
 let skiftNr = 0;
 let toningTimer = null;
 
@@ -174,8 +179,9 @@ export function lav() {
   hvorforBænk();
   lavTryk();
   lavTurSkyd();
-  const TUR_SCENE = { [BAKKEN.id]: 'bakke', [TONER.id]: 'toner', [KUGLEN.id]: 'kugle' };
-  lavTurKnap($('kvante'), [STRIBER, TONER, BAKKEN, KUGLEN], (t) => (TUR_SCENE[t.id] ? startAndenTur(TUR_SCENE[t.id]) : startTur()));
+  const TUR_SCENE = { [BAKKEN.id]: 'bakke', [TONER.id]: 'toner', [KUGLEN.id]: 'kugle', [LÅSEN.id]: 'laas' };
+  lavTurKnap($('kvante'), [STRIBER, TONER, BAKKEN, KUGLEN, ...(VIS_LÅSEN ? [LÅSEN] : [])], (t) => (TUR_SCENE[t.id] ? startAndenTur(TUR_SCENE[t.id]) : startTur()));
+  if (VIS_LÅSEN) document.querySelector('[data-kv-scene="laas"]').hidden = false;
   // Når 3D-billedet får en ny størrelse (fx tabletten vendes), stilles kameraet igen (for den scene, der er fremme)
   new ResizeObserver(() => {
     const r = $('kvanteVindue').getBoundingClientRect();
@@ -203,9 +209,9 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
   if (!SCENER.includes(id)) id = 'baenk';
   const nr = ++skiftNr;
   clearTimeout(toningTimer);
-  // Kuglens fil hentes første gang. Vælger man noget andet imens, eller mangler filen, bliver man, hvor man er.
-  if (id === 'kugle' && !kugleDel) {
-    hentKugle().then(() => { if (nr === skiftNr && aktiv) vælgScene(id, { straks, efter }); }, (fejl) => console.warn('Kuglen kunne ikke hentes', fejl));
+  // Kuglens og låsens filer hentes første gang. Vælger man noget andet imens, eller mangler filen, bliver man, hvor man er.
+  if (HENT[id] && !andenDel(id)) {
+    HENT[id]().then(() => { if (nr === skiftNr && aktiv) vælgScene(id, { straks, efter }); }, (fejl) => console.warn(`${STI[id]} kunne ikke hentes`, fejl));
     return;
   }
   const toning = $('kvToning');
@@ -219,7 +225,8 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
       $('kvante').classList.toggle('bakke', id === 'bakke');
       $('kvante').classList.toggle('toner', id === 'toner');
       $('kvante').classList.toggle('qubit', id === 'kugle');
-      for (const del of [bakkeDel, tonerDel, kugleDel]) if (del && del !== andenDel(id) && del.aktiv()) del.stop();
+      $('kvante').classList.toggle('laas', id === 'laas');
+      for (const del of [bakkeDel, tonerDel, kugleDel, låsDel]) if (del && del !== andenDel(id) && del.aktiv()) del.stop();
       if (andenDel(id)) {
         selvMål = 0;
         kø = 0;
@@ -241,6 +248,7 @@ function vælgScene(id, { straks = false, efter = null } = {}) {
     if (id === 'bakke' && !efter && !kørerForløb() && starterSelv(BAKKEN)) return bakkeDel.startTur();
     if (id === 'toner' && !efter && !kørerForløb() && starterSelv(TONER)) return tonerDel.startTur();
     if (id === 'kugle' && !efter && !kørerForløb() && starterSelv(KUGLEN)) return kugleDel.startTur();
+    if (id === 'laas' && !efter && !kørerForløb() && starterSelv(LÅSEN)) return låsDel.startTur();
     efter?.();
   };
   if (straks || ROLIG || id === scene) return gør();
@@ -266,7 +274,7 @@ function visTure() {
     b.classList.toggle('her', her);
     if (her) b.setAttribute('aria-current', 'true');
     else b.removeAttribute('aria-current');
-    const tur = { baenk: STRIBER.id, toner: TONER.id, bakke: BAKKEN.id, kugle: KUGLEN.id }[b.dataset.kvScene];
+    const tur = { baenk: STRIBER.id, toner: TONER.id, bakke: BAKKEN.id, kugle: KUGLEN.id, laas: LÅSEN.id }[b.dataset.kvScene];
     const taget = Boolean(tur) && fremgang.forløbTaget(tur);
     b.classList.toggle('løst', taget);
     b.querySelector('.flueben').textContent = taget ? '✓' : '▶';
@@ -283,7 +291,7 @@ export function start() {
   verden.opdateringer.add(opdater);
   // Delen starter altid ved bænken (et link med 'bakke' skifter bagefter)
   scene = 'baenk';
-  $('kvante').classList.remove('bakke', 'toner', 'qubit');
+  $('kvante').classList.remove('bakke', 'toner', 'qubit', 'laas');
   $('kvToning').classList.remove('mørk');
   bakkeDel.nulstil();
   tonerDel.nulstil();
@@ -301,6 +309,7 @@ export function start() {
   if (vent === BAKKEN.id) vælgScene('bakke', { straks: true, efter: () => bakkeDel.startTur() });
   else if (vent === TONER.id) vælgScene('toner', { straks: true, efter: () => tonerDel.startTur() });
   else if (vent === KUGLEN.id) vælgScene('kugle', { straks: true, efter: () => kugleDel.startTur() });
+  else if (VIS_LÅSEN && !vent && !slags) vælgScene('laas', { straks: true }); // ?laas: lige til låsen (L1, til L2)
   else if (vent || (!slags && starterSelv(STRIBER))) startTur();
   else if (slags) vis(slags, { straks: true });
 }
@@ -320,7 +329,7 @@ export function stop() {
   skiftNr++;
   andenDel(scene)?.stop();
   scene = 'baenk';
-  $('kvante').classList.remove('bakke', 'toner', 'qubit');
+  $('kvante').classList.remove('bakke', 'toner', 'qubit', 'laas');
   $('kvToning').classList.remove('mørk');
   aktiv = false;
   holder = false;
@@ -1111,6 +1120,7 @@ function tændMåler() {
 let bakkeTest = null;
 let tonerTest = null;
 let kugleTest = null;
+let låsTest = null;
 export function testAdgang() {
   return {
     forløb: forløbTest(),
@@ -1122,6 +1132,7 @@ export function testAdgang() {
     get bakke() { return (bakkeTest ??= bakkeDel?.testAdgang()); },
     get toner() { return (tonerTest ??= tonerDel?.testAdgang()); },
     get kugle() { return (kugleTest ??= kugleDel?.testAdgang()); },
+    get laas() { return (låsTest ??= låsDel?.testAdgang()); },
     tur: () => ({ kører: kørerForløb(), trin: turTrin, ring: ringZ, her: ringTal, før: ringFør, kø, selvMål, vist: bænk.ringVist() }),
     // Skiltet øverst i midten: titlen, linjen om det ændrede, tallet og den gule ring (trin 4)
     skilt: () => skilt.læs(),

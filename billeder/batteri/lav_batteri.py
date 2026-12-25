@@ -1,4 +1,4 @@
-# Batteriet på et bord fra Blender (skitse, docs/kode/batteri.md): bordet, bakken, som det opskårne batteri står i, pladerne af kobber og
+# Batteriet på et bord fra Blender (docs/kode/batteri.md): bordet, bakken, som det opskårne batteri står i, pladerne af kobber og
 # aluminium, klemmerne, broen med afbryderen og lampen, og laderen, til js/batteri/bord-blender.js. Alt er lavet her: ingen færdige modeller
 # eller billeder. Træet og rummet er Ørsteds bords (billeder/strom/trae*.webp og rum*.webp). Det fælles står i ../blender_faelles.py, og de
 # små hjælpere (Form, rund, skrue, rillet) er lysbordets (../lys/lav_lysbord.py).

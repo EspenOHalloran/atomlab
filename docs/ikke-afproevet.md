@@ -28,7 +28,7 @@
   - *Hvor:* Biblioteket › Opdagelserne. Han vælger selv. Er han i tvivl, så Newton, "Stenen og Månen".
   - *Hold øje med:* Åbner bogen glat, når han trykker (nyt, ikke prøvet på en rigtig tablet)? Hvor i bogen stopper han? Finder han selv på at kaste stenen? Kan den gamle skrift læses?
   - *Spørg (Newton):* Hvorfor falder Månen ikke ned?
-  - *Curie (25. december 2026):* Kan I læse de fire sider fra 1898 på tabletten, og rammer fingeren de steder, der lyser?
+  - *Curie (hel 25. december 2026):* Kan I læse de fire sider fra 1898 på tabletten, og rammer fingeren de steder, der lyser? Finder han "Henfald", når "Se en radiumkerne henfalde" har åbnet Værkstedet? *Spørg:* Hvordan vidste Marie, at der var noget nyt i stenen?
 - **F. Stå på månerne** (nr. 4)
   - *Hvor:* Solsystemet › Saturn › Forsøg › "Stå på månerne", hele turen.
   - *Hold øje med:* Hvor siger han wow? Kan han ramme den gule ring og isflagerne med fingeren? Er turen for lang?
@@ -47,10 +47,10 @@
   - *Spørg:* Hvad ved ingen endnu?
 - **J. Farten på tabletten (dig alene, ca. 15 min)** (nr. 1, 10, 69, 80, 81, 88)
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#solsystem: Stå på månerne og Stå på Mars. Så `?maal#kvante`, `?maal#ild` og `?maal#kosmos:supernova`.
-  - *Også (25. december 2026):* `?maal&batteri=blender#batteri` og `?maal#batteri`: Kører batteriet på bordet lige så glat som det gamle, og er det pænere?
   - *Introturen på pc'en (25. december 2026):* `?maal#introtur` med Høj på 4K-skærmen, hele turen. Er den sorte pause før Gåderne og bøgerne kortere (før 1.680 og 548 ms), og kører det sorte hul glattere (før 42 billeder/s)?
   - *Gør:* Tryk "Nulstil" hvert sted, drej i 10 sekunder, tryk "Kopiér", og send teksten.
   - *Hold øje med:* Under ca. 30 billeder i sekundet, eller hak, du kan mærke.
 - **K. Kvantecomputeren** (ny, 25. december 2026)
   - *Hvor:* Atomer › Kvantefysik › "Pilen på kuglen", hele turen. Så `?maal&forloeb=kuglen#kvante` alene: Kører maskinen og kasserne glat?
   - *Hold øje med / spørg:* Går han i stå ved "Bind sammen"? Hvordan finder den stjernen med ét kig?
+  - *Farten (dig alene, 25. december 2026):* `?maal&laas#kvante` på tabletten: Kører kassen og rejsen glat? Turen om låsen er ikke hel endnu, så sønnen venter med den.

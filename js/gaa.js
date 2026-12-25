@@ -115,7 +115,7 @@ export function tagVentSted(skærm) {
 // data-gaa="system:55" et grundstof i Det periodiske system, data-gaa="gaader:sorthul" et kort i Gåderne og
 // data-gaa="liv:protein" "Fra opskrift til protein" i Liv, data-gaa="molekyler:bytte" "Giv elektroner" i Molekyler og
 // data-gaa="opdagelser:huygens" en bog i Opdagelserne (og "opdagelser:einstein:energien" et opslag i bogen) og
-// data-gaa="vaerksted:118" et grundstof i Værkstedet
+// data-gaa="vaerksted:118" et grundstof i Værkstedet ("vaerksted:88:vis" stiller atomet frem, også når det ikke er opdaget)
 document.addEventListener('click', (h) => {
   const b = h.target.closest?.('[data-gaa]');
   if (!b) return;
@@ -138,7 +138,7 @@ document.addEventListener('click', (h) => {
     const nr = Number(id);
     if (!(nr >= 1 && nr <= 118)) return;
     lyd.klik();
-    hentSkærm('vaerksted').then((v) => { v.åbnGrundstof(nr); location.hash = '#vaerksted'; }).catch(() => {});
+    hentSkærm('vaerksted').then((v) => { v.åbnGrundstof(nr, sted === 'vis'); location.hash = '#vaerksted'; }).catch(() => {});
     return;
   }
   if (skærm === 'liv') {

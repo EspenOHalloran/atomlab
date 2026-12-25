@@ -25,3 +25,12 @@ Lavet af `lav_kasse.py` på samme måde (25. december 2026). Vores egen form: bl
 |---|---|
 | `kasse.glb` | Kassen og låget (163 KB) |
 | `kasse-lille.glb` | Mindre udgave til tablet og telefon (121 KB) |
+
+## Låsen (forløb 5, turens trin 1-3)
+Lavet af `lav_laas.py` på samme måde (25. december 2026). Kassen, hængelåsen, nøglen, blokkene og primtalshjulet er vores egne former. Træet og rummet er Ørsteds bords. Tegningen i kassen og alle tal tegnes i browseren.
+
+| Fil | Hvad |
+|---|---|
+| `laas.glb` | Formerne som løse dele (565 KB) |
+| `laas-lys.webp` | Rummets bløde lys på det tomme bord |
+| `laas-lille.glb`, `laas-lys-lille.webp` | Mindre udgaver til tablet og telefon (372 KB) |

@@ -152,7 +152,7 @@ export function startVærksted() {
   brugKrogskygge(KERNE_SKYGGE); // skygge i krogene (G4) i kernen
   opdaterLydknap();
   // Forløbet "Dit første atom" starter af sig selv første gang, og når man kommer fra dets link eller "Din fremgang"
-  const forløb = tagVentForløb([FØRSTE_ATOM.id]) ?? (starterSelv(FØRSTE_ATOM) ? FØRSTE_ATOM.id : null);
+  const forløb = tagVentForløb([FØRSTE_ATOM.id]) ?? (!vistNr && starterSelv(FØRSTE_ATOM) ? FØRSTE_ATOM.id : null);
   startAtomDel();
   if (forløb) startFørsteAtom();
 }
@@ -314,10 +314,13 @@ function startNeutralTimer() {
 }
 
 // Åbner et grundstof fra Det periodiske system. Er det ikke opdaget endnu, får man en opgave om at bygge det.
-export function åbnGrundstof(nr) {
+// vis (Curies bog, C8): Atomet stilles frem, også når det ikke er opdaget. Det tæller ikke som opdaget, før man selv har bygget det
+let vistNr = null;
+export function åbnGrundstof(nr, vis = false) {
   const g = grundstof(nr);
   const n = Math.min(MAX_N, typiskeNeutroner(nr));
-  if (fremgang.erOpdaget(nr)) {
+  if (vis || fremgang.erOpdaget(nr)) {
+    vistNr = vis ? nr : null;
     sæt({ p: nr, n, e: nr });
     return;
   }
@@ -493,7 +496,8 @@ function startHenfald() {
     visBesked({ titel, tekst: kort + ' Læs mere under Kerne.', type: 'henfald', varighed: 9000 });
     sætFane('kerne');
     // Teksten bliver også stående i Kerne-fanen, så man kan nå at læse den
-    elementer.sidsteHenfald.innerHTML = `<strong>Seneste henfald: ${titel}</strong>${tekst}`;
+    const bog = før.p === 84 || før.p === 88 ? '<button class="link-knap" data-gaa="opdagelser:curie">Læs Marie Curies bog ›</button> ' : ''; // polonium og radium (Curie C8)
+    elementer.sidsteHenfald.innerHTML = `<strong>Seneste henfald: ${titel}</strong>${bog}${tekst}`;
     elementer.sidsteHenfald.classList.remove('skjult');
 
     løsHændelse('henfald');
@@ -867,8 +871,9 @@ function løsHændelse(id, fakta) {
 
 function tjekFremskridt() {
   const { p, n, e } = tilstand;
-  // Nyt grundstof? Det tæller, når atomet er neutralt og kernen kan hænge sammen.
-  if (p > 0 && e === p && stabilitet(p, n).status !== 'straks' && fremgang.opdag(p)) {
+  // Nyt grundstof? Det tæller, når atomet er neutralt og kernen kan hænge sammen. Ikke det, et link har stillet frem (vistNr)
+  if (p !== vistNr) vistNr = null;
+  if (p > 0 && p !== vistNr && e === p && stabilitet(p, n).status !== 'straks' && fremgang.opdag(p)) {
     const g = grundstof(p);
     lyd.opdaget();
     visBesked({ titel: `Nyt grundstof opdaget: ${g.navn} (${g.symbol})`, kort: `Nyt grundstof: ${g.navn}`, tekst: `Grundstof nr. ${p}. Nu kan du hoppe direkte til det i det periodiske system.`, type: 'opdaget' });

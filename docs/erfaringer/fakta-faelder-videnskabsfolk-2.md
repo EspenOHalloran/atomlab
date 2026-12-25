@@ -78,3 +78,5 @@
 - **"Einstein regnede, og målingerne kom bagefter."** Ikke Merkur: De 43″ var en gammel gåde (Le Verrier 1859, Newcomb 1882).
 - **"Lyset bliver ikke hurtigere af, at toget kører, derfor går urene forskelligt."** Det første gælder også lyd. Det afgørende er, at en i toget måler *samme fart* som en på perronen.
 - **"Et år før man plejede"** om Einsteins optagelsesprøve: Han var 16½, og grænsen var 18.
+- **"Det vidste Marie Curie ikke" om faren** (Curie C8, 25. december 2026): Drejebogens eget link sagde det, selvom faktafilen har det som en myte (afsnit 10). Hun vidste noget. Læs myterne igen, også når der kun skrives en knap.
+- **"Man målte mindre radium i kisten end ventet"** (samme dag): Det står kun i referater. Skriv det, forskerne konkluderede: Radium var ikke nok til at forklare det, og måske var det røntgenstrålerne.
