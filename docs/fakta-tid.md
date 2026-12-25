@@ -121,7 +121,7 @@
 Udregnet:
 - Myonens levetid er ca. 2,2 µs, så uden tidsforlængelse ville en myon med næsten lysets fart i gennemsnit nå ca. 660 m (c·τ = 658,6 m). Fra 15 km højde ville kun ca. 1 ud af 8 milliarder nå ned. En myon med 4 GeV (en typisk energi ved jorden) har γ ≈ 38 og når i gennemsnit ca. 25 km.
 - ISS (regnet med 420 km og banefarten 7,66 km/s): Farten gør uret ca. 3,3 · 10⁻¹⁰ langsommere, og højden gør det ca. 0,4 · 10⁻¹⁰ hurtigere. Samlet går uret ca. 2,8 · 10⁻¹⁰ langsommere: ca. 25 mikrosekunder pr. døgn. 878 døgn giver ca. 22 ms og 1.111 døgn ca. 27 ms.
-- GPS: højden giver ca. +45,7 µs/døgn, farten ca. −7,2 µs/døgn, samlet ca. +38,5 µs/døgn. Ganget med lysets fart giver det ca. 11,5 km. Tallene i `rumtid.js` ("ca. 45", "ca. 7", "ca. 38" og "omkring 10 km") passer.
+- GPS: højden giver ca. +45,7 µs/døgn, farten ca. −7,2 µs/døgn, samlet ca. +38,5 µs/døgn. Ganget med lysets fart giver det ca. 11,5 km, og det er fejlen i afstanden til hver satellit, ikke i stedet (rettet 25. december 2026, [eftersynet](eftersyn-boeger/einstein.md), fund 1). Tallene i `rumtid.js` ("ca. 45", "ca. 7", "ca. 38" og "ca. 10 km") passer.
 - Ure i forskellig højde: Et ur, der løftes h, går g·h/c² hurtigere. Ved 33 cm er det 3,6 · 10⁻¹⁷ (ca. 1 nanosekund pr. år), og ved 1 mm ca. 1 · 10⁻¹⁹. På toppen af Mount Everest er det ca. 1 · 10⁻¹² (ca. 30 µs pr. år).
 
 ## 11. Lysets forsinkelse (den billige idé)

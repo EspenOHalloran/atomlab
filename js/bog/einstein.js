@@ -21,7 +21,7 @@
 //            gram lettere
 //   gps      Jorden forneden med et ur, og en GPS-satellit med et ur, man trækker op (eller skyderen). Højden og farten
 //            regnes i gpsUr: Lavt nede vinder farten (uret er bagud), højt oppe vinder højden (+45 − 7 = 38). "Uden
-//            rettelse" viser et lille kort, hvor prikken glider ca. 10 km væk på et døgn
+//            rettelse" viser et lille kort, hvor prikken glider ca. 10 km væk på et døgn (fejlen i afstanden)
 //
 // Snyd, der skal stå i "Ærligt talt" (E5): Lyset farer alt for langsomt i tegningen (ellers kunne man ikke se det), og
 // 100 km/t ses som en langsom kørsel, ikke 10 millioner gange langsommere end lyset. Urene under rundturen viser tiden
@@ -1242,7 +1242,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
     // Med ord og ikke "µs", som ingen har forklaret (eftersynet, fund 9). Teksten holdes inde på lærredet
     const iAltTekst = `${t.iAlt > 0 ? '+' : ''}${dansk(t.iAlt)} milliontedele s`, str = 13 * k + 2;
     tekst(iAltTekst, Math.min(m.uxS, W - str * 4.4 - 4), y + m.rUr + 13 * k, { str, kursiv: true, vægt: 'bold', farve: t.iAlt > 0 ? GUL_MØRK : BLÆK });
-    // Kortet uden rettelse: GPS'ens prik glider ca. 10 km væk på et døgn
+    // Kortet uden rettelse: prikken viser fejlen i afstanden til satellitterne, ca. 10 km på et døgn
     if (s.uden) tegnKort(m);
   }
 

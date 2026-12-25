@@ -18,3 +18,6 @@ Navngiv chatten "Videnskabsfolkene · Hylden i Opdagelserne". Tjek først, at in
 **Rør ikke** introturen: `js/introtur*.js`, `js/data/introtur*.js` og `js/bog/intro-hylde.js` (en anden session kan arbejde i den). Kan bøgerne ikke fotograferes uden at rette dér, så stop, og spørg orkestratoren. Behold `#opdHylde`, `data-bog`, `aria-label` og klasserne `opd-*`. Skriv i hjælpen, at bindene er tegnet og ikke er kopier af de rigtige.
 
 Kør `/faerdig`, merge selv, og sæt status "prøve" på listen i [ikke-afproevet.md](ikke-afproevet.md).
+
+## Status
+Lavet 25. december 2026 på grenen `claude/hylden-opdagelser`: alle ni omslag, reolen, to rækker, bogen, der åbner sig, testen `hylden`, hjælpen og menuens billede. Koden står i [kode/opdagelser-hylden.md](kode/opdagelser-hylden.md). Prøvearket blev godkendt af orkestratoren med tre rettelser (farverne, lyset på reolen og luft om titlerne på telefonen). Billeder: [pc](hylden/pc.jpg) og [tablet og telefon](hylden/tablet-og-telefon.jpg). De to tekster hos Einstein er også rettet.
