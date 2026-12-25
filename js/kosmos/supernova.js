@@ -3,7 +3,8 @@
 
 import * as THREE from 'three';
 import { kontakt, gå } from '../sideknap.js';
-import { stjerne, stjerneTid, glød, prikSky, skærTekstur, KVALITET } from './faelles.js';
+import { glød, prikSky, skærTekstur, KVALITET } from './faelles.js';
+import { lavKæmpestjerne } from './kaempestjerne.js';
 import { lavSupernovaSky } from './supernovasky.js';
 import { introKører } from '../introflag.js';
 
@@ -63,7 +64,7 @@ export default {
       <p><b>Sammenfaldet:</b> Jernkernen i midten af stjernen vejer ca. 1,4 gange så meget som hele vores Sol, men den er kun på størrelse med Jorden. På under et sekund falder den sammen til en kugle på ca. 20 km. Elektronerne bliver presset ind i protonerne og bliver til neutroner og <b>neutrinoer</b>. En neutrino er en bittelille partikel uden ladning, der næsten ikke vejer noget. Den reagerer næsten aldrig med noget og flyver lige gennem stjerner, planeter og hele Jorden. Det er betahenfald baglæns (se Atomværkstedet). 99 % af energien forsvinder som neutrinoer.</p>
       <p><b>Supernova 1987A:</b> Da en stjerne eksploderede i en nabogalakse i 1987, fangede detektorer på Jorden ca. 25 neutrinoer, et par timer før man kunne se lyset. Det var første gang, man fangede neutrinoer fra en anden stjerne end Solen.</p>
       <p><b>Krabbetågen</b> er resterne af en supernova, som kinesiske astronomer så i år 1054. Den kunne ses om dagen i 23 dage. I midten snurrer en neutronstjerne 30 gange i sekundet. Trådene i tågen er gas fra den gamle stjerne, og det blå skær inde i den får sin energi fra neutronstjernen. Derfor har skyen her også tråde og et blåt skær i midten.</p>`,
-    ærligt: '<p>I virkeligheden er kernen bittelille i forhold til stjernen. Betelgeuse er så stor, at den ville nå langt ud forbi Mars, hvis den stod, hvor Solen står. Lagene er tegnet tykkere, så man kan se dem. Og selve jernkernen bliver til neutronstjernen. Det jern, der bliver blæst ud, bliver lavet i selve eksplosionen.</p><p>Skyen snyder også. Her vokser den på få sekunder, men i virkeligheden tager det hundreder af år. Den bliver også meget større: Krabbetågen er mange tusind gange bredere, end stjernen var. Farverne er valgt, så du kan se, hvilket lag gassen kommer fra. En rigtig tåge har andre farver, og lagene er blandet mere sammen.</p>',
+    ærligt: '<p>I virkeligheden er kernen bittelille i forhold til stjernen. Betelgeuse er så stor, at den ville nå langt ud forbi Mars, hvis den stod, hvor Solen står. Lagene er tegnet tykkere, så man kan se dem. Og selve jernkernen bliver til neutronstjernen. Det jern, der bliver blæst ud, bliver lavet i selve eksplosionen.</p><p>Overfladen er tegnet af programmet. Røde kæmpestjerner har få, meget store bobler af varm gas. Beregninger viser, at de største er ca. en tredjedel så brede som stjernen. Målinger af Betelgeuse viser også, at den ikke er helt rund. Men hvor boblerne sidder, er fundet på, og farverne er gjort kraftigere. Her skifter boblerne på få sekunder. I virkeligheden tager det måneder eller år. Lige før braget lyser stjernen op, fordi chokbølgen når overfladen. Her når den ud på 2 sekunder. I virkeligheden går der fra mange timer til et par døgn.</p><p>Skyen snyder også. Her vokser den på få sekunder, men i virkeligheden tager det hundreder af år. Den bliver også meget større: Krabbetågen er mange tusind gange bredere, end stjernen var. Farverne er valgt, så du kan se, hvilket lag gassen kommer fra. En rigtig tåge har andre farver, og lagene er blandet mere sammen.</p>',
   },
 
   lav(gruppe, ctx) {
@@ -71,18 +72,16 @@ export default {
     // Stjernen og eksplosionen
     const del = new THREE.Group();
     gruppe.add(del);
-    // Hele stjernen
-    const hel = stjerne(R, '#ffb066', '#9a2a0c', new THREE.Color(1.6, 0.45, 0.12), 2.2, { styrke: 1.25, skala: 2.0, kant: 0.3 });
-    const stjerneMat = hel.userData.materiale;
+    // Overfladen (kaempestjerne.js) er den samme på den hele stjerne og på snittet, så de skifter uden at boblerne flytter sig
+    const overflade = lavKæmpestjerne(R, { inde: LAG[0][2] });
+    const hel = new THREE.Group();
+    hel.add(overflade.kugle(), overflade.dis());
     del.add(hel);
 
     // Stjernen skåret op: lag uden på lag
     const snit = new THREE.Group();
     snit.visible = false;
-    const ydre = new THREE.Mesh(new THREE.SphereGeometry(R, 64, 40, 0, SNIT), stjerneMat);
-    stjerneMat.side = THREE.DoubleSide;
-    ydre.onBeforeRender = () => { stjerneMat.uniforms.tid.value = stjerneTid(); };
-    snit.add(ydre);
+    snit.add(overflade.kugle(SNIT), overflade.dis(0.55));
     for (let i = 1; i < LAG.length - 1; i++) {
       const farve = new THREE.Color(LAG[i][2]);
       snit.add(new THREE.Mesh(
@@ -143,6 +142,7 @@ export default {
     let t = -1; // sekunder siden sammenfaldet startede (-1 = stjernen lever)
     let trin = 0;
     let visLag = false;
+    let puls = 1; // en kæmpestjerne pulserer langsomt (den bliver, hvor den er, når den falder sammen)
 
     // Farveforklaring til lagene (vises i panelet, når lagene er synlige)
     const lagListe = '<ul class="kerne-liste">' + LAG.map(([navn, , farve], i) =>
@@ -167,10 +167,9 @@ export default {
       neutrinoer.visible = false;
       neutronstjerne.visible = false;
       chok.material.opacity = 0;
+      overflade.chok(0);
       lysglimt.material.opacity = 0;
       kerne.scale.setScalar(1);
-      snit.scale.setScalar(1);
-      hel.scale.setScalar(1);
       opdaterVisning();
       fase(null);
       kamera({ radius: 8.5, flyv: false });
@@ -224,7 +223,7 @@ export default {
       klar: () => new Promise((klar) => { const se = () => (sky.klar() || lukket ? klar() : requestAnimationFrame(se)); se(); }),
       opdater(dt, tid) {
         if (trin === 0 && tid >= bum - 0.7) { t = 2.3; trin = 2; }
-        if (trin === 2) hel.scale.setScalar(1 - 0.09 * Math.min(1, (t - 2.3) / 0.7) ** 2);
+        if (trin === 2) hel.scale.setScalar(puls * (1 - 0.09 * Math.min(1, (t - 2.3) / 0.7) ** 2));
       },
     });
 
@@ -236,9 +235,11 @@ export default {
         const k = verden.kamera.position;
         snit.rotation.y = Math.atan2(k.x, k.z) + SNIT_VINKEL;
         if (!sky.klar()) sky.forbered();
+        if (t < 3) overflade.sætTid(tid);
         if (t < 0) {
-          // En kæmpestjerne pulserer langsomt
-          hel.scale.setScalar(1 + 0.015 * Math.sin(tid * 0.7));
+          puls = 1 + 0.015 * Math.sin(tid * 0.7);
+          hel.scale.setScalar(puls);
+          snit.scale.setScalar(puls);
           return;
         }
         t += dt;
@@ -246,7 +247,7 @@ export default {
           // Kernen falder sammen (hurtigere og hurtigere), og lagene begynder at falde ind
           const f = Math.min(1, t / 0.8);
           kerne.scale.setScalar(1 - 0.82 * f * f);
-          snit.scale.setScalar(1 - 0.05 * f);
+          snit.scale.setScalar(puls * (1 - 0.05 * f));
           if (t >= 0.8) {
             trin = 2;
             effekter.glimt(new THREE.Vector3(), 6, new THREE.Color(2.4, 2.6, 3), 0.8);
@@ -256,9 +257,12 @@ export default {
           }
         } else if (trin === 2) {
           const f = Math.min(1, (t - 0.8) / 2.2);
-          chok.scale.setScalar(0.8 + (R - 0.6) * f);
-          chok.material.opacity = 0.22 * (1 - f * 0.5);
-          snit.scale.setScalar(0.95 + 0.05 * f);
+          // Bølgen ses kun inde i snittet. Når den når overfladen, lyser stjernen selv op (overfladen er ujævn, så en kugle ville
+          // stikke ud gennem den)
+          chok.scale.setScalar(0.8 + (R * 0.92 - 0.8) * Math.min(1, f / 0.88));
+          chok.material.opacity = visLag ? 0.22 * (1 - f * 0.5) * (1 - THREE.MathUtils.smoothstep(f, 0.76, 0.9)) : 0;
+          overflade.chok(THREE.MathUtils.smoothstep(f, 0.8, 1));
+          snit.scale.setScalar(puls * (0.95 + 0.05 * f));
           if (t >= 3) sprængStjernen();
         }
         // Neutrinoerne flyver ud med næsten lysets fart
@@ -289,7 +293,7 @@ export default {
         }
       },
       stop() { lukket = true; sky.ryd(); },
-      test: { sky: () => ({ klar: sky.klar(), synlig: sky.gruppe.visible, skaller: sky.skaller, strakt: sky.strakt() }) },
+      test: { sky: () => ({ klar: sky.klar(), synlig: sky.gruppe.visible, skaller: sky.skaller, strakt: sky.strakt() }), overflade: overflade.tilstand },
     };
   },
 };

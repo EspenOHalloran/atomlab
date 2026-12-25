@@ -466,3 +466,7 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
   - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
   - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Se også efter billeder/s ved den åbne bog (før ca. 33). Hylden er blevet billigere at tegne, men hvor meget det giver på Iris Xe, ved vi ikke.
+- **88. Stjernen, der eksploderer (pc og Tab A11, ca. 3 min):** *Status prøve. Se først [før og efter](../supernova-stjerne/foer-efter.jpg).*
+  - Åbn Kosmos › Supernova. Er stjernen nu lige så flot som Solen? Zoom helt ind, og se boblerne skifte.
+  - Tryk "Vis lagene", og drej. Tryk "Lad stjernen eksplodere": Er skiftet fra stjerne til brag glidende?
+  - Se scenen i introturen på Tab A11: Hakker den, når stjernen kommer frem? Med `?maal#kosmos:supernova` kan farten kopieres (sammen med nr. 81).
