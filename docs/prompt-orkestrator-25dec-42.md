@@ -29,7 +29,7 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 0. **Besvaret 25. december:** Skitsen af Batteriet skal i køen, og de andre Blender-forslag også.
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
 2. **Besvaret 25. december: "ja, ret Einsteins sætning".** Sendt til hylde-sessionen, som tager den med i sin PR. Tjek, at den er med.
-3. **GPS** (stillet af (41) 25. december, ikke besvaret, **stillet igen kl. ca. 10.15, vent på svaret**), anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
+3. **Besvaret 25. december: "ja, ret GPS-sætningen alle tre steder"**, altså valg A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." i Einsteins bog, `js/kosmos/rumtid.js` (linje 18 og 46) og `js/data/ordbog.js` (578), og "Ærligt talt" siger, at prikken på kortet viser fejlen i afstanden, og at en modtager selv kan rette det meste ([eftersynet](eftersyn-boeger/einstein.md), fund 1). **Ikke sendt endnu:** Send den til hylde-sessionen sammen med "Fortsæt, hvor du slap", når introen er merget (egen commit, `/faktatjek`, tests for Einstein, Rumtid og Ordbogen).
 4. **Besvaret 25. december: Ingen lydknap, mens introturen kører** ("Behøves ikke"). Spørg ikke igen.
 
 ## Version 1
