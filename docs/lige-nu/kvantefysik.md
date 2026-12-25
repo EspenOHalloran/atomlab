@@ -18,6 +18,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 ## Senest lavet
 **Kvantecomputeren K1, kuglen med pilen (25. december 2026, ikke fremme endnu):** Regnestykkerne, scenen, turens trin 2 og 3 og laboratoriet med én qubit. Den ses kun med `?kugle#kvante` i adressen, til turen er hel (K3). Koden: [kode/kvante-4.md](../kode/kvante-4.md). Drejebogen er [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md), og I har svaret på alt.
 - **Wow-øjeblikket:** Målingen. Pilen springer til 0 eller 1, kuglen lyser op i svarets farve, og svaret flyver ned i sit rør. Første udgave brændte ud i hvidt, så gløden er skruet ned.
+- **Billeder** (pc, tablet og telefon): [kvantekuglen.jpg](../blender-proeve/kvantekuglen.jpg).
 - **Valgt af sessionen, kan ændres af jer:** Knapperne hedder "Kvart omgang" og "Halv omgang rundt" (i stedet for to skydere, for ellers kan man ikke finde ud af, at drejningen rundt betyder noget). "Mål" måler én gang, og pilen bliver ved svaret. "Mål 20 gange" stiller den igen hver gang. 0 er turkis og 1 er lilla.
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
 **Bænken fra Blender (23. december 2026, status prøve, nr. 69)** er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).

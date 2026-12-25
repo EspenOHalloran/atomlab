@@ -1310,6 +1310,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #kvante .kvb-mærke.kvk.en, #kvante .kvb-mærke.kvk.rør1 { color: #eab0ff; }
 #kvante .kvb-mærke.kvk.spids, #kvante .kvb-mærke.kvk.vandret { color: #ffe2a0; font-weight: 700; }
 #kvante.qubit #kvHvorfor:empty { display: none; }
+@media (max-height: 500px) { #kvante .kvk-tip { display: none; } } /* så "Mål" kan ses uden at rulle på en telefon på langs */
 @media (max-width: 560px), (max-height: 500px) { #kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.en { font-size: 17px; padding: 0 7px; } }
 #kvante .kv-valg.fem { grid-template-columns: repeat(5, minmax(0, 1fr)); } /* Strengen og trappen (forløb 2, js/kvante-toner.js): fem knapper til trinene, regnbuen under farveskyderen og mærkerne i scenen */
 #kvante .kvt-knapper { grid-template-columns: minmax(0, 1fr); }
