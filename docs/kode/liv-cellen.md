@@ -9,16 +9,16 @@
 - **Navnene:** Et tryk i cellen, når man leger frit (`kanNavne`), giver et skilt (`js/liv/navneskilt.js`, `.liv-navn` i style.css) med navn og én sætning fra `CELLE_TING` i `js/data/liv/cellen.js`. Skiltet følger tingen og står under den, hvis det ellers dækker "Næste skridt". Små ting kan rammes lidt ved siden af (4 pixel med mus og 12 med finger). På turen zoomer et tryk på kernen stadig ind.
 
 ## Sådan er den gjort let til tablet
-Målt uden grafikkort med `node tests/vaerktoejer/liv-tid.mjs tablet celle=gammel ""` (1340 × 800, kun forholdet tæller):
+Målt 25. december 2026 uden grafikkort, efter alle andre tests, med `node tests/vaerktoejer/liv-tid.mjs tablet celle=gammel ""` (1340 × 800) og `pc` (1440 × 810). Kun forholdet tæller:
 
-| | Den gamle | Skitsen | Den nye |
-|---|---|---|---|
-| Hele billedet med glød | 117-121 ms (136-149 i samme kørsel som den nye) | 153-154 ms (+30 %) | 158-164 ms (ca. +13 %) |
-| Kun scenen | 33-37 ms | ca. 78 ms | 53-54 ms |
-| Trekanter | 20.000 | 107.000 | 73.000 |
-| Tegnekald | 20 | 21 | 19 |
+| | Den gamle, tablet | Den nye, tablet | Den gamle, pc | Den nye, pc |
+|---|---|---|---|---|
+| Hele billedet med glød | 146-150 ms | 171-175 ms (+17 %) | 224-236 ms | 270-283 ms (+21 %) |
+| Kun scenen | 44-45 ms | 66-67 ms | 51-53 ms | 93-95 ms |
+| Trekanter | 20.000 | 72.000 | 20.000 | 140.000 |
+| Tegnekald | 20 | 19 | 20 | 19 |
 
-*Mellemtal fra 25. december 2026: Maskinen var langsommere i den sidste kørsel, så sammenlign kun inden for samme kørsel. Den nye blev målt før de to sidste små ændringer (kernens `DYBDER` 3 og færre trekanter i baggrunden). Pc er ikke målt med den nye (den gamle 187-217 ms, skitsen 260-268 ms). Tab A11 er ikke målt.*
+*Skitsen var ca. 30 % tungere end den gamle på tablet (107.000 trekanter, målt tidligere samme dag i en anden kørsel). **Tab A11 er ikke målt.** Den private side med "Mål farten" (nr. K i [Ikke afprøvet](../ikke-afproevet.md)) tegner cellen på hele skærmen med samme skarphed og glød som AtomLabs trin Basis, men uden stjernehimmel, så den gamle celle er lidt billigere dér end i programmet.*
 
 - **Stjernehimlen slukkes** (`visHimmel` i `js/stjernehimmel.js`), når væsken dækker den helt. Mælkevejen kostede 21 af 76 ms, selv om den ikke kunne ses. Cellen tænder den igen, når den toner ud eller forlades.
 - **Støjen er ét opslag** i et 3D-billede på 32 × 32 × 32 tal i stedet for otte regnestykker pr. gang.

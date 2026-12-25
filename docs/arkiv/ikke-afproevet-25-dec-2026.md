@@ -466,3 +466,8 @@
   - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
   - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
   - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Se også efter billeder/s ved den åbne bog (før ca. 33). Hylden er blevet billigere at tegne, men hvor meget det giver på Iris Xe, ved vi ikke.
+- **89. Den nye celle i Liv på Tab A11 (ca. 3 min, før den lægges ud til alle):**
+  - *Hvor:* Den private side https://claude.ai/artifact/4aCKY5RGWuJr1ALgz2sizJ, åbnet i browseren på tabletten.
+  - *Gør:* Tryk "Mål farten", og rør ikke skærmen i 20 sekunder. Tryk "Kopiér", og send teksten. Drej så cellen med en finger, og zoom med to.
+  - *Godt nok:* Den nye celle har mindst 50 billeder/s, og den føles lige så glat som "I dag".
+  - *Når den er lagt ud:* Åbn Liv, og tryk på et mitokondrie og på de små gule pakker. Kan de rammes med fingeren, og kan skiltet læses?

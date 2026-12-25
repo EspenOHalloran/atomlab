@@ -52,3 +52,4 @@
 - **`forloeb-plads` ("Ild trin 2: skeen over flammen", linje 133) løb ud igen** (25. december 2026, i en kørsel med 79 tests) og bestod alene, som 24. december.
 - **Løst: `karrusel` viste "1 af 14 besøgt" for Kosmos, hvor testen venter 0** (25. december 2026, set i Newtons bog og ved den stille dok): Det var ikke belastning. Testen starter den tur, "Overrask mig" vælger, og 1 af de 24 mulige er "Rejsen i tid" i Kosmos, som så med rette er besøgt. Testen sletter nu `atomlabKosmosSet`, før den tæller.
 - **Fem ryk (52-300 ms) i introturens flammescene, 3-5 s efter start** (målt på pc 25. december 2026, "ingen kendt årsag"): Brugeren så dem ikke. Undersøges kun, hvis Tab A11 viser det samme ([forloeb.md](forloeb.md)).
+- **`introtur` fejlede én gang sammen med andre og bestod alene** (`--ændret` for cellen i Liv, 25. december 2026): "flammen blev ikke klar", så flammescenen manglede. Tre tests kørte samtidig, og flammen er ikke ændret på grenen. Ikke undersøgt.
