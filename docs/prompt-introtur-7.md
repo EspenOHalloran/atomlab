@@ -23,6 +23,12 @@
 
 Målt før den nye hylde kom ind i grenen. Med fuld grafik i testbrowseren tager det 17-20 s at gøre Gåderne klar (grænsen er 30 s), fordi der dér kun laves ét program pr. billede. En almindelig browser laver dem i baggrunden.
 
+## Testet 25. december 2026 på 31a205b6 (før demoen kl. 15.30)
+- `--ændret` og `introtur-hylde`: alle 12 tests består. Ryk på pc med den nye hylde: 0 i de to nye scener, 0 nye shadere og teksturer, bøgerne det samme ene som før.
+- Skiftene enceladus → stregkoden → bøgerne → gåderne → solopgangen er filmet med fuld grafik: jævne toninger og ingen blink. Mellem scenerne er skærmen sort, til den næste er klar.
+- 4K i Høj: [stregkoden](introtur/stregkoden-4k.jpg) og [gåderne](introtur/gaaderne-4k.jpg). Farten i 4K kan ikke måles i testbrowseren.
+- Punkt 2 mangler tablet og main med den nye hylde. Punkt 3 (arket) laver orkestratoren.
+
 ## Mangler (i rækkefølge)
 1. Start serverne: `python3 -m http.server 8765` i grenen og en kopi af `origin/main` på 8766 (`git worktree`).
 2. **Mål igen med den nye hylde, main og grenen hver for sig, intet andet samtidig:** `ADRESSE=http://localhost:8766 node tests/vaerktoejer/introtur-ryk.mjs enceladus solopgang 3 pc` og det samme uden `ADRESSE`. Det samme med `tablet` til sidst.
