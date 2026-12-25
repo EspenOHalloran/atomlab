@@ -15,7 +15,7 @@ Navngiv chatten "Orkestrator (48)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Køen (højst tre arbejdssessioner ad gangen)
 1. **Låsen L2, så L3**, når L1c er merget. Prompten til L2 skriver L1c. **Før L2:** anmodning om `www.nsa.gov` med `update_environment` ("Jeres svar" nr. 5). **Del L2 i to fra starten** (modeller og scene, så test, faktatjek og merge): L1 og L1b nåede hver ca. 300.000 tokens på under en halv time.
-2. **Batteriet fra Blender til alle** ([prompten](prompt-batteri-standard.md), Opus, medium): brugerens ja 25. december ("Ja, det nye er pænere og lige så glat"). Start den på den første frie plads.
+2. **Batteriet fra Blender til alle** ([prompten](arkiv/prompt-batteri-standard.md), Opus, medium): brugerens ja 25. december ("Ja, det nye er pænere og lige så glat"). Start den på den første frie plads.
 3. **Væsken i Liv** ([prompten](prompt-liv-vaeske.md)), når cellen er merget.
 4. **Blender, én ad gangen** (go 25. december): "Atomets toner", så "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og til sidst Millers glasopstilling med en kort drejebog, brugeren ser først ([køen](plan-grafisk-loeft.md)). De to første er i sporet Kvantefysik og kan ikke køre samtidig med Låsen. Brugeren bør prøve dem først.
 5. **Småting:** Scenen Sort hul inde i Gåderne kan stadig fryse kort (`VENT_SHADERE` i `js/gaader/scene.js`).
