@@ -8,6 +8,8 @@ Navngiv chatten "Orkestrator (42)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Kører (25. december kl. 10.07)
 **Frist fra brugeren kl. 10.11: "Sørg for at Introen er helt færdig inden 5-timers vinduet nås"** (nulstilles kl. 12.50 dansk tid, 54 % brugt kl. 10.11). Skilte og skrift går derfor forud. Hylden og cellen er bedt om at pushe og holde pause. Send dem "Fortsæt, hvor du slap", når introen er merget. Brugerens app advarer også om, at ugens grænse kan rammes 26. december om aftenen (28 % brugt, nulstilles torsdag kl. 22).
+**Status ved skiftet kl. 10.17:** Skilte, skrift og sætninger er pushet på `claude/introtur-skilte`, og sessionen kører tests og billeder. Svar på billederne med det samme. Den skal være merget senest kl. 12.15 dansk tid. Cellen har pushet og holder pause. Hylden er bedt om at holde pause, men havde ikke pushet kl. 10.16, så se efter, at den gør det og stopper.
+**Når introen er merget:** arkivér den, ret burn down, og send hylden "Fortsæt, hvor du slap" sammen med GPS-rettelsen (spørgsmål 3 nedenfor) og cellen "Fortsæt, hvor du slap". Fortæl brugeren, at introen er færdig.
 - **Introturens skilte og skrift:** session_01VDmQuAsA9Y5zHPm7FNCJoc, `claude/introtur-skilte`. Sender billeder og venter på orkestratorens svar før merge.
 - **Hylden i Opdagelserne:** session_01VDmQu9jn7paoT7pNsbDYLB, `claude/hylden-opdagelser`. Sender et prøveark og venter på svar, før resten laves.
 - **Cellen i Liv:** session_01VDmQu9v9TMfP8G7M2ScLuF, `claude/liv-review`. Stopper før merge, til brugeren har målt på Tab A11.
