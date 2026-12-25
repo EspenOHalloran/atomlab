@@ -2,20 +2,16 @@
 
 *Spor i [oversigten](../lige-nu.md), startet 11. november 2026 i E2. Hører til Serie 1 og 2 i [køreplanen](../koereplan.md): Forløb-klodsen, "Dit første atom", byggeklodserne med budgettet for panelerne og Rejsen. Forløbene i Liv, Molekyler og Tid bygges i deres egne spor med klodsen herfra. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/forloeb.md`. Højst ca. 5 KB.*
 
-**Senest lavet (25. december 2026): Introturens skilte, skrift og rettede sætninger** ([koden](../kode/introtur.md), "Sætningerne og skiltene", status prøve, nr. 82):
-- **Se den:** https://espenohalloran.github.io/atomlab/#introtur. Billeder: [pc](../introtur/skilte-pc.jpg), [tablet](../introtur/skilte-tablet.jpg) og [telefon](../introtur/skilte-telefon.jpg).
-- **Jeres valg:** "Brug skrift c, byg de nye skilte og alle ændringerne." Skriften er Cormorant Garamond. Alle scener før solopgangen har et skilt med delens navn, og hvad man kan dér. Den korte tur har skriften, men ingen skilte.
-- **Svageste sted:** DNA på en telefon på højkant. Ordene kan læses, men står oven på atomerne.
-- **Lydknap, mens turen kører:** "Behøves ikke" (jeres svar 25. december 2026). Lyden vælges på startkortet.
+**Senest lavet (25. december 2026): Introturens stregkode og gåder** på grenen `claude/introtur-4`. **Ikke merget: Venter på arket og jeres ja** ([prompt-introtur-7.md](../prompt-introtur-7.md)). Stregkoden (16 s) følger hydrogens lys gennem prismet til de fire streger. Gåderne (12 s) flyver forbi de elleve lys og ud i mørket. Turen er 174 s.
 
-**Hele introturen** (24. december, [historikken](../arkiv/historik/forloeb.md)) mangler stregkoden, gåderne og vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på 4K-fjernsynet er ikke målt.
+**Hele introturen** (24. december, [historikken](../arkiv/historik/forloeb.md)) mangler vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på 4K-fjernsynet er ikke målt.
 
 **Målt på jeres pc (25. december 2026 kl. 11.30 dansk tid, efter skiltene):** RTX 4060 Laptop, Edge, 3440×1440 (lærred 4300×1800), MSAA 4×, grafik Høj, hele turen på 170 s.
 - **Farten er god:** gennemsnit 94 billeder/s, median 10 ms, 95 % under 11 ms, 99 % under 20 ms, grafikkortet 5,9 ms. Teksturer højst 844 MB (skøn).
 - **26 ryk over 50 ms.** 21 ligger ved et sceneskift eller lige efter. Værst: bøgerne 609 ms (`huygens-s48.webp` 272 ms), DNA 346 ms og flammen 333 ms (shadere), Enceladus 268 ms og solopgangen seks på 99-151 ms i træk (Jordens 4K-kort). De fleste er nok skjult bag skiftets frosne billede (ikke efterprøvet).
 - **5 ligger inde i flammescenen, 3-5 s efter start** (52, 79, 101, 71 og 300 ms, "ingen kendt årsag"), men I så dem ikke ("jeg bemærkede ikke hakken"). Derfor ingen opgave nu. **Mål introturen på Tab A11**, og find årsagen, hvis det er det samme eller værre dér.
 
-**Næste i introturen:** Stregkoden, gåderne og carbonatomet i en ny session med [prompt-introtur-6.md](../prompt-introtur-6.md) (Opus, xhigh). De nye scener skal også have et skilt.
+**Næste i introturen:** Arket af de to nye scener ([prompt-introtur-7.md](../prompt-introtur-7.md)), så jeres ja og merge. Carbonatomet venter på et go ([prompt-introtur-6.md](../prompt-introtur-6.md)).
 
 **Næste:** Færre gæt er færdig og venter på prøverne (nr. 13, 17, 27, 33, 41, 43 og 45). Ingen ny PR i den. Det næste i sporet er Serie 2 nr. 5 (nedenfor), når Serie 1 er prøvet.
 
