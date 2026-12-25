@@ -11,7 +11,7 @@ Tilladelsessystemet stoppede introens session, da den ville lave PR'en og merge 
 
 ## Kører (startet 25. december kl. 11.13)
 Brugeren sagde kl. 11.11 "Go" (introen) og "Fortsæt med resten".
-- **Hylden i Opdagelserne 2:** session_01VDmQu8YG3qv4nUGP98VpdR, `claude/hylden-opdagelser`. Prøvearket er godkendt af (42) med tre rettelser (hvidere lampe, lysere reol, luft om titlen på telefonen). Har også Einsteins sætning og GPS-sætningen (valg A, tre steder). Sender billeder og venter på svar før merge. Tjek, at begge sætninger er med.
+- **Hylden i Opdagelserne 2:** session_01VDmQu8YG3qv4nUGP98VpdR, `claude/hylden-opdagelser`. Færdig, og (42) har set billederne og sagt ja til merge kl. 11.26, når 36 tests er grønne. Einsteins sætning og GPS-sætningen er rettet. GPS-fejlen stod også i `js/data/hvorfor.js` linje 168, og (42) har sagt ja til at rette den (valgt af orkestratoren, kan ændres af brugeren). Når den er merget: arkivér den, sig det til brugeren, og start én ny opgave fra køen (nr. 6, "Ikke afprøvet", kan tage pladsen med det samme).
 - **Cellen i Liv:** session_01VDmQuAKTuuZKse9e5kM2FW, `claude/liv-review`. Tester, måler og gør siden med "Mål farten" klar. Stopper før PR og merge, til brugeren har målt på Tab A11. Når linket kommer: sæt det i "AtomLab: links", og bed brugeren måle.
 - **Drejebogen om kvantecomputeren og kryptering:** session_01VDmQuBB3gRzs6t414wtoTA (xhigh, kun dokumenter). Sender en opsummering og spørgsmål til brugeren.
 - **Færdige:** introturens skilte, skrift og sætninger (#1109), docken (#1098) og lyden (#1101). Ingen af dem er prøvet på en rigtig tablet (nr. 82).
