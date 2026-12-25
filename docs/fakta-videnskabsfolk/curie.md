@@ -129,6 +129,7 @@ Marie sagde det selv i Stockholm i 1911, og bogen følger hende:
 | **"En million soldater" er ikke hendes vogne.** 900.000 sårede og 1.100.000 undersøgelser i 1917-1918 er *hele* den franske hærs (over 500 faste og ca. 300 kørende apparater) | Krigen | Sikker |
 | Irène var med fra 17-18 år, og Marie kørte selv en af vognene | Fröman | Ret sikker |
 | **Sådan finder man en splint:** to billeder fra to steder. Splintens skygge flytter sig mere, jo længere den er fra pladen. Hun beskriver en metode med en snor og en lineal, hvor man læser dybden "sans calcul" | Krigen, "Méthode de la double image" | Sikker |
+| Siderne i *La Radiologie et la Guerre* (læst 25. december 2026): 18 vogne s. 35, planche IV er "l'une des voitures suivantes", der arbejdede ved hæren, s. 36, dynamoen på trinbrættet i billedteksten til planche IV, de to billeder s. 77-80 (D "10 centimètres par exemple" s. 77, "un fil tendu" og "sans calcul" s. 79), faren s. 93-97 (man mærker ingen smerte s. 93, bly, briller og handsker s. 94, mest farligt ved gennemlysning hver dag s. 96-97) og de 10.000 undersøgelser s. 118 | Krigen, `bnf-bpt6k6565193m` (billedet i skanningen er sidetallet + 15 omkring s. 32-36 og + 39 omkring s. 93) | Sikker |
 | Formlen: d = D · h / (H − h) (D: rørets flytning, h: højden over pladen, H: rørets højde). Med H = 60 cm og D = 10 cm: 2 cm giver 0,34 cm, 5 cm giver 0,91 cm, og 10 cm giver 2 cm | regnet (ligedannede trekanter) | Sikker (regnet) |
 
 ## 8. Faren: det, de vidste, og det, vi ved nu
