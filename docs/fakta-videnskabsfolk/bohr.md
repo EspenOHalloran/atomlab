@@ -22,6 +22,8 @@
 | E.J. Evans fandt stregerne i et rør med helium uden spor af hydrogens (*Nature* 92, s. 5, 4. september 1913). Fowler var ikke overbevist med det samme (samme bind, s. 95), og Bohr svarede (s. 231) | nature.com (indledningerne læst, resten i et søgeresultat), slået op 23. december 2026 | Sikker (artiklen og året). Ret sikker: "uden spor af hydrogens" og at Evans var i Manchester (nævnt i hans artikel fra 1916) |
 | **Bohr sagde selv, at reglen gik imod det, man vidste:** "in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary in order to account for experimental facts" | 1913, s. 7 (OCR) | Sikker |
 | **Lyset fra et fald efter de gamle regler** ville glide gennem alle farver: bølgelængden er 45,6 nm · (r/a₀)^1,5, altså rødt ved 6,2 a₀ og violet ved 4,3 a₀. Fra a₀ når lyset 4,7 mm, før atomet er væk | regnet 23. december 2026. Bohr skriver selv "greater and greater frequency" (s. 4) | Sikker (regnet) |
+| **Hydrogen har mange flere streger end de fire.** De næste i samme serie er ved 397 og 389 nm. De regnes som ultraviolette, men de kan lige anes med det blotte øje. Resten af serien (ned til 364,5 nm) og alle hop til ring 1 er ultraviolette, og hop til ring 3 og længere ude er infrarøde. Skriv "fire streger, vi kan se" og "næsten alle de andre er usynlige" | W "Balmer series" (læst 24. december 2026) og bogens egen formel (`hopLys(7, 2)` = 397,0) | Sikker |
+| **Røret:** Frie elektroner får fart af spændingen og støder ind i hydrogenet. Stødet slår molekyler i stykker og giver atomets elektron mere energi, og den kommer ud som lys | *Physical Review A* 45, s. 7463 (1992, NIST) og chemguide.co.uk (begge set i et søgeresultat 24. december 2026) og [fakta-strom-og-lys.md](../fakta-strom-og-lys.md) | Sikker |
 | Einstein kaldte modellen "the highest form of musicality in the sphere of thought" (skrevet sent i hans liv) | W, efter Pais 1982, s. 416 | Ret sikker. Den tyske tekst blev ikke fundet 23. december 2026, så den bruges ikke som citat |
 
 **Tallene til en 13-årig:** Elektronen i den inderste ring ville i Bohrs model løbe ca. 6,6 millioner milliarder gange rundt i sekundet med ca. 2.200 km/s (regnet). Uden reglen ville atomet falde sammen på ca. 1,6 · 10⁻¹¹ s (fakta-kvantefysik afsnit 2).
@@ -35,6 +37,7 @@
 | I 1922 rettede han det selv: neon har 2 elektroner inderst (kvantetal 1) og 8 i den næste gruppe (kvantetal 2) | Hans Nobelforedrag 11. december 1922, s. 34-35 (nobelprize.org, læst 24. december 2026) | Sikker |
 | Ud fra det sagde han, at grundstof 72 måtte ligne zirkonium. Coster og de Hevesy fandt det i København og kaldte det **hafnium** efter byens latinske navn | W "Niels Bohr" | Sikker: fundet sidst i 1922, trykt i *Nature* 20. januar 1923 (Niels Bohr Institutets side og nature.com, set i et søgeresultat) |
 | Urbain mente, at han havde fundet 72 blandt de sjældne jordarter. Det passede ikke med Bohrs teori, og Coster og Hevesy fandt det med røntgenspektroskopi i mineraler med zirkon | Hans Nobelforedrag 11. december 1922, s. 41-42 (nobelprize.org, læst 24. december 2026) | Sikker |
+| **Bohr var ikke den eneste:** Kemikerne var uenige om, hvorvidt 72 var en sjælden jordart eller hørte til under zirkonium. C.R. Bury skrev i 1921, at det ville ligne zirkonium (*Journal of the American Chemical Society* 43, s. 1602) | W "Hafnium" (læst 24. december 2026) og Henry Rzepas blog, Imperial College, med Burys ord (søgeresultat). Selve artiklen er ikke læst, så navnet bruges ikke i bogen | Sikker |
 | **Det, der blev stående:** trinene, og at lysets farve er forskellen mellem to trin | fakta-kvantefysik afsnit 2 | Sikker |
 
 ## 3. Uenigheden: Solvay, 1935, Bell og forsøgene
@@ -55,13 +58,13 @@
 | **Forsøgene:** Freedman og Clauser 1972 (200 timers måling, 6,5 standardafvigelser over grænsen), Aspect 1982, og i 2015 tre forsøg uden smuthuller (det første i Delft med 1,3 km imellem) | SEP; W "Bell test"; [kvantecomputeren.md](../fakta-kvantefysik/kvantecomputeren.md) | Sikker |
 | **Nobelprisen 2022** til Aspect, Clauser og Zeilinger "for experiments with entangled photons, establishing the violation of Bell inequalities and pioneering quantum information science" | nobelprize.org | Sikker |
 | **Hvad forsøgene ikke afgør:** Pilotbølgen (Bohm) passer stadig, men så skal noget virke på afstand. Mange verdener passer også. Og nogle få forskere holder fast i, at alt kan være bestemt på forhånd, også hvad vi vælger at måle (superdeterminisme) | SEP "Bell's Theorem"; W "Bell's theorem" | Sikker |
-| "København" er ikke én fælles mening. Ordet er fra Heisenberg i 1955, og Bohr og Heisenberg var ikke enige. Bohr mente ikke, at bølgen er en ting, der "falder sammen" | SEP "Copenhagen Interpretation" | Sikker |
+| "København" er ikke én fælles mening. Ordet er så vidt vides fra Heisenberg i 1955 (kilderne siger "apparently" og "appears to"), og Bohr og Heisenberg var ikke enige. Bohr mente ikke, at bølgen er en ting, der "falder sammen" | SEP "Copenhagen Interpretation" | Sikker |
 | Einstein foreslog selv Heisenberg og Schrödinger til Nobelprisen i fysik (arkivets indstilling for 1932) | nobelprize.org (indstillingsarkivet, Einsteins liste over indstillinger), set i søgeresultater 23. og 24. december 2026 | Ret sikker. **Godt bevis for, at han regnede med kvantefysikken** |
 
 ## 4. Venskabet
 | Påstand | Kilde | Sikkerhed |
 |---|---|---|
-| De var venner hele livet og diskuterede godmodigt | W "Niels Bohr" og "Bohr–Einstein debates" | Sikker |
+| De var venner **resten af livet**, fra de mødtes første gang i Berlin sidst i april 1920 (Bohr var 34 og Einstein 41), og diskuterede godmodigt | W "Niels Bohr" og "Bohr–Einstein debates"; indledningerne til CPAE bd. 9 og 10 (søgeresultat 24. december 2026) | Sikker |
 | Einstein skrev til Bohr efter deres første møde i 1920, at få mennesker havde givet ham sådan en glæde bare ved at være der (Berlin, **2. maj 1920**) | *Collected Papers of Albert Einstein* (CPAE) bd. 10, dok. 4 (Princetons side set i et søgeresultat); W | Sikker (datoen og indholdet), tysk tekst mangler |
 | Einsteins pris var for 1921, men blev først uddelt i 1922, samme år som Bohrs | nobelprize.org | Sikker |
 | De blev fotograferet sammen i Ehrenfests hjem i Leiden 11. december 1925 | Commons; W | Sikker |

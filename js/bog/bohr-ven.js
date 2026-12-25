@@ -145,6 +145,7 @@ export function lavVen(felt, { rolig = false, tekster: T, påVidere = null } = {
     const a = år(her);
     tegning.hidden = !a;
     tegning.className = 'bv-tegning';
+    delete tegning.dataset.tanke; // ellers tager tanken fra 1927 trykket på kassen og kuverten
     tegning.innerHTML = a ? TEGNING[a.id](a) : '';
     visOrd();
     felt.scrollTop = 0;

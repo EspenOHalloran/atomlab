@@ -1,12 +1,12 @@
 # Lige nu: Videnskabsfolkene
 
-*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 24. december 2026 (Curie C5).*
+*Spor i [oversigten](../lige-nu.md) (startet 15. november 2026): Opdagelserne i Biblioteket, ti bøger om videnskabsfolk. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i `docs/arkiv/historik/videnskabsfolkene.md`. Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (Bohrs bog rettet).*
 
 **Jeres ønske 18. november 2026** om en rød tråd i Huygens' bog er lavet (ordret i [drejebog-huygens.md](../drejebog-huygens.md), afsnit 13).
 
 **Jeres svar 19. november 2026 til Tychos drejebog (afsnit 16):** "Gå med dine anbefalinger. 4: spørg ikke KB." Altså kernesætning A, de Gheyns stik med filteret, de fire sider (A, B1b, brevet, D2), Toronto-skanningen bruges (Det Kongelige Bibliotek spørges ikke), og citatet `tycho` flyttes til Hvid dværg i T3.
 
-**Senest lavet (24. december 2026): Curie C5, Skuret** ([koden](../kode/opdagelser-curie.md)). Et ton sten bliver til et lille glas, tallet klatrer fra 138 til 226,45, og når lampen slukkes, lyser glassene ét efter ét ([billede](../curie/skuret-efter.jpg)). Bagefter står "Det vidste de" ved siden af "Det ved vi nu". Orkestratoren har godkendt wow 2. Status prøve (Ikke afprøvet).
+**Senest lavet (25. december 2026): Bohrs bog rettet efter eftersynet** ([fundene med status](../eftersyn-boeger/bohr.md)). Alle 14 er tjekket igen og rettet, også jeres tre spørgsmål fra 24. december (lyset, "du er her endnu" og røret). Et tryk på kassen i 1930 virker nu altid, og lyset fryser ikke fast i "Svarsedlerne". De andre otte bøger rettes med samme [prompt](../prompt-eftersyn-ret.md), Galilei er den næste.
 
 ## Næste
 1. **Prøven med jeres søn** af Huygens og Tycho ([guide-proeven.md](../guide-proeven.md), spørgsmålene i drejebøgernes afsnit 10 og 13).
