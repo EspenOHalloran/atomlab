@@ -22,7 +22,7 @@ Spørgsmålet **"Hvad var de små stjerner ved Jupiter?"** (bliver bogens `spør
 | 4 Bogen fra 1610 | **Kilden selv:** fem sider som en sti: den første nat, en helt anden opstilling, han forstår det, fire, og hans slutning om Kopernikus | "Men hvad betød det? ›" |
 | 5 Om Galilei | **Hvad det betød:** bogen kom 11 dage efter hans sidste nat ved kikkerten, han brugte månerne som argument for Kopernikus, og det fik han problemer med. Og du kan selv se månerne | "Se Jupiters måner gå rundt ›" (Gør det selv) |
 
-**Tråden frem til Huygens:** Huygens' forside viser Galileis tegning af Saturn med "ører" fra samme år. Det står i "For nørder" i "Om Galilei" med knappen "Læs Huygens' bog ›". **Tråden frem til Newton** (når hans bog bygges): Newtons *Principia* bruger de samme fire måner (s. 402-403, [newton.md](fakta-videnskabsfolk/newton.md)).
+**Tråden frem til Huygens:** Huygens' forside fortæller, at Galilei samme år så Saturn som tre kugler. Det står i "For nørder" i "Om Galilei" med knappen "Læs Huygens' bog ›". **Tråden frem til Newton** (når hans bog bygges): Newtons *Principia* bruger de samme fire måner (s. 402-403, [newton.md](fakta-videnskabsfolk/newton.md)).
 
 ## 3. Bogen og stilen
 Bogen er en 2D-bog som de fire andre (planen, afsnit 3 og 4, `js/bog.js`). Én ting ad gangen, billedet fylder mindst to tredjedele af et opslag, siden vendes om ryggen, og "Om Galilei" er sidste opslag. Galileis bog ligner **et lille trykt hæfte fra Venedig i 1610**:
