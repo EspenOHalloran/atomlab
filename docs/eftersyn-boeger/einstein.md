@@ -39,7 +39,7 @@
 - **Står:** Kernesætningen slutter: "Du har selv læst de tre ligninger på hans egne sider."
 - **Galt:** Den står i "Det så du" lige efter turen (`js/forloeb.js` 399 og 669). Ligningerne kommer først på de næste sider, og kortet spørger lige efter: "Men hvordan skrev han det?" (data:56).
 - **Forslag:** Slet sætningen, eller skriv: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem." Kernesætningen er jeres valg, så spørg først.
-- **Status 25. december 2026: Venter på jer.** Intet er rettet.
+- **Status 25. december 2026: Rettet med jeres ja:** "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
 
 ### 3. Turens "derfor" mangler et led (forløb:41 og 65)
 - **Står:** Trin 1: "Lyset bliver ikke hurtigere af, at toget kører". Trin 2: "Når lyset er lige hurtigt for alle, kan tiden ikke være det."
