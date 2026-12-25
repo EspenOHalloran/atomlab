@@ -37,19 +37,34 @@ let bog = null; // den åbne bog fra lavBog (eller null på hylden)
 let åbnerNr = 0; // så en langsom hentning af teksterne ikke åbner en bog, man allerede har forladt
 let åben = null; // { b, tekster, scenemodul } for den åbne bog
 
+// Omslagene er billeder af introturens bøger (billeder/biblioteket/lav_hylde.mjs): læderet med guldrammen ligger som en
+// ramme i ni felter (border-image, --bind), portrættet i ovalen er et <img>, og titel og navn er HTML, så de er skarpe i alle
+// størrelser. Kan et billede ikke hentes, er omslaget farven --ryg med kanten --ryg-kant.
+const HYLDEBILLEDER = 'billeder/biblioteket/hylde/';
+const PRØVE = ['galilei', 'bohr']; // PRØVEARK: slettes, når alle omslag er lavet
 function rygHTML(b) {
+  if (b.bygget && !PRØVE.includes(b.id)) {
+    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
+      + `<img src="${esc(b.portræt)}" alt="" width="600" height="750" decoding="async" style="background:#f1e8d3">`
+      + `<span class="opd-omslag-titel${b.titel.length > 24 ? ' lang' : ''}">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
+  }
   if (b.bygget) {
-    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}${b.stil.rygGlød ? `;--ryg-glød:${b.stil.rygGlød}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
-      + `<img src="${esc(b.portræt)}" alt="" width="600" height="750" decoding="async">`
+    const fil = HYLDEBILLEDER + b.id;
+    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bind:url('${fil}.webp');--bind-lille:url('${fil}-lille.webp');--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
+      + `<img src="${fil}-oval.webp" srcset="${fil}-oval-lille.webp 170w, ${fil}-oval.webp 330w" sizes="(min-width: 821px) and (min-height: 501px) 13vw, (min-width: 561px) and (min-height: 501px) 90px, 56px" alt="" width="330" height="403" decoding="async">`
       + `<span class="opd-omslag-titel${b.titel.length > 24 ? ' lang' : ''}">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
   }
   return `<button class="opd-ryg" data-bog="${b.id}" aria-label="${esc(rygLinje(b))}">`
     + `<span class="opd-ryg-navn">${esc(b.kort)}</span></button>`;
 }
 
+// To rækker på pc og tablet: før 1700 øverst og efter 1800 nederst (delt efter året, ikke antallet). På telefonen er rækkerne
+// slået sammen i CSS (display: contents), så bøgerne fylder hylden, som de kan være der.
 function lavHylde() {
-  $('opdHylde').innerHTML = påHylden()
-    .map((b) => `<div class="opd-plads${b.bygget ? ' bygget' : ''}" role="listitem">${rygHTML(b)}<span class="opd-år">${b.år}</span></div>`).join('');
+  const plads = (b) => `<div class="opd-plads${b.bygget ? ' bygget' : ''}" role="listitem">${rygHTML(b)}<span class="opd-år">${b.år}</span></div>`;
+  const bøger = påHylden();
+  $('opdHylde').innerHTML = [bøger.filter((b) => b.år < 1800), bøger.filter((b) => b.år >= 1800)]
+    .map((r) => `<div class="opd-række" role="presentation">${r.map(plads).join('')}</div>`).join('');
   $('opdLinje').textContent = HYLDE_LINJE;
 }
 
