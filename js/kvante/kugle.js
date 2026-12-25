@@ -49,7 +49,8 @@ const lavGlas = (styrke, højlys = 0) => new THREE.ShaderMaterial({
   uniforms: { uFarve: { value: new THREE.Color(0.35, 0.68, 1.0) }, uSvar: { value: new THREE.Color(0, 0, 0) }, uPuls: { value: 0 }, uStyrke: { value: styrke }, uHoejlys: { value: højlys } },
 });
 
-export function lavKugle() {
+// rør: false er kun kuglen med pilen (de to qubits i js/kvante/par.js, der har deres eget brede stativ til svarene)
+export function lavKugle({ rør: medRør = true } = {}) {
   const gruppe = new THREE.Group();
   const rum = new THREE.Group(); // kuglens eget rum: x peger mod højre og lidt mod den, der ser, så den vandrette pil kan ses
   rum.position.y = MIDT_Y;
@@ -68,7 +69,7 @@ export function lavKugle() {
   const lysPlet = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 1.9), new THREE.MeshBasicMaterial({ map: blødTekstur(), color: new THREE.Color(0.04, 0.13, 0.24), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   lysPlet.rotation.x = -Math.PI / 2;
   lysPlet.position.y = 0.112;
-  gruppe.add(plade, kant, lysPlet);
+  if (medRør) gruppe.add(plade, kant, lysPlet);
 
   // Glaskuglen med et tyndt net, og de to poler
   const glas = lavGlas(1, 0.32);
@@ -138,7 +139,7 @@ export function lavKugle() {
   rum.add(spor);
 
   // Rørene: 0 til venstre og 1 til højre
-  const rørGlas = [0, 1].map((s) => {
+  const rørGlas = (medRør ? [0, 1] : []).map((s) => {
     const m = lavGlas(0.6);
     m.uniforms.uFarve.value.setRGB(...SVAR_FARVE[s]);
     const rør = new THREE.Mesh(new THREE.CylinderGeometry(RØR_R, RØR_R, RØR_TOP - RØR_BUND, 32, 1, true), m);
@@ -158,7 +159,7 @@ export function lavKugle() {
   svarMesh.frustumCulled = false;
   svarMesh.setColorAt(0, new THREE.Color(1, 1, 1)); // (farverne findes fra starten, så shaderen kun laves én gang)
   svarMesh.count = 0;
-  gruppe.add(svarMesh);
+  if (medRør) gruppe.add(svarMesh);
   let svarene = []; // { svar, plads, t }
   const antal = [0, 0];
 
@@ -207,13 +208,15 @@ export function lavKugle() {
 
   // Et svar: pilen er sprunget til polen, den lyser, og en kugle flyver ned i røret. straks: ligger der med det samme
   function svar(s, straks = false) {
-    if (antal[s] >= RØR_PLADS) return;
-    svarene.push({ svar: s, plads: antal[s]++, t: straks ? 1 : 0, sat: false });
-    svarMesh.count = svarene.length;
+    if (medRør) {
+      if (antal[s] >= RØR_PLADS) return;
+      svarene.push({ svar: s, plads: antal[s]++, t: straks ? 1 : 0, sat: false });
+      svarMesh.count = svarene.length;
+    }
     if (straks) return;
     glimtTid = 0;
     pop = 1;
-    for (const m of [glas, rørGlas[s]]) m.uniforms.uSvar.value.setRGB(...SVAR_FARVE[s]);
+    for (const m of medRør ? [glas, rørGlas[s]] : [glas]) m.uniforms.uSvar.value.setRGB(...SVAR_FARVE[s]);
     glas.uniforms.uPuls.value = ROLIG ? 0.5 : 1;
     glimt.material.color.setRGB(...SVAR_FARVE[s]);
     stjerne.material.color.setRGB(...SVAR_FARVE[s]);

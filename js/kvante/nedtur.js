@@ -51,7 +51,8 @@ const SKALA = 3; // som i maskine.js
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. visKugle(x): kuglen kommer ud af skæret (0-1), og første gang stilles kameraet på den
 // rørt(): man har taget fat (til turens klods)
-export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
+// fremme(): turen er slut, og kuglen står der
+export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {}, fremme = () => {} }) {
   let aktiv = false;
   let fase = 'venter'; // venter (på filen), ned, ind, ud, færdig
   let mål = 0; // hvor ringen er (0-1)
@@ -322,6 +323,7 @@ export function lavNedtur({ vindue, skilt, visKugle, rørt = () => {} }) {
     if (x < 1) return;
     skær.hidden = true;
     fase = 'færdig';
+    fremme();
   }
 
   return {

@@ -31,6 +31,7 @@ T = {
     'striber': dict(fil='striber-5a', x=.64, y=.37, r=.27, fyld=.95, styrke=1.7),
     'toner': dict(fil='toner-5b', x=.5, y=.43, r=.15, fyld=.60, gamma=1.7),
     'bakken': dict(fil='bakken-2b', x=.5, y=.44, r=.32, fyld=.95, styrke=1.15),
+    'kuglen': dict(fil='kuglen-1b', x=.505, y=.46, r=.42, fyld=.95),  # råbilledet: ringen trukket 30 % ned, maskinen fra Blender (klædt()) fremme
     # Kemi
     'molekyler': dict(fil='molekyler-2b', x=.5, y=.26, r=.23, fyld=.80),
     'ild': dict(fil='ild-1b', x=.34, y=.50, r=.27, fyld=.85),

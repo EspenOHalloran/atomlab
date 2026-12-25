@@ -1,12 +1,13 @@
 // Kvantefysik, scenen "Kuglen" (forløb 4 "Pilen på kuglen", K1 i docs/drejebog-kvantecomputer.md, 25. december 2026):
-// regnestykkerne og teksterne i Node, at scenen er skjult uden ?kugle, turens trin 2 og 3 med rigtige tryk og et rigtigt træk
-// i pilen, laboratoriet (drej rundt skifter svaret fra 1 til 0, en måling gentaget), mærkerne inden for scenen på telefon og
+// regnestykkerne og teksterne i Node, at scenens filer først hentes, når den vælges, hele turen (K3: også to qubits og de fire kasser) med
+// rigtige tryk og et rigtigt træk i pilen, laboratoriets fire måder (drej rundt skifter svaret fra 1 til 0, en måling gentaget), mærkerne inden for scenen på telefon og
 // tablet, og et skærmskift midt i et træk.
-import { chromium, ADRESSE, ARGS, sætningerI } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, sætningerI, læsSlutKort } from './hjaelp.mjs';
 import * as K from '../js/data/kvantecomputer.js';
 import * as M from '../js/data/kvantemaskine.js';
 import { KUGLEN } from '../js/data/forloeb/kvante-kuglen.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
+import { HVORFOR } from '../js/data/hvorfor.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -29,7 +30,8 @@ const par = K.bindSammen();
 const r2 = K.tilfældig(3);
 const parSvar = Array.from({ length: 200 }, () => K.målAlle(par, r2).svar);
 tjek('to sammenfiltrede qubits: ingen pil hver for sig (længden 0), og svarene er ens hver gang, men tilfældige',
-  K.længde(K.pil(par, 0)) < 1e-9 && K.længde(K.pil(par, 1)) < 1e-9 && parSvar.every(([a, b]) => a === b) && Math.abs(parSvar.filter(([a]) => a).length - 100) < 30);
+  nær(K.bindDelvist(1).flat(), par.flat()) && Math.abs(K.sammenfiltring(par) - 1) < 1e-9 && K.sammenfiltring(K.nyTilstand(2)) === 0
+  && K.længde(K.pil(par, 0)) < 1e-9 && K.længde(K.pil(par, 1)) < 1e-9 && parSvar.every(([a, b]) => a === b) && Math.abs(parSvar.filter(([a]) => a).length - 100) < 30);
 const r4 = K.tilfældig(5);
 const rigtige = [0, 1, 2, 3].every((s) => { const b = K.kassetrin(s)[2]; return b.every((a, i) => (i === s ? a === 1 : a === 0)) && Array.from({ length: 50 }, () => K.kig(s, r4)).every((x) => x === s); });
 const tidligt = [0, 0, 0, 0];
@@ -38,12 +40,16 @@ tjek('de fire kasser: de tre forkerte bølger er præcis 0 og svaret rigtigt hve
   rigtige && tidligt.every((n) => Math.abs(n / 2000 - 0.25) < 0.05), tidligt.join());
 const r5 = K.tilfældig(K.TUR_FRØ);
 const nuller = Array.from({ length: K.MÅL_TRIN2 }, () => K.mål(kvart, 0, r5).svar).filter((s) => !s).length;
-const tekster = [KUGLEN.kernesætning, ...KUGLEN.trin.flatMap((t) => [t.spørg, t.gør, t.så, t.mere, ...(t.gæt?.valg ?? []).map((v) => v.svar)]), ...Object.values(K.PANEL).map((p) => p.tekst)].filter(Boolean);
+const r6 = K.tilfældig(K.PAR_FRØ);
+const parEnere = Array.from({ length: K.MÅL_PAR }, () => K.målAlle(par, r6).svar[0]).filter(Boolean).length;
+const paneler = [K.PANEL, K.PAR.panel, K.KASSER.panel].flatMap((x) => Object.values(x)).map((x) => x.tekst);
+const tekster = [KUGLEN.kernesætning, KUGLEN.opsamling.hvorfor, KUGLEN.opsamling.betydning, ...KUGLEN.trin.flatMap((t) => [t.spørg, t.gør, t.så, t.mere, ...(t.gæt?.valg ?? []).map((v) => v.svar)]), ...paneler].filter(Boolean);
 const fælder = tekster.filter((t) => /samme tid|på én gang|alle svar|krypt|besked/i.test(t));
-const lange = KUGLEN.trin.flatMap((t) => [t.så, t.gør].filter((x) => sætningerI(x) > 2).concat(sætningerI(t.mere) > 3 ? [t.mere] : [])).concat(Object.values(K.PANEL).map((p) => p.tekst).filter((x) => sætningerI(x) > 3));
-tjek('teksterne: 6-14 nuller af 20 i turen, ét gæt med ét rigtigt svar, ingen fælder, korte, ordene findes, og turen er ikke på listen før K3',
-  nuller >= 6 && nuller <= 14 && KUGLEN.trin.filter((t) => t.gæt).length === 1 && KUGLEN.trin[2].gæt.valg.filter((v) => v.svar.startsWith('Ja')).length === 1
-  && !fælder.length && !lange.length && KUGLEN.trin.flatMap((t) => t.ord).every((id) => ORDBOG.some((o) => o.id === id)) && !FORLØB.some((f) => f.id.startsWith('kuglen')), JSON.stringify({ nuller, fælder, lange }));
+const lange = KUGLEN.trin.flatMap((t) => [t.så, t.gør].filter((x) => sætningerI(x) > 2).concat(sætningerI(t.mere) > 3 ? [t.mere] : [])).concat(paneler.filter((x) => sætningerI(x) > 3), sætningerI(KUGLEN.opsamling.hvorfor) > 2 ? ['hvorfor'] : [], sætningerI(KUGLEN.opsamling.betydning) > 3 ? ['betydning'] : []);
+tjek('teksterne: 6-14 nuller af 20 og 3-7 enere af 10 par i turen, to gæt med ét rigtigt svar hver, ingen fælder, korte, ordene findes, turen er på listen, og kortet med tal har en dato',
+  parEnere >= 3 && parEnere <= 7 && nuller >= 6 && nuller <= 14 && KUGLEN.trin.filter((t) => t.gæt).map((t) => t.id).join() === 'kvart,kasser' && KUGLEN.trin.filter((t) => t.gæt).every((t) => t.gæt.valg.filter((v) => v.svar.startsWith('Ja')).length === 1)
+  && /2026/.test(HVORFOR.kvanteLangt.svar)
+  && !fælder.length && !lange.length && KUGLEN.trin.flatMap((t) => t.ord).every((id) => ORDBOG.some((o) => o.id === id)) && FORLØB.includes(KUGLEN), JSON.stringify({ nuller, parEnere, fælder, lange }));
 
 // ---------- Turen ned gennem maskinen (trin 1) ----------
 const ved = M.STEDER.map((s) => { const k = M.kuldeVed(s.u); return `${k.tal}: ${k.som}`; });
@@ -71,18 +77,18 @@ async function side(vis, adresse, vej = null) {
   await p.waitForFunction(() => atomlabTest.kvante?.synlig, null, { timeout: 60000, polling: 100 });
   return p;
 }
-const klar = (p) => p.waitForFunction(() => atomlabTest.kvante.kugle?.synlig(), null, { timeout: 60000, polling: 100 });
+// Fra bænken til kuglen (i testen starter turen ikke af sig selv)
+const klar = async (p) => { await p.waitForFunction(() => atomlabTest.kvante.synlig(), null, { timeout: 40000, polling: 100 }); await p.click('[data-kv-scene="kugle"]'); await kugleKlar(p); };
+const kugleKlar = (p) => p.waitForFunction(() => atomlabTest.kvante.kugle?.synlig(), null, { timeout: 60000, polling: 100 });
 const fase = (p, f) => p.waitForFunction((f) => atomlabTest.kvante.forløb.fase() === f, f, { timeout: 40000, polling: 100 });
 
-const uden = await side({ width: 1024, height: 768 }, '?test#kvante');
-await uden.waitForFunction(() => atomlabTest.kvante.synlig(), null, { timeout: 40000, polling: 100 });
-const skjult = await uden.evaluate(() => ({ knap: getComputedStyle(document.querySelector('[data-kv-scene="kugle"]')).display, scene: atomlabTest.kvante.scene() }));
-tjek('uden ?kugle: rækken er skjult, bænken er fremme, og scenens filer hentes ikke',
-  skjult.knap === 'none' && skjult.scene === 'baenk' && !uden.hentet.some((u) => /kvante-kugle\.js|kvante\/kugle\.js/.test(u)), JSON.stringify(skjult));
-await uden.context().close();
-
-const p = await side({ width: 1024, height: 768 }, '?test&kugle#kvante');
+const p = await side({ width: 1024, height: 768 }, '?test#kvante');
+await p.waitForFunction(() => atomlabTest.kvante.synlig(), null, { timeout: 40000, polling: 100 });
+const før0 = await p.evaluate(() => ({ knap: document.querySelector('[data-kv-scene="kugle"]').offsetWidth > 0, scene: atomlabTest.kvante.scene() }));
+const hentetFør = p.hentet.some((u) => /kvante-kugle\.js|kvante\/kugle\.js/.test(u));
 await klar(p);
+tjek('rækken ses, bænken er fremme først, og scenens filer hentes først, når den vælges (kassen og maskinen endnu senere)',
+  før0.knap && før0.scene === 'baenk' && !hentetFør && !p.hentet.some((u) => /kasse\.glb|maskine\.glb/.test(u)), JSON.stringify(før0));
 const T = (f, x) => p.evaluate(f, x);
 const spol = (s) => T((s) => atomlabTest.kvante.kugle.spol(s), s);
 const tal = () => T(() => ({ ...atomlabTest.kvante.kugle.tal(), pil: atomlabTest.kvante.kugle.pil() }));
@@ -146,18 +152,67 @@ const trin3 = await tal();
 await fase(p, 'så');
 const svar = await T(() => document.querySelector('#kvante .fl-svar')?.textContent);
 await p.click('#kvante .forløb-linje .fl-næste');
+// Trin 4: bindes sammen, og så måles der 10 par
+await p.waitForFunction(() => atomlabTest.kvante.forløb.trin() === 'to' && atomlabTest.kvante.kugle.par(), null, { timeout: 20000, polling: 100 });
+const før4 = await T(() => atomlabTest.kvante.kugle.par());
+await p.click('.forløb-linje [data-knap="bind"]');
+const halvt = await T(() => { const k = atomlabTest.kvante.kugle; k.spol(1.6); return k.par(); });
+await spol(12);
+const trin4 = await T(() => atomlabTest.kvante.kugle.par());
+await fase(p, 'så');
+const længder = (x) => x.pile.map((q) => K.længde(q));
+tjek('turens trin 4: begge pile op, så kortere mens båndet kommer, så væk, og 10 par med ens svar af begge slags',
+  nær(længder(før4), [1, 1]) && længder(halvt).every((l) => l > 0.1 && l < 0.95) && halvt.bånd > 0.2 && længder(trin4).every((l) => l < 1e-6)
+  && trin4.svarene.length === 10 && trin4.svarene.every((x) => x === '00' || x === '11') && new Set(trin4.svarene).size === 2, JSON.stringify({ halvt, trin4 }));
+await p.click('#kvante .forløb-linje .fl-næste');
+// Trin 5: "Kig", før stjernen er gemt, giver et vink. Et tryk på selve kassen (og ikke kun knappen) gemmer den
+const kassePå = (p) => p.waitForFunction(() => atomlabTest.kvante.kugle.kasser() && document.querySelector('.kvk-kasse').offsetWidth > 0, null, { timeout: 20000, polling: 100 });
+await kassePå(p);
+await p.waitForTimeout(1200);
+await p.locator('#kvante .fl-gæt', { hasText: 'Også op til' }).click();
+await p.click('.forløb-linje [data-knap="kig"]');
+const vink5 = await T(() => document.querySelector('#kvante .fl-vink')?.textContent ?? '');
+const kb = await p.locator('.kvk-kasse').nth(1).boundingBox();
+await p.mouse.click(kb.x + kb.width / 2, kb.y - 30);
+await p.click('.forløb-linje [data-knap="kig"]');
+const trin5 = await T(() => { const k = atomlabTest.kvante.kugle; const d = k.kasser(); const h = []; for (let i = 0; i < 90 && d.fase() !== 'vist'; i++) { k.spol(0.1); h.push(d.højder().map((x) => Math.round(x * 100) / 100).join()); } return { gemt: d.gemt(), fundet: d.fundet(), antal: d.antal(), vendt: h.includes('0.5,-0.5,0.5,0.5'), slut: h.at(-1), klædt: d.klædt() }; });
+await fase(p, 'så');
+const svar5 = await T(() => document.querySelector('#kvante .fl-svar')?.textContent);
+tjek('turens trin 5: vink før stjernen er gemt, et tryk på kassen gemmer den, bølgen vendes, de tre forkerte bliver præcis 0, og kassen er rigtig',
+  /Gem først stjernen/.test(vink5) && trin5.gemt === 1 && trin5.fundet === 1 && trin5.antal.join() === '1,1' && trin5.vendt && trin5.slut === '0,1,0,0' && trin5.klædt && /Nej/.test(svar5), JSON.stringify({ vink5, trin5, svar5 }));
+await p.click('#kvante .forløb-linje .fl-næste');
 await fase(p, 'slut');
+const kort = await læsSlutKort(p, 'kvante'); // (bladrer til side 2 med vejene)
 await p.locator('#kvante .fl-vej', { hasText: 'Leg frit' }).click();
 await spol(0.2);
 const efter = await tal();
-tjek('turens trin 3: gæt, to kvarte omgange og 10 gange 1, og turen slutter i laboratoriet med tomme rør og pilen op',
-  trin3.svar.join() === '0,10' && /^Nej/.test(svar) && efter.svar.join() === '0,0' && efter.pil[2] === 1 && efter.trin === null, JSON.stringify({ trin3, svar, efter }));
+tjek('turens trin 3: gæt, to kvarte omgange og 10 gange 1, og turen slutter i laboratoriet ved den ene kugle med tomme rør og pilen op',
+  trin3.svar.join() === '0,10' && /^Nej/.test(svar) && efter.svar.join() === '0,0' && efter.pil[2] === 1 && efter.trin === null && Boolean(kort) && await T(() => atomlabTest.kvante.kugle.måde() === 'en' && atomlabTest.kvante.kugle.synlig()), JSON.stringify({ trin3, svar, efter }));
+
+// Laboratoriets andre måder: løse qubits er kun ens en gang imellem, "Mål for tidligt" giver en tilfældig kasse, og maskinen kan ses frit
+await p.click('[data-kvk-maade="to"]'); await p.click('#kvkParKvart'); await spol(1.5); await p.click('#kvkParMål'); await spol(10);
+const løse = await T(() => atomlabTest.kvante.kugle.par().svarene);
+await p.click('[data-kvk-maade="kasser"]');
+await kassePå(p);
+const tidlige = await T(() => { const k = atomlabTest.kvante.kugle; const d = k.kasser(); d.gem(0); k.spol(2); const ud = []; for (let i = 0; i < 24; i++) { d.kig({ forTidligt: true }); k.spol(5); ud.push(d.fundet()); } d.gem(3); k.spol(2); d.kig(); k.spol(7); return { ud, rigtig: d.fundet() }; });
+await p.click('[data-kvk-maade="maskine"]');
+await nedKlar(p);
+const fri = await T(() => ({ tilbage: document.querySelector('.kvk-tilbage').offsetWidth > 0, kugle: atomlabTest.kvante.kugle.synlig(), knapper: document.querySelector('.kvk-kasse').offsetWidth }));
+await p.click('.kvk-tilbage');
+const hjem = await T(() => ({ måde: atomlabTest.kvante.kugle.måde(), kugle: atomlabTest.kvante.kugle.synlig(), styring: atomlabTest.kvante.kugle.styring(), pil: atomlabTest.kvante.kugle.nedtur.ring().hidden }));
+await p.click('[data-kvk-maade="maskine"]');
+await nedKlar(p);
+const helt = await T(() => { const k = atomlabTest.kvante.kugle; k.nedtur.sæt(1); k.spol(8); return { måde: k.måde(), kugle: k.synlig(), valgt: document.querySelector('[data-kvk-maade].valgt').dataset.kvkMaade }; });
+tjek('laboratoriet: løse qubits er ikke altid ens, "for tidligt" rammer flere forskellige kasser, og fra maskinen kommer man tilbage til kuglen med knappen og ved at gå helt ned',
+  løse.length === 10 && løse.some((x) => x[0] !== x[1]) && new Set(tidlige.ud).size >= 3 && tidlige.rigtig === 3 && fri.tilbage && !fri.kugle && !fri.knapper
+  && hjem.måde === 'en' && hjem.kugle && hjem.styring && hjem.pil && helt.måde === 'en' && helt.kugle && helt.valgt === 'en', JSON.stringify({ løse, tidlige, fri, hjem, helt }));
 
 // Mærkerne inden for scenen og ikke oven i hinanden på telefon og tablet
 const ude = [];
-for (const [w, h] of [[844, 390], [1024, 768], [390, 844]]) {
+for (const [w, h] of [[844, 390], [1024, 768], [390, 844]]) for (const måde of ['to', 'kasser', 'en']) {
+  await T((m) => atomlabTest.kvante.kugle.vælgMåde(m), måde);
   await p.setViewportSize({ width: w, height: h });
-  await p.waitForTimeout(1500);
+  await p.waitForTimeout(900);
   ude.push(...await T((s) => {
     const k = atomlabTest.kvante.kugle; k.spol(0.1);
     const r = document.getElementById('kvanteVindue').getBoundingClientRect();
@@ -165,9 +220,23 @@ for (const [w, h] of [[844, 390], [1024, 768], [390, 844]]) {
     return m.flatMap((a, i) => [
       ...(a.left < r.left - 1 || a.right > r.right + 1 || a.top < r.top - 1 || a.bottom > r.bottom + 1 ? [`${s} ${a.hvad} uden for`] : []),
       ...m.slice(i + 1).filter((b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top).map((b) => `${s} ${a.hvad} på ${b.hvad}`)]);
-  }, `${w}x${h}`));
+  }, `${w}x${h} ${måde}`));
 }
 tjek('mærkerne står inden for scenen og ikke oven i hinanden på 844×390, 1024×768 og 390×844', !ude.length, ude.join(' | '));
+
+// Den gule pil i laboratoriet på en lav telefon, hvor højre panel er foldet: Fanen "Om forsøget" må ikke ligge oven på den
+await p.setViewportSize({ width: 844, height: 390 });
+await T(() => { const f = document.querySelector('#kvante .panel-fane.højre'); if (!f.classList.contains('foldet')) f.click(); atomlabTest.kvante.kugle.vælgMåde('maskine'); });
+await nedKlar(p);
+await p.waitForTimeout(900);
+const lane = await T(() => {
+  const pil = document.querySelector('#kvante .kvm-pil');
+  const b = document.querySelector('#kvante .kvm-bane').getBoundingClientRect();
+  const dækket = [0, 0.25, 0.5, 0.75, 1].filter((u) => !pil.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height * u)));
+  return { dækket, foldet: Boolean(document.querySelector('#kvante .panel-fane.højre.foldet')?.offsetWidth) };
+});
+tjek('laboratoriets maskine på 844×390 med foldet panel: hele den gule pil kan rammes med fingeren', lane.foldet && !lane.dækket.length, JSON.stringify(lane));
+await T(() => { document.querySelector('#kvante .panel-fane.højre').click(); atomlabTest.kvante.kugle.vælgMåde('en'); });
 
 // Til bænken og et skærmskift midt i et træk
 await p.setViewportSize({ width: 1024, height: 768 });
@@ -185,7 +254,7 @@ await p.context().close();
 // Nødløsningen: filen eller modulet holdes tilbage hver for sig, og "Næste ›" virker også dér. Et skærmskift midt i trækket rydder op.
 const fejlFør = fejl.length;
 const prøv = async (mønster) => {
-  const s = await side({ width: 1024, height: 768 }, '?test&kugle#kvante', (q) => q.route(mønster, () => {}));
+  const s = await side({ width: 1024, height: 768 }, '?test#kvante', (q) => q.route(mønster, () => {}));
   await klar(s);
   await s.evaluate(() => document.querySelector('#kvante .tur-knap').click());
   await s.locator('.tur-liste button', { hasText: 'Pilen på kuglen' }).click();
@@ -195,7 +264,18 @@ const prøv = async (mønster) => {
   const klædt = await s.evaluate(() => atomlabTest.kvante.kugle.nedtur.klædt());
   return { s, venter, klædt };
 };
-const [fil, modul] = await Promise.all([prøv('**/maskine.glb'), prøv('**/kvante/maskine.js')]);
+const kasse = async () => {
+  const s = await side({ width: 1024, height: 768 }, '?test#kvante', (q) => q.route('**/kasse.glb', () => {}));
+  await klar(s);
+  await s.click('[data-kvk-maade="kasser"]');
+  const halvt = await s.evaluate(() => document.querySelector('.kvk-kasse').offsetWidth);
+  await s.waitForFunction(() => document.querySelector('.kvk-kasse').offsetWidth > 0, null, { timeout: 20000, polling: 100 });
+  const ud = await s.evaluate(() => { const k = atomlabTest.kvante.kugle; const d = k.kasser(); d.gem(1); k.spol(2); d.kig(); k.spol(7); return { fundet: d.fundet(), klædt: d.klædt() }; });
+  await s.context().close();
+  return { halvt, ...ud };
+};
+const [fil, modul, simpel] = await Promise.all([prøv('**/maskine.glb'), prøv('**/kvante/maskine.js'), kasse()]);
+tjek('holdes kassen tilbage, står der intet halvt, og de simple kasser virker', !simpel.halvt && simpel.fundet === 1 && !simpel.klædt, JSON.stringify(simpel));
 await modul.s.click('#kvante .forløb-linje .fl-næste');
 const selv = await modul.s.evaluate(() => { const k = atomlabTest.kvante.kugle; k.spol(14); return k.nedtur.fase(); });
 tjek('holdes filen eller modulet tilbage, står der intet halvt, den simple maskine kommer efter 6 s, og "Næste ›" viser turen ned',

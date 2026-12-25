@@ -151,13 +151,7 @@ document.addEventListener('click', (h) => {
     return;
   }
   if (skærm === 'opdagelser') {
-    lyd.klik();
-    if (location.hash === '#opdagelser' && hentetSkærm('opdagelser')) hentetSkærm('opdagelser').visBog(id, sted);
-    else {
-      ventBog = id ? { id, opslag: sted } : null;
-      location.hash = '#opdagelser';
-    }
-    return;
+    return åbnBog(id, sted);
   }
   if (skærm === 'molekyler') return åbnMolekyler(id);
   // Ild i Kemi (data-gaa="ild" eller "ild:knaldgas", knaldgassen fra Molekyler)
@@ -227,6 +221,16 @@ export function åbnMolekyler(id) {
   else {
     ventMolekyler = id ?? null;
     location.hash = '#molekyler';
+  }
+}
+
+// En bog i Opdagelserne fra en turs veje, som data-gaa="opdagelser:id:opslag"
+export function åbnBog(id, opslag) {
+  lyd.klik();
+  if (location.hash === '#opdagelser' && hentetSkærm('opdagelser')) hentetSkærm('opdagelser').visBog(id, opslag);
+  else {
+    ventBog = id ? { id, opslag } : null;
+    location.hash = '#opdagelser';
   }
 }
 

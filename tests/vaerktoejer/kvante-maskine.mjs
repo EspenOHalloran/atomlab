@@ -11,7 +11,7 @@ const p = await c.newPage();
 p.setDefaultTimeout(60000);
 p.on('pageerror', (e) => console.log('pageerror', e.message));
 p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text()); });
-await p.goto(`${ADRESSE}/?test&kugle#kvante`);
+await p.goto(`${ADRESSE}/?test&forloeb=kuglen#kvante`);
 await p.waitForFunction(() => atomlabTest.kvante?.kugle?.synlig(), null, { polling: 100 });
 const svar = await p.evaluate(async () => {
   const { verden } = await import('/js/scene3d.js');

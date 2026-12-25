@@ -201,10 +201,10 @@ const labFald = await T(() => atomlabTest.kvante.toner.fald());
 await page.click('#kvante .tur-knap');
 const turListe = await T(() => [...document.querySelectorAll('.tur-liste button')].map((x) => x.textContent));
 await page.keyboard.press('Escape');
-tjek('"Det så du" står uden at rulle (Bohr på side 2, tre veje), og bagefter er laboratoriet som efter "Forfra" (lampen, motoren, alle dele, 3D-skyen, ingen farvelinje), et knips og et træk i elektronen virker dér, listen har ✓, og "▶ Tur" har tre ture',
+tjek('"Det så du" står uden at rulle (Bohr på side 2, tre veje), og bagefter er laboratoriet som efter "Forfra" (lampen, motoren, alle dele, 3D-skyen, ingen farvelinje), et knips og et træk i elektronen virker dér, listen har ✓, og "▶ Tur" har fire ture',
   slut.ok && /Bohr/.test(slut.lille) && slut.veje.length === 3 && lab.kører === null && lab.tur.lys && lab.tur.motor && !lab.tur.skinne && lab.tur.ring === null && lab.valg.trin === 1
   && lab.tur.dele.streng === 1 && lab.tur.dele.trappe === 1 && lab.tur.dele.atom === 1 && !lab.snit && !lab.linje && lab.tone && labKnips > 0.5 && labLøft === 4 && labFald?.[0] === 4
-  && lab.ture.find((t) => t.scene === 'toner')?.tekst.startsWith('✓') && turListe.length === 3,
+  && lab.ture.find((t) => t.scene === 'toner')?.tekst.startsWith('✓') && turListe.length === 4,
   JSON.stringify({ slut: { ok: slut.ok, lille: slut.lille, veje: slut.veje }, lab, labKnips, labLøft, labFald, turListe }));
 
 // ---------- Telefon på langs og tablet på højkant: ringen og mærkerne i trinene ----------

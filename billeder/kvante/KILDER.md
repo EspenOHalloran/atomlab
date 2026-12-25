@@ -17,3 +17,11 @@ Lavet af `lav_maskine.py` på samme måde (25. december 2026). Formen er vores e
 | `maskine.glb` | Formerne og pladserne til det, der gentages |
 | `maskine-lys.webp` | Udsynet på pladernes over- og undersider |
 | `maskine-lille.glb`, `maskine-lys-lille.webp` | Mindre udgaver til tablet og telefon |
+
+## Kassen til stjernen (turens trin 5)
+Lavet af `lav_kasse.py` på samme måde (25. december 2026). Vores egen form: blå lak med gyldne beslag, og låget er en løs del.
+
+| Fil | Hvad |
+|---|---|
+| `kasse.glb` | Kassen og låget (163 KB) |
+| `kasse-lille.glb` | Mindre udgave til tablet og telefon (121 KB) |

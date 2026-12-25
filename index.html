@@ -1346,8 +1346,7 @@
         <button class="liv-forløb kv-tur" data-kv-scene="baenk"><span class="flueben">▶</span><span class="liv-forløb-navn">Prikker bliver til striber</span></button>
         <button class="liv-forløb kv-tur" data-kv-scene="toner"><span class="flueben">▶</span><span class="liv-forløb-navn">Atomets toner</span></button>
         <button class="liv-forløb kv-tur" data-kv-scene="bakke"><span class="flueben">▶</span><span class="liv-forløb-navn">Gennem bakken</span></button>
-        <!-- Kuglen (forløb 4) ses kun med ?kugle, til turen er hel (K3, docs/drejebog-kvantecomputer.md) -->
-        <button class="liv-forløb kv-tur" data-kv-scene="kugle" hidden><span class="flueben">▶</span><span class="liv-forløb-navn">Pilen på kuglen</span></button>
+        <button class="liv-forløb kv-tur" data-kv-scene="kugle"><span class="flueben">▶</span><span class="liv-forløb-navn">Pilen på kuglen</span></button>
       </div>
       <div class="kv-styr kv-kun-baenk">
         <div class="kv-gruppe">
@@ -1455,6 +1454,15 @@
       <!-- Kuglen (js/kvante-kugle.js, forløb 4 "Pilen på kuglen") -->
       <div class="kv-styr kv-kun-kugle">
         <div class="kv-gruppe">
+          <h4 class="panel-overskrift">Vælg</h4>
+          <div class="kv-valg" role="group" aria-label="Vælg, hvad du vil se">
+            <button class="knap lille svag" data-kvk-maade="en">Én qubit</button>
+            <button class="knap lille svag" data-kvk-maade="to">To qubits</button>
+            <button class="knap lille svag" data-kvk-maade="kasser">Fire kasser</button>
+            <button class="knap lille svag" data-kvk-maade="maskine">Maskinen</button>
+          </div>
+        </div>
+        <div class="kv-gruppe" data-kvk-kun="en">
           <h4 class="panel-overskrift">Drej pilen</h4>
           <p class="kvk-tip">Træk i pilens spids, eller brug knapperne.</p>
           <div class="kv-valg" role="group" aria-label="Drej pilen">
@@ -1462,12 +1470,31 @@
             <button class="knap lille svag" id="kvkRundt" title="En halv omgang rundt om kuglen">Halv omgang rundt</button>
           </div>
         </div>
-        <div class="kv-gruppe">
+        <div class="kv-gruppe" data-kvk-kun="en">
           <h4 class="panel-overskrift">Mål pilen</h4>
           <button class="knap primær" id="kvkMål">Mål</button>
           <div class="kv-valg">
             <button class="knap lille svag" id="kvkMål20" title="Pilen stilles igen før hver måling">Mål 20 gange</button>
             <button class="knap lille svag" id="kvkForfra">Forfra</button>
+          </div>
+        </div>
+        <!-- To qubits (js/kvante/par.js) -->
+        <div class="kv-gruppe" data-kvk-kun="to" hidden>
+          <h4 class="panel-overskrift">De to pile</h4>
+          <button class="knap primær" id="kvkBind">Bind sammen</button>
+          <div class="kv-valg">
+            <button class="knap lille svag" id="kvkParKvart" title="Begge pile drejes en kvart omgang">Kvart omgang</button>
+            <button class="knap lille svag" id="kvkParMål" title="De to stilles igen før hver måling">Mål 10 gange</button>
+          </div>
+          <button class="knap lille svag" id="kvkParForfra">Forfra</button>
+        </div>
+        <!-- Fire kasser (js/kvante/kasser.js) -->
+        <div class="kv-gruppe" data-kvk-kun="kasser" hidden>
+          <h4 class="panel-overskrift">Find stjernen</h4>
+          <button class="knap primær" id="kvkKig">Kig</button>
+          <div class="kv-valg">
+            <button class="knap lille svag" id="kvkTidligt" title="Mål, før bølgerne har mødt hinanden">Mål for tidligt</button>
+            <button class="knap lille svag" id="kvkKasseForfra">Forfra</button>
           </div>
         </div>
       </div>
@@ -1532,14 +1559,18 @@
         <p><strong>Chancen</strong> for 0 er cos²(θ/2), hvor θ er vinklen fra toppen. Lige op er den 100 %, ved 60 grader 75 %, vandret 50 % og lige ned 0 %.</p>
         <p><strong>Kelvin</strong> hedder de grader, der tælles fra det koldeste, noget kan blive (−273,15 °C). Rummet mellem stjernerne er fyldt af en svag stråling fra Universets begyndelse, der svarer til 2,7 kelvin. Chippen har ca. 0,015.</p>
         <p><strong>Bloch-kuglen</strong> hedder kuglen. Hvor pilen peger hen rundt om den, kaldes fasen. Den ses ikke, når man måler.</p>
+        <p><strong>To sammenfiltrede qubits</strong> kan ikke beskrives med hver sin pil. De har en fælles tilstand, (|00⟩ + |11⟩)/√2: halv chance for 00 og halv chance for 11, men aldrig 01 eller 10.</p>
+        <p><strong>Kasserne</strong> er Grovers metode med to qubits. Bølgerne har først højden ½ hver. Kigget gør stjernens til −½, og så spejles alle fire i deres gennemsnit, som er ¼. De tre forkerte bliver 0, og stjernens bliver 1. Chancen er højden i anden, altså 100 %.</p>
       </details>
       <details class="forklaring-boks lag-boks kv-kun-kugle" data-lag="kvk-ærligt" name="kvk-lag">
         <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
         <p>Maskinen i turen er vores egen form af den slags, der skal være iskold. Andre kvantecomputere bruger fx enkelte atomer, som lys holder fast. Tallene for kulden er fra én rigtig maskine, og andre afviger lidt. De 0,015 grader er regnet ud for en maskine med mange ledninger, og mellem pladerne er tallene vores gæt.</p>
         <p>Kuglen er et kort over qubitten, ikke en ting, der drejer. En rigtig qubit kan fx være et lille kredsløb eller et enkelt atom. Kortet virker kun for én qubit ad gangen.</p>
+        <p>Båndet mellem de to qubits kan ikke ses i virkeligheden. Det bliver stærkere, jo mere sammenfiltrede de er, og pilenes længde er regnet ud.</p>
+        <p>Der er ingen rigtige kasser i en kvantecomputer. Kassen med stjernen er en regel, der er bygget ind i regnestykket, og et kig er at bruge reglen én gang. Bølgerne er tegnet efter regnestykket, men selve bølgen kan man ikke se. Kun med fire kasser er ét kig nok: Med flere skal der flere kig til, og svaret er kun næsten sikkert.</p>
         <p>Når der måles 20 gange, bliver pilen stillet på samme måde før hver måling. Ellers ville den bare blive ved svaret fra den første.</p>
         <p>Rigtige qubits laver fejl en gang imellem. Her er der ingen fejl.</p>
-        <p>Din egen computer er almindelig. Den regner kvantefysikkens regler ud og trækker svarene. Det er let med én qubit, men at regne alt ud for nogle hundrede er umuligt.</p>
+        <p>Din egen computer er almindelig. Den regner kvantefysikkens regler ud og trækker svarene. Det er let med en eller to qubits, men at regne alt ud for nogle hundrede er umuligt.</p>
       </details>
       <!-- Bakken (faktatjek i docs/fakta-kvantefysik/faktatjek-bakken.md) -->
       <details class="forklaring-boks lag-boks lag-mere kv-kun-bakke" data-lag="kvb-nørd" name="kvb-lag">
@@ -1567,6 +1598,7 @@
         <p><strong>Sprækker:</strong> Tryk på en sprække i billedet for at lukke eller åbne den, eller vælg i panelet. <em>Måler</em> viser, hvilken sprække elektronen blev fundet ved, og tæller dem over væggen.</p>
         <p><strong>Skyderne:</strong> <em>Afstand</em> og <em>Fart</em> (for lys <em>Farve</em>) ændrer striberne. Under <em>Flere indstillinger</em> kan du gøre sprækkerne smallere, skrue ned for målerens lys (så ser den kun nogle af elektronerne) og vise bølgen: Så går hver elektrons bølge gennem begge sprækker, før prikken lander. <em>Forfra</em> rydder bagvæggen.</p>
         <p><strong>Gennem bakken:</strong> Vælg <em>Gennem bakken</em> øverst i panelet til venstre. Første gang starter turen af sig selv, og <em>▶ Tur</em> tager den igen. Skyd med en kugle, en proton eller en elektron, og hold <em>Skyd</em> nede. Skyderne gør bakken tykkere eller højere, og du kan også trække i bakkens kant. <em>Vis bølgen</em> tegner bølgen for én ad gangen, og fangerne til venstre og højre tæller, hvor mange der kom tilbage og igennem.</p>
+        <p><strong>Pilen på kuglen:</strong> Vælg <em>Pilen på kuglen</em> øverst i panelet til venstre. Turen går ned gennem en kvantecomputer og viser, hvordan den regner. Bagefter kan du vælge én qubit, to qubits, fire kasser eller maskinen. Træk i pilen, eller drej den med knapperne, og mål. Ved kasserne trykker du på en kasse for at gemme stjernen og så på <em>Kig</em>.</p>
         <p><strong>Atomets toner:</strong> Vælg <em>Atomets toner</em> øverst i panelet til venstre. Træk i <em>Strengens tone</em>, og find de toner, hvor strengen svinger kraftigt. Træk i <em>Lysets farve</em> for at sende lys gennem hydrogenatomet: Kun de farver, der passer til et spring mellem to trin, løfter elektronen. Knapperne løfter elektronen uden lys, og tryk på atomet, så falder den med det samme. Træk i <em>Skyens størrelse</em> for at klemme skyen på det nederste trin eller brede den ud, og find bunden af energien i måleren.</p>
         <p><strong>Billedet:</strong> Træk for at dreje lidt, og rul eller knib for at zoome.</p>
       </div>
