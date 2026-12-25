@@ -2,6 +2,18 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/menuen.md](../../lige-nu/menuen.md) flyttes hertil ordret, nyeste øverst (fra 7. november 2026). Det, der er ældre, står i den lukkede [historik.md](../historik.md).*
 
+## "Senest lavet" 24. december 2026 (Tryk på portalen)
+
+**Senest lavet (24. december 2026): Tryk på portalen.** Jeres spørgsmål: "bør man ikke kunne trykke inde i portalen for at starte turen også?", og ja til forslaget.
+- Når Ture er forrest i ringen, starter et tryk i det runde vindue den tur, der står på turlinjens knap. Det er den samme funktion (`startTuren` i `js/turlinje.js`).
+- Mens "Overrask mig" kører, gør trykket ingenting, og et træk, der slutter på vinduet, starter ikke en tur. Står Ture til siden, drejer et tryk den kun frem, som før.
+- På pc giver musen en hånd og en lysere kant, når man kan trykke.
+- **Aftalt med jer:** De andre verdeners vinduer kan ikke trykkes på, for de har flere dele at vælge imellem.
+
+## Idéen, der stod i ideer.md, til den er lavet 25. december 2026
+
+- **Tekst ved musen i menuen** (jeres idé, 24. december 2026; **går i gang** efter jeres ord "også mouse over skal med", sammen med en stillere dock, [prompten](../prompt-dock-stille.md)): Ikonerne i docken har kun browserens `title` (kommer sent), og delenes knapper har ingen. Forslaget: en boble i programmets stil, der kommer med det samme, med navnet over ikonerne og den linje, der allerede står skjult i `.verden-knap .kort-tekst small`, ved delenes knapper. Også ved Tab på tastaturet. Ikke på touch. Ingen nye tekster.
+
 ## "Senest lavet" 14. november 2026 (Ringen efter størrelse)
 
 **Senest lavet (14. november 2026): Ringen efter størrelse, og sporet lukkes.** Jeres runde på tabletten: Menuen ser fin ud, intet skal rettes. Jeres svar: anbefalingen ([plan-verdener.md](../../plan-verdener.md), linjen "Ringen", Serie 2 nr. 6 i [koereplan.md](../../koereplan.md)).
