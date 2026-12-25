@@ -67,7 +67,7 @@ export const SATURNS_ØRER = {
           // til Saturn (s. 47), altså over dobbelt så bred
           { tekst: 'De er faldet af', efter: 'Prøv det!', svar: 'Nej. 13. oktober 1656 så Huygens armene igen, senere end han havde regnet med.' },
           { tekst: 'De gemmer sig bag Saturn', efter: 'Prøv det!', svar: 'Armene er over dobbelt så brede som Saturn. De kan ikke gemme sig bag den.' },
-          { tekst: 'Vi ser dem fra kanten', efter: 'Prøv det!', svar: 'Ja. I oktober 1656 så han dem igen, lidt fra siden.' },
+          { tekst: 'Vi ser dem fra kanten', efter: 'Prøv det!', svar: 'Ja. I oktober 1656 stod ringen lidt skråt igen, set fra Jorden, og så kunne Huygens se armene.' },
         ],
       },
       // Rettet 16. november 2026 (jeres svar): Scenen starter med armene væk, så man åbner dem først og finder kanten bagefter
@@ -90,8 +90,9 @@ export const SATURNS_ØRER = {
       // væk fra 16. januar til efter juni 1656, så ringen kan ikke ses (s. 16-17). Højst 16 ord. "Hvorfor?" svarer Så på
       spørg: 'Ringen ses ikke lige nu. Christiaan gemmer svaret i bunker af bogstaver. Hvorfor?',
       gør: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.',
-      // Resultat, hvorfor og navn (B11, B20). At armene kom igen i oktober 1656, står i svarene i trin 3
-      så: 'Han blandede bogstaverne i sin sætning. Når han afslører den, kan alle tjekke, at han vidste det først. Det hedder et anagram.',
+      // Trinet slutter ved ANNULO: Resten af sætningen er gåden på næste opslag (eftersynet, 25. december 2026). Beviset for,
+      // at han var først, står i mere og i forordet til gåden. Resultat, hvorfor og navn (B11, B20). At armene kom igen i oktober 1656, står i svarene i trin 3
+      så: 'Han blandede bogstaverne i sin sætning, så ingen kunne læse den. Det hedder et anagram.',
       // Fakta afsnit 3 ("Grunden til anagrammet"). Sætningen stod først på tryk i Systema Saturnium (1659, s. 47)
       mereSpørg: 'Hvorfor sagde han det ikke bare?',
       mere: 'Han var ikke helt sikker endnu, og andre kiggede også på Saturn. Tav han helt, kunne han ikke bagefter bevise, at han vidste det først. Han røbede sætningen for alle i sin bog fra 1659.',
