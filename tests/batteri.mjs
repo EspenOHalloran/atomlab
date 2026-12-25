@@ -29,7 +29,8 @@ const tekst = (id) => page.textContent(id);
 
 // Pause: afbryderen er slukket, og kæden står stille
 let i = await info();
-tjek('pause: afbryder slukket, ingen lader', i.afbryder && !i.lader && !i.lampe, JSON.stringify(i));
+// (på bordet fra Blender sidder lampen i kredsen hele tiden, så den ses også slukket)
+tjek('pause: afbryder slukket, lampen sidder i kredsen, ingen lader', i.afbryder && !i.lader && i.lampe, JSON.stringify(i));
 tjek('pause: 0,0 A', (await tekst('#batteriStrøm')) === '0,0 A', await tekst('#batteriStrøm'));
 const vej0 = i.kædeVej;
 await kør(2);

@@ -1636,7 +1636,7 @@ export function testAdgang() {
     gitter: () => rod.children.filter((o) => o.isInstancedMesh || o.isGroup).map((o) => (o.isGroup ? o.userData.antal ?? 0 : o.count)).filter((n) => n > 50),
     demo: () => Boolean(demo),
     hastighed: (h) => { hastighed = h; },
-    farveflader: () => rod.children.filter((o) => o.material?.vertexColors).length, // tonen fra SF2 er væk (0)
+    farveflader: () => rod.children.filter((o) => o.material?.vertexColors && !o.name).length, // tonen fra SF2 er væk (0). Modellens dele fra Blender har navne
     snyd: (s) => { snyd = s; },
     // Turen "Hvor kommer strømmen fra?"
     forløb: forløbTest(),
