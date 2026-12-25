@@ -28,6 +28,7 @@
   - *Hvor:* Biblioteket › Opdagelserne. Han vælger selv. Er han i tvivl, så Newton, "Stenen og Månen".
   - *Hold øje med:* Åbner bogen glat, når han trykker (nyt, ikke prøvet på en rigtig tablet)? Hvor i bogen stopper han? Finder han selv på at kaste stenen? Kan den gamle skrift læses?
   - *Spørg (Newton):* Hvorfor falder Månen ikke ned?
+  - *Curie (25. december 2026):* Kan I læse de fire sider fra 1898 på tabletten, og rammer fingeren de steder, der lyser?
 - **F. Stå på månerne** (nr. 4)
   - *Hvor:* Solsystemet › Saturn › Forsøg › "Stå på månerne", hele turen.
   - *Hold øje med:* Hvor siger han wow? Kan han ramme den gule ring og isflagerne med fingeren? Er turen for lang?

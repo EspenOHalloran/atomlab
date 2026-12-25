@@ -24,6 +24,7 @@
 //   'sider'    (en side med ark i stedet for fil sættes op af bogens lavArk(side, …), Bohr B7)
 //              bogen selv (H4): de rigtige sider fra personens bog (tekster.BOGEN) med faner, glødende steder, der viser
 //              latinen og vores oversættelse, og "Linje for linje". BOGEN.intro står øverst ved siden af siden, og
+//              BOGEN.kilde er skanningens linje om kilden, der skal stå ved hver side (Curie C7).
 //              BOGEN.næste/sidst er en sti: "Næste side ›", og på den sidste side bladrer den videre (18. november 2026). Siderne hentes med hentBillede (js/hentning.js),
 //              første gang opslaget åbnes, og toner ind
 //   'ligning'  en side med en ligning (Einstein, E3 22. november 2026, js/bog-ligning.js): forordet, siden som skanning
@@ -394,7 +395,7 @@ function siderHTML(o, b) {
   return `<div class="bog-opslag bog-sider-opslag"><h3 class="bog-kapitel">${esc(o.titel)}</h3>`
     + `<div class="bs-faner" role="group" aria-label="Siderne">${b.sider.map((s, i) => `<button class="bs-fane" data-side="${i}" aria-pressed="false">${esc(s.fane)}</button>`).join('')}</div>`
     + '<div class="bs-krop"><div class="bs-billede"><p class="bs-henter">Henter siden …</p></div>'
-    + `<div class="bs-tekst" data-naeste-plads>${b.intro ? `<p class="bs-intro">${esc(b.intro)}</p>` : ''}<p class="bs-om"></p><div class="bs-steder"></div><div class="bs-forklaring" aria-live="polite"></div>`
+    + `<div class="bs-tekst" data-naeste-plads>${b.intro ? `<p class="bs-intro">${esc(b.intro)}</p>` : ''}<p class="bs-om"></p>${b.kilde ? `<p class="bs-kilde">${esc(b.kilde)}</p>` : ''}<div class="bs-steder"></div><div class="bs-forklaring" aria-live="polite"></div>`
     + `${b.næste ? '<button class="knap bs-videre"></button>' : ''}${b.sidst ? `<p class="bs-sidst lg-videre" hidden>${esc(b.sidst)}</p>` : ''}</div></div></div>`;
 }
 

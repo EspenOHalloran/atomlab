@@ -4,7 +4,7 @@
 
 ## Lukket for nye emner, til version 1 er prøvet (jeres svar 25. december 2026)
 **Jeres ord:** "ja, luk for nye emner efter kvantecomputeren og kryptering". Det går forud for resten af filen.
-- **Bygges færdigt:** introturen (lyd, skilte og skrift), docken, cellen og væsken i Liv, hylden i Opdagelserne, Curies bog (C7-C8, go fra 23. december, C6 er lavet 25. december) og kvantecomputeren og kryptering ([drejebogen](drejebog-kvantecomputer.md) er skrevet 25. december og venter på jeres svar).
+- **Bygges færdigt:** introturen (lyd, skilte og skrift), docken, cellen og væsken i Liv, hylden i Opdagelserne, Curies bog (C8, go fra 23. december, C7 er lavet 25. december) og kvantecomputeren og kryptering ([drejebogen](drejebog-kvantecomputer.md) er skrevet 25. december og venter på jeres svar).
 - **Tilføjet af jer 25. december 2026** ("Lav burn down Frem mod version 1 med de ting der kører nu og de ting vi har aftalt at starte. Inkl batteri i blender og de andre ting du foreslog"): Batteriet i Blender (skitse først) og derefter Atomets toner, Gennem bakken og Millers glasopstilling i Blender. "De andre ting" er tolket som de tre, orkestratoren nævnte sammen med Batteriet.
 - **Burn down:** [Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq) (privat side, 16 opgaver, 15 tilbage ved starten). Orkestratoren retter `OPGAVER`, `LOG` og `OPDATERET` i siden ved hver merge (`edit_version`).
 - **Venter til efter version 1:** alle andre nye emner, dele og bøger, også dem på listerne herunder (fx Lehmann, mørkt stof, is og damp og drivhuseffekten). Nye idéer skrives i [ideer.md](ideer.md). Rettelser af det, der findes, må stadig laves.

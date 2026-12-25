@@ -13,6 +13,13 @@
   - **Portrættet:** `billeder/biblioteket/curie.webp` med `lav_portraet.py curie` (Henri Manuel, omkring 1920, Commons-thumbnailen 960 px, udsnit (96, 60, 864, 1020), gamma 0,62, baggrund 0,45, detalje 1,6, 174 KB, kilden i `KILDER.md`).
   - **Test:** `tests/opdagelser.mjs` (test 1: teksten, der ikke røber svaret, stilen, skriften og kilden i Node, test 3: hylden, omslaget, viseren helt ude og kun blæk og papir, test 8: forsiden på telefon og tablet).
 
+- **C7 (25. december 2026): Siderne fra 1898** ([billede](../curie/siderne-1898.jpg)), opslaget `bogen` (`slags: 'sider'`, side 6).
+  - **`js/data/opdagelser/curie-sider.js`** (uden DOM): `BOGEN` med fire sider (`s1101`, `s1102`, `s177`, `s1217`), elleve steder og hele teksten i `linjer.rækker`. Tallene er de samme som i `PRØVER` (testen sammenligner). `sidst` mangler, til "Om Curie" kommer (C8).
+  - **`js/bog.js` (gælder alle bøger):** `BOGEN.kilde` er skanningens linje om kilden (`.bs-kilde`). Den står ved hver side, på højkant lige under billedet.
+  - **Billederne** (`lav_bogsider.py curie`, 82-108 KB hver): lige store udsnit (2230 × 3140 px), så siden ikke hopper. `toner: 8` giver få gråtoner og tabsfri WebP. Det er skarpere og mindre end den almindelige for rent sort-hvide sider. `felter` er målt med blækket. Laves udsnittet om, skal de måles igen.
+  - **CSS:** Fanerne er smallere på en telefon (alle bøger), så fire lange navne står på højst to rækker. Splintens slutning har nu tre knapper (`SPLINT.videre`) og fylder hele feltet på en telefon på langs.
+  - **Snyd til "Ærligt talt" (C8):** Oversættelserne er vores egne. Siderne er klippet til teksten, og artiklerne fortsætter på andre sider.
+  - **Blender:** nej. Det er rigtige skanninger.
 - **C6 (25. december 2026): Find splinten** ([billede](../curie/find-splinten.jpg)), opslaget `splinten` (side 5).
   - **`js/data/splint.js`** (uden DOM, i cm): `flytning(h)` = D · h / (H − h), `dybde(d)` den anden vej, `skygge`, `snorX` og `kryds`. `H` 60, `D` 10 og `GANGE` 3. Både rørets og skyggens flytning er tegnet 3 gange så stor, så snorene krydser i den rigtige dybde.
   - **`js/data/opdagelser/curie-splint.js`** (uden DOM): `SPLINT` (teksterne), `SPLINTER` (5, 2 og 10 cm) og rækkefølgen `nytSpil`, `muligt` og `gør`. Faserne: `klar`, `et`, `snore`, `kryds`, `fundet` og `slut`. Ved splint 2 og 3 er det første billede taget, når man kommer.
