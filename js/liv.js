@@ -52,6 +52,9 @@ const FARVER = {
   stige: [['A', '#3ddc84'], ['T', '#ff5a5f'], ['G', '#ffc93c'], ['C', '#4ea8ff']],
 };
 
+// SKITSE: ?celle=ny viser en ny celle (js/liv/celle-ny.js, docs/review-liv.md). Uden adressen hentes og ændres intet
+const NY_CELLE = new URLSearchParams(location.search).get('celle') === 'ny';
+
 let aktiv = false;
 let stige = null;
 let tegninger = {}; // id → { gruppe, radius, sætSynlighed, opdater }
@@ -116,6 +119,7 @@ export function lavLiv() {
     t.sætSynlighed(0);
     verden.scene.add(t.gruppe);
   }
+  if (NY_CELLE) hentNyCelle();
   // Knapperne til trinene
   const liste = $('livNiveauer');
   for (const n of NIVEAUER) {
@@ -313,6 +317,23 @@ export function lavLiv() {
       else opdaterPanel();
     },
     slut: efterTur,
+  });
+}
+
+// Skitsen af den nye celle tager den gamles plads (og drejer ikke hele vejen rundt, for den er åbnet mod kameraet)
+function hentNyCelle() {
+  import('./liv/celle-ny.js').then(({ lavCelleNy }) => {
+    const gammel = tegninger.celle, ny = lavCelleNy();
+    ny.sætSynlighed(0);
+    verden.scene.add(ny.gruppe);
+    gammel.sætSynlighed(0);
+    tegninger.celle = ny;
+    if (vist === gammel) {
+      vist = ny;
+      if (overgang) { for (const k of ['fra', 'til']) if (overgang[k] === gammel) overgang[k] = ny; } else ny.sætSynlighed(1);
+    }
+    const drej = ny.opdater;
+    ny.opdater = (dt) => { verden.styring.autoRotate = false; drej(dt); };
   });
 }
 
@@ -880,6 +901,7 @@ export function testAdgang() {
       k.position.copy(verden.styring.target).add(r.setLength(afstand(niveau === 'atomer' ? 'stige' : niveau) * faktor));
     },
     afstand: (id) => afstand(id),
+    nyCelle: () => (tegninger.celle.tilstand ? { ...tegninger.celle.tilstand(), åbn: tegninger.celle.åbn, U: tegninger.celle.U } : null), // (skitsen)
     antal: () => ({ kugler: stige.kugler.count, pinde: stige.pinde.count, streger: stige.streger.count, trin: stige.trinene.count }),
     sekvens: () => stige.sekvens,
     byg: () => (byg ? { ...byg } : null),
