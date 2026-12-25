@@ -402,6 +402,7 @@ for (const [navn, opts] of størrelser) {
     const { OPGAVER_BATTERI, OPGAVER_FUSION } = await import('./js/data/opgaver.js'); // opgaverne ligger i js/data/ siden 10a
     const opgaver = Object.fromEntries([...OPGAVER_BATTERI, ...OPGAVER_FUSION].map((o) => [o.id, 1]));
     localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver, opdaget: [1, 2] }));
+    localStorage.removeItem('atomlabKosmosSet'); // "Overrask mig" kan have valgt turen i Kosmos ovenfor, og så er ét fænomen besøgt
   });
   const menuKlar = async () => { await p.reload(); await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter')); };
   // Elektricitet: Batteriets opgaver er klaret, men turene i Lys og farver og Strøm og magneter mangler, så verdenen har intet ✓ endnu
