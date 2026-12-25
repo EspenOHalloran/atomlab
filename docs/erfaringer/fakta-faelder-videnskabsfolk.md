@@ -36,7 +36,10 @@
 - "Galilei opdagede Jupiters måner 7. januar 1610." Den 7. så han tre "stjerner" og troede, de var fiksstjerner. Han forstod det den 11. og så alle fire den 13. (blad 17-18). Den 9. og 14. var der skyer.
 - "Og dog bevæger den sig." Ingen kilde fra Galileis egen tid. På tryk første gang i 1757 (Baretti), og maleriet "fra 1643" er næsten magen til et fra 1837. Skriv, at det er en historie fra senere.
 - "Jupiters måner beviste, at Jorden går rundt om Solen." De viste, at ikke alt går rundt om Jorden. Galilei bruger det selv som et argument, ikke et bevis (blad 28).
-- "Galilei kaldte dem Io, Europa, Ganymedes og Callisto." Han kaldte dem de mediceiske stjerner. Navnene er Simon Marius' (1614). Marius' dato "29. december 1609" er den gamle kalender, altså 8. januar 1610.
+- "Galilei kaldte dem Io, Europa, Ganymedes og Callisto." Han kaldte dem de mediceiske stjerner. Navnene er Simon Marius' (1614). Marius' dato "29. december 1609" er den gamle kalender, altså 8. januar 1610. Kun han selv har den, og den er omstridt: Skriv "Marius skrev selv, at …".
+- "Galilei kaldte dem aldrig måner." Det passer på bogen fra 1610, men i *Dialogen* (1632) skriver han "quattro Lune". Skriv "i bogen fra 1610" (eftersynet, 25. december 2026). Et "aldrig" om en person kræver, at hele livet er tjekket, ikke kun én bog.
+- "Galilei så Saturn med ører i 1610." Han så tre kloder, der næsten rørte hinanden (brevet 30. juli 1610). Ørerne kom på senere tegninger.
+- "Jupiter stod lavt i øst den 7. januar 1610", og "månerne stod på en vandret linje." Jupiter stod ca. 38° oppe kl. 17 UT, og linjen hældede ca. 40° på himlen. Den er kun vandret i den trykte bog.
 - "Sustermans' portræt af Galilei fra 1636." Det kendte i Uffizi er fra 1635. Commons-filen med "1636" i navnet er et andet maleri (Greenwich, 1636-1640, med kikkert). Tjek museet bag filen, ikke filnavnet.
 - Det håndskrevne ark med Galileis Jupiter-måner (University of Michigan), som ligger mange steder på nettet, blev i 2022 afsløret som en forfalskning fra 1900-tallet (efter hukommelsen). Brug bogens trykte tegninger.
 - "Newton blev født samme år, som Galilei døde." Kun med blandede kalendere: Galilei døde 8. januar 1642 (ny kalender), Newton blev født 25. december 1642 efter den gamle, som er 4. januar 1643. Skriv altid, hvilken kalender en engelsk dato før 1752 står i.

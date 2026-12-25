@@ -964,6 +964,9 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   }
   if (t.kanNå('Io', t.NÆTTER.find((n) => n.dag === 10).prikker[1].øst)) fejlG.push('Io kan nå en prik den 10.');
   for (const n of t.NAVNE) if (Math.abs(t.RÆKKEVIDDE[n] - t.OMLØB[n].r) > 0.15) fejlG.push(`snoren for ${n}`);
+  // Datoen, når månerne er sluppet løs: februar 1610 havde 28 dage (før stod der "42. feb.", eftersynet 24. december 2026)
+  const datoer = [0, 21, 22, 49, 50, 365].map((d) => t.datoEfter(10, 17 + d * 24)).join();
+  if (datoer !== '10. jan.,31. jan.,1. feb.,28. feb.,1. marts,10. jan.' || t.datoEfter(10, 24.5) !== '11. jan.') fejlG.push(`datoerne: ${datoer}`);
   const sider = t.BOGEN.sider;
   if (sider.map((x) => x.id).join() !== 's17f,s17b,s18f,s18b,s28f' || sider.flatMap((x) => x.steder).length !== 8 || t.BOGEN.sidst !== 'Men hvad betød det?'
     || !sider.flatMap((x) => x.steder.flatMap((y) => y.felter)).every(([v, o, b, h]) => v >= 0 && o >= 0 && v + b <= 100 && o + h <= 100)

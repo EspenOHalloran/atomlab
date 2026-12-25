@@ -45,7 +45,7 @@ Drejebogen afsnit 14 havde tre rækker med "tjekkes i G3". Alle tre er tjekket:
 | Io og Europa ca. 6″ fra hinanden den 7., Europa og Ganymedes 23″ den 10. | JPL Horizons (quantity 6, x og y), hentet 21. december 2026: 5,7″ og 23,1″ | OK |
 | Over 100 måner om Jupiter | 101 i marts 2026 (NASA), 115 i april 2026 (MPC, også på programmets Jupiter-side) | OK |
 | "Og dog bevæger den sig" kendes først på tryk fra 1757 | Baretti, *The Italian Library* (Scientific American, Livio og Favaro) | OK |
-| Marius: navnene 1614, første notat 8. januar 1610 (29. december 1609 i den gamle kalender) | *Mundus Iovialis*, Wikipedia "Simon Marius", Springer | OK. "Hans første notat", ikke "han så dem første gang" |
+| Marius: navnene 1614, første notat 8. januar 1610 (29. december 1609 i den gamle kalender) | *Mundus Iovialis*, Wikipedia "Simon Marius", Springer | **Rettet 25. december 2026:** Datoen er omstridt. "Marius skrev selv, at han så dem" (arXiv 2002.04643 og 2204.10388) |
 | Han var den første, der udgav en bog om, hvad man ser | Harriot tegnede Månen 26. juli 1609, men udgav det ikke | OK |
 | "11 dage efter Galileis sidste nat ved kikkerten" (drejebogen) | Den 2. marts er den sidste nat *i bogen* | **Rettet** |
 | "Mere end dobbelt så store" og den tætte luft om Jupiter | `n63` ("plusquam duplo maiora", "circa Iovem densiorem reliquo aethere ponere orbem") | OK |
