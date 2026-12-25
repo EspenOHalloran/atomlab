@@ -405,7 +405,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     } else if (j.fase === 'rens' || j.fase === 'rest') salt(slags, u);
     tegnSøjle(['fund', 'navn', 'rens', 'rest'].includes(j.fase) ? (slags === 'følg' || slags === 'tag' ? glat(0.6, 1, u) : 1) : 0);
     if (harSkær) { // skæret er ikke noget, man kan se i virkeligheden. På hylden i del 2 er der kun plads ved siden af pladen
-      const str = p.str * 0.85, vedPladen = iHylde || j.fase === 'fundet';
+      const str = Math.max(11, p.str * 0.85), vedPladen = iHylde || j.fase === 'fundet';
       tekst(S.tegnet, vedPladen ? W - 6 : midt + Math.min(W * 0.46, 260 * p.k) - 4, vedPladen ? yb - p.gh * 0.5 : p.yh - p.str * 0.8, { str, align: 'right' });
     }
     for (const q of pladser()) blå(q.x, q.y, q.br, q.h);
