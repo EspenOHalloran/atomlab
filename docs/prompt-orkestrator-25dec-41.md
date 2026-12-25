@@ -1,0 +1,28 @@
+# Prompt: Orkestrator (41)
+
+*Forberedt af orkestrator (40), session_01VDmQu7DJWA4ZajGiVg752N, 25. december 2026 kl. ca. 10 dansk tid. **Model: Opus. Effort: medium.** Startes af (40) ved ca. 250.000 tokens (`get_session` på (40) viste depth 1 af 8). (40) retter afsnittet "Kører" lige før skiftet.*
+
+Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs ikke DESIGN.md, køreplanen og [prompten til (40)](prompt-orkestrator-25dec-40.md) hele, kun ved behov.
+
+**Ved overtagelsen:** Bestil dine egne tjek (højst 50 minutter frem, og 5 og 35 minutter efter `resetsAt`), send de kørende sessioner dit id, og bed så (40) slette sine. Højst tre sessioner ad gangen. Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
+
+## Kører (25. december kl. ca. 10)
+- **Lyden i introturen:** session_01VDmQuAok2Pixak7q23zRfY, `claude/introtur-lyd`. Merger selv, når testene er bestået.
+- **Docken:** session_01VDmQu7woNeNP74wFGNDvb3, `claude/dock-stille`. Merger selv.
+- **Cellen i Liv:** session_01VDmQu9v9TMfP8G7M2ScLuF, `claude/liv-review`. Stopper før merge, til brugeren har målt på Tab A11.
+
+## Køen
+1. **Introturens skilte og skrift** ([prompt](prompt-introtur-tekster.md), Opus, high), når lyden er merget.
+2. **Hylden i Opdagelserne** ([prompt](prompt-hylden-opdagelser.md), Opus, high), på den næste frie plads. Må køre samtidig med nr. 1. Brugerens go 25. december.
+3. **Væsken i Liv** (`docs/prompt-liv-vaeske.md`), når cellen er merget.
+4. **Curies bog C6, C7 og C8** ([C6](prompt-curie-7.md)). Har brugerens go fra 23. december. Bogen mangler tre dele.
+5. **Drejebogen om kvantecomputeren og kryptering** (kun dokumenter, Opus, xhigh), hvis brugeren siger ja.
+
+## Spørgsmål til brugeren, ét ad gangen
+1. **Stillet 25. december, ikke besvaret:** Må drejebogen om kvantecomputeren og kryptering komme i køen? Anbefalet ja.
+2. **Einsteins kernesætning,** anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."
+3. **GPS,** anbefalet A: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag." Også i `rumtid.js` og Ordbogen ([eftersynet](eftersyn-boeger/einstein.md), fund 1).
+4. **En lydknap, mens introturen kører,** anbefalet ja, ikke bygget.
+
+## Brugerens spørgsmål 25. december: "Har vi ikke snart alt indholdet på plads til den første version af atomlab?"
+(40)'s svar: Ja, næsten. Af det, der har go, mangler Curies tre dele. Kvantecomputeren (forløb 4) har kun faktagrundlag og en kort skitse, intet er bygget. Forslaget er at lukke for nyt indhold efter Curie og kvantecomputeren og derefter bruge tiden på prøverne ([Ikke afprøvet](ikke-afproevet.md) er vokset til ca. 80 punkter, målet er ca. 10) og på [Før vi deler](foer-vi-deler.md). **Det er et forslag, brugeren har ikke sagt ja endnu.** Blender i introturen: Kun hylden er en kandidat, og den røres ikke uden et ja.
