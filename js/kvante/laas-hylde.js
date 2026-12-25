@@ -199,11 +199,11 @@ export function lavSkift({ gruppe, D, mål: { KASSE, ØSKEN, PÅ, VEJ }, stilLå
     fase: () => fase,
     åbne: () => åbne,
     sætSmal(ja) { smal = ja; },
-    udsnit: () => (nr[fase] < 3 ? (smal ? { mål: [0.05, 0.86, 0.3], kasse: [1.8, 1.62] } : { mål: [0, 1.0, 0.2], kasse: [2.5, 1.4] }) : { mål: [0, 1.5, -0.3], kasse: [2.3, 1.72] }),
+    udsnit: () => (nr[fase] < 3 ? (smal ? { mål: [0.12, 0.84, 0.3], kasse: [1.92, 1.64] } : { mål: [0, 1.0, 0.2], kasse: [2.5, 1.4] }) : { mål: [0, 1.5, -0.3], kasse: [2.3, 1.72] }),
     // Stedet for et mærke
     sted(navn, v) {
       if (navn === 'gammel') return v.set(D.lås.position.x, D.lås.position.y - 0.52 * D.lås.scale.x, D.lås.position.z + 0.2);
-      if (navn === 'ny') return v.set(D.nylås.position.x, 0, D.nylås.position.z + 0.45);
+      if (navn === 'ny') return v.set(D.nylås.position.x, 0, D.nylås.position.z + 1.05);
       return v.set(0, 0, HYLDE_Z + 0.9); // kopien: under hylden
     },
     testAdgang: () => ({ fase, u, åbne, hylde: D.hylde.visible, kopier: dele.length, lys: skat.intensity, farve: lampe.lys.color.getHex() }),

@@ -147,10 +147,10 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     }
     if (måde === 'rytme' && scene.erÅben()) visTal(); // (skriver kun, når tallene er nye)
     øvelse('kvante', scene.kører());
-    tegnSkilt();
-    tegnMærker();
     panelTid += dt;
     if (panelTid > 0.25) { panelTid = 0; panel(); }
+    tegnSkilt();
+    tegnMærker(); // (til sidst, så mærkerne står rigtigt, hvis teksterne har ændret scenens størrelse)
   }
   function tegnAlt() { nyKnap(); tegnSkilt(); tegnMærker(); panel(); }
 

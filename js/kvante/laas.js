@@ -466,7 +466,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
       if (['gammel', 'ny', 'kopi'].includes(navn)) return skift.sted(navn, v);
       if (navn === 'lås') return v.set(D.lås.position.x, D.lås.position.y - 0.46 * D.lås.scale.x, D.lås.position.z + 0.2);
       if (navn === 'låsTop') return v.set(D.lås.position.x, D.lås.position.y + 1.13 * D.lås.scale.x, D.lås.position.z);
-      if (navn === 'krans') return v.set(0, 0, smal ? 1.75 : 0.5);
+      if (navn === 'krans') return v.set(0, 0, smal ? 1.5 : 0.5);
       if (navn === 'tegning') return v.copy(tegning.position).add(v2.set(0, 0.5, 0));
       if (navn === 'kasse') return v.set(0, D.kasse.position.y - 0.1, 0.7);
       if (navn === 'nøgle') return v.copy(D.nøgle.position).add(v2.set(0, -0.12, 0.6));
@@ -479,7 +479,7 @@ export function lavLås({ aktiv, klar = () => {}, påFase = () => {}, påGanget 
     udsnit() {
       if (måde === 'skift') return skift.udsnit();
       if (måde === 'gange') return { mål: [0, 0.92, 0.1], kasse: [2.05, 1.42] };
-      if (måde === 'rytme') return smal ? { mål: [0, 1.56, 0], kasse: [1.72, 1.84] } : { mål: [0, 1.66, 0], kasse: [2.75, 1.72] };
+      if (måde === 'rytme') return smal ? (åbnet === 1 ? { mål: [0, 1.38, 0], kasse: [1.72, 2.02] } : { mål: [0, 1.56, 0], kasse: [1.72, 1.84] }) : { mål: [0, 1.66, 0], kasse: [2.75, 1.72] };
       if (måde === 'hjul') return smal ? { mål: [0.02, 0.8, 0.5], kasse: [1.98, 1.75] } : { mål: [0.1, 0.95, 0.1], kasse: [3.3, 1.42] };
       if (fase === 'hent' || fase === 'lægger') return { mål: [0, 1.35, 0.2], kasse: [2.7, 1.9] };
       if (fase === 'åbner' || fase === 'åbnet') return { mål: [0, 1.45, 0.1], kasse: [1.65, 1.75] };
