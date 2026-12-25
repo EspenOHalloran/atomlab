@@ -457,6 +457,10 @@
   - *Se efter:* Bliver han siddende og ser glassene komme, eller tror han, at det er gået i stå? Hakker det i mørket? Kan "Tænd lampen" og "Tilbage til hylden" læses? Kan alt i del 4 ses uden at rulle?
   - *Spørg bagefter:* Vidste de, at det var farligt? (Lidt: De vidste, det gav sår, men ikke, hvad mange år gør.) Blev det uhyggeligt?
   - *Godt nok:* Han siger selv noget om lyset, og han bliver ikke bange af del 4.
+- **Curies splint (Tab A11 og telefon, ca. 4 min):** *Status prøve. Se først [billedet](../curie/find-splinten.jpg).*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser. Tag Curies bog på hylden, og gå til side 5.
+  - *Hold øje med:* Forstår han, at ét billede ikke er nok? Er snorene nemme at trække i med fingeren? Er tre splinter én for meget?
+  - *Spørg:* Hvorfor skal man tage to billeder?
 - **Curies gåde "Følg strålingen" (tablet og telefon, ca. 5 min):**
   - *Hvor:* Biblioteket › Opdagelserne › Curie, side 3.
   - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
@@ -471,3 +475,12 @@
   - *Gør:* Tryk "Mål farten", og rør ikke skærmen i 20 sekunder. Tryk "Kopiér", og send teksten. Drej så cellen med en finger, og zoom med to.
   - *Godt nok:* Den nye celle har mindst 50 billeder/s, og den føles lige så glat som "I dag".
   - *Når den er lagt ud:* Åbn Liv, og tryk på et mitokondrie og på de små gule pakker. Kan de rammes med fingeren, og kan skiltet læses?
+- **88. Hylden i Opdagelserne med introturens bøger (Tab A11 begge veje, telefonen og pc'en, ca. 3 min):** *Status prøve.*
+  - *Hvor:* https://espenohalloran.github.io/atomlab/#opdagelser
+  - *Gør:* Se på hylden, tryk på et par bøger, og gå tilbage med "Opdagelserne" øverst. Vend tabletten og telefonen.
+  - *Se efter:* Kan titlerne læses på telefonen? **Bogen, der åbner sig, er kun set på stillbilleder:** Åbner den glat på en rigtig tablet, eller hakker det?
+  - *Godt nok:* Han har lyst til at tage en bog, alle titler kan læses, og bogen åbner uden ventetid.
+- **88. Stjernen, der eksploderer (pc og Tab A11, ca. 3 min):** *Status prøve. Se først [før og efter](../supernova-stjerne/foer-efter.jpg).*
+  - Åbn Kosmos › Supernova. Er stjernen nu lige så flot som Solen? Zoom helt ind, og se boblerne skifte.
+  - Tryk "Vis lagene", og drej. Tryk "Lad stjernen eksplodere": Er skiftet fra stjerne til brag glidende?
+  - Se scenen i introturen på Tab A11: Hakker den, når stjernen kommer frem? Med `?maal#kosmos:supernova` kan farten kopieres (sammen med nr. 81).

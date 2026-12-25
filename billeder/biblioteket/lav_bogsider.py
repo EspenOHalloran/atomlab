@@ -4,7 +4,7 @@ afsnit "Bogen selv"). Højst fire sider pr. bog (Galilei har fem, jeres svar
 
 Siderne hentes fra en frigivet skanning på archive.org (licensen står i SIDER og i KILDER.md) og gøres mindre:
 1000 px brede og WebP med den kvalitet, der lige holder filen under MAKS (ca. 150-200 KB). Huygens' og Tychos sider
-klippes ikke (Einsteins, Rømers, Galileis, Newtons og Ørsteds gør, se 'udsnit'), så de
+klippes ikke (Einsteins, Rømers, Galileis, Newtons, Ørsteds og Curies gør, se 'udsnit'), så de
 glødende steder i js/data/opdagelser/<bog>.js (i % af siden) passer til billedet. Laves en side om med et andet
 udsnit, skal stederne måles igen.
 
@@ -23,6 +23,8 @@ HER = os.path.dirname(os.path.abspath(__file__))
 UA = 'Mozilla/5.0 (compatible; image-fetch/1.0)'  # et generelt navn: projektets navn sendes ikke til andre sider
 BREDDE = 1000        # px. Vises ca. 330-500 CSS-px bredt, så skriften kan læses med dpr 2
 MAKS = 195 * 1024    # byte pr. side (budgettet er ca. 150-200 KB, planen afsnit 6)
+# Comptes rendus 1898 (Curie C7): bindet, filens navn og skanningens side
+CR = 'https://archive.org/download/ComptesRendusAcademieDesSciences{0}/ComptesRendusAcadmieDesSciences-Tome{1}/page/n{2}.jpg'
 
 BØGER = {
     'huygens': {
@@ -121,6 +123,24 @@ BØGER = {
             's4': {'n': 7, 'udsnit': (347, 175, 1467, 1715)},
         },
     },
+    'curie': {
+        # La Radiologie et la Guerre (Paris 1921), planche IV over for s. 36: fotoet af en af de 18 røntgenvogne (det øverste af de
+        # to). BnF's eksemplar fra Gallica: Linjen "Source gallica.bnf.fr / Bibliothèque nationale de France" skal stå ved billedet
+        # (docs/fakta-videnskabsfolk/curie.md afsnit 9). Hentes i fuld størrelse (4267 px), så trykkets raster kan glattes ud
+        'arkiv': 'bnf-bpt6k6565193m',
+        'sider': {
+            'vogn': {'n': 52, 'stor': True, 'udsnit': (440, 1068, 3380, 3158), 'bredde': 900, 'maks': 125 * 1024},
+            # C7: fire sider fra Comptes rendus de l'Académie des sciences 1898, også fra Gallica (samme linje om kilden): bind 126,
+            # s. 1101-1102 (n = side - 1) og bind 127, s. 177 og 1217 (n = side + 1). Filens navn i adressen er et andet end
+            # arkivets id, derfor 'url' og 'fil'. Siderne er 3456 x 4677 og rent sort-hvide. Udsnittene er lige store (sidetallet,
+            # teksten og lidt papir om), så siden ikke hopper, når man skifter fane. Stederne i js/data/opdagelser/curie-sider.js
+            # er målt på de klippede billeder. Tabsfrit med 8 gråtoner ('toner') er skarpere og mindre end den almindelige WebP her
+            's1101': {'url': CR.format('0126', '126-Janvier-juin1898', 1100), 'fil': 'cr126-n1100.jpg', 'udsnit': (558, 250, 2788, 3390), 'toner': 8},
+            's1102': {'url': CR.format('0126', '126-Janvier-juin1898', 1101), 'fil': 'cr126-n1101.jpg', 'udsnit': (632, 260, 2862, 3400), 'toner': 8},
+            's177': {'url': CR.format('0127', '127-Juillet-dcembre1898', 178), 'fil': 'cr127-n178.jpg', 'udsnit': (522, 272, 2752, 3412), 'toner': 8},
+            's1217': {'url': CR.format('0127', '127-Juillet-dcembre1898', 1218), 'fil': 'cr127-n1218.jpg', 'udsnit': (478, 186, 2708, 3326), 'toner': 8},
+        },
+    },
 }
 
 
@@ -135,14 +155,22 @@ def hent(mappe, arkiv, n, stor=False, url=None, fil=None):
     return Image.open(sti).convert('RGB')
 
 
-def webp(billede):
-    """Den højeste kvalitet (i trin af 5), der holder filen under MAKS."""
+def webp(billede, maks=MAKS):
+    """Den højeste kvalitet (i trin af 5), der holder filen under maks."""
     for q in range(85, 30, -5):
         b = io.BytesIO()
         billede.save(b, 'WEBP', quality=q, method=6)
-        if b.tell() <= MAKS:
+        if b.tell() <= maks:
             return b.getvalue(), q
     raise SystemExit('Siden bliver for stor selv med kvalitet 35')
+
+
+def tabsfri(billede, toner):
+    """En rent sort-hvid side (Curie): få gråtoner og tabsfri WebP."""
+    g = billede.convert('L').point(lambda v: round(v / 255 * (toner - 1)) * 255 // (toner - 1))
+    b = io.BytesIO()
+    g.convert('RGB').save(b, 'WEBP', lossless=True, quality=100, method=6)
+    return b.getvalue(), 'tabsfri'
 
 
 def lav(navn, mappe, ud):
@@ -157,7 +185,8 @@ def lav(navn, mappe, ud):
             kilde = kilde.crop(s['udsnit'])
         b = s.get('bredde', BREDDE)
         h = round(kilde.height * b / kilde.width)
-        data, q = webp(kilde.resize((b, h), Image.LANCZOS))
+        lille = kilde.resize((b, h), Image.LANCZOS)
+        data, q = tabsfri(lille, s['toner']) if s.get('toner') else webp(lille, s.get('maks', MAKS))
         sti = os.path.join(ud, f'{navn}-{side}.webp')
         with open(sti, 'wb') as f:
             f.write(data)

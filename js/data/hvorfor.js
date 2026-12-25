@@ -161,11 +161,11 @@ export const HVORFOR = {
     nørd: 'Bevægelsesenergien er E = (γ − 1) · m · c². Når farten nærmer sig lysets, vokser γ uden grænse. Man hører tit, at man bliver tungere, jo hurtigere man flyver. Det er en gammeldags måde at sige det på, som de fleste fysikere undgår i dag. De siger i stedet, at massen er den samme, og at det er energien, der vokser.',
   },
   // Forløbet "Rejsen i tid" (vejen "Er det målt?", 13. november 2026). Fra emnet "Er det målt?" i js/kosmos/tid.js, som er
-  // tjekket mod docs/fakta-tid.md (afsnit 11 og 12), og GPS fra Rumtid (ca. +45 og −7 µs pr. døgn, ca. 11,5 km).
+  // tjekket mod docs/fakta-tid.md (afsnit 11 og 12), og GPS fra Rumtid (ca. +45 og −7 µs pr. døgn, ca. 11,5 km i afstanden til hver satellit).
   // Fælden: Hafele og Keatings ure mod vest gik hurtigere (docs/erfaringer/fakta-faelder.md).
   tidMaalt: {
     spørgsmål: 'Er det målt, at tiden går langsommere?',
-    svar: 'Ja, mange gange. Myoner er små partikler, der bliver lavet ca. 15 km oppe i luften. De lever kun ca. 2 milliontedele sekund og burde gå i stykker højt oppe. Alligevel når mange af dem helt ned til jorden, fordi deres ure går langsommere set fra os.\n\nI 1971 fløj forskere fire atomure jorden rundt i passagerfly. Bagefter viste de en lidt anden tid end urene på jorden, næsten som regnet ud. Og GPS-satellitternes ure skal rettes, fordi tiden går anderledes deroppe. Ellers ville GPS\'en tage ca. 10 km fejl om dagen.',
+    svar: 'Ja, mange gange. Myoner er små partikler, der bliver lavet ca. 15 km oppe i luften. De lever kun ca. 2 milliontedele sekund og burde gå i stykker højt oppe. Alligevel når mange af dem helt ned til jorden, fordi deres ure går langsommere set fra os.\n\nI 1971 fløj forskere fire atomure jorden rundt i passagerfly. Bagefter viste de en lidt anden tid end urene på jorden, næsten som regnet ud. Og GPS-satellitternes ure skal rettes, fordi tiden går anderledes deroppe. Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag.',
     nørd: 'Frisch og Smith talte myonerne på toppen af et bjerg i USA og ved havet i begyndelsen af 1960\'erne. Hafele og Keating fløj urene først mod øst og så mod vest. Urene mod øst tabte ca. 59 milliardtedele sekund, og dem mod vest vandt ca. 273, fordi Jorden selv drejer mod øst. I GPS\'en går urene hurtigere på grund af højden (tyngden er svagere deroppe) og langsommere på grund af farten. Mere står under "Er det målt?" i panelet.',
   },
   // Byttebørsen (Molekyler M1). Kilder: docs/fakta-molekyler.md, afsnit 1, 6 og 7.
@@ -434,6 +434,36 @@ export const HVORFOR = {
     spørgsmål: 'Hvorfor bliver bunken bredere, når sprækkerne er smallere?',
     svar: 'En bølge, der skal gennem en smal sprække, bliver klemt sammen på tværs. Så breder den sig mere bagefter. Jo mere præcist man ved, hvor elektronen gik igennem, jo mindre ved man om, hvilken retning den flyver. Det hedder usikkerhedsrelationen, og det skyldes ikke, at vi måler for groft: Ingen bølge kan både være samlet på ét sted og have én skarp retning.\n\nPrøv det: Gør sprækkerne smallere under "Flere indstillinger".',
     nørd: 'Werner Heisenberg skrev det i 1927: Usikkerheden på stedet gange usikkerheden på bevægelsesmængden er mindst ħ/2 (Δx · Δp ≥ ħ/2). Hans første forklaring var, at målingen skubber til partiklen. I dag ses det som en egenskab ved selve bølgen.',
+  },
+  // Kvantefysik, Kvantecomputeren (forløb 4 "Pilen på kuglen", K3, 25. december 2026). Tallene er fra docs/fakta-kvantefysik/kvantecomputeren.md
+  // og bliver gamle: Slå kvanteLangt op igen, når kortet rettes (Magne: Novo Nordisk Fonden 1. juli 2026, "deploy Magne in 2027").
+  kvanteGodTil: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvad kan den blive god til?',
+    svar: 'Især til at efterligne molekyler og materialer, for de følger selv kvantefysikkens regler. Det kan måske en dag hjælpe med at finde ny medicin og bedre batterier. En stor nok kvantecomputer kan også dele meget store tal i primtal, og det kan true nogle af de koder, vi beskytter beskeder med.\n\nDen bliver ikke god til film, spil og internet. Den er ikke en hurtigere computer, men et særligt værktøj.',
+    nørd: 'Richard Feynman foreslog i 1981 at efterligne naturen med kvantefysik, og Peter Shor fandt metoden til de store tal i 1994. Tricket med kasserne er fra 1996 (Lov Grover). Med en million kasser skal der ca. 785 kig til i stedet for op til en million, og svaret er kun næsten sikkert.',
+    næste: 'kvanteLangt',
+  },
+  kvanteLangt: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvor langt er man?',
+    svar: 'Kvantecomputere findes, men de er små og laver fejl. I december 2026 har kendte maskiner fra IBM, Google og Quantinuum mellem 98 og 156 qubits. De har vundet over almindelige computere i opgaver, der er lavet til dem. Men flere gange har forskere bagefter vist, at en almindelig computer også kunne klare opgaven.\n\nI København kommer der en maskine, der hedder Magne. Den skal have over 1.200 atomer som qubits. I juli 2026 var planen, at den tages i brug i 2027.',
+    nørd: 'Magne skal samle sine atomer til 50 fejlrettede qubits. IBM har en plan om 200 fejlrettede qubits i 2029. Det er planer, og de kan blive forsinkede: Magne skulle først have været klar omkring nytår 2026/27.',
+    næste: 'kvanteFejl',
+  },
+  kvanteFejl: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Hvorfor laver den fejl?',
+    svar: 'En qubit er meget følsom. Lidt varme eller stråling udefra kan skubbe til pilen, så den peger forkert. Når der skal regnes i mange skridt, bliver de små fejl til store.\n\nDerfor lader forskerne mange qubits arbejde sammen om at være én. Så kan de andre opdage og rette fejlen, når en af dem går galt.',
+    nørd: 'I 2024 viste Google, at det kan betale sig: 101 qubits, der arbejdede sammen som én, holdt 2,4 gange længere end den bedste enkelte af dem. Hver gang gruppen blev et trin større, blev fejlen ca. halveret.',
+    næste: 'kvanteUdseende',
+  },
+  kvanteUdseende: {
+    emne: 'Kvantefysik',
+    spørgsmål: 'Ser alle kvantecomputere sådan ud?',
+    svar: 'Nej. Den gyldne maskine er til qubits, der er små kredsløb, og de skal være iskolde. Andre bruger enkelte atomer, der holdes fast af laserlys, eller ioner (atomer med en elektrisk ladning), der holdes svævende af elektriske felter. De ligner tit mere et bord fyldt med lasere og spejle.\n\nIngen ved endnu, hvilken slags der bliver bedst.',
+    nørd: 'Den danske Magne bruger atomer i laserlys. I 2025 viste forskere i USA, at de kunne holde 6.100 atomer fast på én gang som qubits. Det var ikke en computer endnu, men et skridt på vejen.',
+    næste: 'kvanteGodTil',
   },
   // Kvantefysik, Bakken (forløb 3 "Gennem bakken", B1, 2. december 2026). Kilder i docs/fakta-kvantefysik/faktatjek-bakken.md:
   // Wikipedia "Quantum tunnelling" (Hund 1927, Gamow og Gurney og Condon 1928, "apparent speeds faster than light"),

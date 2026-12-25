@@ -9,7 +9,7 @@ SR = 48000; W = S.W; UD = os.path.dirname(os.path.abspath(__file__)); LØFT = 2.
 BUD = sys.argv[3] if len(sys.argv) > 3 else 'glasset'
 KUN = 'kun' in sys.argv[4:]
 # (navn, optagelse, sekund i optagelsen, T hvor stykket er lavet fra, T hvor filen begynder, T hvor den slutter, sekunder den toner ud). Hvert stykke er længere, end der er brug for
-STYKKER = [('musik-lys', 'pathetique-1', 489.59, 0, 0, 50.5, 0.15), ('musik-chok', 'pathetique-1', 489.59, 0, 46.6, 68, 4), ('musik-steppe', 'stepper', 0, 59.4, 59.4, 98, 4),
+STYKKER = [('musik-lys', 'pathetique-1', 489.59, 0, 0, 50.5, 0.15), ('musik-chok', 'pathetique-1', 489.59, 0, 46.6, 68, 4), ('musik-steppe', 'stepper', 0, 59.4, 59.4, 133, 4),
            ('musik-morgen', 'morgen', 0, 93.3, 93.3, 165, 4), ('musik-slut', 'morgen', 217.9, 161.2, 161.2, 171, 1.5)]
 
 

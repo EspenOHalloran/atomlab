@@ -10,5 +10,5 @@
 - "Den er delt med 21, så metoden virker allerede." Forsøget fra 2012 brugte, at svaret var kendt.
 - "De nye koder kan ikke brydes" og "de nye koder er kvantekryptering." Det er almindelig matematik, som ingen kender en genvej til.
 - "Al kryptering bruger primtal." Mange rigtige låse bruger andre regnestykker.
-- "Magne er i drift" eller "klar ved årsskiftet 2026/27." Efter det seneste ventes den i foråret 2027 (kun set i et søgeresultat). Slå det op.
+- "Magne er i drift" eller "klar ved årsskiftet 2026/27." Novo Nordisk Fonden skrev 1. juli 2026, at den tages i brug i 2027. Måneden og "den er ved at blive samlet" er kun set i søgeresultater. Skriv planen med dato, og slå det op igen.
 - **En kernesætning skal vises i et trin:** Det gamle forløb 4 sagde, at forkerte svar slukker hinanden, men intet trin viste det.

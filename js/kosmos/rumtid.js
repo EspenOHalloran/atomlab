@@ -15,7 +15,7 @@ export default {
     ['Teorien', 'Einstein, 1915'],
     ['Bekræftet', 'Solformørkelsen 1919'],
     ['Lys bøjer ved Solen', 'ca. 0,0005°'],
-    ['GPS uden rettelse', 'fejl på 10 km pr. døgn'],
+    ['GPS uden rettelse', 'afstande ca. 10 km forkert efter en dag'],
   ],
   // Teksten i højre panel (siden i lag, U3 i docs/plan-ux.md)
   side: {
@@ -43,7 +43,7 @@ export default {
     // ved opslaget "1915: Tyngden"
     videre: [gå('kosmos:sorthul', 'Sort hul'), gå('kosmos:tyngdebolger', 'Tyngdebølger'), gå('opdagelser:einstein:tyngden', 'Einsteins egen side fra 1915')],
     nørd: `
-      <p><b>Tid går langsommere tæt på tunge ting.</b> Højt oppe, længere væk fra Jorden, går urene i GPS-satellitterne ca. 45 milliontedele sekund hurtigere pr. døgn. Men fordi satellitterne farer af sted, går de også ca. 7 milliontedele sekund langsommere (det forudsagde Einstein allerede i 1905). Samlet går de ca. 38 milliontedele sekund for hurtigt pr. døgn. Rettede man ikke for det, ville GPS tage fejl med omkring 10 km om dagen.</p>
+      <p><b>Tid går langsommere tæt på tunge ting.</b> Højt oppe, længere væk fra Jorden, går urene i GPS-satellitterne ca. 45 milliontedele sekund hurtigere pr. døgn. Men fordi satellitterne farer af sted, går de også ca. 7 milliontedele sekund langsommere (det forudsagde Einstein allerede i 1905). Samlet går de ca. 38 milliontedele sekund for hurtigt pr. døgn. Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag.</p>
       <p><b>Ting falder mod den langsomme tid.</b> For ting, der bevæger sig langsomt i forhold til lyset, som et æble eller Månen, kommer næsten hele tyngdekraften af, at tiden går en lille smule langsommere tæt på noget tungt. Ting falder den vej, tiden går langsomst. Men det fortæller, <i>hvordan</i> tyngdekraften virker, ikke <i>hvorfor</i>: Hvorfor stof får tiden til at gå langsommere, er det samme spørgsmål igen.</p>
       <p><b>Bud på et dybere svar.</b> Nogle forskere tror, at tyngdekraften kommer af noget endnu dybere, sådan som varme kommer af atomer, der bevæger sig. Det er bud, og ingen måling har vist, at et af dem er rigtigt.</p>
       <p><b>Merkur</b> drejer sin bane en lille smule mere, end Newtons tyngdelov kan forklare. Einsteins teori passer præcist.</p>`,

@@ -1,5 +1,25 @@
 # Historik: Kvantefysik
 
+Flyttet 25. december 2026 (efter kvantecomputeren K3, hvor turen kom frem for alle):
+
+**Kvantecomputeren K2, turen ned gennem maskinen (25. december 2026, ses kun med `?kugle#kvante`):** Turens trin 1. Man trækker en gul ring ned, kameraet kører ned gennem de gyldne plader, og skiltet viser kulden. Til sidst går kameraet ind i en qubit, og kuglen kommer ud af skæret ([arket](../../blender-proeve/kvantecomputer-browser.jpg), [koden](../../kode/kvante-4.md)).
+- **Wow-øjeblikket:** Guldet. Pladerne spejler nu ledningerne og hinanden, og det følger med på vej ned.
+- **Valgt af sessionen, kan ændres af jer:** Kun −238 °C og 20 °C står også i Celsius. Hele vejen ned tager mindst knap to sekunder, også ved et hurtigt træk.
+- **Orkestratorens go** til formen 25. december 2026. Skiltet står nu til venstre på pc og tablet, og stien kan læses over guldet.
+- **Ikke målt:** Om spejlingen kører glat på Tab A11 (tabletten får en lettere udgave).
+
+**Kvantecomputeren K1, kuglen med pilen (25. december 2026, ikke fremme endnu):** Regnestykkerne, scenen, turens trin 2 og 3 og laboratoriet med én qubit. Den ses kun med `?kugle#kvante` i adressen, til turen er hel (K3). Koden: [kode/kvante-4.md](../../kode/kvante-4.md). Drejebogen er [drejebog-kvantecomputer.md](../../drejebog-kvantecomputer.md), og I har svaret på alt.
+- **Wow-øjeblikket:** Målingen. Pilen springer til 0 eller 1, kuglen lyser op i svarets farve, og svaret flyver ned i sit rør. Første udgave brændte ud i hvidt, så gløden er skruet ned.
+- **Billeder** (pc, tablet og telefon): [kvantekuglen.jpg](../../blender-proeve/kvantekuglen.jpg).
+- **Valgt af sessionen, kan ændres af jer:** Knapperne hedder "Kvart omgang" og "Halv omgang rundt" (i stedet for to skydere, for ellers kan man ikke finde ud af, at drejningen rundt betyder noget). "Mål" måler én gang, og pilen bliver ved svaret. "Mål 20 gange" stiller den igen hver gang. 0 er turkis og 1 er lilla.
+
+Flyttet 25. december 2026 (efter kvantecomputeren K1):
+
+**Drejebogen til kvantecomputeren og kryptering (25. december 2026, kun dokumenter):** To forløb, "Pilen på kuglen" og "Låsen, alle kan smække", i [drejebog-kvantecomputer.md](../../drejebog-kvantecomputer.md), med [fakta-kryptering.md](../../fakta-kryptering.md) og nye tal i [kvantecomputeren.md](../../fakta-kvantefysik/kvantecomputeren.md). Intet er bygget.
+
+**Bænken fra Blender (23. december 2026, status prøve, nr. 69):** Alle får den nu (jeres "Ja" samme dag). Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. `?baenk=gammel` viser den gamle, som også kommer frem, hvis den nye ikke kan hentes. Mens der står "Henter bænken …", venter skiltet og skuddene, så intet lander, før man kan se det. Se [billedet](../../blender-proeve/kvantebaenk.jpg) og [dommen](../../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../../kode/kvante-3.md).
+- **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
+
 Flyttet 23. december 2026 (efter bænken fra Blender):
 
 **Lampe og skygger på bænken (3D-reviewets nr. 5, 22. december 2026, status prøve):** Én varm lampe skråt ovenfra med ægte skygger og svagere almindeligt lys. Lampen dæmpes, mens der skydes, og bliver halvt nede over mønstret, så detektoren lyser op. Striberne er målt tydeligere end før på pc, tablet og telefon. Kun bænken er ændret. Koden, målingerne, og hvordan Batteriet kan genbruge lampen, står i [kode/kvante-3.md](../../kode/kvante-3.md), prøven er nr. 23 i [ikke-afproevet.md](../../ikke-afproevet.md).

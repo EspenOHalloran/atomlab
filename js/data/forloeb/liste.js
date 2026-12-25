@@ -16,6 +16,7 @@ import { FEJLEN } from './fejlen.js';
 import { KOPIEN } from './kopien.js';
 import { STRIBER } from './kvante.js';
 import { BAKKEN } from './kvante-bakken.js';
+import { KUGLEN } from './kvante-kuglen.js';
 import { TONER } from './kvante-toner.js';
 import { KNALDGAS_1 } from './knaldgas.js';
 import { LAND_MED_HUYGENS } from './land-med-huygens.js';
@@ -35,7 +36,7 @@ import { STÅ_PÅ_MÅNERNE } from './staa-paa-maanerne.js';
 
 // Rækkefølgen, turene foreslås i: verden for verden (bøgerne til sidst, i samme rækkefølge som på hylden)
 export const FORLØB = [
-  FØRSTE_ATOM, STRIBER, TONER, BAKKEN, // Atomer
+  FØRSTE_ATOM, STRIBER, TONER, BAKKEN, KUGLEN, // Atomer
   MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, // Kemi
   OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, // Liv
   BATTERI_1, STREGKODE, NÅLEN, // Elektricitet
@@ -85,6 +86,8 @@ export function overraskBlandt(taget) {
 // man ikke har taget og er klar til. Er alle taget, er det den næste i rækkefølgen.
 export function næsteTur(id, taget) {
   const nr = FORLØB.findIndex((f) => f.id === id);
+  // En tur, der ikke er på listen endnu (en tur, der er ved at blive bygget): den første, man ikke har taget
+  if (nr < 0) return FORLØB.find((f) => !taget(f.id) && turKlar(f, taget)) ?? FORLØB[0];
   const efter = [...FORLØB.slice(nr + 1), ...FORLØB.slice(0, nr)]; // rundt fra turen, uden den selv
   const nye = efter.filter((f) => !taget(f.id) && turKlar(f, (x) => x === id || taget(x)));
   const verden = verdenFor(FORLØB[nr]);

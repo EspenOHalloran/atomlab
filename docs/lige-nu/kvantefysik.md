@@ -16,17 +16,22 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 3. ✅ **T1-T3 "Atomets toner"**: T1 strengen og trappen og T2 dalen (3. december 2026), T3 turen (4. december 2026). Turen lavet om fra bunden 6. december 2026 efter prøven.
 
 ## Senest lavet
-**Drejebogen til kvantecomputeren og kryptering (25. december 2026, kun dokumenter):** To forløb, "Pilen på kuglen" og "Låsen, alle kan smække", i [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md), med [fakta-kryptering.md](../fakta-kryptering.md) og nye tal i [kvantecomputeren.md](../fakta-kvantefysik/kvantecomputeren.md). Intet er bygget.
-B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
-**Bænken fra Blender (23. december 2026, status prøve, nr. 69):** Alle får den nu (jeres "Ja" samme dag). Bordet, kilden, væggen, lukkernes huse, målerens fatninger, skærmens ramme og karret er bygget i Blender. `?baenk=gammel` viser den gamle, som også kommer frem, hvis den nye ikke kan hentes. Mens der står "Henter bænken …", venter skiltet og skuddene, så intet lander, før man kan se det. Se [billedet](../blender-proeve/kvantebaenk.jpg) og [dommen](../plan-grafisk-loeft.md). Striberne er målt helt ens før og efter på pc, tablet og telefon. Koden står i [kode/kvante-3.md](../kode/kvante-3.md).
-- **Valgt af sessionen, kan ændres af jer:** Træet er mørkt, så skærmen er det lyseste, og kilden er grøn lak med messing. Den ligner med vilje ikke et bestemt berømt forsøg.
+**Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([arket](../blender-proeve/kvantecomputer-tur.jpg), [koden](../kode/kvante-4.md)).
+- **Wow-øjeblikket:** De tre forkerte bølger falder sammen, og låget på stjernens kasse springer op.
+- **Noget, man selv finder:** "Mål for tidligt" i laboratoriet giver en tilfældig kasse.
+- **Magne:** Kun det, Novo Nordisk Fonden selv skriver, står i programmet (tages i brug i 2027, planen i juli 2026). Tallene i "Hvor langt er man?" skal slås op igen, når kortet rettes.
+- **Ikke målt:** Farten på Tab A11.
 
-Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
+K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
+B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
+**Bænken fra Blender (23. december 2026, status prøve, nr. 69)** er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
-**Jeres svar på de fem spørgsmål** i drejebogens afsnit 11. Derefter K1 ([prompt](../prompt-kvantecomputer-1.md)).
+*Hele samlingen 25. december 2026: alle 110 tests er grønne (fem først efter rettelser eller alene).*
+**L1, låsen** (forløb 5, "Låsen, alle kan smække"): [prompten](../prompt-kvantecomputer-laasen-1.md). Opus, effort høj, ny session.
+**Prøven af "Pilen på kuglen"** med jeres søn (punkt K i [Ikke afprøvet](../ikke-afproevet.md)). Tag gerne "Atomets toner" og "Gennem bakken" først.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
 
@@ -34,7 +39,7 @@ Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkive
 **Kan tjekkes senere:** Feynmans egen tekst om det svage lys (forelæsningerne bind III, afsnit 1-6) kunne ikke åbnes fra miljøet. Åbner I den i en browser, kan "Ærligt talt" få et kort citat.
 
 ## Spørgsmål til jer
-0. De fem spørgsmål i [drejebog-kvantecomputer.md](../drejebog-kvantecomputer.md) afsnit 11.
 1. Kører bænken fra Blender lige så glat på Tab A11 som den gamle (nr. 69)? Hvis ikke, gøres den lettere på tablet, eller den gamle kommer tilbage dér.
+2. Kører turen ned gennem kvantecomputeren glat på Tab A11? [Åbn den med måleren](https://espenohalloran.github.io/atomlab/?maal&forloeb=kuglen#kvante), og slå "Spejlingen" fra og til halvvejs nede. Hvad er de to tal? Og kører to qubits og de fire kasser glat?
 
 Valgene i B1 og B2 (fx at modellen beholder den enkle formel, og at turen starter selv) står i planens "Status" og kan ændres af jer.

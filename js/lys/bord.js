@@ -14,7 +14,7 @@ import { glød } from '../kosmos/faelles.js';
 import { lavLampe } from '../kvante/lampe.js';
 import { lavHentModel } from '../blender/hent.js';
 import { lysFarve } from '../data/lysfarve.js';
-import { SKALA, påSkala, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, FARVE, båndStyrke, mørkKode } from '../data/lys.js';
+import { SKALA, påSkala, SALTE, FYRSALTE, ALLE_SALTE, GÅDESALTE, RØR, STREGKODER, FARVE, båndStyrke, mørkKode } from '../data/lys.js';
 
 export const LYS_Y = 1.9; // strålens højde over bordet
 export const KILDE = new THREE.Vector3(-4.2, 0, 0); // pladsen foran sprækken
@@ -507,6 +507,7 @@ export function lavLysbord() {
   const skeer = {};
   const skåle = {};
   const gåder = {}; // udfordringernes salte: skålen, bunken og skeen
+  const saltTing = {}; // … og de samme tre for alle salte
   const HVILE = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(0.45, 0.75, 0.3).normalize());
   const I_FLAMMEN = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(-0.35, 0.18, 0.9).normalize());
   for (const id of [...ALLE_SALTE, ...GÅDESALTE]) {
@@ -523,6 +524,7 @@ export function lavLysbord() {
     ske.position.copy(hjem);
     ske.quaternion.copy(HVILE);
     gruppe.add(ske);
+    saltTing[id] = [skål, bunke, ske];
     if (FYRSALTE.includes(id)) ekstra.push(skål, bunke, ske);
     if (GÅDESALTE.includes(id)) {
       gåder[id] = [skål, bunke, ske];
@@ -550,6 +552,7 @@ export function lavLysbord() {
   let vist = null; // det lys, der går gennem prismet nu ('lampe', et grundstof eller null)
   let front = 0;
   let ventLys = 0; // sekunder, til lyset tændes (så kameraet når frem først)
+  let frontTid = FRONT_TID; // introturen har et langsommere lys (film)
   let vægNu = 0;
   let visRing = false;
   let bagved = false; // lampen hører til bag flammen, så lyset går gennem den
@@ -665,7 +668,7 @@ export function lavLysbord() {
       vægNu = Math.min(vægNu, Math.max(0, front));
       if (front <= 0) sætSpektrum(mål);
     } else if (vist) {
-      front = Math.min(1, front + dt / (front < 0 ? 1 : HELE[vist] ? REGNBUE_TID : FRONT_TID));
+      front = Math.min(1, front + dt / (front < 0 ? 1 : HELE[vist] ? REGNBUE_TID : frontTid));
       if (front >= 1) vægNu += (1 - vægNu) * (1 - Math.exp(-dt * 5));
     }
     // De mørke streger brænder sig ind i regnbuen (og ud igen, når saltet skifter)
@@ -815,6 +818,16 @@ export function lavLysbord() {
       if (til) ryddet = gruppe.children.filter((x) => x.visible && !x.isLight && x !== bordplade && x !== væg && !x.userData.bliver);
       for (const x of ryddet) x.visible = !til;
       if (!til) ryddet = null;
+      nySkygge = true;
+    },
+    // Introturen (js/lys.js): kun røret, sprækken, prismet og væggen, og lyset er sek sekunder om vejen fra prismet til væggen (null: som før)
+    film(sek) {
+      frontTid = sek && !ROLIG ? sek : FRONT_TID;
+      if (sek) for (const id of ['hydrogen', null]) sætSpektrum(id); // (regnet én gang på forhånd, så det første billede med lys ikke hakker)
+      for (const x of [kilder.flamme.gruppe, kilder.lampe.gruppe, ...SALTE.flatMap((id) => saltTing[id])]) x.visible = !sek;
+      kanter.material.opacity = sek ? 0.3 : 0.6; // (tæt på ligner stregerne en tegning og ikke glas)
+      glas.material.roughness = sek ? 0.35 : 0.04; // (ellers spejler glasset røret som en lysende kugle)
+      flamme.sæt({ lys: sek ? 0 : 1 }); // (ellers lyser den blåt på bordet, selv om den er skjult)
       nySkygge = true;
     },
     // Mens sværmens gas dækker det hele, tegnes bordpladen og væggen ikke (ryd viser dem igen)

@@ -22,6 +22,8 @@ export const LINKS = {
   interferens: { skærm: ['kvante', 'Kvantefysik'] },
   kvantefysik: { skærm: ['kvante', 'Kvantefysik'] },
   superposition: { hvorfor: 'kvanteToSteder' },
+  qubit: { gaa: ['kvante:kugle', 'Kvantefysik: Pilen på kuglen'] },
+  kvantecomputer: { gaa: ['kvante:kugle', 'Kvantefysik: Pilen på kuglen'] },
   sammenfiltret: { gaa: ['opdagelser:bohr:sedlerne', 'Bohrs bog: Svarsedlerne'] },
   foton: { gaa: ['kvante:lys', 'Kvantefysik: Skyd med lys'] },
   kernekraft: { hvorfor: 'kernen' },

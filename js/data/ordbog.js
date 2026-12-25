@@ -59,6 +59,17 @@ export const ORDBOG = [
     former: ['superposition', 'superpositionen', 'superpositioner'],
     tekst: 'Når en kvantetings bølge er delt over flere muligheder på én gang, fx begge veje gennem to sprækker. Det ses som striber, når bølgerne mødes igen. Men måler man, finder man altid kun én af mulighederne.',
   },
+  // Kvantecomputeren (K2, 25. december 2026). Kilder: docs/fakta-kvantefysik/kvantecomputeren.md, fælderne i fakta-faelder/kvantecomputer.md
+  {
+    id: 'qubit', ord: 'Qubit',
+    former: ['qubit', 'qubitten', 'qubits', 'qubitterne', 'qubittene'],
+    tekst: 'Den mindste del, en kvantecomputer regner med. Den kan tegnes som en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En qubit kan fx være et lille, iskoldt kredsløb eller et enkelt atom.',
+  },
+  {
+    id: 'kvantecomputer', ord: 'Kvantecomputer',
+    former: ['kvantecomputer', 'kvantecomputeren', 'kvantecomputere', 'kvantecomputerne'],
+    tekst: 'En maskine, der regner med qubits i stedet for almindelige 0 og 1. Den er ikke en hurtigere computer til spil og film, men kan måske en dag løse nogle få slags opgaver meget hurtigere. I dag laver de stadig fejl.',
+  },
   // Bohrs bog, "Svarsedlerne" (B6, 24. december 2026). Kilder: docs/fakta-videnskabsfolk/bohr.md afsnit 3 og 7 og
   // docs/fakta-kvantefysik.md (fælden "Sammenfiltring sender beskeder hurtigere end lyset")
   {
@@ -597,7 +608,7 @@ export const ORDBOG = [
     // Kilder: docs/fakta-ordbog.md, "Tidsforlængelse". c · 2,2 µs ≈ 660 m. GPS: 3,87 km/s ≈ 14.000 km/t.
     mere: [
       ['Hvordan ved man, at det er sandt?', 'Det er målt mange gange. Myoner er partikler, der dannes mange km oppe i luften, når kosmisk stråling rammer den, og de lever i gennemsnit kun ca. 2 milliontedele af et sekund. Selv med næsten lysets fart ville de på så kort tid kun nå nogle hundrede meter. Alligevel når masser af dem ned til jorden, fordi deres ure set fra os går langsommere. Man har også fløjet atomure jorden rundt i fly og målt forskellen.'],
-      ['Hvorfor skal GPS tage højde for det?', 'GPS-satellitterne har atomure om bord, og din mobil finder sin plads ud fra, hvor lang tid signalerne er om at nå frem. Fordi satellitterne farer af sted med ca. 14.000 km/t, går deres ure lidt langsommere. Men fordi de er langt fra Jordens tyngde, går de endnu mere hurtigere. Til sammen vinder de ca. 38 milliontedele af et sekund om dagen, og uden en rettelse ville GPS\'en tage ca. 10 km mere fejl for hver dag.'],
+      ['Hvorfor skal GPS tage højde for det?', 'GPS-satellitterne har atomure om bord, og din mobil finder sin plads ud fra, hvor lang tid signalerne er om at nå frem. Fordi satellitterne farer af sted med ca. 14.000 km/t, går deres ure lidt langsommere. Men fordi de er langt fra Jordens tyngde, går de endnu mere hurtigere. Til sammen vinder de ca. 38 milliontedele af et sekund om dagen. Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag.'],
     ],
   },
   {

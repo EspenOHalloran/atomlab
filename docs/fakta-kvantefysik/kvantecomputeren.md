@@ -9,11 +9,23 @@
 |---|---|---|---|
 | Maskiner i drift | Uændret: IBM Heron 156 og Nighthawk 120 qubits (nyeste udgave "r2"), Google Willow 105, Quantinuum Helios 98 | ibm.com/quantum/hardware; arXiv:2408.13687 og 2511.05465 | S (Willow: at den findes) |
 | IBM's plan | Uændret på IBM's side: Kookaburra i 2026, Starling i 2029 (200 fejlrettede qubits), Blue Jay fra 2033 (2.000). **Kookaburra er ikke fundet meldt leveret** | ibm.com/roadmaps/quantum; søgning | S (planen), U (at den mangler) |
-| **Magne er forsinket** | Ventes nu i fuld drift i **foråret 2027**. Bygningen i København er klar, og maskinen skal sættes op (september 2026). Planen er stadig 50 logiske og over 1.200 fysiske qubits | novonordiskfonden.dk (planen); The Quantum Insider 2. september 2026, kun set i et søgeresultat | S (planen), U (foråret 2027) |
+| **Magne er forsinket** | **Læst i kilden:** Novo Nordisk Fonden 1. juli 2026: "we're working with others to deploy Magne in 2027". Først hed det omkring årsskiftet 2026/27 (17. juli 2025). 50 logiske og over 1.200 fysiske qubits, QuNorth bor i Innovation District Copenhagen (23. oktober 2025). **Kun set i søgeresultater, bruges ikke:** foråret eller sommeren 2027, og at bygningen er klar (september 2026) | novonordiskfonden.dk/en/news: `quantum-a-risk-worth-taking`, `new-quantum-computer-with-great-potential-to-boost-nordic-research-and-innovation` og `ceo-appointed-to-head-the-worlds-most-powerful-quantum-computer` | S (2027 og tallene), U (måneden og bygningen) |
 | Største tal med Shor | Stadig **21** (2012), og med hjælp fra det kendte svar | Wikipedia "Shor's algorithm" | RS |
 | Skøn for RSA-2048 | Nye siden sidst: under 100.000 qubits (februar 2026). "22.593 cat qubits på 3,14 døgn" er nu læst i resuméet på arXiv:2610.37839 (Shors metode regnet igennem, ingen maskine) | arXiv:2602.11457, 2610.37839 | S |
 | "Kvantefordel" (IBM m.fl., juli 2026) | Stadig ikke afgjort. Listen, IBM selv var med til at starte, kalder resultaterne "candidates" | søgeresultater | U |
 | Fejlrettede qubits | Quantinuum melder om 48 logiske qubits lavet af 98 fysiske | søgeresultater | U |
+
+**Temperaturerne ned gennem maskinen (K2, 25. december 2026):** målt i en rigtig, tom maskine hos ETH Zürich og kaldt typiske af forfatterne: **35 K, 2,85 K, 0,88 K, 0,082 K og 0,006 K** på de fem plader under den øverste, som har stuetemperatur (Krinner m.fl. 2019, tabel 1, [arXiv:1806.07862](https://arxiv.org/abs/1806.07862), læst i pdf'en, **S**). Pladerne kaldes 50K, 4K, Still, Cold plate og Mixing chamber, så navnene er ikke de målte tal. Med ledninger til 50 qubits regner de med **14 mK** nederst. Skriv derfor ca. 0,015 K ved chippen (2,7 K / 0,015 K = 180), ikke 0,006.
+
+**Faktatjek af trin 1 (K2, 25. december 2026):**
+| Påstand | Dom | Kilde |
+|---|---|---|
+| Ca. 35 grader over det koldeste er ca. −238 °C, "omtrent som på Pluto" | OK (35 − 273,15 = −238). NASA: −226 til −240 °C. NASA's ældre faktaark siger 24-38 K | science.nasa.gov/dwarf-planets/pluto/facts og nssdc.gsfc.nasa.gov, set i et søgeresultat |
+| "Omtrent som rummet mellem stjernerne" ved 2,85 K, "koldere" fra 0,88 K | OK. 2,7 K er strålingen fra Universets begyndelse, ikke gassen, og det står i "Vil du vide mere?" | tabellen nedenfor |
+| "Ca. 180 gange koldere" | OK: 2,725 / 0,015 = 182 | regnet |
+| Varme skubber til qubits, så de regner forkert | OK, forenklet: Varmestråling kan ramme en qubit og give fejl | quera.com (Dilution Refrigerator), set i et søgeresultat |
+| Maskinen er normalt lukket inde i en stor dåse | OK (en "vacuum can") | EPJ Quantum Technology 6, 2 (Krinner m.fl. 2019), set i et søgeresultat |
+| Tallene mellem pladerne | Vores egne: Kulden falder jævnt på en logaritmisk skala. Siges i "Ærligt talt" | – |
 
 **Regnet til drejebogen (S):**
 - **Fire kasser og ét kig** (Grover med to qubits): Fire lige høje bølger (½, ½, ½, ½). Kigget vender stjernens bølge (−½). Så spejles alle i gennemsnittet (¼): De tre forkerte bliver **præcis 0**, og stjernens bliver 1. Svaret er altså rigtigt hver gang, ikke kun næsten. Måler man lige efter kigget, får man en tilfældig kasse. En almindelig computer skal kigge 1-3 gange, 2,25 i gennemsnit.
@@ -22,6 +34,25 @@
 - **Sammenfiltrede qubits har ingen pil hver for sig:** Pilens længde bliver 0. Pilen kan derfor tegnes, så den skrumper ind til midten af kuglen.
 - **Drejning rundt om kuglen** (fasen) ses ikke i én måling. Men en kvart omgang mere giver altid 1, og med en halv omgang *rundt* imellem giver den altid 0.
 - 20 målinger af en vandret pil giver mellem 6 og 14 af hver i 96 % af tilfældene.
+
+**Faktatjek af K3's tekster (25. december 2026):** trin 4-5, opsamlingen, `PAR` og `KASSER`, de fire spørgsmål, "Vil du vide mere?", "Ærligt talt" og hjælpen.
+| Påstand | Dom | Kilde |
+|---|---|---|
+| Sammenfiltrede: pilenes længde 0, svarene altid ens, 50 % for 00 og for 11, aldrig 01 eller 10 | OK | regnet med programmets egne funktioner (længde 2 · 10⁻¹⁶, concurrence 1) |
+| De kan ikke sende en besked | OK, "no-communication"-sætningen | lærebogsviden |
+| Fire kasser: højderne ½, −½, gennemsnit ¼, så 0, 0, 0 og 1. Målt for tidligt: tilfældig kasse | OK | regnet med `kassetrin()` |
+| "Op til tre kig" for en almindelig computer | OK: Er tre kasser tomme, ligger den i den fjerde | regnet |
+| En million kasser: ca. 785 kig, næsten sikkert | OK: 99,999996 % ved 785 | regnet |
+| Lov Grover 1996, Peter Shor 1994 | OK | Wikipedia "Grover's algorithm", læst; Shor i tabellen nedenfor |
+| Feynman foreslog det i 1981 | OK: foredraget. Artiklen er fra juni 1982, så begge årstal ses | Wikipedia "Quantum computing", læst (artiklen) |
+| IBM, Google og Quantinuum: 98 til 156 qubits i december 2026 | OK: Heron 156, Helios 98, Willow 105 | ibm.com/quantum/hardware og arXiv:2511.05465, læst igen |
+| 101 qubits som én holdt 2,4 gange længere, og fejlen ca. halveret for hvert trin | OK: Λ = 2,14 | arXiv:2408.13687, resuméet læst igen |
+| 200 fejlrettede qubits i 2029 er IBM's plan | OK | ibm.com/roadmaps/quantum, læst igen |
+| "Forskerne er ikke enige om, om der er løst noget nyttigt" | **Fjernet**, kun søgeresultater. Nu: "flere gange har forskere bagefter vist, at en almindelig computer også kunne klare opgaven" | arXiv:2603.18825 (oversigt over IBM, D-Wave og Google, marts 2026) og arXiv:2607.07530 (et debatindlæg fra juli 2026: alle på nær én), resuméerne læst |
+| Magne "bliver samlet", og "de første forsøg ventes i 2027" | **Fjernet**, kun søgeresultater. Nu: "I juli 2026 var planen, at den tages i brug i 2027" | se ovenfor |
+| Ioner holdes svævende af elektriske felter. "De ligner mere et bord med lasere" | OK, men rettet til "ligner **tit** mere": Nogle er bygget ind i skabe | Wikipedia "Trapped-ion quantum computer", læst (felterne) |
+| Over 6.100 atomer holdt fast som qubits i 2025 | OK | arXiv:2403.12021, læst igen |
+| Medicin og batterier "måske en dag" | OK som håb. Fonden nævner selv medicin | novonordiskfonden.dk, 17. juli 2025 |
 
 ## Sådan stod det 13. november 2026
 **Idéen (S, lærebogsviden og regnet):**

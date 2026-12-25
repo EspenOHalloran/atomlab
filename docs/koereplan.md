@@ -4,7 +4,7 @@
 
 ## Lukket for nye emner, til version 1 er prøvet (jeres svar 25. december 2026)
 **Jeres ord:** "ja, luk for nye emner efter kvantecomputeren og kryptering". Det går forud for resten af filen.
-- **Bygges færdigt:** introturen (lyd, skilte og skrift), docken, cellen og væsken i Liv, hylden i Opdagelserne, Curies bog (C6-C8, go fra 23. december) og kvantecomputeren og kryptering ([drejebogen](drejebog-kvantecomputer.md) er skrevet 25. december og venter på jeres svar).
+- **Bygges færdigt:** introturen (lyd, skilte og skrift), docken, cellen og væsken i Liv, hylden i Opdagelserne, Curies bog (C8, go fra 23. december, C7 er lavet 25. december) og kvantecomputeren og kryptering ([drejebogen](drejebog-kvantecomputer.md) er skrevet 25. december og venter på jeres svar).
 - **Tilføjet af jer 25. december 2026** ("Lav burn down Frem mod version 1 med de ting der kører nu og de ting vi har aftalt at starte. Inkl batteri i blender og de andre ting du foreslog"): Batteriet i Blender (skitse først) og derefter Atomets toner, Gennem bakken og Millers glasopstilling i Blender. "De andre ting" er tolket som de tre, orkestratoren nævnte sammen med Batteriet.
 - **Burn down:** [Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq) (privat side, 16 opgaver, 15 tilbage ved starten). Orkestratoren retter `OPGAVER`, `LOG` og `OPDATERET` i siden ved hver merge (`edit_version`).
 - **Venter til efter version 1:** alle andre nye emner, dele og bøger, også dem på listerne herunder (fx Lehmann, mørkt stof, is og damp og drivhuseffekten). Nye idéer skrives i [ideer.md](ideer.md). Rettelser af det, der findes, må stadig laves.
@@ -70,7 +70,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **S3b og Mars ekstra 4** venter på jer ([lige-nu/solsystemet.md](lige-nu/solsystemet.md)).
 
 ## Ikke startet (i rækkefølge)
-1. **Sammenfiltring** (jeres ønske 30. november 2026): eget trin i forløb 4 nu og eget forløb i 3D efter version 1 er forslaget i [drejebog-kvantecomputer.md](drejebog-kvantecomputer.md) afsnit 5. Venter på jeres svar.
+1. **Sammenfiltring** (jeres ønske 30. november 2026): eget trin i forløb 4 nu og eget forløb i 3D efter version 1 er forslaget i [drejebog-kvantecomputer.md](drejebog-kvantecomputer.md) afsnit 5. Svaret 25. december 2026: trin 4 bygges i K3, og 3D-forløbet afgøres efter version 1.
 2. **Kvantefysik videre:** PR 2 (turen) og PR 3 ("Større …" og Gåde-kortet), forløb 2-3 (planen: [plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md), jeres go 2. december 2026, B1 og B2 er lavet samme dag: forløb 3 "Gennem bakken" er færdigt, status prøve, næste er T1-T3), kvantecomputeren til sidst ([lige-nu/kvantefysik.md](lige-nu/kvantefysik.md)).
 3. **Gåderne i 3D** G4a-G4d (Antistof først, så skinnen, et go pr. del), plads til 11 gåder, "Hvordan virker tyngdekraften i det allermindste?" efter Kvantefysik forløb 1 ([plan-gaader-3d.md](plan-gaader-3d.md)).
 4. **Videnskabsfolkene:** de otte fra faktagrundlaget, så Galilei og Newton, en bog i 2D i fem lag ([plan-videnskabsfolk.md](plan-videnskabsfolk.md), [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).

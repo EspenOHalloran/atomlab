@@ -37,24 +37,93 @@ let bog = null; // den åbne bog fra lavBog (eller null på hylden)
 let åbnerNr = 0; // så en langsom hentning af teksterne ikke åbner en bog, man allerede har forladt
 let åben = null; // { b, tekster, scenemodul } for den åbne bog
 
+// Omslagene er billeder af introturens bøger (billeder/biblioteket/lav_hylde.mjs): læderet med guldrammen ligger som en
+// ramme i ni felter (border-image, --bind), portrættet i ovalen er et <img>, og titel og navn er HTML, så de er skarpe i alle
+// størrelser. Kan et billede ikke hentes, er omslaget farven --ryg med kanten --ryg-kant.
+const HYLDEBILLEDER = 'billeder/biblioteket/hylde/';
 function rygHTML(b) {
   if (b.bygget) {
-    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}${b.stil.rygGlød ? `;--ryg-glød:${b.stil.rygGlød}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
-      + `<img src="${esc(b.portræt)}" alt="" width="600" height="750" decoding="async">`
+    const fil = HYLDEBILLEDER + b.id;
+    return `<button class="opd-omslag" data-bog="${b.id}" style="--ryg:${b.stil.ryg};--ryg-kant:${b.stil.rygKant};--bind:url('${fil}.webp');--bind-lille:url('${fil}-lille.webp');--bog-skrift:${b.stil.rygSkrift ?? b.stil.skrift}${b.stil.rygTekst ? `;--ryg-tekst:${b.stil.rygTekst}` : ''}" aria-label="Åbn ${esc(b.navn)}: ${esc(b.titel)}">`
+      + `<img src="${fil}-oval.webp" srcset="${fil}-oval-lille.webp 170w, ${fil}-oval.webp 300w" sizes="(min-width: 821px) and (min-height: 501px) 13vw, (min-width: 561px) and (min-height: 501px) 90px, 56px" alt="" width="300" height="366" decoding="async">`
       + `<span class="opd-omslag-titel${b.titel.length > 24 ? ' lang' : ''}">${esc(b.titel)}</span><span class="opd-omslag-navn">${esc(b.kort)}</span></button>`;
   }
   return `<button class="opd-ryg" data-bog="${b.id}" aria-label="${esc(rygLinje(b))}">`
     + `<span class="opd-ryg-navn">${esc(b.kort)}</span></button>`;
 }
 
+// To rækker på pc og tablet: før 1700 øverst og efter 1800 nederst (delt efter året, ikke antallet). På telefonen er rækkerne
+// slået sammen i CSS (display: contents), så bøgerne fylder hylden, som de kan være der.
 function lavHylde() {
-  $('opdHylde').innerHTML = påHylden()
-    .map((b) => `<div class="opd-plads${b.bygget ? ' bygget' : ''}" role="listitem">${rygHTML(b)}<span class="opd-år">${b.år}</span></div>`).join('');
+  const plads = (b) => `<div class="opd-plads${b.bygget ? ' bygget' : ''}" role="listitem">${rygHTML(b)}<span class="opd-år">${b.år}</span></div>`;
+  const bøger = påHylden();
+  $('opdHylde').innerHTML = [bøger.filter((b) => b.år < 1800), bøger.filter((b) => b.år >= 1800)]
+    .map((r) => `<div class="opd-række" role="presentation">${r.map(plads).join('')}</div>`).join('');
   $('opdLinje').textContent = HYLDE_LINJE;
+}
+
+// Bogen åbner sig (Hylden, 25. december 2026): En kopi af omslaget løftes ud fra hylden til midten af skærmen, omslaget drejer
+// om ryggen, man ser papiret, og den åbne bog toner frem. Bogens tekster hentes imens, og er de ikke klar, bliver papiret
+// stående. Kun ved et tryk på hylden. Fra links og "▶ Tur" og med ROLIG åbner bogen straks.
+const ÅBNE_MS = 450;
+let opslået = null; // { færdig, fjern } mens bogen åbner sig
+function slåOp(knap, b) {
+  const side = $('opdHyldeSide'), r = knap.getBoundingClientRect(), s = getComputedStyle(knap);
+  const lag = document.createElement('div');
+  lag.className = 'opd-åbner';
+  lag.setAttribute('aria-hidden', 'true');
+  for (const n of ['--b', '--h', '--r']) lag.style.setProperty(n, s.getPropertyValue(n));
+  lag.style.setProperty('--papir', b.stil.papir);
+  lag.style.setProperty('--papir-mørk', b.stil.papirMørk);
+  Object.assign(lag.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px` });
+  const stil = knap.style.cssText;
+  const omslag = () => {
+    const o = document.createElement('div');
+    o.className = 'opd-omslag';
+    o.style.cssText = stil;
+    o.innerHTML = knap.innerHTML;
+    return o;
+  };
+  const papir = document.createElement('div'), låg = document.createElement('div'), inderside = document.createElement('div');
+  papir.className = 'opd-åbner-papir';
+  låg.className = 'opd-åbner-låg';
+  inderside.className = 'opd-åbner-inderside';
+  låg.append(omslag(), inderside);
+  lag.append(omslag(), papir, låg); // bagsiden med siderne i kanten, papiret og omslaget, der drejer
+  $('opdagelser').append(lag);
+  side.classList.add('åbner');
+  knap.style.opacity = 0; // bogen er taget ud (stadig med fokus)
+  // Ryggen ender midt på skærmen, så den åbne bog er lige om midten, og bogen fylder omkring to tredjedele af højden
+  const skala = Math.max(1, Math.min((innerHeight * 0.66) / r.height, (innerWidth * 0.46) / r.width));
+  const x = innerWidth / 2 - r.left, y = innerHeight / 2 - (r.top + r.height / 2);
+  const valg = { duration: ÅBNE_MS, easing: 'cubic-bezier(0.45, 0.05, 0.3, 1)', fill: 'forwards' };
+  const træk = [
+    lag.animate([{ transform: 'none' }, { transform: `translate(${x}px, ${y}px) scale(${skala})` }], valg),
+    låg.animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(-12deg)', offset: 0.25 }, { transform: 'rotateY(-172deg)' }], valg),
+    side.animate([{ opacity: 1 }, { opacity: 0 }], valg),
+  ];
+  opslået = {
+    færdig: Promise.all(træk.map((t) => t.finished)).catch(() => {}), // (afbrudt med Esc)
+    fjern() {
+      opslået = null;
+      side.classList.remove('åbner');
+      knap.style.opacity = '';
+      træk.forEach((t) => t.cancel());
+      lag.remove();
+    },
+    // Den åbne bog toner frem oven på papiret
+    ton() {
+      const t = $('opdBogSide').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+      const væk = lag.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' });
+      t.finished.catch(() => {}).then(() => { if (this === opslået) this.fjern(); else væk.cancel(); });
+    },
+  };
+  return opslået;
 }
 
 function visHylde() {
   åbnerNr++;
+  opslået?.fjern();
   if (kørerForløb()) stopForløb();
   bog?.fjern();
   bog = null;
@@ -129,12 +198,30 @@ function visOpslag(id) {
   }
 }
 
-async function åbnBog(id, { fortælling = false } = {}) {
+// Forsidens portræt hentes sammen med teksterne, så siden ikke hopper, når det kommer (hylden har sine egne, små billeder).
+// Er det ikke klar efter PORTRÆT_VENT, eller kan det ikke hentes, åbner bogen alligevel, og portrættet toner ind bagefter.
+const PORTRÆT_VENT = 1200;
+let portræt = null; // holdes, så browseren ikke smider billedet ud, før siden viser det
+function hentPortræt(b) {
+  portræt = new Image();
+  portræt.src = b.portræt;
+  return Promise.race([portræt.decode().catch(() => {}), new Promise((r) => setTimeout(r, PORTRÆT_VENT))]);
+}
+
+async function åbnBog(id, { fortælling = false, fra = null } = {}) {
   const b = bogMed(id);
   if (!b?.bygget) return false;
   const nr = ++åbnerNr;
+  opslået?.fjern();
+  const op = fra && !ROLIG && fra.animate ? slåOp(fra, b) : null;
   hentSkrift(b.stil.skriftfiler ?? []);
-  const [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null]);
+  let tekster, scenemodul;
+  try {
+    [tekster, scenemodul] = await Promise.all([b.tekster(), b.scene?.() ?? null, op?.færdig, hentPortræt(b)]);
+  } catch (fejl) {
+    if (op === opslået) op?.fjern(); // uden net: tilbage til hylden i stedet for en bog, der hænger
+    throw fejl;
+  }
   if (nr !== åbnerNr || !aktiv) return false;
   bog?.fjern();
   åben = { b, tekster, scenemodul };
@@ -160,6 +247,7 @@ async function åbnBog(id, { fortælling = false } = {}) {
       if (o.id === 'vennen') return scenemodul.lavVen(felt, { rolig: ROLIG, tekster: tekster.VEN, påVidere: () => visOpslag(næsteEfter('vennen')) }); // Bohr og Einstein (Bohr B5)
       if (o.id === 'sedlerne') return scenemodul.lavSedler(felt, { rolig: ROLIG, tekster: tekster.SPIL, påVidere: () => visOpslag(næsteEfter('sedlerne')) }); // Bells spil (Bohr B6)
       if (o.id === 'skuret') return scenemodul.lavSkur(felt, { rolig: ROLIG, lav: LAV_KVALITET, tekster: tekster.SKUR, påVidere: () => visOpslag(næsteEfter('skuret')) }); // Curie C5
+      if (o.id === 'splinten') return scenemodul.lavSplint(felt, { rolig: ROLIG, lav: LAV_KVALITET, tekster: tekster.SPLINT, påVidere: () => visOpslag(næsteEfter('splinten')) }); // Curie C6
       const scene = scenemodul.lavFortælling(felt, { rolig: ROLIG, tekster: tekster.FRI, anagram: tekster.ANAGRAM, påIgen: () => { lyd.klik(); startFortælling(); } });
       // Uden for forløbet er opslaget et laboratorium
       queueMicrotask(() => { if (!kørerForløb() && bog?.scene() === scene) scene.fri(); });
@@ -169,6 +257,7 @@ async function åbnBog(id, { fortælling = false } = {}) {
   $('opdHyldeSide').hidden = true;
   $('opdBogSide').hidden = false;
   $('opdagelser').classList.add('bog-åben');
+  op?.ton();
   $('opdBog').querySelector('.bog-begynd')?.focus({ preventScroll: true });
   if (fortælling) startFortælling();
   return true;
@@ -206,16 +295,17 @@ export function lavOpdagelser() {
   });
   $('opdHylde').addEventListener('click', (h) => {
     const k = h.target.closest('button[data-bog]');
-    if (!k) return;
+    if (!k || opslået) return; // to hurtige tryk åbner kun én bog
     lyd.klik();
     const b = bogMed(k.dataset.bog);
-    if (b.bygget) åbnBog(b.id);
+    if (b.bygget) åbnBog(b.id, { fra: k });
     else $('opdLinje').textContent = rygLinje(b);
   });
   // Esc går fra bogen til hylden, og piletasterne bladrer. Esc lytter i capture-fasen, så en åben dialog ses, før
   // main.js lukker den.
   addEventListener('keydown', (h) => {
-    if (!aktiv || !bog || document.querySelector('.overlag:not(.skjult)')) return;
+    if (!aktiv || !(bog || opslået) || document.querySelector('.overlag:not(.skjult)')) return;
+    if (!bog && h.key !== 'Escape') return; // mens bogen åbner sig, virker kun Esc
     if (kørerForløb() && h.key !== 'Escape') return; // under forløbet bladrer piletasterne ikke
     if (h.key === 'Escape') {
       h.preventDefault();

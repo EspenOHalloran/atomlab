@@ -59,6 +59,7 @@
 - **Dybde i en væske:** Regn, hvor langt lyset går gennem kuglen fra punktet til øjet, og bland farven derefter. Så er det dybe sløret, uanset hvor kameraet står.
 - **Mål del for del, før noget gøres lettere** (cellen i Liv, 25. december 2026): Skjul én ting ad gangen, og mål igen. Færre trekanter gav intet, men stjernehimlen bag væsken kostede 21 af 76 ms og kunne ikke ses. Tricksene står i [liv-cellen.md](../kode/liv-cellen.md).
 - **En sløret baggrund tegnes én gang** til et billede på 1024 × 512. Regnet i hver pixel gjorde den hele scenen 2½ til 3½ gange langsommere.
+- **Blanke plader tæt på hinanden skal spejle naboen, ikke studiet** (kvantecomputeren, 25. december 2026). Med studiet alene lignede guldet krydsfinér. Er naboerne enkle (rækker, stænger, plader), kan shaderen regne strålen ud og slå ledningerne op i et lille billede (`js/kvante/spejling.js`). Det flytter sig rigtigt med kameraet og skal ikke hentes. Gør også rummet mørkere: Guld har brug for mørke felter at spejle, ellers bliver det fladt.
 
 ## Faldgruber
 - **`marching_cubes` vender rigtigt af sig selv,** når tallet er negativt inde i formen. Vendes trekanterne en gang til, ser man alt indefra, og AO bliver regnet på den forkerte side (netværket fik 0,21 i stedet for 0,66).
@@ -101,3 +102,8 @@
 - **Mål oprydningen fra besøg til besøg** (`renderer.info.memory`), ikke fra før det første. Andre billeder (Jordens) hentes undervejs og ligner en læk, også fra første til andet besøg, når maskinen har travlt. En rigtig læk vokser hver gang, så testen prøver op til fire besøg.
 - **Guld i kode uden Blender** (introturens hylde, 24. december 2026): Rent metal er sort, når det ikke har noget at spejle, og så kan titlerne ikke læses. Halvt metal med guldfarven under gav både glans og tekst, der kan læses. Et lille rum med tre lysende flader (`PMREMGenerator.fromScene`) er nok at spejle.
 - **Mange materialer koster ventetid uden grafikkort:** `lavShadereFørst` tager ét materiale pr. billede i testbrowseren. Saml materialerne om få slags, lav hver slags én gang, og hold scenen skjult imens (24 s blev til 5-7 s).
+
+## Batteriet på et bord (25. december 2026)
+- **Lodret aluminium blev brunt, også med en kølig tone.** Halvt metal (`metalness` 0,45) med lys fra rummet og lidt `uSelv` gav lyst metal med det samme.
+- **Sæt et skilt ved den ting, det handler om:** "Afbryder: slukket" stod ved siden af pæren. Det var lettere at bytte om på tingene i modellen end at flytte skiltet, for kortet dækker den anden side.
+- **Skal to billeder sammenlignes med tal, så stil alt ens:** Nyt batteri og samme frø lige før. Ionernes lysstyrke svingede 15 op og ned, før de sad ens. Kører flere sider på én gang, kan et tal stadig være forkert, så tag det om alene.

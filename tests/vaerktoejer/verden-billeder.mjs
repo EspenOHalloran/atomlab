@@ -29,7 +29,7 @@ const BILLEDER = {
   liv: ['liv', "T.liv.gåTil('stige'); await vent(3000); hold(0, 0, 110, 0, 0, 0, 31)"], // DNA-stigen (tættere på end ca. 100 bliver den til atomer)
   elektricitet: ['strom', 'await vent(4000); T.strom.tænd(true); T.strom.visFelt(false); T.strom.spol(3); hold(8, 11.5, 16, 0.2, 2, 0.4, 30)'], // Ørsteds nål
   rummet: ['solsystem', "T.solsystem.vælg('saturn'); await vent(4500); const v = 20 * Math.PI / 180; hold(64 * Math.cos(v), 0, 64 * Math.sin(v), 0, 0, 0, 34)"], // Saturn, så ringene er hele (planetens skygge ligger bag den)
-  biblioteket: ['opdagelser', `const s = document.createElement('style'); s.textContent = 'body * { visibility: hidden } canvas { display: none } body { background: #04060f !important } #opdHylde, #opdHylde * { visibility: visible } #opdHylde { transform: perspective(700px) translate3d(212px, 0, 90px) rotateY(24deg) }'; document.head.append(s)`, { width: 1300, height: 800 }, 2], // hylden set fra siden
+  biblioteket: ['opdagelser', `const s = document.createElement('style'); s.textContent = 'body * { visibility: hidden } canvas { display: none } body { background: #04060f !important } #opdHylde, #opdHylde * { visibility: visible } #opdHylde { transform: perspective(900px) translate3d(150px, 100px, 90px) rotateY(20deg) }'; document.head.append(s)`, { width: 1300, height: 800 }, 2], // Galileis bog på hylden, set lidt fra siden
 };
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 const kø = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(BILLEDER);

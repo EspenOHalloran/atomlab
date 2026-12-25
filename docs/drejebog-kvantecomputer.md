@@ -1,6 +1,6 @@
 # Drejebog: Kvantecomputeren og låsen (Kvantefysik, forløb 4 og 5)
 
-*Lavet 25. december 2026 af Opus xhigh i stedet for Fable, efter [prompten](prompt-kvantecomputer-drejebog.md) og jeres "Go til kvantecomputer og krypro". **Intet er bygget endnu. Jeres svar står nederst.** Fakta: [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md) og [fakta-kryptering.md](fakta-kryptering.md). Den afløser forløb 4 i [drejebog-kvantefysik.md](drejebog-kvantefysik.md). Teksterne er udkast og skal gennem `/faktatjek`.*
+*Lavet 25. december 2026 af Opus xhigh i stedet for Fable, efter [prompten](prompt-kvantecomputer-drejebog.md) og jeres "Go til kvantecomputer og krypro". **Forløb 4 (K1-K3) er bygget 25. december 2026 ([koden](kode/kvante-4.md)), status prøve. Næste er L1.** Jeres svar står nederst.** Fakta: [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md) og [fakta-kryptering.md](fakta-kryptering.md). Den afløser forløb 4 i [drejebog-kvantefysik.md](drejebog-kvantefysik.md). Teksterne er udkast og skal gennem `/faktatjek`.*
 
 ## 1. Kort
 - **To forløb, ikke ét.** "Hvordan regner en kvantecomputer?" og "Hvordan virker en lås, alle kan smække?" er to idéer, og sammen ville de tage ti minutter. Forløb 5 bruger forløb 4 i ét trin.
@@ -150,9 +150,9 @@
 ## 10. Byggetrin
 | PR | Hvad | Størrelse |
 |---|---|---|
-| **K1** | Regnestykkerne (`js/data/kvantecomputer.js`), scenen med kuglen, trin 2-3 og laboratoriet med én qubit | mellem |
-| **K2** | Kvantecomputeren i Blender og trin 1 (skitse med to-tre vinkler først) | mellem til stor |
-| **K3** | Trin 4-5, opsamling, kort med dato, ord, links. Tallene slås op igen | mellem |
+| **K1** ✅ | Regnestykkerne (`js/data/kvantecomputer.js`), scenen med kuglen, trin 2-3 og laboratoriet med én qubit | mellem |
+| **K2** ✅ | Kvantecomputeren i Blender og trin 1 (skitse med to-tre vinkler først) | mellem til stor |
+| **K3** ✅ | Trin 4-5, opsamling, kort med dato, ord, links. Tallene slås op igen | mellem |
 | **L1** | Lås, kasse, hjul og bord i Blender, regnestykkerne (`js/data/laas.js`) og trin 1-3 | mellem til stor |
 | **L2** | Trin 4-5, laboratoriet "Byg din egen lås", opsamling, ord og links. Faktatjek med NSA's egen side | mellem |
 | **L3** | Eftersyn af begge: wow, telefon og tablet, ydelse | lille |

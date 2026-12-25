@@ -2,6 +2,23 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (25. december 2026): Introturens stregkode og gåder** på grenen `claude/introtur-4`. **Ikke merget: Venter på jeres ja** ([de to scener](../../introtur/stregkoden-gaaderne.jpg), [hele turen](../../introtur/hele-turen-pc.jpg), [målingerne](../../prompt-introtur-7.md)). Stregkoden (16 s) følger hydrogens lys gennem prismet til de fire streger. Gåderne (12 s) flyver forbi de elleve lys og ud i mørket. Turen er 174 s.
+
+**Hele introturen** (24. december, [historikken](forloeb.md)) mangler vejen ind i kroppen (cellen, kernen, carbonatomet). Farten i Høj på 4K-fjernsynet er ikke målt.
+
+**Målt på jeres pc (25. december 2026 kl. 11.30 dansk tid, efter skiltene):** RTX 4060 Laptop, Edge, 3440×1440 (lærred 4300×1800), MSAA 4×, grafik Høj, hele turen på 170 s.
+- **Farten er god:** gennemsnit 94 billeder/s, median 10 ms, 95 % under 11 ms, 99 % under 20 ms, grafikkortet 5,9 ms. Teksturer højst 844 MB (skøn).
+- **26 ryk over 50 ms.** 21 ligger ved et sceneskift eller lige efter. Værst: bøgerne 609 ms (`huygens-s48.webp` 272 ms), DNA 346 ms og flammen 333 ms (shadere), Enceladus 268 ms og solopgangen seks på 99-151 ms i træk (Jordens 4K-kort). De fleste er nok skjult bag skiftets frosne billede (ikke efterprøvet).
+- **5 ligger inde i flammescenen, 3-5 s efter start** (52, 79, 101, 71 og 300 ms, "ingen kendt årsag"), men I så dem ikke ("jeg bemærkede ikke hakken"). Derfor ingen opgave nu. **Mål introturen på Tab A11**, og find årsagen, hvis det er det samme eller værre dér.
+
+**Næste i introturen (gjort):** Jeres ja til de to nye scener og merge. Carbonatomet venter på et go ([prompt-introtur-6.md](../../prompt-introtur-6.md)).
+
+**Senest lavet (25. december 2026): Introturens skilte, skrift og rettede sætninger** ([koden](../../kode/introtur.md), "Sætningerne og skiltene", status prøve, nr. 82):
+- **Se den:** https://espenohalloran.github.io/atomlab/#introtur. Billeder: [pc](../../introtur/skilte-pc.jpg), [tablet](../../introtur/skilte-tablet.jpg) og [telefon](../../introtur/skilte-telefon.jpg).
+- **Jeres valg:** "Brug skrift c, byg de nye skilte og alle ændringerne." Skriften er Cormorant Garamond. Alle scener før solopgangen har et skilt med delens navn, og hvad man kan dér. Den korte tur har skriften, men ingen skilte.
+- **Svageste sted:** DNA på en telefon på højkant. Ordene kan læses, men står oven på atomerne.
+- **Lydknap, mens turen kører:** "Behøves ikke" (jeres svar 25. december 2026). Lyden vælges på startkortet.
+
 **Senest lavet (25. december 2026): Introturens lyde og musik** ([koden](../../kode/introtur.md), afsnittet "Lyden", status prøve, nr. 82):
 - **Hør den:** https://espenohalloran.github.io/atomlab/#introtur med lyden tændt på startkortet, eller som [film](https://claude.ai/artifact/MVXhhPSJytDvTMqqWhFs3b) (privat). Den korte tur (`#introtur:kort`) har også fået musik, men den har ingen hørt endnu.
 - **Jeres valg:** Musikken er "Filmen". De to sammenstød er Glasset (bud 3). Efter lytteprøven af hele turen: "Ja, merge lyden når testene er bestået", altså som den er, med Glassets styrke og de svage lyde i de stille scener.
