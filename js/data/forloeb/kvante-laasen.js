@@ -1,7 +1,7 @@
 // Turen "Låsen, alle kan smække" i Kvantefysik (Atomer, forløb 5). Ren data uden Three.js, så det kan testes i Node.
 // Drejebogen er docs/drejebog-kvantecomputer.md afsnit 4, og det, der rører scenen, står i js/kvante-laas.js under samme trin-id.
 // Tallene er fra docs/fakta-kryptering.md. Fælderne: docs/erfaringer/fakta-faelder/kvantecomputer.md.
-// Lavet 25. december 2026: trin 1-3 (L1). Turen ses kun med ?laas, til trin 4-5 og opsamlingen er med (L2). Derfor hedder den 'laasen-l1' og
+// Lavet 25. december 2026: trin 1-3 (L1) og trin 4 og 5 (L2a; teksterne er valgt af orkestratoren 25. december 2026, kan ændres af jer). Turen ses kun med ?laas, til opsamlingen er med (L2b). Derfor hedder den 'laasen-l1' og
 // står ikke i FORLØB, og kernesætningen er kun den første halvdel.
 export const LÅSEN = {
   id: 'laasen-l1',
@@ -39,6 +39,30 @@ export const LÅSEN = {
       så: 'At gange tog ét forsøg, men at finde 17 og 23 igen tager syv, når man begynder med 2. Rigtige låse kan have 617 cifre. Så ville det tage mange millioner år med de metoder, der er offentligt kendt.',
       mereSpørg: 'Findes der ikke en genvej?',
       mere: 'Man har ledt i mange år. Rekorden er et tal med 270 cifre (september 2026). Men ingen har bevist, at der ikke findes en genvej.',
+      ord: [],
+    },
+    {
+      id: 'rytme',
+      spørg: 'Der er en skjult rytme i låsen 21. Begynd med 2, og gang med 2 hver gang. Bliver tallet større end 21, trækker du 21 fra.',
+      gør: 'Tryk på Næste tal, til rækken begynder forfra.',
+      så: 'Rytmen er 6 tal lang, og den åbnede låsen: 3 · 7. I en rigtig lås er rytmen alt for lang at tælle. En stor nok kvantecomputer kunne finde den, fordi bølgerne til de forkerte rytmer slukker hinanden.',
+      mereSpørg: 'Hvordan åbner 6 låsen?',
+      mere: 'Halvdelen af 6 er 3, og det tredje tal i ringen er 8. Naboerne til 8 er 7 og 9. 7 går op i 21, og 9 og 21 kan begge deles med 3.',
+      ord: [],
+    },
+    {
+      id: 'skift',
+      spørg: 'Ingen kvantecomputer kan åbne de rigtige låse i dag. Hvorfor skifter man dem så allerede nu?',
+      gæt: {
+        valg: [
+          { tekst: 'En låst kasse kan gemmes og åbnes senere', efter: 'Prøv det!', svar: 'Ja, og derfor er det ikke nok, at låsen holder i dag.' },
+          { tekst: 'De gamle låse er for langsomme', efter: 'Prøv det!', svar: 'Nej, farten er ikke grunden. En låst kasse kan gemmes.' },
+        ],
+      },
+      gør: 'Skift til den nye lås, og send så kassen.',
+      så: 'En låst kasse kan gemmes, til nogen en dag kan åbne den. Derfor får nye beskeder nye låse nu. De bygger på et andet regnestykke, som ingen kender en genvej til, heller ikke med en kvantecomputer.',
+      mereSpørg: 'Har jeg selv en ny lås?',
+      mere: 'Det har du måske. Hos firmaet Cloudflare brugte ca. tre ud af fire besøg fra mennesker en ny slags lås i slutningen af 2026. Den bruges sammen med en gammel, så begge skal åbnes.',
       ord: [],
     },
   ],
