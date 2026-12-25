@@ -20,7 +20,7 @@
 | Tegningen kom på tryk i 1728, året efter hans død | Titelbladet (M DCC XXVIII), død 31. marts 1727 (ny kalender) | OK |
 | Galilei fandt månerne 77 år før | 1610 → 1687 | OK |
 | Io: 1 døgn, 18 timer og 28⅗ minut. "I dag måler man næsten det samme" | S. 403. I dag 1,769 døgn = 1 døgn, 18 timer og 27-28 minutter | OK |
-| Afstand³ / tid² er ens for alle fire måner (55,4) | Regnet med tabellen, testes i Node | OK (inden for 0,3 %) |
+| Afstand³ / tid² er ens for alle fire måner (ca. 55) | Regnet med Flamsteeds målte række, testes i Node | **Rettet** 25. december 2026: Før stod den nederste række (55,4), men den er regnet ud fra tiderne med Keplers regel, så den viser ingenting |
 | En Paris-fod er 32,5 cm, og 15 1/12 fod er 4,9 m | Regnet (faktafilen afsnit 4) | OK |
 | De to yderste ringe er ting, der kastes fra større højder | S. 7: "from greater heights". Teksten siger ikke direkte "ringene" | OK, vores læsning af figuren |
 
@@ -34,10 +34,11 @@
 | Royal Society havde ikke råd, Halley betalte selv og fik løn i fiskebøger | Wikipedia (læst), Birch og Open Culture (søgeresultat). royalsociety.org er lukket i miljøet | OK |
 | Halley betalte, "da bogen var færdig" | Royal Society tog stilling i 1686, før hele bogen var skrevet | **Rettet** til "da Newtons bog skulle trykkes" |
 | Æblet: Newton fortalte det selv som gammel, ca. 60 år efter | Stukeleys håndskrift, blad 15 (faktafilen), samtalen 15. april 1726 | OK, "omkring 60 år" |
+| Æblet i hovedet: Euler skrev det over 30 år efter Newtons død | Euler, *Lettres à une princesse d'Allemagne*, brev 52, 3. september 1760: "une pomme tomba sur sa tête" (Genève 1775, s. 202, archive.org `b30530660_0001`, OCR-teksten læst) og den engelske udgave fra 1802, s. 202 | **Rettet** 25. december 2026: Før stod "Det står ingen steder". Vi ved ikke, om Euler var den første |
 | Hooke gættede på reglen i et brev | Hooke til Newton, 6. januar 1680: "in a duplicate proportion to the Distance" (Turnbull 1960, bind 2, s. 309, søgeresultat fra flere artikler) | OK |
 | Newton skrev selv, at han ikke kendte grunden | General Scholium, 2. udgave 1713 (også i `js/kosmos/rumtid.js`) | OK |
 | Månen er 356.000-407.000 km væk | NASA, eclipse.gsfc.nasa.gov (søgeresultat): 356.355 til 406.725 km over 5.000 år | OK med "ca." |
-| Merkur når fire omgange på et år | 365,25 / 87,97 = 4,15 | OK |
+| Merkur når fire omgange på et år | 365,25 / 87,97 = 4,15. Farten er 1,61 gange Jordens og vejen 2,58 gange kortere | OK. Grunden er **rettet** 25. december 2026: Den korte vej betyder mest |
 | 60½, når Månens træk i Jorden regnes med | S. 407, linje 16-20 | OK |
 | S. 401: først let, så matematik for at undgå skænderier | S. 401 (drejebogen afsnit 14): "ut à pluribus legeretur" og "ne res in disputationes trahatur" | OK, men det gælder den sidste af de tre bøger. **Rettet** til "den sidste del" |
 | Kalenderen: 10 dage bagud i 1642 | Regnet: 25. december 1642 → 4. januar 1643 | OK |
