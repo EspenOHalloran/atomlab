@@ -103,6 +103,7 @@ export function glasMateriale(envMap, uniforms, navn) {
 export const ende = LAV_KVALITET ? '-lille' : ''; // tabletten henter de små udgaver
 // mappe: billeder/<sted>/, fx lavMappe('strom')
 export const lavMappe = (sted) => new URL(`../../billeder/${sted}/`, import.meta.url);
+export const filAdresse = (mappe, navn, type = 'webp') => new URL(`${navn}${ende}.${type}`, mappe).href; // (til hentningen på forhånd, fx introturens introFiler)
 async function billede(mappe, navn, vendt = false) {
   return createImageBitmap(await hentBlob(new URL(`${navn}${ende}.webp`, mappe).href), { imageOrientation: vendt ? 'flipY' : 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 }
