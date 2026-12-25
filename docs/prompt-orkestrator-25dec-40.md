@@ -27,7 +27,7 @@ Navngiv chatten "Orkestrator (40)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Besvaret 25. december:** nr. 4, "ja, hylden må få introturens bøger". [Prompten](prompt-hylden-opdagelser.md) er klar og startes på den første frie plads, der ikke skal bruges til introturens skilte. **Det næste spørgsmål er nr. 5.**
 1. **Besvaret: cellen i Liv.** "Ja, byg cellen og væsken ind i Liv" (PR 1 og PR 2). PR 1 kører i "Molekyler · Liv: den nye celle" (`claude/liv-review`, Opus, xhigh) og **stopper før merge**, til brugeren har målt farten på Tab A11. Åbnet celle, farverne og detaljerne er valgt af orkestratoren efter reviewet, kan ændres. PR 2 (væsken) bagefter i sin egen session, `docs/prompt-liv-vaeske.md`.
 2. **Besvaret: introturens skrift og tekster.** "Brug skrift c, byg de nye skilte og alle ændringerne": C, Cormorant Garamond, skiltene og alle ændringerne.
-3. **Go til byggeriet:** [prompt-introtur-tekster.md](prompt-introtur-tekster.md) (valgene står i den) i en ny session (Opus, high), så snart lyden er merget. Ingen nye spørgsmål først.
+3. **Go til byggeriet:** [prompt-introtur-tekster.md](arkiv/prompt-introtur-tekster.md) (valgene står i den) i en ny session (Opus, high), så snart lyden er merget. Ingen nye spørgsmål først.
 4. **Besvaret: hylden i Opdagelserne.** Ja, den må få introturens bøger ([prompten](prompt-hylden-opdagelser.md)).
 5. **Drejebogen om kvantecomputeren og kryptering** (kun dokumenter): Må den komme i køen?
 6. **Einsteins kernesætning,** anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."

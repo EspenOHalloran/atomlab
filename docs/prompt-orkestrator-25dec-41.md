@@ -12,7 +12,7 @@ Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Cellen i Liv:** session_01VDmQu9v9TMfP8G7M2ScLuF, `claude/liv-review`. Stopper før merge, til brugeren har målt på Tab A11.
 
 ## Køen
-1. **Introturens skilte og skrift** ([prompt](prompt-introtur-tekster.md), Opus, high), når lyden er merget.
+1. **Introturens skilte og skrift** ([prompt](arkiv/prompt-introtur-tekster.md), Opus, high), når lyden er merget.
 2. **Hylden i Opdagelserne** ([prompt](prompt-hylden-opdagelser.md), Opus, high), på den næste frie plads. Må køre samtidig med nr. 1. Brugerens go 25. december.
 3. **Væsken i Liv** (`docs/prompt-liv-vaeske.md`), når cellen er merget.
 4. **Curies bog C6, C7 og C8** ([C6](prompt-curie-7.md)). Har brugerens go fra 23. december. Bogen mangler tre dele.
