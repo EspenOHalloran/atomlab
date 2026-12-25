@@ -5,8 +5,9 @@
 //
 // lavAnagram(rod, anagram, { rolig, påRørt }) fylder rod og giver { tryk(bogstav), visMig(), færdig(), tilstand(), fjern() }.
 //   Man finder nøgleordet (ANNULO) ved at trykke på bunkerne i rækkefølge. Et rigtigt bogstav flyver fra bunken til sin
-//   plads, og bunkens tal tæller ned. Et forkert bogstav ryster bare lidt. Er ordet fundet, flyver resten af sætningen
-//   på plads ord for ord med den danske betydning under, og bunkerne tæller ned til 0.
+//   plads, og bunkens tal tæller ned. Et forkert bogstav ryster bare lidt. Er ordet fundet, kommer den danske betydning
+//   frem under det, og trinet er færdigt. De andre 56 bogstaver bliver i bunkerne: Resten af sætningen er gåden på næste
+//   opslag og må ikke vises her (eftersynet, 25. december 2026).
 //   påRørt kaldes ved hvert tryk (Forløb-klodsen: et tryk, mens man gætter, lader gættet tone væk).
 // Bunkerne er knapper på mindst 44 px (tre rækker på en telefon). Med ROLIG flyver og ryster intet.
 //
@@ -19,7 +20,6 @@
 import { bunker, bogstaver } from '../data/opdagelser/huygens.js';
 
 const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-const ORD_EFTER = 380; // ms mellem ordene, når resten af sætningen flyver på plads
 const BOGSTAV_EFTER = 220; // ms mellem bogstaverne, når "Næste ›" viser ordet
 
 // Bunkerne som HTML (fælles for trin 4 og udfordringen)
@@ -93,13 +93,10 @@ export function lavAnagram(rod, anagram, { rolig = false, påRørt = null } = {}
     + '<div class="ag-sætning" aria-live="polite">'
     + `<span class="ag-ord nøgle"><span class="ag-latin">${nøgleBogstaver.map((b) => `<span class="ag-plads" data-b="${b.toLowerCase()}">${esc(b)}</span>`).join('')}</span>`
     + `<span class="ag-dansk">${esc(nøgle.dansk)}</span></span></div></div>`;
-  const ag = rod.querySelector('.ag');
   const sætning = rod.querySelector('.ag-sætning');
   const pladser = [...rod.querySelectorAll('.ag-plads')];
   const tæller = lavTæller(rod, anagram.række);
   let fundet = 0; // så mange bogstaver i nøgleordet er lagt på plads
-  let ord = 0; // så mange af de andre ord er fløjet på plads
-  let resten = false; // resten af sætningen er på vej
   let viser = false; // "Næste ›" lægger bogstaverne
   let aktiv = true;
   let timere = [];
@@ -122,29 +119,8 @@ export function lavAnagram(rod, anagram, { rolig = false, påRørt = null } = {}
     plads.classList.add('lagt');
     flyvFra(plads, knap, rolig);
     fundet++;
-    if (fundet === pladser.length) {
-      sætning.querySelector('.nøgle').classList.add('fundet');
-      vent(450, flyvResten);
-    }
+    if (fundet === pladser.length) sætning.querySelector('.nøgle').classList.add('fundet');
     return true;
-  }
-
-  // Resten af sætningen flyver på plads ord for ord, og bunkerne tæller ned
-  function flyvResten() {
-    if (resten) return;
-    resten = true;
-    const andre = anagram.ord.filter((o) => o !== nøgle);
-    andre.forEach((o, i) => vent(ORD_EFTER * (i + 1), () => {
-      const el = document.createElement('span');
-      el.className = 'ag-ord';
-      el.innerHTML = `<span class="ag-latin">${esc(o.latin)}</span><span class="ag-dansk">${esc(o.dansk)}</span>`;
-      sætning.append(el);
-      let fra = null;
-      for (const b of bogstaver(o.latin)) if (tæller.tag(b)) fra = tæller.knap(b);
-      flyvFra(el, fra, rolig);
-      ord++;
-      if (ord === andre.length) ag.classList.add('hel');
-    }));
   }
 
   return {
@@ -156,8 +132,8 @@ export function lavAnagram(rod, anagram, { rolig = false, påRørt = null } = {}
       const mangler = pladser.length - fundet;
       for (let i = 0; i < mangler; i++) vent(BOGSTAV_EFTER * (i + 1), () => tryk(pladser[fundet]?.dataset.b));
     },
-    færdig: () => ag.classList.contains('hel'),
-    tilstand: () => ({ fundet, ord, tal: tæller.sum(), hel: ag.classList.contains('hel') }),
+    færdig: () => fundet >= pladser.length,
+    tilstand: () => ({ fundet, tal: tæller.sum() }),
     fjern() {
       aktiv = false;
       timere.forEach(clearTimeout);

@@ -23,7 +23,7 @@
 //            lyser op, når ringen ligner dem. Tilbage ved kanten forsvinder armene, og billedet løfter sig: Kikkertens
 //            uskarphed og synsfelt forsvinder, og man ser den samme ring skråt fra
 //   annulo   (H3, 17. november 2026) Lærredet er væk, og de 17 bunker af bogstaver står i stedet (js/bog/huygens-gaade.js).
-//            Man finder ANNULO, og resten af sætningen flyver på plads med dansk under
+//            Man finder ANNULO med dansk under. Resten af sætningen er gåden på næste opslag
 //
 // Saturn tegnes som en kugle med en flad ring (indre kant 1,53 og ydre 2,27 gange Saturns radius: B-ringens inderkant og
 // A-ringens yderkant). B er vinklen, vi ser ringen fra (0 = fra kanten, højst ca. 27° fra Jorden). Snyd, der siges i
@@ -48,15 +48,16 @@ const B_MAKS = 27; // ringens største vinkel set fra Jorden (ca. 27°)
 const B_ÅBEN = 12; // så langt skal ringen åbnes i trin 3, før kanten tæller
 const KANT_TÆT = 3; // så tæt på kanten (grader) er "tæt nok": Ringen falder selv det sidste stykke (runde mål, B5)
 const FANG_EFTER = 450; // ms uden at røre skyderen, før nat 15 eller 17 selv falder på 16
-const B_1655 = 5; // armene i 1655: en smal ring (tegnet efter s. 18)
+const B_1655 = -5; // armene i 1655: en smal ring som på s. 18, men set nedefra (regnet: ca. -7° i foråret 1655, +5° i oktober 1656)
 const GRAD = Math.PI / 180;
 const MÅNEDER = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'december'];
 
-// Tavlens tegninger (ved s. 35), som lyser op i trin 3, når ringen ligner dem. fra-til er |B| i grader.
+// Tavlens tegninger (ved s. 35), som lyser op i trin 3, når ringen ligner dem. fra-til er |B| i grader. Divinis ring er
+// tegnet, som den ses fra ca. 23° (54 høj mod 136 bred på tavlen), og i 1646-1648 stod ringen 21-26° åben (regnet).
 const TAVLE = [
-  { id: 'hevelius', nr: 'VI', navn: 'Hevelius', fra: 5, til: 11.5 },
-  { id: 'divini', nr: 'X', navn: 'Divini, 1646-1648', fra: 11.5, til: 18.5 },
-  { id: 'riccioli', nr: 'IX', navn: 'Riccioli, 1648-1650', fra: 18.5, til: 28 },
+  { id: 'hevelius', nr: 'VI', navn: 'Hevelius', fra: 5, til: 15 },
+  { id: 'divini', nr: 'X', navn: 'Divini, 1646-1648', fra: 15, til: 24 },
+  { id: 'riccioli', nr: 'IX', navn: 'Riccioli, 1648-1650', fra: 24, til: 28 },
 ];
 
 const glat = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -82,8 +83,9 @@ function lavPrikker() {
 }
 
 // Saturn: kuglen og ringen set fra vinklen B (grader, + ovenfra, - nedefra). R er radius i px. Ringens bageste halvdel
-// tegnes først, så kuglen, så den forreste halvdel. Striben over kuglen (s. 16-18) flytter sig med B: midt på, når ringen
-// står på kant, over armene i 1655 og under dem i oktober 1656. Står ringen helt på kant, er den næsten usynlig.
+// tegnes først, så kuglen, så den forreste halvdel. Striben over kuglen (s. 16-18) er ringens forreste halvdel og
+// dens skygge, så den følger den side: midt på, når ringen står på kant, over armene i 1655 (set nedefra) og under dem i
+// oktober 1656 (set ovenfra, s. 18). Nord er op, som i bogen (s. 14). Står ringen helt på kant, er den næsten usynlig.
 export function tegnSaturn(g, x, y, R, B, alfa = 1) {
   const sinB = Math.sin(B * GRAD);
   const aUd = RING_UD * R, bUd = Math.max(0.35, Math.abs(sinB) * aUd);
@@ -117,7 +119,7 @@ export function tegnSaturn(g, x, y, R, B, alfa = 1) {
   g.ellipse(x, y, R, R * 0.92, 0, 0, 2 * Math.PI);
   g.clip();
   g.fillStyle = 'rgba(40, 32, 26, 0.55)';
-  const sy = y - sinB * R * 1.1;
+  const sy = y + sinB * R * 1.1;
   g.fillRect(x - R, sy - R * 0.06, 2 * R, R * 0.12);
   g.restore();
   ring('for');
