@@ -5,6 +5,21 @@
 ## Lydene
 Lavet fra bunden af `lav_lyde.py` (numpy og scipy). Ingen optagelser og ingen rettigheder at tage hensyn til.
 
+## Sammenstødet i Stjernen (rigtige optagelser)
+Bygget af `lav_sammenstoed.py`. Brugeren syntes, at den fra `lav_lyde.py` lød kunstig (24. december 2026). Lytteprøven: https://claude.ai/artifact/BMvCJwdXrNpB5DhAkXFPDs (privat).
+
+| Bud | Optagelser | Kilde og licens |
+|---|---|---|
+| `slaget` | `Frame Drum/HDrumL_HitMuted_v3_rr1_Sum`, `Timpani 1/Hit/Timpani3_Hit_v3_rr1_Sum` og `v4`, `Bass Drum 1/BDrumNew_hit_v7_rr1_Sum` | VCSL |
+| `gongen` | `Gong 1/gong_p` og `gong_mf`, `Bass Drum 2/bassdrum_hit_mp1` og `mf1` | VCSL |
+| `glasset` | `Wine Glasses/Sustains/Fast` (alle fire glas), `Tubular Bells 1/chimes_D4_p_rr1`, `Bass Drum 2/bassdrum_hit_mp1` | VCSL |
+| `tordenen` | `01-Thunder-and-American-robin.mp3` (118,1-121,0 s og 10,55-20,5 s) | NPS |
+| `glimtet` | `Suspended Cymbal 1/susCymb1_hit_mp1` og `susCymb1_cresc_2s` | VCSL |
+
+- **VCSL:** Versilian Community Sample Library, https://github.com/sgossner/VCSL (Versilian Studios LLC). **CC0 1.0** (filen `LICENSE`), og README siger: "no royalties, no credit, no special terms". Tjekket 25. december 2026. Hentes med `git clone --depth 1 --filter=blob:none --no-checkout` og `git checkout HEAD -- <mapperne>`.
+- **NPS:** Yellowstone National Park Sound Library, optaget af Jennifer Jerrett 4. juli 2014, https://archive.org/details/nps-yell-sounds-thunder. **Offentlig ejendom.** National Park Service vil gerne nævnes: "National Park Service". Gem den som `torden.wav` i arbejdsmappen.
+- **Prøven igen:** `python3 lyd/introtur/lav_sammenstoed.py <arbejdsmappe> <mappe med VCSL>`. Siden er `sammenstoed.html`.
+
 ## Musikken
 Alle fem optagelser er fra "Musopen Collection as FLAC", https://archive.org/details/MusopenCollectionAsFlac, mærket Public Domain Mark 1.0. Mærkaterne i selve filerne siger: orkester **Czech National Symphony Orchestra**, album "Musopen Kickstarter Project", 2012. Beskrivelsen på archive.org siger, at musikken er optaget og udgivet "to the public domain".
 

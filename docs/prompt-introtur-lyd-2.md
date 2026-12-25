@@ -8,6 +8,7 @@
 - **Musikken er "Filmen"** (Tjajkovskij, Borodin og Grieg), ikke Brahms. Forslaget til Brahms nedenfor gælder derfor ikke; del i stedet "Filmen" ved dens egne klip.
 - **Sammenstødet er ikke godkendt.** Det, brugeren kalder molekyler, er nok heliumkernerne i Stjernen (`møde` og `carbon`). **Begynd med en ny lille lytteprøve:** 4-5 tydeligt forskellige bud på sammenstødet, til billederne og oven på "Filmen", og hver for sig (fx et kort, tørt slag; en dyb, blød klang; en glasagtig klang; næsten kun et lysglimt af lyd, hvor musikken bærer det). Send linket til orkestratoren, og **vent. Merg intet, før brugeren har godkendt sammenstødet.** Det øvrige i trin 2 kan bygges på grenen imens.
 - **Hvad der er galt med sammenstødet (brugerens svar kl. ca. 23.55): "Lyder kunstig".** Byg derfor de nye bud af rigtige, optagede lyde, der er frie (fx pauke, stortromme, klokke, glas, sten eller torden, med kilde og licens i `KILDER.md`), og ikke af rene toner og støj. Lad højst ét af buddene være lavet i koden, til sammenligning.
+- **Den nye lytteprøve er lavet (25. december 2026):** https://claude.ai/artifact/BMvCJwdXrNpB5DhAkXFPDs (privat), fem bud fra `lyd/introtur/lav_sammenstoed.py`. **Venter på brugerens valg.**
 - **Ikke besvaret endnu:** om de andre nye lyde er gode, og om de stille scener skal have svage lyde.
 
 ## Prompt (kopiér)

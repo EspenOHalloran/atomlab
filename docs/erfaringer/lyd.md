@@ -9,3 +9,6 @@
 - **Afspiller på en side:** `python -m http.server` kan ikke sende en fil i bidder, så lyden sprang tilbage til start, når man spolede. Hent filen med `fetch`, og spil den fra en blob.
 - **`np.convolve` med et langt vindue på minutters lyd** er meget langsom (over to minutter). Brug en løbende sum.
 - **Film af en scene:** `setAnimationLoop(null)` og faste trin giver 1-8 billeder i sekundet i testbrowseren (854 × 480, bøgerne er langsomst), så hele turen tager ca. 6 minutter med tre ad gangen.
+- **Rigtige optagelser frem for toner og støj:** Brugeren kaldte sammenstødet fra koden "kunstig". Versilian Community Sample Library (CC0) har pauker, gonger, vinglas, klokker og bækkener og kan klones. Find musikkens toneart med toneklasser, og stem optagelserne efter den (`optag(fil, stem)`).
+- **Mål styrken mod musikken og ikke for sig selv:** Den gamle lyd lå 12-14 dB over et stille sted i musikken. De nye ligger 3-8 dB over (`OVER` i `lav_sammenstoed.py`).
+- **Tjek, at billede og lyd falder sammen:** Filmen fra `introtur-video.mjs` begynder lidt inde i scenen (0,35 s målt i Stjernen), så lyden kom for sent. Mål billedets lysstyrke for hvert billede, find springet, og flyt filmen, før prøven sendes.
