@@ -1,39 +1,29 @@
-# Prompt: Introturens to nye scener, det sidste før brugerens ja
+# Introturens to nye scener: færdige og på `main`
 
-*Skrevet 25. december 2026 af sessionen, der byggede stregkoden og gåderne (den nåede grænsen på 350.000 tokens). **Model: Opus. Effort: høj.** Spor: Forløb. Gren: `claude/introtur-4` (findes, fortsæt på den).*
+*Skrevet 25. december 2026. Grenen er `claude/introtur-4`. Merget 25. december 2026 før demoen med brugerens ja (#1128 og #1129). Resten står i [prompt-introtur-8.md](arkiv/prompt-introtur-8.md).*
 
-## Prompt (kopiér)
-> Navngiv chatten "Forløb · Introturen: arket af de nye scener". Fortsæt på grenen `claude/introtur-4`. Læs `docs/prompt-introtur-7.md` og gør det, der står. Læs ikke koden igen, medmindre noget skal rettes. **Lav IKKE PR eller merge:** Brugeren er lovet, at introen er uændret, til brugeren har set billederne og sagt ja. Send resultatet til orkestratoren med send_message, og vent.
+- **Billeder:** [de to scener, skiftene og tablet](introtur/stregkoden-gaaderne.jpg), [hele turen på pc](introtur/hele-turen-pc.jpg) og i fuld 4K [stregkoden](introtur/stregkoden-4k.jpg) og [gåderne](introtur/gaaderne-4k.jpg).
+- **Længden:** 174 s med slutkortet (før 146 s).
+- **Tests:** `--ændret`, 11 tests. `introtur` fejlede først sammen med andre (en scene på 1,2 s var forbi, før den blev målt). Testen er rettet, og den gav derefter 26 OK, 0 fejl både sammen med `opdagelser` og alene. De andre ti bestod.
+- **Skiftene** fra Enceladus til solopgangen er filmet med fuld grafik: jævne toninger og ingen blink. Mellem scenerne er skærmen sort, til den næste er klar.
+- **`/faktatjek`:** Intet skulle rettes (kilderne står i drejebogens "Fakta").
 
-## Status
-- **Bygget og pushet:** Stregkoden (16 s, før bøgerne), Gåderne (12 s, efter bøgerne), solopgangens to sætninger, skiltene og musikken til den længere tur. Den korte tur er ikke rørt. Main med den nye hylde er merget ind.
-- **Turen er nu 174 s** med slutkortet (før 146 s), ca. 3 minutter på startkortet. Med ventetiden mellem scenerne kommer slutkortet efter ca. 183 s.
-- **`tests/introtur.mjs`: 26 OK, 0 fejl, og `tests/introtur-hylde.mjs`: 5 OK, 0 fejl** (begge efter at main med den nye hylde blev merget ind). `--ændret` er ikke kørt endnu.
-- **`/faktatjek` er gjort** (kilderne står i drejebogens "Fakta"). Intet skulle rettes.
-
-## Målt i testbrowseren (intet grafikkort, uden glød, 320 × 180. Det er ikke Tab A11)
-| | Skift ind | Scenens midterste og længste billede | Ryk | Nye shadere og teksturer i scenen |
+## Målt i testbrowseren (intet grafikkort, uden glød, 320 × 180, ikke Tab A11 og ikke 4K)
+Main og grenen med den samme nye hylde, målt lige efter hinanden:
+| Scene | Skift ind, før → nu | Midterste og længste billede nu | Ryk nu | Nye shadere og teksturer i scenen |
 |---|---|---|---|---|
-| Før (main): bøgerne | 2,4-2,5 s | 53-58 og 158-203 ms | 1 (2,9 s inde) | 0 og 0 |
-| Før: solopgangen | 1,8 s | 19 og 36 ms | 0 | 0 og 0 |
-| **Stregkoden** | 2,7 s (første scene i målingen) | 17 og 47 ms | 0 (før rettelsen 1 på 56 ms, da røret tændte) | 0 og 0 |
-| Bøgerne bagefter | 2,4-2,7 s | 49-62 og 179 ms | 1 (det samme som før, 2,9 s inde) | 0 og 0 |
-| **Gåderne** | 3,2 s | 17 og 29 ms | 0 | 0 og 0 |
-| Solopgangen bagefter | 1,4 s | 17 og 27 ms | 0 | 0 og 0 |
+| **Stregkoden** | ny: 2,4 s | 17 og 52 ms | 1 (52 ms, da røret tændes) | 0 og 0 |
+| Bøgerne | 3,1 → 2,4 s | 63 og 176 ms (før 64 og 256) | 1 (det var der også før) | 0 og 0 |
+| **Gåderne** | ny: 3,3 s | 17 og 24 ms | 0 | 0 og 0 |
+| Solopgangen | 1,5 → 1,4 s | 17 og 28 ms | 0 | 0 og 0 |
 
-Målt før den nye hylde kom ind i grenen. Med fuld grafik i testbrowseren tager det 17-20 s at gøre Gåderne klar (grænsen er 30 s), fordi der dér kun laves ét program pr. billede. En almindelig browser laver dem i baggrunden.
+Farten i 4K på et rigtigt grafikkort er ikke målt.
 
-## Mangler (i rækkefølge)
-1. Start serverne: `python3 -m http.server 8765` i grenen og en kopi af `origin/main` på 8766 (`git worktree`).
-2. **Mål igen med den nye hylde, main og grenen hver for sig, intet andet samtidig:** `ADRESSE=http://localhost:8766 node tests/vaerktoejer/introtur-ryk.mjs enceladus solopgang 3 pc` og det samme uden `ADRESSE`. Det samme med `tablet` til sidst.
-3. **Arket:** `introtur-kig.mjs stregkoden|gaaderne pc|tablet` (fx 1.9,4.2,8.5,15.4 og 0.4,3.4,6.5,9.6,11.6), skiftene ind og ud (tag et billede midt i skiftet, `introtur-film.mjs` viser hvordan) og hele turen med `introtur-ark.mjs pc`. Gem dem som `docs/introtur/stregkoden-gaaderne.jpg` og `docs/introtur/hele-turen-pc.jpg`. Se dem igennem.
-4. `node tests/koer-alle.mjs --ændret --vis`, så `--ændret` i baggrunden og `/faerdig`. `js/blender/bagt.js` har fået én ny eksport, så testene af bordene fra Blender kan komme med.
-5. Ret dette dokument og sporets fil, push, og send orkestratoren: stien til arkene, vurderingen, testresultaterne, tallene, længden og vejledningen nedenfor.
-
-## Min vurdering indtil nu
-- **Bedst:** Vejen af lys i Gåderne og viften af farver, der ender som fire streger på væggen. "Du er lavet af stjerner" kommer nu, lige når Solen bryder frem.
-- **Svageste sted:** Prismet. Tæt på ses det mest som tynde hvide streger og ikke som glas (de er dæmpet i turen). Et prisme fra Blender ville være bedre, men det er nyt at se på og kræver et ja.
-- **Ikke hørt af nogen:** Den nye overgang fra steppen til Morgenstemning (6,5 s inde i stregkoden). Den er valgt efter målinger. Lydfilerne fylder nu 3,4 MB (før 3,0, målet var ca. 3).
+## Vurderingen
+- **Bedst:** Vejen af lys i Gåderne og de fire streger på væggen. "Du er lavet af stjerner" kommer, lige når Solen bryder frem.
+- **Svageste sted:** Prismet. Tæt på ligner det tynde streger mere end glas. Et prisme fra Blender ville være bedre, men det er nyt at se på og kræver et ja.
+- **Mindre ting:** Mælkevejen har en flad, grå plet bag Gåderne omkring 4 sekunder inde. Den hører til himlens eget kort og er der også uden for turen. Gådernes neonrør har små perler, når de ses skråt i 4K.
+- **Ikke hørt af nogen:** Overgangen fra steppen til Morgenstemning (6,5 s inde i stregkoden). Lydfilerne fylder 3,4 MB (før 3,0).
 
 ## Sådan ser brugeren scenerne
 Siden viser dem først, når der er merget. Indtil da er billederne vejen. Efter merge: https://espenohalloran.github.io/atomlab/#introtur, tryk Start, og tryk så på højre piletast otte gange for at komme til stregkoden (ti gange til gåderne).

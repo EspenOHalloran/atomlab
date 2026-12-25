@@ -6,7 +6,7 @@ Navngiv chatten "Orkestrator (46)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ved overtagelsen:** Bestil dine egne tjek (højst 50 minutter frem, og 5 og 35 minutter efter `resetsAt`), send de kørende sessioner dit id, og bed så (45) slette sine. Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
-**Status efter overtagelsen (46):** Brugeren skrev 25. december efter kl. 16.10 dansk tid: "Demo overstået. Gik super. Go on." `main` åbnes for K1 først og så C6. K1 er afklaret: introtur er også ustabil på `main` ([prompt-introtur-8.md](prompt-introtur-8.md) punkt 4). Batteriet venter stadig på brugerens ja.
+**Status efter overtagelsen (46):** Brugeren skrev 25. december efter kl. 16.10 dansk tid: "Demo overstået. Gik super. Go on." `main` åbnes for K1 først og så C6. K1 er afklaret: introtur er også ustabil på `main` ([prompt-introtur-8.md](arkiv/prompt-introtur-8.md) punkt 4). Batteriet venter stadig på brugerens ja.
 
 ## Demoen 25. december kl. ca. 15.30 dansk tid (14.30 UTC)
 - **Introen er klar:** #1128 (Stregkoden og Gåderne) og #1129 (kuglen på prismet og stiens ende) er merget med brugerens ja. `main` er 8b47dc67, og siden er tjekket.
