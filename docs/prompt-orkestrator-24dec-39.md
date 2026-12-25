@@ -51,3 +51,7 @@ Navngiv chatten "Orkestrator (39)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Ingen session arbejder, og (38) har ingen tjek bestilt.** Docken (session_01VDmQu9QF8AaEsayuKCX7g4) står stille og venter på valget. Alle andre er arkiveret.
 - **Venter på brugeren, ét ad gangen:** (1) sammenstødets lyd, så `docs/prompt-introtur-lyd-4.md` på grenen `claude/introtur-lyd`, (2) dockens grad, (3) cellen, `docs/prompt-liv-celle.md` på grenen `claude/liv-review`, (4) hylden i Opdagelserne, (5) drejebogen om kvantecomputeren og kryptering, (6) Einsteins kernesætning (anbefalet: "På de næste sider kan du læse de tre ligninger, som han selv skrev dem."), (7) GPS (A anbefalet: "Uden rettelse ville GPS måle afstanden til satellitterne ca. 10 km forkert efter en dag.", også i `rumtid.js` og Ordbogen; se [eftersynet](eftersyn-boeger/einstein.md)).
 - **Brugeren skal måle** hylden igen på Iris Xe, og cellen på Tab A11 (siden viser billeder i sekundet).
+
+## Nyt siden (39) begyndte (25. december, går forud for det ældre)
+- **Sammenstødet: Glasset** (brugerens valg, "Jeg synes det skal være glasset", bud 3 i lytteprøve 2), til begge sammenstød. Styrken er ikke nævnt, så budets egen bruges. Bygges ind af "Forløb · Introturen: lyde og musik 4" (`claude/introtur-lyd`). **Merges først, når brugeren har hørt lyden i selve turen.** Stadig ubesvaret: svage lyde i de stille scener og en lydknap, mens turen kører.
+- **Næste spørgsmål:** dockens grad (nr. 2 på listen ovenfor).
