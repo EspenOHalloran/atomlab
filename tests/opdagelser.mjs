@@ -161,7 +161,9 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Curie, Einstein og Bohr 
   const op = t.måling(t.højestVed(t.NY_STJERNE)), ned = t.måling(t.højestVed(t.NY_STJERNE) + 180);
   const forskel = (op.spøgelse - ned.spøgelse) * 60;
   if (Math.abs(op.højde - 82) > 1 || Math.abs(ned.højde - 30.2) > 1 || t.grader(op.afstand) !== '7° 55′' || forskel < 45 || forskel > 65) fejlT.push(`himlen ${op.højde} ${ned.højde} ${forskel}`);
-  if (t.MÅNEDER[0].navn !== 'november 1572' || !/1574/.test(t.MÅNEDER[t.MÅNED_MÅL].navn) || t.MÅNEDER.some((m, i) => i && m.mag < t.MÅNEDER[i - 1].mag)) fejlT.push('månederne');
+  // Tycho selv (Progymnasmata): i februar 1574 som de svageste stjerner, og væk i marts (eftersynet, fund 3)
+  const månedMed = (navn) => t.MÅNEDER.find((m) => m.navn === navn);
+  if (t.MÅNEDER[0].navn !== 'november 1572' || !(månedMed('februar 1574')?.mag < 6) || t.MÅNEDER.at(-1).navn !== 'marts 1574' || !/^Væk/.test(t.MÅNEDER.at(-1).tekst) || !/1574/.test(t.MÅNEDER[t.MÅNED_MÅL].navn) || t.MÅNEDER.some((m, i) => i && m.mag < t.MÅNEDER[i - 1].mag)) fejlT.push('månederne');
   tjek('Tychos tur: fem trin (stjernen, tommelfingeren, Jorden og Månen, højt og lavt, stjernen falmer) med korte tekster og ordene i Ordbogen, og himlen over Herrevad giver 7° 55′ hele vejen og et spøgelse, der er næsten en grad anderledes',
     !fejlT.length, fejlT.join('; '));
 }
@@ -190,7 +192,7 @@ tjek('Tycho, Galilei, Huygens, Rømer, Newton, Ørsted, Curie, Einstein og Bohr 
     opslag === 'forside,fortaelling,gaaden,bogen,om' && t.VEJE.veje.find((v) => v.primær)?.opslag === 'gaaden' && t.BOGEN.sider.map((x) => x.id).join() === 'a,b1b,brevet,d2'
     && t.BOGEN.linjer.rækker.every((x) => t.BOGEN.sider.some((y) => y.id === x.side)) && t.OM.knap.gaa === 'kosmos:hviddvaerg' && t.OM.knap.linje
     && t.OM.ekstra?.gaa === 'kosmos:betelgeuse' && /Betelgeuse ?$/.test(t.OM.ekstra.tekst) && /type Ia/.test(t.OM.ekstra.linje) && /kæmpestjerne/.test(t.OM.ekstra.linje) && /ingen ved/.test(t.OM.ekstra.linje) && (t.OM.ekstra.linje.match(/[.!?](\s|$)/g) ?? []).length === 1
-    && /passer/.test(ærligt) && /Klostertaget/.test(ærligt) && /60 jordradier/.test(ærligt) && /21\. november/.test(ærligt) && /tredje tal/.test(ærligt)
+    && /passer/.test(ærligt) && /Klostertaget/.test(ærligt) && /60 gange Jordens radius/.test(ærligt) && /21\. november/.test(ærligt) && /tredje tal/.test(ærligt)
     && CITATER.tycho?.bog?.id === 'tycho',
     opslag);
 }
@@ -545,6 +547,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const faser = new Set([...kendt.values()].map((v) => v.j.fase)), svagt = [...kendt.values()].filter((v) => v.j.fase === 'blind');
   tjek('Curies gåde: fra alle steder i jagten er der en vej til radium og over polonium, hver deling har præcis ét stærkt glas, det svage har en vej tilbage, og man kan ikke vælge, før begge er målt',
     kendt.size > 40 && når.size === kendt.size && faser.has('navn') && svagt.length === 3 && svagt.every((v) => muligt(v.j).join() === 'tilbage') && TRIN.every((t) => t.del.filter((d) => d.stærk).length === 1)
+    && new Set(TRIN.map((t) => t.del.findIndex((d) => d.stærk) ^ (t.byt ? 1 : 0))).size === 2 // det stærke står ikke i den samme side alle gange
     && nøgle(gør(gør(nyJagt(), 'del'), 'følg', 1)) === nøgle(gør(nyJagt(), 'del')), `${kendt.size} steder, ${når.size} når frem`);
   const fakta = readFileSync(new URL('../docs/fakta-videnskabsfolk/curie.md', import.meta.url), 'utf8'), alt = JSON.stringify(G), tal = [...new Set((alt.replace(/Del \d af \d|før60|nu900/g, '').match(/\d+(,\d+)?/g) ?? []))].sort().join();
   tjek('Curies gåde: tallene er kun 2,5, 400, 60 og 900 (og 1898), de står i faktafilen, og teksten siger, at det er Demarçays streg, at polonium ikke gav en ny streg, og aldrig "forkert"',
@@ -715,7 +718,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   tjek('Ørsteds bog: hele skriftet på fire sider med ni steder, hvert stykke latin står ordret i "Linje for linje" på den samme side, alle linjer har latin og dansk, ringen fører til Strøm og magneter, og magnetfeltet nævnes ikke',
     B.sider.map((x) => `${x.id}:${x.steder.length}`).join() === 's1:3,s2:3,s3:1,s4:2' && stederØ.every((x) => x.latin.split(' … ').every((d) => latinØ(x.side).includes(d.replace(/[.,]$/, '')))) && B.sider.every((x) => latinØ(x.id).length > 500)
     && rækker.every((q) => q.latin && q.dansk && q.linjer && B.sider.some((x) => x.id === q.side)) && stederØ.filter((x) => x.gaa).map((x) => `${x.id}:${x.gaa}`).join() === 'ringen:strom:felt' && /gyros peragere/.test(latinØ('s4')) && /21\. juli 1820/.test(stederØ.at(-1).dansk)
-    && /minus/.test(stederØ.find((x) => x.id === 'reglen').dansk) && !/magnetfelt/i.test(JSON.stringify(B)) && /Experimentacirc00Orst/.test(readFileSync(PROJEKT + 'billeder/biblioteket/KILDER.md', 'utf8')), JSON.stringify(stederØ.map((x) => x.id)));
+    && /men kun når kredsen er lukket/.test(stederØ.find((x) => x.id === 'kredsen').dansk) && /minus/.test(stederØ.find((x) => x.id === 'reglen').dansk) && !/magnetfelt/i.test(JSON.stringify(B)) && /Experimentacirc00Orst/.test(readFileSync(PROJEKT + 'billeder/biblioteket/KILDER.md', 'utf8')), JSON.stringify(stederØ.map((x) => x.id)));
   // "Om Ørsted" (Ø6): budgettet tjekkes for alle bøger ovenfor. Her vejene ud, linkene tilbage, fælderne og det, turen og gåden snyder med
   const omØ = t.OM, ærligØ = omØ.ærligt.punkter.join(' '), nørdØ = omØ.nørd.punkter.map((x) => x.tekst ?? x).join(' '), svarØ = omØ.hvorfor.map((x) => x.svar);
   const { KORT } = await import('../js/data/strom.js'), { opdagetTekst } = await import('../js/data/fakta.js');
@@ -723,7 +726,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     B.sidst === 'Men var det et tilfælde?' && omØ.hvorfor[0].spørgsmål === 'Var det et tilfælde?' && omØ.knap.gaa === 'strom:felt' && /batteriet/.test(omØ.knap.linje) && omØ.nørd.punkter.filter((x) => x.gaa).map((x) => x.gaa).join() === 'opdagelser:newton,system:13'
     && KORT.find((k) => k.id === 'orsted').link?.gaa === 'opdagelser:oersted' && /^1825 af danskeren H\.C\. Ørsted .*data-gaa="opdagelser:oersted"/.test(opdagetTekst('Al')), JSON.stringify([omØ.knap, opdagetTekst('Al')]));
   tjek('"Om Ørsted": tilfældet er "Ikke helt", Romagnosi havde ingen strøm rundt, de gamle ord er surstof og vandstof, lyset er elektromagnetiske bølger, tallene er turens, og der står ingen præcis dag for det første forsøg',
-    /^Ikke helt\./.test(svarØ[0]) && /nordmanden Christopher Hansteen/.test(svarØ[0]) && /ingen strøm rundt/.test(svarØ[1]) && /surstof og vandstof/.test(svarØ[3]) && /1814/.test(svarØ[3]) && /elektromagnetiske bølger/.test(nørdØ)
+    /^Ikke helt\./.test(svarØ[0]) && /redaktør skrev i 1820/.test(svarØ[0]) && /nordmanden Christopher Hansteen .*Norge/.test(svarØ[0]) && /^Ja, så vidt vi ved/.test(svarØ[1]) && /ingen strøm rundt/.test(svarØ[1]) && /surstof og vandstof/.test(svarØ[3]) && /1814/.test(svarØ[3]) && /elektromagnetiske bølger/.test(nørdØ)
     && nørdØ.includes('1,7 ampere') && omØ.tal[1].tal === `${t.gradVest(20)}°` && omØ.tal[0].tal === `${B.sider.length} sider` && !/april/i.test(JSON.stringify(omØ)), JSON.stringify(svarØ));
   tjek('"Ærligt talt" hos Ørsted siger, at tegningerne er vores, pladen er kobber og jern er anderledes, nålens retning med jern er valgt, de fire nåle var én, 45° kun er skrevet for tråden over nålen, og at ingen latinkyndig har læst oversættelsen',
     /ingen tegninger i skriftet/.test(ærligØ) && /valgt kobber.*[Jj]ern/.test(ærligØ) && /selv valgt, hvor nålen ender med jern/.test(ærligØ) && /fire nåle .* på samme tid.*én nål/.test(ærligØ) && /45° i alle fire svar.*over nålen/.test(ærligØ)
@@ -788,10 +791,10 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     && t.GÅDE.brikker.length === 3 && t.GÅDE.linjer.svar.length === 3 && !/3\.600|passer/.test(t.GÅDE.linjer.start + t.GÅDE.forord.tekst) && !/kanon|formel/i.test(JSON.stringify(t.GÅDE)), JSON.stringify(afstande.map((r) => [t.baneFald(r), t.tyngdeFald(r)])));
   // Bogen fra 1687 (N5a): fire sider, otte steder, linje for linje til hver side, tallene fra siderne og links til bøgerne
   const B = t.BOGEN, stederN = B.sider.flatMap((x) => x.steder), side403 = B.linjer.rækker.filter((q) => q.side === 's403').map((q) => q.latin).join(' ');
-  const [tider, afst] = [[1 + (18 + 28.6 / 60) / 24, 3 + (13 + 17.9 / 60) / 24, 7 + (3 + 59.6 / 60) / 24, 16 + (18 + 5.2 / 60) / 24], [5.578, 8.878, 14.168, 24.968]];
+  const [tider, afst] = [[1 + (18 + 28.6 / 60) / 24, 3 + (13 + 17.9 / 60) / 24, 7 + (3 + 59.6 / 60) / 24, 16 + (18 + 5.2 / 60) / 24], [5.578, 8.876, 14.159, 24.903]]; // Flamsteeds målte række, ikke den, Newton regnede ud fra tiderne
   tjek('Newtons bog: s. 403, 406, 407 og tegningen fra 1728 med otte steder og linje for linje, tabellen følger Keplers regel, tegningens tekst er engelsk og står "s. 5-7", og Galileis og Huygens\' bøger er linket',
     B.sider.map((x) => x.id).join() === 's403,s406,s407,bjerget' && stederN.length === 8 && B.sider.every((x) => B.linjer.rækker.some((q) => q.side === x.id)) && B.linjer.rækker.every((q) => q.latin && q.dansk && q.linjer && B.sider.some((x) => x.id === q.side))
-    && afst.every((r, i) => side403.includes(String(r).replace('.', ',')) && Math.abs(r ** 3 / tider[i] ** 2 / 55.4 - 1) < 0.003) && /s\. 5-7/.test(B.sider[3].linjer.titel) && B.sider[3].steder.every((x) => x.sprog === 'en') && B.linjer.rækker.filter((q) => q.side === 'bjerget').every((q) => q.sprog === 'en')
+    && afst.every((r, i) => side403.includes(String(r).replace('.', ',')) && Math.abs(r ** 3 / tider[i] ** 2 / 55.2 - 1) < 0.005) && /s\. 5-7/.test(B.sider[3].linjer.titel) && B.sider[3].steder.every((x) => x.sprog === 'en') && B.linjer.rækker.filter((q) => q.side === 'bjerget').every((q) => q.sprog === 'en')
     && stederN.filter((x) => x.gaa).map((x) => x.gaa).join() === 'opdagelser:galilei,opdagelser:huygens' && !/kanon/i.test(JSON.stringify([B.intro, B.sider])) && !B.linjer.rækker.some((q) => /ſ/.test(q.latin)) && t.GÅDE.videre === 'Se det i bogen fra 1687', JSON.stringify(stederN.map((x) => x.id)));
   // "Om Newton" (N5b): budgettet tjekkes for alle bøger ovenfor. Her vejene ud, det ærlige og at teksterne passer til det byggede
   const omN = t.OM, ærligN = omN.ærligt.punkter.join(' '), nørdN = omN.nørd.punkter.map((x) => x.tekst ?? x).join(' ');
@@ -799,7 +802,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
     t.OPSLAG.map((o) => o.id).join() === 'forside,fortaelling,gaaden,bogen,om' && B.sidst === 'Men hvad betød det?' && omN.knap.gaa === 'solsystem:overblik' && /tidsskyderen/.test(omN.knap.linje) && Math.floor(365.25 / 87.97) === 4
     && omN.hvorfor.length === 4 && omN.hvorfor[3].gaa === 'opdagelser:einstein:tyngden' && /solgte dårligt/.test(omN.hvorfor[1].svar) && /Hooke/.test(omN.hvorfor[2].svar)
     && /Kanonen.*andre fundet på/.test(ærligN) && /Månen og dens vej tegnet meget for små/.test(ærligN) && /kun stregernes ender/.test(ærligN) && /uddannet i latin/.test(ærligN) && /356\.000 og 407\.000/.test(ærligN)
-    && /ca\. 55,4/.test(nørdN) && /4\. januar 1643/.test(nørdN) && !/kanon/i.test(JSON.stringify([omN.sætninger, omN.hvorfor, omN.nørd, omN.knap])), JSON.stringify([omN.knap, omN.hvorfor[3]]));
+    && /8,876.*ca\. 55 for alle fire/.test(nørdN) && /4\. januar 1643/.test(nørdN) && !/kanon/i.test(JSON.stringify([omN.sætninger, omN.hvorfor, omN.nørd, omN.knap])), JSON.stringify([omN.knap, omN.hvorfor[3]]));
   tjek('Newtons tur: fire trin med kapitel, to gæt med tre svar, kernesætningen, "stenen" og ingen kanon, og ingen tekst siger, hvad der sker ved 9, 10 og 11 km i sekundet',
     fl?.id === 'stenen-og-maanen' && fl.trin[0].id === 'bjerg' && fl.trin.map((x) => x.id).join() === 'bjerg,rundt,ud,ure' && !fl.trin[2].gæt && /27 døgn/.test(fl.trin[2].så) && fl.trin.every((x) => x.kapitel && x.gør && x.så && x.mere && x.mereSpørg) && !bjerg.gæt && rundt.gæt.valg.length === 3
     && rundt.gæt.valg.every((x) => x.svar) && /samme, som holder Månen i dens bane/.test(fl.kernesætning) && !/kanon|kugle/i.test(alt) && !/\b(9|10|11) km i sekundet/.test(alt)
@@ -908,6 +911,8 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const læs = (f) => (existsSync(PROJEKT + f) ? readFileSync(PROJEKT + f, 'utf8') : '');
   const fejlR = [];
   if (t.OPSLAG.map((o) => o.id).join() !== 'forside,fortaelling,gaaden,tidsskriftet,om') fejlR.push('opslagene');
+  // Eftersynet (25. december 2026): "Hele teksten" har ingen huller, gættet i gåden har ét rigtigt svar, og ingen gadelygter
+  if (t.BOGEN.linjer.rækker.some((r) => r.side !== 'liste' && /…/.test(r.latin + r.dansk)) || t.GÅDE.gæt.filter((v) => /^Rigtigt/.test(v.svar)).length !== 1 || /gadelygte/.test(JSON.stringify(t.OM))) fejlR.push('eftersynet');
   if (t.PERLER.august !== 36 || t.PERLER.november !== 46 || t.PERLER.nye !== 10 || Math.abs(t.HELE_BANEN - 16.6) > 0.05 || Math.round(t.FORSKEL_MIO_KM) !== 181
     || Math.abs(t.MINUT_KM / 1e6 - 18) > 0.05 || Math.abs(t.tegnetMinutter(180) - t.tegnetMinutter(0) - t.HELE_BANEN) > 0.01) fejlR.push(`perlerne ${t.PERLER.august} ${t.PERLER.november} ${t.HELE_BANEN}`);
   if (!t.GÅDE.linjer.aug.includes(`${t.PERLER.august} minutter`) || !/^10 minutter, som Rømer sagde/.test(t.GÅDE.linjer.løst1) || !/^16½ minut/.test(t.GÅDE.linjer.løst)
@@ -964,6 +969,9 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   }
   if (t.kanNå('Io', t.NÆTTER.find((n) => n.dag === 10).prikker[1].øst)) fejlG.push('Io kan nå en prik den 10.');
   for (const n of t.NAVNE) if (Math.abs(t.RÆKKEVIDDE[n] - t.OMLØB[n].r) > 0.15) fejlG.push(`snoren for ${n}`);
+  // Datoen, når månerne er sluppet løs: februar 1610 havde 28 dage (før stod der "42. feb.", eftersynet 24. december 2026)
+  const datoer = [0, 21, 22, 49, 50, 365].map((d) => t.datoEfter(10, 17 + d * 24)).join();
+  if (datoer !== '10. jan.,31. jan.,1. feb.,28. feb.,1. marts,10. jan.' || t.datoEfter(10, 24.5) !== '11. jan.') fejlG.push(`datoerne: ${datoer}`);
   const sider = t.BOGEN.sider;
   if (sider.map((x) => x.id).join() !== 's17f,s17b,s18f,s18b,s28f' || sider.flatMap((x) => x.steder).length !== 8 || t.BOGEN.sidst !== 'Men hvad betød det?'
     || !sider.flatMap((x) => x.steder.flatMap((y) => y.felter)).every(([v, o, b, h]) => v >= 0 && o >= 0 && v + b <= 100 && o + h <= 100)
@@ -1365,19 +1373,27 @@ const påHylden = () => window.atomlabTest?.opdagelser && !document.getElementBy
   const drejet = (await S(() => atomlabTest.opdagelser.scene().tilstand().B)) === -10;
   tjek('stien i fortællingen: trin 1 og 2 starter uden gæt, scenen virker også under Så, forbi målet giver et vink, tæt på tæller, og gættet i trin 3 får sit eget svar',
     linse && halv.fase === 'gør' && /følge med Saturn/.test(svar) && invitation === 'Gæt, eller tryk Næste ›.' && /igen/.test(ringSvar) && legVidere && drejet, JSON.stringify({ start1, halv, svar, invitation, ringSvar, legVidere, drejet, forbi, helt }));
+  // Striben (ringens forreste halvdel og dens skygge) ligger over midten set nedefra (1655) og under den set ovenfra (oktober 1656, s. 18),
+  // og Divinis tegning lyser ved den vinkel, den er tegnet fra (ca. 23°)
+  const stribe = await O(async () => {
+    const { tegnSaturn } = await import('./js/bog/huygens.js');
+    const y = (B) => { let ud = null; const g = new Proxy({}, { get: (_, n) => (n === 'fillRect' ? (x, sy, b, h) => { ud = sy + h / 2; } : () => {}), set: () => true }); tegnSaturn(g, 0, 0, 100, B); return Math.round(ud); };
+    return [y(-5), y(0), y(5)];
+  });
+  tjek('Saturns stribe ligger på den forreste halvdel af ringen: over midten set nedefra (1655) og under den set ovenfra', stribe[0] < 0 && stribe[1] === 0 && stribe[2] > 0, JSON.stringify(stribe));
   await page.click('.forløb-linje .fl-næste');
-  // Trin 4 (H3): intet gæt, så bunkerne står der med det samme. Et forkert bogstav tæller ikke, ANNULO lægges på
-  // plads, og resten af sætningen flyver på plads, til alle 62 bogstaver er brugt
+  // Trin 4 (H3): intet gæt, så bunkerne står der med det samme. Et forkert bogstav tæller ikke, og trinet er
+  // færdigt, når ANNULO ligger der med "med en ring" under. Resten af sætningen må ikke vises (den er gåden på næste opslag)
   await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'annulo');
   await vent(page, () => document.querySelectorAll('#opdBog .ag-bunke').length === 17);
   const forkert = await S(() => atomlabTest.opdagelser.scene().bogstav('c'));
   const efterForkert = await S(() => ({ fase: atomlabTest.opdagelser.forløb.fase(), ag: atomlabTest.opdagelser.scene().tilstand().anagram, kapitel: document.querySelector('#opdBog .bog-kapitel')?.textContent, bunker: document.querySelectorAll('#opdBog .ag-bunke').length, lærred: getComputedStyle(document.querySelector('#opdBog .hs-lærred')).display }));
   for (const b of 'annulo') await S((b) => atomlabTest.opdagelser.scene().bogstav(b), b);
   const annulo = await fase('så');
-  const ag = await S(() => ({ ...atomlabTest.opdagelser.scene().tilstand().anagram, ord: [...document.querySelectorAll('#opdBog .ag-ord')].map((o) => o.querySelector('.ag-latin').textContent).join(' '), så: document.querySelector('.forløb-linje .fl-så')?.textContent }));
-  tjek('trin 4: 17 bunker i stedet for lærredet fra starten, et forkert bogstav ryster bare, og efter ANNULO flyver resten på plads, til alle 62 er brugt',
+  const ag = await S(() => ({ ...atomlabTest.opdagelser.scene().tilstand().anagram, tekst: document.querySelector('#opdBog .ag-sætning')?.textContent, så: document.querySelector('.forløb-linje .fl-så')?.textContent }));
+  tjek('trin 4: 17 bunker i stedet for lærredet fra starten, et forkert bogstav ryster bare, og trinet slutter ved ANNULO med 56 bogstaver tilbage, uden at vise resten af gådens svar',
     !forkert && efterForkert.fase === 'gør' && efterForkert.ag.tal === 62 && efterForkert.bunker === 17 && efterForkert.lærred === 'none' && efterForkert.kapitel === 'Hemmeligheden'
-    && annulo && ag.hel && ag.tal === 0 && ag.fundet === 6 && ag.ord.startsWith('Annulo cingitur') && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
+    && annulo && ag.tal === 56 && ag.fundet === 6 && ag.tekst === 'Annulomed en ring' && /anagram/i.test(ag.så), JSON.stringify({ forkert, efterForkert, ag }));
   await page.click('.forløb-linje .fl-næste');
   await fase('slut');
   const slut = await læsSlutBog(page);
@@ -1774,13 +1790,13 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await linje('længere ned');
   const d1 = await D();
   await flyt(60.45); // tæt på Kopernikus: klikker på plads
-  await linje('Kopernikus');
+  await linje('Kopernikus sagde'); // linjen ved 60 nævner også Kopernikus
   const d2 = await D();
   await page.click('#opdBog .ng-sted >> nth=4');
   await linje('Kircher');
   const d3 = await D(), førLøst = await O(() => localStorage.getItem('atomlabOpdagelserGaader'));
   await flyt(59.8);
-  await linje('Ved 60 mødes de');
+  await linje('ved 60 mødes de');
   await vent(page, () => document.querySelector('#opdBog .ng-regn'), null, 15000);
   const d4 = { ...(await D()), gemt: await O(() => localStorage.getItem('atomlabOpdagelserGaader')), efter: await O(() => document.querySelector('#opdBog .tg-efter').textContent) };
   tjek('Newtons gåde, del 2: Månen starter hos Tycho, bliver liggende mellem to mærker, klikker på plads ved 60⅓, og kun ved 60 mødes stregerne, og gåden får sit ✓',
@@ -1788,10 +1804,10 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
     && d4.r === 60 && d4.sammen === 1 && d4.fundet && /60,3 jordradier/.test(d4.linje) && /newton/.test(d4.gemt ?? '') && /dobbelt så hurtigt/.test(d4.efter), JSON.stringify({ d0, d1, d2, d3, førLøst, d4 }));
   await page.locator('#opdBog .ng-greb').focus();
   await page.keyboard.press('ArrowRight');
-  await linje('Kopernikus');
+  await linje('Kopernikus sagde'); // linjen ved 60 nævner også Kopernikus
   const d5 = await D(), opslag = await O(() => atomlabTest.opdagelser.vist().opslag);
   await page.keyboard.press('ArrowLeft');
-  await linje('Ved 60 mødes de');
+  await linje('ved 60 mødes de');
   // Regnestykket: ét trin ad gangen, begge sæt tal ender med 4,9 m
   const ender = [];
   await page.click('#opdBog .ng-regn summary');
@@ -1884,7 +1900,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await r.page.tap('#opdBog .ng-sted >> nth=2');
   await vent(r.page, () => document.querySelector('#opdBog .ng-regn'));
   const ro2 = await r.page.evaluate(() => atomlabTest.opdagelser.scene().tilstand());
-  tjek('Newtons gåde, del 2 på 844×390 med "reducer bevægelse": Et tryk på Vendelin får stregerne til at mødes med det samme', ro2.del2.z === 1 && ro2.del2.r === 60 && ro2.del2.sammen === 1 && /Ved 60 mødes de/.test(ro2.linje), JSON.stringify(ro2));
+  tjek('Newtons gåde, del 2 på 844×390 med "reducer bevægelse": Et tryk på Vendelin får stregerne til at mødes med det samme', ro2.del2.z === 1 && ro2.del2.r === 60 && ro2.del2.sammen === 1 && /ved 60 mødes de/.test(ro2.linje), JSON.stringify(ro2));
   await r.ctx.close();
 }
 // Med "reducer bevægelse" når stenen frem med det samme (N2)
@@ -2639,7 +2655,7 @@ await Promise.all([[844, 390], [360, 640]].map(async ([width, height]) => {
   const [halv, hel] = await page.evaluate(() => { const s = atomlabTest.opdagelser.scene(); s.spol(1); const a = s.tilstand(); s.spol(1.2); return [a, s.tilstand()]; });
   const slut = await page.evaluate(() => ({ gemt: localStorage.getItem('atomlabOpdagelserGaader') ?? '', ved: document.querySelector('#opdBog .oeg-ved')?.textContent ?? '', næste: document.querySelector('#opdBog > .bog-ramme:not(.bog-blad) .bog-næste-knap')?.offsetWidth > 0, videre: document.querySelector('#opdBog .tg-videre')?.textContent }));
   tjek('Ørsteds gåde: "Lige ind" passer til ingen og "Den samme vej" til én, "Rundt om tråden" lukker sig først, når linjen er hele vejen rundt, og så er gåden løst, og kernesætningen kommer frem (og ikke før)',
-    former.del === 2 && /Ingen af dem passer/.test(ind.linje) && !ind.løst && /Kun nålen over tråden/.test(samme.linje) && !samme.løst && !halv.lukket && hel.lukket && hel.del === 3 && hel.løst && /Kraften går i ring om tråden/.test(hel.linje) && /oersted/.test(slut.gemt) && /går i ring om ledningen/.test(slut.ved) && !/i ring/.test(førRing) && !slut.næste && slut.videre === 'Se det i bogen fra 1820 ›', JSON.stringify({ former, ind, samme, halv, hel, slut }));
+    former.del === 2 && /Ingen af dem passer/.test(ind.linje) && !ind.løst && /Kun nålen over tråden/.test(samme.linje) && !samme.løst && !halv.lukket && hel.lukket && hel.del === 3 && hel.løst && /Kraften går i ring om tråden/.test(hel.linje) && /oersted/.test(slut.gemt) && /kraften går i ring om tråden/.test(slut.ved) && !/i ring/.test(førRing) && !slut.næste && slut.videre === 'Se det i bogen fra 1820 ›', JSON.stringify({ former, ind, samme, halv, hel, slut }));
   const svunget = await spol(6);
   await page.mouse.move(c.x + c.width * 0.6, c.y + c.height * 0.5);
   await page.mouse.down();
@@ -3020,12 +3036,12 @@ for (const [width, height, rolig] of [[375, 667, false], [844, 390, true]]) {
   t = await gør('følg', 0); krav('det svage glas', t.fase === 'blind' && t.plet < -0.8 && /Gå tilbage/.test(t.linje), t);
   t = await gør('tilbage'); krav('tilbage', t.fase === 'gaffel' && t.målt.every(Boolean), t);
   t = await gør('følg', 1); krav('trin 2', t.trin === 1 && t.hylde.join() === 'uran' && /ikke uranet, der er stærkest/.test(t.linje), t);
-  for (const nr of [2, 3]) { await gør('del'); await gør('mål', 1); await gør('mål', 0); t = await gør('følg', 1); if (nr === 2) krav('trin 3', t.trin === 2, t); }
+  for (const nr of [2, 3]) { await gør('del'); if (nr === 2) { const k = await page.evaluate(() => [...document.querySelectorAll('#opdBog .cg-knap')].map((b) => b.dataset.i).join()), s = await S('steder'); krav('det stærke til venstre i trin 2', k === '1,0' && s.find((q) => q.i === 1).x < s.find((q) => q.i === 0).x, { k, s }); } await gør('mål', 1); await gør('mål', 0); t = await gør('følg', 1); if (nr === 2) krav('trin 3', t.trin === 2, t); }
   krav('polonium', t.fase === 'fund' && t.søjle === 400, t);
-  await gør('navngiv'); await gør('hylden');
-  t = await gør('find', 1); krav('det blå glas', t.fase === 'hylde' && Math.abs(t.plet) < 0.15, t);
+  await gør('navngiv'); t = await gør('hylden'); krav('intet glas lyser, før man har målt', t.vink === 0 && !t.harSkær, t);
+  t = await gør('find', 1); await S('spol', 1.2); t = await T(); krav('det blå glas, og så lyser det gule', t.fase === 'hylde' && Math.abs(t.plet) < 0.15 && t.vink === 1, t);
   t = await gør('find', 0); krav('det gule glas', t.fase === 'fundet' && t.plet > 0.5, t);
-  t = await gør('tag'); krav('60', t.søjle === 60, t);
+  t = await gør('tag'); krav('60 og skiltet om, at strålingen er tegnet', t.søjle === 60 && t.harSkær, t);
   await gør('rens'); t = await gør('rens'); krav('ingen tal imellem', t.søjle === 60, t);
   t = await gør('rens'); krav('900', t.fase === 'rest' && t.søjle === 900, t);
   t = await gør('lys'); krav('fotografiet', t.fase === 'foto', t);
@@ -3058,7 +3074,7 @@ for (const [width, height, rolig] of [[375, 667, false], [844, 390, true]]) {
   // Vejen videre (C5) åbner skuret
   await page.tap('#opdBog .tg-videre');
   krav('vejen til skuret', await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'skuret' && atomlabTest.opdagelser.scene?.()?.visSkuret), slut);
-  tjek(`Curies gåde ${rolig ? 'med knapperne og "reducer bevægelse"' : 'med fingeren på tegningen'} på ${width}×${height}: det svage glas giver et vink og en vej tilbage, 400, 60 og 900 kommer, det gule glas stråler stadig, og stregen uden makker er radium. Alle knapper kan ses hele vejen`,
+  tjek(`Curies gåde ${rolig ? 'med knapperne og "reducer bevægelse"' : 'med fingeren på tegningen'} på ${width}×${height}: det svage glas giver et vink og en vej tilbage, 400, 60 og 900 kommer, det gule glas stråler for meget (og lyser først, når man har målt), og stregen uden makker er radium. Alle knapper kan ses hele vejen`,
     !fejlG.length && !ude.length, JSON.stringify({ fejlG, ude: [...new Set(ude)] }));
   await ctx.close();
 }
@@ -3522,6 +3538,14 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Einsteins tur har lærredet plads (mindst 140 px) i alle fire trin, knapperne, skyderen og tallene er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målE.length === 4 && målE.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målE));
+  // En lille telefon på langs: skyderen står under tegningen i trin 4 (ved siden af blev lærredet 22 px bredt, 25. december 2026)
+  const størrelse = page.viewportSize();
+  if (størrelse.width > størrelse.height && størrelse.height < 500) {
+    await page.setViewportSize({ width: 667, height: 375 });
+    const bredt = await vent(page, () => document.querySelector('#opdBog canvas').getBoundingClientRect().width >= 200, null, 5000);
+    tjek(`${navn}: tegningen med GPS-uret er mindst 200 px bred på en lille telefon på langs (667×375)`, bredt, String(await O(() => document.querySelector('#opdBog canvas').getBoundingClientRect().width)));
+    await page.setViewportSize(størrelse);
+  }
   await ctx.close();
 }
 
@@ -3695,6 +3719,26 @@ for (const [navn, opsætning] of [
     && tre.møder.filter(Boolean).length === 1 && /alle tre cirkler/.test(tre.linje) && !forkert.fundet && /kun to/.test(forkert.linje)
     && løst.fundet && løst.linje === 'Alle tre passer.' && /tycho/.test(løst.gemt ?? '') && /7°\s50′/.test(løst.idag) && løst.ny === 1,
     JSON.stringify({ forord, start, én, to, begge, tre, forkert, løst }));
+  // De to første tal i alle seks rækkefølger: Linjen siger kun "To steder passer", når begge er på kortet (G og D). Ellers
+  // ligger det andet uden for kortet, og det siger linjen, også ved et tryk (eftersynet, fund 2)
+  const rækkefølger = [];
+  for (const [a, b] of ['BG', 'BD', 'GB', 'GD', 'DB', 'DG']) {
+    await page.click('#opdBog .tg-igen');
+    for (const x of [a, b]) await page.click(`#opdBog .tg-tal-knap[data-tycho="${x}"]`);
+    const efterTo = await g();
+    // Uden musen: Med D og G er det første mødested det lige ved Schedir, og dér ligger Schedirs knap øverst
+    await O(() => document.querySelector('#opdBog .tg-møde-knap').click());
+    const tryk = (await g()).linje;
+    const tredje = ['B', 'G', 'D'].find((x) => x !== a && x !== b);
+    await page.click(`#opdBog .tg-tal-knap[data-tycho="${tredje}"]`);
+    await page.click('#opdBog .tg-møde-knap[data-rigtig="ja"]');
+    const forventet = a !== 'B' && b !== 'B';
+    const ok = efterTo.møder.length === (forventet ? 2 : 1) && /To steder passer/.test(efterTo.linje) === forventet && /uden for kortet/.test(efterTo.linje) !== forventet
+      && /begge steder/.test(tryk) === forventet && /uden for kortet/.test(tryk) !== forventet && (await g()).fundet;
+    if (!ok) rækkefølger.push({ rækkefølge: a + b, efterTo, tryk });
+  }
+  tjek('Tychos gåde: i alle seks rækkefølger passer linjen med kortet (to steder ved G og D, ellers ét og et uden for kortet), og det tredje tal giver altid løsningen',
+    !rækkefølger.length, JSON.stringify(rækkefølger));
   // "Se tallene i bogen fra 1573 ›" bladrer til bogen, og brevet har "O crassa ingenia"
   await page.click('#opdBog .tg-videre');
   const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'bogen' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);
@@ -3763,15 +3807,18 @@ for (const [navn, opsætning] of [
   const løst1 = await g();
   await page.click('#opdBog .rg-del-to');
   const h = await g();
+  // Gættet i del to: Et tryk viser ikke svaret, og det kommer, når perlerne er talt (25. december 2026)
+  await page.click('#opdBog .rg-gæt [data-gæt="1"]');
+  const gættet = await g();
   await page.click('#opdBog .rg-jord');
   await vent(page, () => atomlabTest.opdagelser.scene().tilstand().fase === 'løst', null, 15000);
   const e = await g();
   const efter = { gemt: await O(() => localStorage.getItem('atomlabOpdagelserGaader')), idag: await O(() => document.querySelector('#opdBog .tg-idag')?.textContent ?? '') };
-  tjek('Rømers gåde: forordet, Jorden trækkes fra august (36 perler) til 9. november (46, de 10 nye er gyldne), et forkert tal ryster, 10 tryk på snoren er rigtigt, og fra H til E kommer 16½ til',
+  tjek('Rømers gåde: forordet, Jorden trækkes fra august (36 perler) til 9. november (46, de 10 nye er gyldne), et forkert tal ryster, 10 tryk på snoren er rigtigt, og fra H til E kommer 16½ til (med svaret på gættet)',
     forord.forord && !start.forord && start.fase === 'aug' && start.perler === 36 && start.gyldne === 0 && trukket.fase === 'aug' && trukket.dag > 74 && trukket.gyldne > 0 && trukket.gyldne < 10
     && nov.perler === 46 && nov.gyldne === 10 && forkert.fase === 'tæl' && /Tæl igen/.test(forkert.linje) && talt.talt === 10 && løst1.fase === 'løst1' && /^10 minutter, som Rømer sagde/.test(løst1.linje)
-    && h.fase === 'he' && h.perler === 35 && e.gyldne === 16 && e.halv && /^16½ minut/.test(e.linje) && e.løst && /roemer/.test(efter.gemt ?? '') && /16 min 38 s/.test(efter.idag),
-    JSON.stringify({ forord, start, trukket, nov, forkert, talt, løst1, h, e, efter }));
+    && h.fase === 'he' && h.gæt === -1 && gættet.fase === 'he' && gættet.gæt === 1 && !/omvendt|16½/.test(gættet.under) && /Dit gæt: For få\. Det var lige omvendt/.test(e.under) && h.perler === 35 && e.gyldne === 16 && e.halv && /^16½ minut/.test(e.linje) && e.løst && /roemer/.test(efter.gemt ?? '') && /16 min 38 s/.test(efter.idag),
+    JSON.stringify({ forord, start, trukket, nov, forkert, talt, løst1, h, gættet, e, efter }));
   // "Se det hele i tidsskriftet fra 1677 ›" bladrer til tidsskriftet
   await page.click('#opdBog .tg-videre');
   const hentet = await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'tidsskriftet' && atomlabTest.opdagelser.scene()?.hentet(), null, 15000);

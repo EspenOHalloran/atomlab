@@ -13,6 +13,7 @@ Turens (`forløbTest()`) og desuden:
 | `kamera()` | højde (m), near, zoom, eksponering, glød, kompas, vinkel, k, ret og afstand (km fra midten) |
 | `scenen()` | landskab, ring, højde (teksten), modJupiter, navne og flyver |
 | `ringPå()`, `jupiterSes()` | Ringens knap på skærmen ([x, y, bredde]) og om Jupiters midte er i hullet |
+| `ringPrøve()` | Tegner billedet med og uden den gule ring (pulsen på sit højeste) og giver `{ forskel, antal, a, r, landskab }`: middel af forskellen (0-255) i 72 punkter på cirklen, ringens synlighed og størrelse, og om det er landskabet, der ses |
 | `land1()`, `op1()`, `trykRing()`, `pusleOp()`, `pusleNed()` | Landingen, op i kredsløb, ringen og puslespillet (som knapperne) |
 | `hop()`, `flyvTil(s)` | Gør flyvningen færdig, eller stil flyvningen ned på et sted (0-1) og hold den dér (billeder) |
 | `hulPrøve()` | Tegner billedet (uden skygger, `land().udenSkygger`, så kun et hul er sort, Jorden tæt på 11. december 2026) og læser pixlerne i et gitter (9 × 9) over hullet i kloden under landskabet, der vender mod kameraet og er i billedet: `{ mørkest, antal, landskab, kappe }`. Sort (`mørkest` under ca. 12) betyder, at man ser gennem hullet. Vent et helt billede efter `flyvTil` (to `requestAnimationFrame`) |

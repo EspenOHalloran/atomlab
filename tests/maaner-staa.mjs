@@ -442,6 +442,19 @@ if (!process.argv.includes('--uden-browser')) {
   // Klokken stilles som ved ankomsten: Dagen er gået siden puslespillet (knappen sætter tiden i gang), længere på en hurtig
   // maskine, og forskellen følger Solens højde (22. december 2026).
   const hulIFaldet = async (navn, sSkift, klokke, klokke2, grænse2) => {
+    // Den gule ring toner blødt ud, når man flyver ned, også dér, hvor landskabet dækker kloden (Enceladus, 25. december
+    // 2026). På den hvide is kan de svageste trin ikke ses, så dér er kun de første skridt med
+    const billede = () => side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+    await billede();
+    const ringe = [await f((t) => t.ringPrøve())];
+    for (const s of [0, 0.05, 0.1, 0.15, 0.2, 0.25]) {
+      await f((t, s) => t.flyvTil(s), s);
+      await billede();
+      ringe.push(await f((t) => t.ringPrøve()));
+    }
+    const styrke = ringe.map((r) => r.forskel);
+    tjek(`den gule ring toner blødt ud på vejen ned mod ${navn}: samme størrelse, svagere for hvert skridt og væk efter en fjerdedel`, styrke[0] > 20 && styrke[1] > 0.8 * styrke[0] && styrke[2] > 0.5 * styrke[0] && styrke[3] > 0.2 * styrke[0] && styrke.every((x, i) => i < 2 || x <= styrke[i - 1] + 1) && ringe.at(-1).a === 0
+      && ringe.slice(0, 4).every((r) => r.antal > 30) && ringe.every((r) => Math.abs(r.r - ringe[0].r) < 1e-9), JSON.stringify(ringe.map((r) => [r.forskel.toFixed(1), r.a.toFixed(2), r.antal, r.landskab])));
     await f((t, s) => t.flyvTil(s), sSkift);
     await f((t, a) => t.klokke(a), klokke);
     await side.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));

@@ -119,6 +119,27 @@ tjek('Hvid dværg: henfaldene passer efter ca. 100 dage', /Nikkel-56: 0 %/.test(
 await page.waitForTimeout(500);
 await page.screenshot({ path: `${UD}/hvid-dvaerg.png` });
 
+// ---------- Shaderne laves på forhånd, og de er de rigtige (25. december 2026) ----------
+// lavShadereFørst (js/solsystem/shadere.js) får fænomenets gruppe, som står i scenen. Før blev dens egne lamper talt to gange,
+// så alle shadere passede ikke og blev lavet igen i det første billede (7 i Rejsen i tid og 8 i Solstormen)
+await T(async () => {
+  const { verden: { renderer: r } } = await import('/js/scene3d.js');
+  const ids = () => new Set(r.info.programs.map((p) => p.id));
+  globalThis.shadereNu = { forhånd: 0, tegnet: 0 };
+  for (const [navn, tæl] of [['compile', 'forhånd'], ['render', 'tegnet']]) {
+    const org = r[navn].bind(r);
+    r[navn] = (...a) => { const før = ids(), svar = org(...a); for (const id of ids()) if (!før.has(id)) globalThis.shadereNu[tæl]++; return svar; };
+  }
+});
+for (const [sk, id, navn] of [['solsystem', 'solstorm', 'Solstormen'], ['kosmos', 'tid', 'Rejsen i tid']]) {
+  await T((sk) => { location.hash = `#${sk}`; }, sk);
+  await page.waitForFunction(() => atomlabTest.klar());
+  await T(([sk, id]) => { Object.assign(globalThis.shadereNu, { forhånd: 0, tegnet: 0 }); atomlabTest[sk].vælg(id); }, [sk, id]);
+  await page.waitForTimeout(2500);
+  const s = await T(() => globalThis.shadereNu);
+  tjek(`${navn}: shaderne laves på forhånd, og ingen laves igen, når scenen tegnes`, s.forhånd > 0 && s.tegnet === 0, JSON.stringify(s));
+}
+
 await b.close();
 console.log('\nKonsol:', fejl.length ? fejl.join('\n') : 'ingen fejl');
 console.log(`${ok} OK, ${dårlig} FEJL`);

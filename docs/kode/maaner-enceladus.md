@@ -30,3 +30,6 @@ Landskabet slås til under `LANDSKAB_FRA` (900 km), men Enceladus' kredsløb lig
 | tablet (1280 × 800) | 3.150-3.680 → 700-860 | 4-12 → 0 |
 
 Middel af de ændrede pixel på Enceladus: pc ca. 7,2 → 2,3 og tablet ca. 5,8 → 2,8. Resten er mest nogle få pixel lige ved stedet, hvor nettets trekanter er mindre end en pixel (det var der også før, op til 44 mod nu 54 af 255, sandsynligvis fordi kortets skarphed (mipmap) så vælges forkert, men det er ikke bevist). `maaner-staa` måler det samme med `skiftPrøve` ved to klokkeslæt. Testens klode har derfor lige så mange felter som den rigtige (192): Med 64 var den op til en halv km kantet, og så målte testen kanterne.
+
+## Den gule ring toner ud (25. december 2026)
+Ringen tegnes af `GUL_RING_GLSL` (`medRing`, i `maaneklode.js`), både på kloden og på landskabet i `isverden.js`, for på Enceladus dækker landskabet kloden fra flyvningens første billede. `opdaterScenen` i `staamaaner.js` har `ring` (`r`: vinkelradius, `a`: synlighed, `fra`: synligheden, da man forlod kredsløbet) og sætter begge med `visRing(a)`: i flyvningens første fjerdedel falder `a` til 0 med samme `r`, og på vej til en anden måne på 0,8 s. Med `ROLIG` står ringen, til tæppet er sort. Titans landskab har ingen `ring()`, for det slås først til 60 km oppe.

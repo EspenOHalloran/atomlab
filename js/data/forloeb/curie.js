@@ -29,8 +29,8 @@ export const STENEN = {
   kernesætning: 'To sten var lavet af de samme stoffer, men den ene strålede 52 og den anden 9. Marie Curie troede på tallet og ledte efter det, der gemte sig i stenen.',
   opsamling: {
     hvorfor: 'Når et tal ikke passer, kan man have målt forkert, eller man kan have fundet noget nyt. Marie Curie fandt en måde at se forskel på: Lav din egen, og mål den også.',
-    // Polonium i juli og radium i december 1898 (faktafilen afsnit 3). Navnene kommer i gåden (C4)
-    betydning: 'Samme år fandt Marie og Pierre Curie to grundstoffer, som ingen kendte. Marie kaldte den slags stoffer radioaktive. Senere viste strålingen, at et atom kan blive til en anden slags atom.',
+    // Polonium i juli og radium i december 1898 (faktafilen afsnit 3). At der var to, og hvad de hedder, er gådens overraskelse (C4)
+    betydning: 'Samme år gik Marie og Pierre Curie på jagt efter det, der gemte sig. Marie kaldte stoffer, der stråler, radioaktive. Senere viste strålingen, at et atom kan blive til en anden slags atom.',
   },
   // Vinkene (stilguiden B5, js/bog/curie.js), kun mens trinet venter
   vink: {
@@ -61,7 +61,7 @@ export const STENEN = {
       gør: 'Mål de tre pulvere: Læg et på pladen, og sænk loddet, så lyspletten bliver på nul.',
       så: '7, 18 og 24. Jo mere uran, jo mere stråling. Så burde intet kunne slå rent uran.',
       mereSpørg: 'Hvorfor ikke bare se på lyspletten?',
-      mere: 'Når pletten løber, skal man skynde sig. Marie holdt den stille med et lod i stedet. Så var det loddet og uret, der gav tallet, og det kunne måles meget præcist.',
+      mere: 'Når pletten løber, skal man skynde sig. Marie holdt den stille med et lod i stedet. Så var det loddet og uret, der gav tallet, og det kunne måles meget præcist. Tallet er strømmen gennem luften: 24 er 24 billiontedele ampere, altså næsten ingenting.',
       ord: [],
     },
     {
@@ -72,7 +72,8 @@ export const STENEN = {
       gør: 'Varm glasset ved den lyseblå ring, og læg krystallerne på pladen.',
       så: 'Kun 9! De to sten er lavet af de samme stoffer. Så må der gemme sig noget i stenen fra bjerget, som ingen kender.',
       mereSpørg: 'Hvordan kan to ens sten være forskellige?',
-      mere: 'Stenen fra bjerget er meget gammel, og uranet i den er langsomt blevet til andre stoffer, bl.a. radium, der stråler meget. Det vidste ingen i 1898. Maries egen sten var helt ny.',
+      // Næsten alt uranet er der endnu (ca. 1,5 % er væk efter 100 mio. år). Pulveret: Comptes rendus 126, s. 1101
+      mere: 'Stenen fra bjerget er gammel, og lidt af uranet i den er blevet til andre stoffer. Nogle af dem stråler meget. Det vidste ingen i 1898. Maries egen sten var helt ny. Vi har tegnet hele krystaller, men Marie knuste dem til fint pulver. Så var det lige meget, hvor store de var.',
       ord: [],
     },
   ],

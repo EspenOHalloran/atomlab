@@ -8,6 +8,14 @@
 //   lige når skærmen er åbnet (mens kortene hentes), og ikke midt i en flyvning.
 import { verden, TEST_HURTIG } from '../scene3d.js';
 
+// compile tæller lamperne i scenen og så dem i objektet, for den regner med, at objektet ikke er i scenen endnu. Står det der
+// allerede (og kan ses), blev dets egne lamper talt to gange: Shaderne passede ikke, og de rigtige blev lavet i det første
+// billede (Rejsen i tid og Land med Huygens, 25. december 2026). Så får compile objektet uden lamper.
+function udenDobbelteLamper(objekt, scene) {
+  for (let o = objekt; o?.visible; o = o.parent) if (o === scene) return { traverse: (f) => objekt.traverse(f), traverseVisible: () => {} };
+  return objekt;
+}
+
 // aktiv(): om skærmen stadig er åben (ellers stoppes der). hovedtråd: false = kun hvis browseren kan oversætte i
 // baggrunden (fx landskabet i Stå på Mars, som bygges, mens kameraet flyver ned: Uden baggrund ville hakket flytte fra
 // landingen, hvor billedet er tonet ned, til flyvningen).
@@ -30,7 +38,7 @@ export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true
   const skjulte = [];
   if (alle) objekt.traverse((o) => { if (!o.visible) { skjulte.push(o); o.visible = true; } });
   try {
-    materialer = [...renderer.compile(objekt, kamera, scene)];
+    materialer = [...renderer.compile(udenDobbelteLamper(objekt, scene), kamera, scene)];
   } catch {
     færdig();
     return;

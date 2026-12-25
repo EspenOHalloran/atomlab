@@ -29,7 +29,7 @@
 // Solen som Jorden, her ca. 2,4 gange), og Jupiter står stille i tegningen (den flytter sig ca. 10° fra juli til november).
 // Io's bane er tegnet for stor. Lysglimtet farer lige hurtigt i begge forsøg, men stopuret tæller nutidens minutter
 // (Horizons), ikke tegningens længde. Tabellen er regnet ud fra august, som Rømer gjorde, ikke Cassinis tabel. Skyggen er
-// en skarp cylinder (halvskyggen er udeladt, så Io slukker på et øjeblik i stedet for på ca. 3 minutter). Urene går
+// en skarp cylinder (halvskyggen er udeladt, så Io slukker på et øjeblik i stedet for på 3-4 minutter). Urene går
 // hurtigere end rigtige ure. Tegner kun, når noget bevæger sig.
 
 import { forløbRørt, forløbVenter, forløbVink } from '../forloeb.js';

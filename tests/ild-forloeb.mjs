@@ -169,6 +169,36 @@ for (let i = 0; i < 4; i++) {
 function TONING_MS(i) { return i === 0 ? 2400 : 700; } // trin 1: lyset skal først pustes ud
 tjek('"Næste ›" før handlingen fører hvert af de fire trin helt til Så', vist.every((x) => x === 'så'), JSON.stringify(vist));
 
+// "Næste ›" før lyset er pustet ud (25. december 2026): Uret, der skulle puste det ud efter 1,8 s, kørte videre og slukkede
+// lyset under Så. Og skiftede man trin, mens flammen døde, var lyset slukket i trin 2, og skeen duggede aldrig
+await T(() => atomlabTest.ild.startTur());
+await page.waitForFunction(() => atomlabTest.ild.trin() === 'roeg' && atomlabTest.ild.tilstand().lysBrænder, null, { timeout: 10000, polling: 50 });
+const uret = await T(async () => {
+  const a = atomlabTest.ild, vent = (ms) => new Promise((r) => setTimeout(r, ms));
+  a.forløb.visMigNu();
+  const t0 = performance.now();
+  await vent(600); // (tændstikken føres ind i røgen efter 500 ms)
+  for (let i = 0; i < 100 && a.tilstand().hændelse !== 'gennemRøgen'; i++) a.spol(0.05);
+  const tændt = a.tilstand().hændelse, efter = performance.now() - t0;
+  let slukket = 0;
+  for (let i = 0; i < 30; i++) { await vent(100); a.spol(0.1); if (!a.tilstand().lysBrænder) slukket++; }
+  return { tændt, efter, slukket, fase: a.forløb.fase() };
+});
+tjek('trin 1: "Næste ›", før lyset er pustet ud, og lyset bliver ved med at brænde under Så (3 s)', uret.tændt === 'gennemRøgen' && uret.efter < 1800 && uret.fase === 'så' && uret.slukket === 0, JSON.stringify(uret));
+const døende = await T(() => {
+  const a = atomlabTest.ild;
+  a.sluk('pust');
+  a.spol(0.35); // (pustet har slukket, men flammen er der stadig lidt)
+  const før = a.tilstand().lysBrænder;
+  document.querySelector('#ild .fl-næste').click();
+  a.spol(1);
+  const lys = a.tilstand().lysBrænder;
+  a.flytVærktøj(0, 3.6);
+  a.spol(2);
+  return { før, trin: a.trin(), lys, dug: a.tilstand().ske.dug };
+});
+tjek('trin 2: skifter man trin, mens flammen er ved at gå ud, brænder lyset, og skeen dugger', døende.før && døende.trin === 'ske' && døende.lys && døende.dug > 0.6, JSON.stringify(døende));
+
 // Et skærmskift midt i turen rydder op
 await T(() => atomlabTest.ild.startTur());
 await page.waitForFunction(() => atomlabTest.ild.forløb.kører() === 'ild', null, { timeout: 10000 });

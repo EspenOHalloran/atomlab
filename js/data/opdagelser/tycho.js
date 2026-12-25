@@ -96,7 +96,8 @@ export const FRI = {
 
 // ---------- Himlen over Herrevad (turens trin 1, 3 og 4) ----------
 // Herrevad Kloster i Skåne ligger på ca. 56,1° nordlig bredde. Cassiopeia går aldrig ned dér (dek over 34°): Den nye
-// stjerne står højest ca. 82° over horisonten (næsten lige over hovedet, som Tycho skrev) og lavest ca. 30°.
+// stjerne står højest ca. 82° over horisonten (næsten lige over hovedet, som Tycho skrev) og lavest ca. 30°. Det er himlen i
+// dag (J2000): I 1572 var det ca. 84° og 28° (præcession, står i Ærligt talt).
 export const HERREVAD = 56.1;
 // Månen er i gennemsnit ca. 60 jordradier væk (Tycho regnede med 52 til Månens inderste kant, fakta afsnit 3)
 export const MÅNE_JORDRADIER = 60;
@@ -170,29 +171,32 @@ export function grader(v) {
 }
 
 // ---------- Stjernen falmer (trin 4) ----------
-// Måned for måned efter Tychos egne sammenligninger (fakta afsnit 4, side D-D2): november klarere end Jupiter og Venus,
-// december næsten som Jupiter, januar lidt mindre, februar og marts som de klareste stjerner, i begyndelsen af maj 1573
-// som stjerner af anden størrelse. Farven: først hvidlig som Jupiter, så rødlig som Aldebaran og i maj bleg som Saturn.
-// Den kunne ses til begyndelsen af 1574. mag er en omtrentlig lysstyrke til tegningen (lysest ca. -4 i november), og
-// farvernes måneder før maj er vores bud (Tycho giver kun rækkefølgen, så teksterne nævner kun rødt i april, mellem den
-// hvide vinter og den blege maj). sammen: de sammenligninger, der lyser op.
+// Måned for måned efter Tychos egne sammenligninger (fakta afsnit 4): til maj 1573 i bogen (side D-D2) og resten i hans
+// Progymnasmata (1602, Opera II s. 308-310). November klarere end Jupiter og Venus, december næsten som Jupiter, januar
+// lidt mindre, februar og marts som de klareste stjerner, april og maj som anden størrelse (de fleste stjerner i
+// Karlsvognen), juli og august som de klareste stjerner i Cassiopeia (tredje størrelse), oktober og november fjerde
+// størrelse (i november som κ Cas), december og januar femte, februar sjette (de svageste, man kan se), og i marts 1574
+// kunne den ikke ses mere. Farven: først hvidlig, så gullig, rødlig som Aldebaran omkring forårets begyndelse 1573 og i maj
+// bleg som Saturn. mag er en omtrentlig lysstyrke til tegningen, og farverne ind imellem er vores bud. sammen: de
+// sammenligninger, der lyser op. ring: en ring om Schedir, når den nye stjerne er som de klareste i Cassiopeia.
 export const MÅNEDER = [
   { navn: 'november 1572', mag: -4.0, farve: [255, 251, 238], tekst: 'Klarere end Venus og Jupiter', sammen: ['venus', 'jupiter'] },
   { navn: 'december 1572', mag: -2.4, farve: [255, 248, 230], tekst: 'Næsten som Jupiter', sammen: ['jupiter'] },
   { navn: 'januar 1573', mag: -1.8, farve: [255, 244, 222], tekst: 'Lidt svagere end Jupiter', sammen: ['jupiter'] },
   { navn: 'februar 1573', mag: -0.8, farve: [255, 226, 190], tekst: 'Som de klareste stjerner', sammen: ['klareste'] },
-  { navn: 'marts 1573', mag: 0.0, farve: [255, 200, 150], tekst: 'Stadig som de klareste stjerner', sammen: ['klareste'] },
-  { navn: 'april 1573', mag: 0.9, farve: [255, 182, 128], tekst: 'Rødlig som Aldebaran', sammen: ['aldebaran'] },
-  { navn: 'maj 1573', mag: 2.0, farve: [232, 222, 190], tekst: 'Som stjerner af anden størrelse, og bleg som Saturn', sammen: ['anden', 'saturn'] },
-  { navn: 'juni 1573', mag: 2.4, farve: [228, 220, 192], tekst: 'Svagere og svagere', sammen: ['saturn'] },
-  { navn: 'juli 1573', mag: 2.8, farve: [226, 220, 196], tekst: 'Svagere og svagere', sammen: ['saturn'] },
-  { navn: 'august 1573', mag: 3.1, farve: [224, 220, 198], tekst: 'Svagere og svagere', sammen: ['saturn'] },
-  { navn: 'september 1573', mag: 3.4, farve: [222, 220, 200], tekst: 'Svagere og svagere', sammen: [] },
-  { navn: 'oktober 1573', mag: 3.8, farve: [220, 220, 202], tekst: 'Svagere og svagere', sammen: [] },
-  { navn: 'november 1573', mag: 4.2, farve: [220, 220, 204], tekst: 'Nu er den svær at se', sammen: [] },
-  { navn: 'december 1573', mag: 4.7, farve: [220, 220, 206], tekst: 'Næsten for svag til at se', sammen: [] },
-  { navn: 'januar 1574', mag: 5.6, farve: [220, 220, 208], tekst: 'Snart væk', sammen: [] },
-  { navn: 'februar 1574', mag: 7, farve: [220, 220, 208], tekst: 'Væk. Ingen kan se den mere', sammen: [] },
+  { navn: 'marts 1573', mag: 0.0, farve: [255, 190, 138], tekst: 'Stadig som de klareste stjerner, men nu rødlig', sammen: ['klareste', 'aldebaran'] },
+  { navn: 'april 1573', mag: 1.8, farve: [255, 182, 128], tekst: 'Rødlig som Aldebaran, men svagere', sammen: ['aldebaran', 'anden'] },
+  { navn: 'maj 1573', mag: 2.0, farve: [232, 222, 190], tekst: 'Som de fleste stjerner i Karlsvognen, og bleg som Saturn', sammen: ['anden', 'saturn'] },
+  { navn: 'juni 1573', mag: 2.2, farve: [228, 220, 192], tekst: 'Svagere og svagere', sammen: ['saturn'] },
+  { navn: 'juli 1573', mag: 2.4, farve: [226, 220, 196], tekst: 'Som de klareste stjerner i Cassiopeia', sammen: ['saturn'], ring: true },
+  { navn: 'august 1573', mag: 2.6, farve: [224, 220, 198], tekst: 'Stadig som de klareste stjerner i Cassiopeia', sammen: ['saturn'], ring: true },
+  { navn: 'september 1573', mag: 3.2, farve: [222, 220, 200], tekst: 'Svagere og svagere', sammen: [] },
+  { navn: 'oktober 1573', mag: 3.9, farve: [220, 220, 202], tekst: 'Svagere end alle fem stjerner i W\'et', sammen: [] },
+  { navn: 'november 1573', mag: 4.2, farve: [220, 220, 204], tekst: 'Så svag som de små stjerner i Cassiopeia', sammen: [] },
+  { navn: 'december 1573', mag: 4.8, farve: [220, 220, 206], tekst: 'Nu er den svær at se', sammen: [] },
+  { navn: 'januar 1574', mag: 5.1, farve: [220, 220, 208], tekst: 'Næsten for svag til at se', sammen: [] },
+  { navn: 'februar 1574', mag: 5.9, farve: [220, 220, 208], tekst: 'Som de svageste stjerner, man kan se', sammen: [] },
+  { navn: 'marts 1574', mag: 7, farve: [220, 220, 208], tekst: 'Væk. Ingen kan se den mere', sammen: [] },
 ];
 export const MÅNED_MÅL = 14; // begyndelsen af 1574
 // Det, Tycho sammenlignede med (de små prikker under skyderen). mag og farve kun til tegningen
@@ -201,7 +205,7 @@ export const SAMMENLIGN = [
   { id: 'jupiter', navn: 'Jupiter', mag: -2.4, farve: [255, 246, 226] },
   { id: 'klareste', navn: 'De klareste stjerner', mag: -0.5, farve: [236, 242, 255] },
   { id: 'aldebaran', navn: 'Aldebaran', mag: 0.9, farve: [255, 178, 122] },
-  { id: 'anden', navn: 'Anden størrelse', mag: 2.0, farve: [240, 240, 240] },
+  { id: 'anden', navn: 'Karlsvognen', mag: 2.0, farve: [240, 240, 240] },
   { id: 'saturn', navn: 'Saturn', mag: 0.7, farve: [232, 220, 180] },
 ];
 
@@ -286,6 +290,9 @@ export const GÅDE = {
     to: 'To steder passer. Hvilket af dem? Tag det tredje tal.',
     tre: 'Tryk der, hvor alle tre cirkler mødes.',
     begge: 'Det kan være begge steder. Tag det tredje tal.',
+    // Med B og et af de andre ligger det andet mødested uden for kortets ramme (eftersynet 24. december 2026, fund 2)
+    toUde: 'Cirklerne mødes her og et sted uden for kortet. Tag det tredje tal.',
+    beggeUde: 'Det kan være her eller uden for kortet. Tag det tredje tal.',
     kunTo: 'Her mødes kun to af cirklerne.',
     løst: 'Alle tre passer.',
   },
@@ -356,13 +363,13 @@ export const BOGEN = {
       steder: [{
         id: 'tykhoveder', navn: 'O tykke hoveder!', felter: [[14.5, 17.2, 25.5, 1.7], [29.2, 18.9, 17, 1.7], [68.8, 22.5, 11.2, 1.7], [14.7, 24.2, 30.3, 1.8]],
         latin: 'paralaxin 3 Grad. plus ⅓ … 4. partium cum ¼ … O crassa ingenia. O cæcos cœli spectatores.',
-        dansk: 'Var den kun 15 jordradier væk, ville den nær horisonten flytte sig 3⅓ grad, og var den 12 væk, 4¼ grad. Det kunne enhver se med øjnene. "O tykke hoveder! O blinde iagttagere af himlen!"',
+        dansk: 'Var den kun 15 gange Jordens radius væk, ville den nær horisonten flytte sig 3⅓ grad, og var den 12 gange væk, 4¼ grad. Det kunne enhver se med øjnene. "O tykke hoveder! O blinde iagttagere af himlen!"',
       }],
     },
     {
       id: 'd2', fane: 'Farven', fil: 'billeder/biblioteket/tycho-d2.webp', b: 1000, h: 1558,
       alt: 'Side D2 med latinsk tekst i kursiv om stjernens farve.',
-      om: 'Til sidst falmer stjernen: Den var hvid som Jupiter, blev rødlig og var i maj 1573 bleg som Saturn. I begyndelsen af 1574 var den væk.',
+      om: 'Til sidst falmer stjernen: Den var hvid som Jupiter, blev rødlig og var i maj 1573 bleg som Saturn. I marts 1574 var den væk.',
       steder: [{
         id: 'farven', navn: 'Rød som Aldebaran', felter: [[69.4, 42.8, 10.8, 1.8], [15.8, 45.1, 64.3, 1.9], [15.8, 47.5, 7.4, 1.9]],
         latin: 'qualis est Aldeboræ, aut illius, quæ in dextro humero Orionis rubescit',
@@ -383,10 +390,10 @@ export const BOGEN = {
       { side: 'a', linjer: 'Linje 17-21', latin: 'Miraculum sanè inter omnia, quæ à mundi exordio, in tota rerum natura extiterunt, aut maximum, aut illi certè æquiparandum, quod in Solaris cursus retentione, Iosuæ precibus impetrata …', dansk: 'Sandelig et mirakel. Enten det største af alle, der har vist sig i hele naturen siden verdens begyndelse, eller i hvert fald lige så stort som dengang, Solen standsede i sit løb, fordi Josva bad om det …' },
       { side: 'b1b', linjer: 'Kortet', latin: 'A caput Cassiopeæ, B pectus Schedir, C Cingulum, D flexura ad Ilia, E Genu, F Pes, G suprema Cathedræ, H media Cathedræ, I Noua stella.', dansk: 'A Cassiopeias hoved, B brystet (Schedir), C bæltet, D bøjningen ved hoften, E knæet, F foden, G toppen af stolen, H midten af stolen, I den nye stjerne.' },
       { side: 'b1b', linjer: 'Under kortet', latin: 'Distantiam verò huius stellæ à fixis aliquibus in hac Cassiopeiæ constellatione, exquisito instrumento, & omnium minutorum capaci, aliquoties observavi. Inveni autem eam distare ab ea, quæ est in pectore, Schedir appellata B, 7. partibus & 55. minutis:', dansk: 'Afstanden fra denne stjerne til nogle af stjernerne i Cassiopeia har jeg målt flere gange med et fint instrument, der kan vise alle minutter. Jeg fandt, at den er 7 grader og 55 minutter fra stjernen i brystet, der hedder Schedir (B).' },
-      { side: 'brevet', linjer: 'Linje 1-4', latin: '… carere, visus diversitate: cùm tamen, si 15 saltem removeretur terræ semidiametris, ut illi sentiunt, in circulo Verticali, Horizonti vicina, paralaxin 3 Grad. plus ⅓ induxisset: sin verò 12. saltem (ut alii volunt) eandem, 4. partium cum ¼ effecisset.', dansk: '… (at stjernen er) uden parallakse. Var den kun 15 jordradier væk, som de mener, ville den nær horisonten flytte sig 3⅓ grad, og var den kun 12 væk (som andre vil have det), 4¼ grad.' },
+      { side: 'brevet', linjer: 'Linje 1-4', latin: '… carere, visus diversitate: cùm tamen, si 15 saltem removeretur terræ semidiametris, ut illi sentiunt, in circulo Verticali, Horizonti vicina, paralaxin 3 Grad. plus ⅓ induxisset: sin verò 12. saltem (ut alii volunt) eandem, 4. partium cum ¼ effecisset.', dansk: '… (at stjernen er) uden parallakse. Var den kun 15 jordradier (15 gange Jordens radius) væk, som de mener, ville den nær horisonten flytte sig 3⅓ grad, og var den kun 12 væk (som andre vil have det), 4¼ grad.' },
       { side: 'brevet', linjer: 'Linje 4-7', latin: 'Hæ verò tantæ differentiæ loci illius, à maxima altitudine in minimam, etiam sine instrumento, solis oculis, diligenter consideranti animadverti poterant. O crassa ingenia. O cæcos cœli spectatores.', dansk: 'Så store forskelle i dens plads, fra den står højest til lavest, kunne enhver, der så godt efter, se uden instrument, med øjnene alene. O tykke hoveder! O blinde iagttagere af himlen!' },
       { side: 'd2', linjer: 'Linje 9-16', latin: 'Quantùm verò ad colorem huius stellæ attinet, non semper eundem retinuit, sed ab initio albicans videbatur, & propius Ioviali splendori accessit: progressu autem temporis, lumine coarctato & inspissato, in rutilantem & Martium fulgorem degeneravit: qualis est Aldeboræ, aut illius, quæ in dextro humero Orionis rubescit.', dansk: 'Farven har ikke altid været den samme. I begyndelsen så den hvidlig ud og lignede mest Jupiters glans. Men efterhånden som lyset blev mindre og tættere, blev den til en rødlig glød som Mars, som Aldebaran eller stjernen, der lyser rødt i Orions højre skulder.' },
-      { side: 'd2', linjer: 'Linje 16-21', latin: 'Non tamen usq; adeo rutilans fuit, quemadmodum hæc in humero, sed propius ad colorem Aldeboræ accessit. Nunc autem relicto isto Martio rubore, in lividam transiit albedinem, ita ut hoc mense Maio, quiddam Saturnium & Veneri simile præ se ferat.', dansk: 'Den var dog ikke så rød som stjernen i skulderen, men nærmere Aldebarans farve. Nu har den forladt den røde farve og er blevet bleg og hvidlig, så den her i maj ligner Saturn og Venus lidt.' },
+      { side: 'd2', linjer: 'Linje 16-21', latin: 'Non tamen usq; adeo rutilans fuit, quemadmodum hæc in humero, sed propius ad colorem Aldeboræ accessit. Nunc autem relicto isto Martio rubore, in lividam transiit albedinem, ita ut hoc mense Maio, quiddam Saturnium & Veneri simile præ se ferat.', dansk: 'Den var dog ikke så rød som stjernen i skulderen, men nærmere Aldebarans farve. Nu har den forladt den røde farve og er blevet blygrå og hvidlig, så den her i maj ligner Saturn og Venus lidt.' },
     ],
   },
 };
@@ -440,14 +447,13 @@ export const OM = {
   ],
   nørd: {
     titel: 'Vil du vide mere?',
-    linje: 'Tallene, Månen, lyset og afstanden.',
+    linje: 'Månen, lyset, navnet og afstanden.',
     punkter: [
-      'Tychos tal mod i dag: Schedir 7° 55′ (7° 50′), stolens top 5° 21′ (5° 21′) og hoften 5° 1′ (5° 0′). Nutidens tal er vores udregning ud fra stjernernes pladser og midten af resten af supernovaen.',
-      'Var stjernen lige under Månen (52 jordradier, som Kopernikus regnede), ville den flytte sig 58½ minutter fra højt til lavt (side C3b). Månen er i dag ca. 60 jordradier væk.',
-      'Den var klarere end Venus i november, og nogle kunne se den om dagen. I maj 1573 var den som en stjerne af anden størrelse, og i begyndelsen af 1574 var den væk.',
+      'Var stjernen lige under Månen (52 gange Jordens radius væk, som Kopernikus regnede), ville den flytte sig 58½ minutter fra højt til lavt (side C3b).',
+      'Den var klarere end Venus i november, og nogle kunne se den om dagen. I maj 1573 var den kun som de fleste stjerner i Karlsvognen, og i marts 1574 kunne ingen se den mere.',
       'Afstanden i dag: ca. 8.000-12.000 lysår (skønnene er uenige). Resten blev fundet med radio i 1952 og kan ses i røntgen.',
       'Bogens titel, De nova stella, gav navnet: I dag hedder sådan en "nova" eller "supernova".',
-      'Stjerneparallaksen, Tycho ledte efter, blev målt af Friedrich Bessel i 1838: 0,3 buesekunder for stjernen 61 Cygni.',
+      'Stjerneparallaksen, Tycho ledte efter, blev målt af Friedrich Bessel i 1838: 0,3 buesekunder for stjernen 61 Cygni (et buesekund er 1/3600 af en grad).',
     ],
   },
   ærligt: {
@@ -455,11 +461,17 @@ export const OM = {
     linje: 'Det, vi har gjort enklere eller selv har fundet på.',
     punkter: [
       'Tycho var ikke den første, der så stjernen. Den dukkede op i begyndelsen af november, og mange så den, også i Kina. Men han målte den meget nøjagtigt og skrev bogen om den.',
-      'Han målte den høj og lav over flere måneder, ikke på én nat. I bogen drejer du himlen med et træk.',
-      'Tommelfingeren og Jorden med Månen i turen er ikke i rigtig størrelse: Månen er ca. 60 jordradier væk, men tegnet kun ca. 2½. Månens hop fra toppen til siden af Jorden er ca. 1 grad.',
-      'Instrumentet er tegnet som en passer med en bue. Hvordan hans så ud i 1572, ved vi ikke præcist.',
+      // Progymnasmata 1602 (Opera II s. 308, fakta afsnit 2)
+      'Tjenerne og bønderne står ikke i bogen fra 1573. Tycho fortæller om dem i sit store værk, der udkom i 1602, året efter hans død.',
+      // Opera II s. 338: "Angulo Instrumenti sæpenumero firmato …" (fakta afsnit 3). Skriv hverken "samme nat" eller "ikke samme nat"
+      'Tycho skruede tit instrumentet fast og så efter igen, når stjernen stod et andet sted på himlen. Fra den står højest til lavest, går der 12 timer. I bogen drejer du himlen med et træk.',
+      // Præcession: dek 61,8° i 1572 og 64,1° i dag. 7° 55′ og beviset ændrer sig ikke
+      'Himlen er tegnet, som den står i dag. I 1572 stod stjernen et par grader lavere, når den var lavest, fordi Jordens akse langsomt drejer.',
+      'Tommelfingeren og Jorden med Månen i turen er ikke i rigtig størrelse: Månen er ca. 60 gange Jordens radius væk, men tegnet kun ca. 2½. Månens hop fra toppen til siden af Jorden er ca. 1 grad.',
+      // Opera II s. 331-333 med tegning: fire alen (à 41 cm) lange arme af valnød og en bue af metal (fakta afsnit 3)
+      'Instrumentet er tegnet enklere, end det var. Tychos var en sekstant, der lignede en kæmpe passer: to arme af valnøddetræ på over halvanden meter med en bue af metal imellem.',
       'Klostertaget i turen står højere end et rigtigt tag, så man kan se, når stjernen står lavt.',
-      'Lysstyrken måned for måned er omtrentlig. Tycho skriver, i hvilken rækkefølge farverne kom, men hvilke måneder før maj, er vores bud.',
+      'Lysstyrken måned for måned er omtrentlig og følger det, Tycho skrev. Han skriver, at stjernen først var hvid, rødlig i begyndelsen af foråret 1573 og bleg i maj. Farverne ind imellem er vores bud.',
       'Han regnede stedet ud med to af tallene og vidste i forvejen, hvilken side af de to stjerner den stod på. I gåden bruger du det tredje tal til at vælge.',
       'Datoerne er i den gamle kalender. I vores kalender var aftenen den 21. november 1572.',
       'Han havde en kunstig næse efter en duel. Den var af messing, ikke af guld og sølv, som historien siger (en analyse i 2012).',
