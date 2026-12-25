@@ -462,3 +462,7 @@
   - *Gør:* Del stenen op, og følg med vilje det svage glas én gang. Find glasset på hylden, der stadig stråler. Træk barium op til fotografiet med en finger, og tryk på den streg, der er alene.
   - *Spørg bagefter:* Hvordan fandt de stofferne? (De delte stenen op og fulgte den del, der strålede mest.) Hvad var beviset på radium? (En streg, som intet kendt stof har.)
   - *Godt nok:* Han forstår selv "stærkere" og "svagere" på skalaen, og barium falder let på plads.
+- **87. Boghylden i introturen uden hak (Iris Xe, ca. 4 min):**
+  - *Hvor:* https://espenohalloran.github.io/atomlab/?maal#introtur på Normal, i samme vindue som sidst.
+  - *Gør:* Tryk "Nulstil" i måleren, lige når hylden kommer, og "Kopiér", når Jorden kommer. Send teksten.
+  - *Godt nok:* Ingen "ny shader" mens hylden vises (før fire hak på 70-80 ms), og intet hak, når bogen er åben, og måleren skriver "SMAA → FXAA" (før 105 ms). Billeder/s er nok stadig ca. 33 ved den åbne bog, for kun hakkene er rettet.

@@ -238,7 +238,7 @@ function vogtKanter(nu) {
 
 // Skifter kantudglatningen ('SMAA', 'FXAA' eller null = ingen). Bruges af værnet, kvalitetstrinnet og testene.
 // På touch skifter kvalitetstrinnet frem og tilbage mellem de to, så begge gemmes og genbruges (gemteKanter): Deres
-// shadere laves kun én gang (SMAA på forhånd, forvarmSMAA), og et skift laver ingen nye. På pc frigives den gamle.
+// shadere laves kun én gang (den anden på forhånd, forvarmKanter), og et skift laver ingen nye.
 const gemteKanter = {};
 const hentKanter = (slags) => (gemteKanter[slags] ??= slags === 'SMAA' ? lavSMAA() : new FXAAPass());
 export function skiftKanter(slags) {
