@@ -42,6 +42,7 @@ function lavEjer() {
     tag: (x) => { alt.add(x); return x; },
     farve: (kilde) => { const t = new THREE.Texture(kilde); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = LAV_KVALITET ? 4 : 16; t.needsUpdate = true; alt.add(t); return t; },
     tal: (kilde) => { const t = new THREE.Texture(kilde); t.anisotropy = LAV_KVALITET ? 2 : 8; t.needsUpdate = true; alt.add(t); return t; },
+    billeder: () => [...alt].filter((x) => x.isTexture),
     frigiv: () => { for (const x of alt) x.dispose(); alt.clear(); },
   };
 }
@@ -247,6 +248,7 @@ function lavFormer(ejer) {
 function lavReol(ting, bøger) {
   const { ejer, narv, træ } = ting;
   const g = new THREE.Group();
+  g.renderOrder = 1; // efter bøgerne: så springes det over, der står skjult bag dem. Billedet er helt ens, men ca. en tredjedel billigere at tegne
   const fra = -11, til = AFSTAND * bøger.length + 9, L = til - fra, midt = (fra + til) / 2;
   træ.wrapS = træ.wrapT = THREE.RepeatWrapping;
   const trætone = (farve, b, h, ru = 0.5) => {
@@ -628,12 +630,18 @@ export function lavIntroHylde() {
     gruppe.add(støv);
     opdater(0, 0);
     gruppe.visible = true;
-    // Shaderne laves her (egneShadere), én gang for hver slags: De ca. 30 materialer deler otte, og turen venter ellers på hvert materiale
+    // Shaderne laves her (egneShadere), én gang for hver slags: De ca. 30 materialer deler otte, og turen venter ellers på hvert materiale.
+    // Lamperne må kun tælles én gang: compile finder dem både i scenen og i det, den får, så med gruppen selv blev det shadere til to af
+    // hver lampe, som aldrig blev brugt, og de rigtige blev lavet midt i scenen (fire hak på 70-80 ms på Iris Xe, 24. december 2026)
     const { komponist, kamera } = verden;
     renderer.setRenderTarget(TEST_HURTIG ? null : komponist.readBuffer);
-    const slags = new Set([...renderer.compile(gruppe, kamera, scene)].map((m) => renderer.properties.get(m).currentProgram).filter(Boolean));
+    const udenLamper = { traverse: (f) => gruppe.traverse(f), traverseVisible: () => {} };
+    const slags = new Set([...renderer.compile(udenLamper, kamera, scene)].map((m) => renderer.properties.get(m).currentProgram).filter(Boolean));
     renderer.setRenderTarget(null);
     gruppe.visible = false; // (så billederne imens ikke venter på dem)
+    // Mens de laves, lægges alle billeder i grafikkortet. Ellers kom de først, når bøgerne kom ind i billedet (14 midt i scenen, bl.a. to
+    // omslag). Uden pauser: hver pause er et helt billede at tegne, og ventetiden blev længere
+    for (const t of ejer.billeder()) renderer.initTexture(t);
     for (const p of slags) { while (!væk && !p.isReady()) await new Promise((r2) => setTimeout(r2, 16)); if (væk) return; p.getUniforms(); await pusterum(); }
     gruppe.visible = true;
   }

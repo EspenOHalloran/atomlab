@@ -24,6 +24,7 @@ Navngiv chatten "Orkestrator (39)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Kører kl. 03.29:** hylden (test), "lyde og musik 3" (session_01VDmQu98DTnNn9VorCRDksr) og "Ret Galileis bog" (`claude/ret-galilei`). Derefter Huygens, Newton, Tycho, Ørsted, Curie, Rømer og Einstein.
 
 ## Morgenlisten til brugeren (tilføj løbende)
-- **Merget i nat:** portalen ved Ture (#1056) og Bohrs bog, alle 14 fund (#1059).
+- **Merget i nat:** portalen ved Ture (#1056) Bohrs bog, alle 14 fund (#1059), og hakkene ved boghylden (#1061, brugeren skal måle igen på Iris Xe, nr. 87 i Ikke afprøvet).
 - **Valg, der kan ændres:** (1) Hylden: reolen tegnes efter bøgerne (ens billeder). (2) Bohr: "Kan man se lyset?" har et kort svar i trin 1, og sætningen om den halve centimeter er flyttet til "Ærligt talt" (linjen rullede på en telefon på langs). (3) Bohr: "næsten alle de andre er usynlige" og ikke "alle". (4) Bohr: "så vidt vi ved" ved ordet København (1955).
+- **Startet af orkestratoren kl. 03.45:** ringen på Enceladus og den samme lampefejl som ved hylden i fire andre dele (en kendt fejl fra åbne punkter, måles først), session_01VDmQuBbZKM2WTJ7QAa4vux, `claude/maaner-ring`.
 - **Mangler svar:** sammenstødets lyd, docken, drejebogen om kvantecomputeren og kryptering, og Einsteins to steder.

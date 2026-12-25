@@ -253,7 +253,7 @@ for (const [navn, opts] of [['pc', { viewport: { width: 1280, height: 800 } }], 
     const c = s.verden.renderer.domElement;
     return { trin: s.kvalitetstrin(), pr: s.verden.renderer.getPixelRatio(), kanter: s.kanterSlags(), lærred: c.width, glød: s.verden.glød.renderTargetsHorizontal[0].width, sidst: s.verden.komponist.passes.at(-1) === s.verden.kanter };
   });
-  // SMAA's shadere laves på forhånd (forvarmSMAA, 2,5 s efter start), så skiftet til Høj ikke laver nye
+  // SMAA's shadere laves på forhånd (forvarmKanter, 2,5 s efter start), så skiftet til Høj ikke laver nye
   await page.waitForTimeout(5000);
   const programmer = () => page.evaluate(async () => (await import('/js/scene3d.js')).verden.renderer.info.programs.length);
   // Antallet af shadere, når der ikke kommer flere: 2 s og mindst tre tegnede billeder uden nye. Kun 2 s er ikke nok: Er der
