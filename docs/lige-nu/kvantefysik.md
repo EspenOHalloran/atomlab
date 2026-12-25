@@ -23,12 +23,10 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 B1, B2, T1, T2, T3 (den første tur), W2 (detektorskærmen), rettelse 1 efter prøven og "To steder" er flyttet til [arkiv/historik/kvantefysik.md](../arkiv/historik/kvantefysik.md).
 **Bænken fra Blender (23. december 2026, status prøve, nr. 69)** er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 
-Lampen på bænken (22. december 2026, prøven er nr. 23) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
-
 "Atomets toner" (lavet om 6. december 2026) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md). **Stadig åbent derfra:** Lampens ultraviolette lys i laboratoriet er lilla (jeres svar 5): skal det også være gråt?
 
 ## Næste
-**K2: kvantecomputeren i Blender og trin 1** ([prompt](../prompt-kvantecomputer-2.md), Opus, effort høj, ny session, skitsen først). Derefter K3 (trin 4-5, opsamling og links). Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
+**K2, anden halvdel: turens trin 1** ([prompt](../prompt-kvantecomputer-2b.md), Opus, effort høj, ny session, gren `claude/kvantecomputer-k2`, ingen PR endnu). Maskinen er bygget i Blender og set i browseren 25. december 2026 ([skitsen](../blender-proeve/kvantecomputer-skitse.jpg)). Formen og kulden som "grader over det koldeste, noget kan blive" er valgt af orkestratoren 25. december 2026 og kan ændres af jer. Derefter K3 (trin 4-5, opsamling og links). Tag prøven af "Atomets toner" og "Gennem bakken" før K3.
 **Prøven af bænken fra Blender på Tab A11** (nr. 69): Kører den lige så glat som den gamle?
 **Prøven af lampen på bænken (nr. 23), og prøven af den nye "Atomets toner" og "Gennem bakken"** med jeres søn (de nye spørgsmål i planen afsnit 7).
 
