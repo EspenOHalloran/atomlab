@@ -13,8 +13,6 @@
 
 Begge er over kravet på 50 billeder/s. Målesiden tegner lige så mange punkter i alt som hele skærmen (1920 × 1200 på Tab A11), men i rammens form, så lærredet kan være bredere end skærmen.
 
-**Mangler før merge (slettes, når den er merget):** (1) Samlingen `--ændret` kørte 25. december kl. 21.31 UTC: 55 bestået, ca. 45 manglede. (2) Hent main (8decad01) ind. Konflikterne er kun i testlisterne: tag mains side, og sæt `liv-celle` og cellens filer ind igen. (3) Kør alene: `liv-celle` (testen er rettet, ikke kørt), `kosmos` (kendt ustabil, 17 → 20), `opdagelser` og `opdagelser-2`. (4) Billeder af cellen, PR og merge, når alt er grønt.
-
 **Næste i Liv:** Væsken og cellekernen, PR 2 ([prompt](../prompt-liv-vaeske.md), jeres ja 25. december). PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
