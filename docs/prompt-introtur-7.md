@@ -5,6 +5,7 @@
 - **Billeder:** [de to scener, skiftene og tablet](introtur/stregkoden-gaaderne.jpg), [hele turen på pc](introtur/hele-turen-pc.jpg) og i fuld 4K [stregkoden](introtur/stregkoden-4k.jpg) og [gåderne](introtur/gaaderne-4k.jpg).
 - **Længden:** 174 s med slutkortet (før 146 s).
 - **Tests:** `--ændret`, 11 tests. `introtur` fejlede først sammen med andre (en scene på 1,2 s var forbi, før den blev målt). Testen er rettet, og den gav derefter 26 OK, 0 fejl både sammen med `opdagelser` og alene. De andre ti bestod.
+- **Skiftene** fra Enceladus til solopgangen er filmet med fuld grafik: jævne toninger og ingen blink. Mellem scenerne er skærmen sort, til den næste er klar.
 - **`/faktatjek`:** Intet skulle rettes (kilderne står i drejebogens "Fakta").
 
 ## Målt i testbrowseren (intet grafikkort, uden glød, 320 × 180, ikke Tab A11 og ikke 4K)
