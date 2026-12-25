@@ -17,6 +17,8 @@
 - **Set, ikke rettet:** Når man kommer op i kredsløb igen, er ringen der med det samme uden at tone ind.
 - **Ikke afprøvet:** på en rigtig skærm.
 
+**Samme dag: Lamper, der blev talt to gange, når shaderne laves på forhånd.** Målt og rettet ét sted (`lavShadereFørst` i `js/solsystem/shadere.js`): Rejsen i tid, Solstormen og Land med Huygens laver ikke længere deres shadere igen i det første billede. Billederne er ens pixel for pixel. Svaret og tallene står i [Åbne punkter](aabne-punkter.md). Ikke målt: hvor meget det giver på jeres pc og tablet.
+
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [Ikke afprøvet](../ikke-afproevet.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
 - **Prøven** af "Stå på månerne" og af "Under isen" og "Land med Huygens" med jeres søn (status **prøve**, punkt 4 i Ikke afprøvet; de to andre står i [arkivet](../arkiv/ikke-afproevet-dec-2026.md)). Det er jeres, ikke en session.
