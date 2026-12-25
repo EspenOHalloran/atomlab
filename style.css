@@ -1287,7 +1287,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
    ændrede står i stedet for titlen (tallet siger, hvad der sendes), og tælleren og ringen står på én linje. */
 @media (max-width: 560px), (max-height: 500px) { .kv-skilt { top: 6px; padding: 4px 12px 5px; } .kv-skilt p { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .kv-skilt-tal-række { flex-wrap: nowrap; column-gap: 10px; } .kv-skilt:has(.kv-skilt-ekstra:not([hidden])) .kv-skilt-titel { display: none; } .kv-skilt-titel { font-size: 15px; } .kv-skilt-ekstra { font-size: 14px; } .kv-skilt-tal, .kv-skilt-ring, .kv-skilt-ring small { font-size: 13px; } .kv-skilt-tal b { font-size: 19px; } .kv-skilt-ring b { font-size: 18px; } .kv-skilt.midt { transform: translate(-50%, -50%) scale(1.15); } }
 @media (prefers-reduced-motion: reduce) { .kv-skilt { transition: none; } }
-#kvante.bakke .kv-kun-baenk, #kvante:not(.bakke) .kv-kun-bakke, #kvante.toner .kv-kun-baenk, #kvante:not(.toner) .kv-kun-toner { display: none; } /* Bakken (forløb 3, js/kvante-bakke.js): Klassen bakke (eller toner, js/kvante-toner.js) viser bakkens (eller strengens og trappens) styring og lag i stedet for bænkens */
+#kvante.bakke .kv-kun-baenk, #kvante:not(.bakke) .kv-kun-bakke, #kvante.toner .kv-kun-baenk, #kvante:not(.toner) .kv-kun-toner, #kvante.qubit .kv-kun-baenk, #kvante:not(.qubit) .kv-kun-kugle { display: none; } /* Bakken (forløb 3, js/kvante-bakke.js): Klassen bakke (eller toner, js/kvante-toner.js) viser bakkens (eller strengens og trappens) styring og lag i stedet for bænkens */
 #kvante .kv-ture { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; } /* Listen over scenerne (Livs liste), to på en række, så bænkens styring ikke skubbes ned. Den scene, man er i, er fyldt */
 #kvante .kv-tur { gap: 6px; padding: 4px 8px; font-size: 13.5px; line-height: 1.2; }
 #kvante .kv-tur.her { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); cursor: default; }
@@ -1304,6 +1304,14 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .kvb-mærke[hidden] { display: none; }
 @media (max-width: 560px), (max-height: 500px) { .kvb-mærke { font-size: 12px; padding: 2px 7px; gap: 5px; } .kvb-mærke i { width: 20px; } }
 @media (prefers-reduced-motion: reduce) { .kvb-mærke.bakke { animation: none; } }
+#kvante .kvk-tip { margin: 0; font-size: 13px; line-height: 1.35; color: var(--svag); } /* Kuglen (forløb 4, js/kvante-kugle.js): 0 og 1 ved polerne og svarenes navne under rørene */
+#kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.en { padding: 0 9px; font-size: 22px; font-weight: 800; line-height: 1.25; }
+#kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.rør0 { color: #8fe9ff; }
+#kvante .kvb-mærke.kvk.en, #kvante .kvb-mærke.kvk.rør1 { color: #eab0ff; }
+#kvante .kvb-mærke.kvk.spids, #kvante .kvb-mærke.kvk.vandret { color: #ffe2a0; font-weight: 700; }
+#kvante.qubit #kvHvorfor:empty { display: none; }
+@media (max-height: 500px) { #kvante .kvk-tip { display: none; } } /* så "Mål" kan ses uden at rulle på en telefon på langs */
+@media (max-width: 560px), (max-height: 500px) { #kvante .kvb-mærke.kvk.nul, #kvante .kvb-mærke.kvk.en { font-size: 17px; padding: 0 7px; } }
 #kvante .kv-valg.fem { grid-template-columns: repeat(5, minmax(0, 1fr)); } /* Strengen og trappen (forløb 2, js/kvante-toner.js): fem knapper til trinene, regnbuen under farveskyderen og mærkerne i scenen */
 #kvante .kvt-knapper { grid-template-columns: minmax(0, 1fr); }
 #kvante .kvt-regnbue { display: block; height: 6px; margin: -10px 8px 6px; border-radius: 3px; opacity: 0.85; }

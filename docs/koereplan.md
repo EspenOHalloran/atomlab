@@ -70,7 +70,7 @@ Svarene fra 28. november 2026: [proeven-svar-2026-11.md](proeven-svar-2026-11.md
 - **S3b og Mars ekstra 4** venter på jer ([lige-nu/solsystemet.md](lige-nu/solsystemet.md)).
 
 ## Ikke startet (i rækkefølge)
-1. **Sammenfiltring** (jeres ønske 30. november 2026): eget trin i forløb 4 nu og eget forløb i 3D efter version 1 er forslaget i [drejebog-kvantecomputer.md](drejebog-kvantecomputer.md) afsnit 5. Venter på jeres svar.
+1. **Sammenfiltring** (jeres ønske 30. november 2026): eget trin i forløb 4 nu og eget forløb i 3D efter version 1 er forslaget i [drejebog-kvantecomputer.md](drejebog-kvantecomputer.md) afsnit 5. Svaret 25. december 2026: trin 4 bygges i K3, og 3D-forløbet afgøres efter version 1.
 2. **Kvantefysik videre:** PR 2 (turen) og PR 3 ("Større …" og Gåde-kortet), forløb 2-3 (planen: [plan-kvante-forloeb-2-3.md](plan-kvante-forloeb-2-3.md), jeres go 2. december 2026, B1 og B2 er lavet samme dag: forløb 3 "Gennem bakken" er færdigt, status prøve, næste er T1-T3), kvantecomputeren til sidst ([lige-nu/kvantefysik.md](lige-nu/kvantefysik.md)).
 3. **Gåderne i 3D** G4a-G4d (Antistof først, så skinnen, et go pr. del), plads til 11 gåder, "Hvordan virker tyngdekraften i det allermindste?" efter Kvantefysik forløb 1 ([plan-gaader-3d.md](plan-gaader-3d.md)).
 4. **Videnskabsfolkene:** de otte fra faktagrundlaget, så Galilei og Newton, en bog i 2D i fem lag ([plan-videnskabsfolk.md](plan-videnskabsfolk.md), [lige-nu/videnskabsfolkene.md](lige-nu/videnskabsfolkene.md)).
