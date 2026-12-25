@@ -7,7 +7,7 @@
 
 **Kort sagt:** Turen og beviset holder. Men tre ting i "Ærligt talt" og månederne er forkerte (fund 1, 3 og 4), og gåden siger noget, der ikke passer med kortet, når man starter med den øverste knap (fund 2). Tre af fejlene kommer fra faktafilen og fælderne, så de skal også rettes dér.
 
-**Status 25. december 2026: Alle 12 fund er tjekket igen (Opera II og Dreyer læst igen i OCR-teksten, og regnestykkerne kørt igen) og rettet.** Ingen venter. De ændrede steder i turen og gåden er set på pc (1280×800) og telefon (375×667, 390×844, 844×390 og 667×375). Linjenumrene i fundene er fra før rettelserne.
+**Status 25. december 2026: Alle 12 fund er tjekket igen (Opera II og Dreyer læst igen i OCR-teksten, og regnestykkerne kørt igen) og rettet.** Ingen venter. De ændrede steder i turen, gåden og "Om Tycho" er set på pc (1280×800) og telefon (375×667 og 844×390) og målt på 390×844 og 667×375. Linjenumrene i fundene er fra før rettelserne.
 
 **De nye kilder:**
 - **Tycho selv:** *Astronomiæ Instauratæ Progymnasmata* (hans store værk, udgivet efter hans død) i *Opera omnia* bind II, archive.org `operaomniaedidit02brahuoft`. Kun s. 308 og 330-332 er læst, i OCR-teksten.
