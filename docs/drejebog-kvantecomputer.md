@@ -169,5 +169,6 @@
 ## Jeres svar
 1. **De to forløb: "byg begge"** (25. december 2026). Kvantecomputeren først.
 2. **Sammenfiltring:** "lad mig tage stilling til 3d om sammenfiltring når version 1 er færdig" (25. december 2026). Trin 4 bygges som i drejebogen. 3D-forløbet er hverken besluttet eller afvist: Spørg igen, når version 1 er færdig.
+3. **Rækkefølgen:** "Byg kvantecomputeren nu" (25. december 2026). Den venter ikke på prøven af "Atomets toner" og "Gennem bakken". Prøven bør tages før K3.
 
-*(Spørgsmål 3-5 stilles ét ad gangen og skrives ind her. K1 starter ikke før.)*
+*(Spørgsmål 4-5 stilles ét ad gangen og skrives ind her. K1 rører hverken maskinen (4) eller nyheden (5) og må starte på den næste ledige plads.)*
