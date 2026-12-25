@@ -547,6 +547,7 @@ tjek('skriften og licensen ligger i fonts/', existsSync(PROJEKT + 'fonts/atomlab
   const faser = new Set([...kendt.values()].map((v) => v.j.fase)), svagt = [...kendt.values()].filter((v) => v.j.fase === 'blind');
   tjek('Curies gåde: fra alle steder i jagten er der en vej til radium og over polonium, hver deling har præcis ét stærkt glas, det svage har en vej tilbage, og man kan ikke vælge, før begge er målt',
     kendt.size > 40 && når.size === kendt.size && faser.has('navn') && svagt.length === 3 && svagt.every((v) => muligt(v.j).join() === 'tilbage') && TRIN.every((t) => t.del.filter((d) => d.stærk).length === 1)
+    && new Set(TRIN.map((t) => t.del.findIndex((d) => d.stærk) ^ (t.byt ? 1 : 0))).size === 2 // det stærke står ikke i den samme side alle gange
     && nøgle(gør(gør(nyJagt(), 'del'), 'følg', 1)) === nøgle(gør(nyJagt(), 'del')), `${kendt.size} steder, ${når.size} når frem`);
   const fakta = readFileSync(new URL('../docs/fakta-videnskabsfolk/curie.md', import.meta.url), 'utf8'), alt = JSON.stringify(G), tal = [...new Set((alt.replace(/Del \d af \d|før60|nu900/g, '').match(/\d+(,\d+)?/g) ?? []))].sort().join();
   tjek('Curies gåde: tallene er kun 2,5, 400, 60 og 900 (og 1898), de står i faktafilen, og teksten siger, at det er Demarçays streg, at polonium ikke gav en ny streg, og aldrig "forkert"',
@@ -3033,12 +3034,12 @@ for (const [width, height, rolig] of [[375, 667, false], [844, 390, true]]) {
   t = await gør('følg', 0); krav('det svage glas', t.fase === 'blind' && t.plet < -0.8 && /Gå tilbage/.test(t.linje), t);
   t = await gør('tilbage'); krav('tilbage', t.fase === 'gaffel' && t.målt.every(Boolean), t);
   t = await gør('følg', 1); krav('trin 2', t.trin === 1 && t.hylde.join() === 'uran' && /ikke uranet, der er stærkest/.test(t.linje), t);
-  for (const nr of [2, 3]) { await gør('del'); await gør('mål', 1); await gør('mål', 0); t = await gør('følg', 1); if (nr === 2) krav('trin 3', t.trin === 2, t); }
+  for (const nr of [2, 3]) { await gør('del'); if (nr === 2) { const k = await page.evaluate(() => [...document.querySelectorAll('#opdBog .cg-knap')].map((b) => b.dataset.i).join()), s = await S('steder'); krav('det stærke til venstre i trin 2', k === '1,0' && s.find((q) => q.i === 1).x < s.find((q) => q.i === 0).x, { k, s }); } await gør('mål', 1); await gør('mål', 0); t = await gør('følg', 1); if (nr === 2) krav('trin 3', t.trin === 2, t); }
   krav('polonium', t.fase === 'fund' && t.søjle === 400, t);
-  await gør('navngiv'); await gør('hylden');
-  t = await gør('find', 1); krav('det blå glas', t.fase === 'hylde' && Math.abs(t.plet) < 0.15, t);
+  await gør('navngiv'); t = await gør('hylden'); krav('intet glas lyser, før man har målt', t.vink === 0 && !t.harSkær, t);
+  t = await gør('find', 1); await S('spol', 1.2); t = await T(); krav('det blå glas, og så lyser det gule', t.fase === 'hylde' && Math.abs(t.plet) < 0.15 && t.vink === 1, t);
   t = await gør('find', 0); krav('det gule glas', t.fase === 'fundet' && t.plet > 0.5, t);
-  t = await gør('tag'); krav('60', t.søjle === 60, t);
+  t = await gør('tag'); krav('60 og skiltet om, at strålingen er tegnet', t.søjle === 60 && t.harSkær, t);
   await gør('rens'); t = await gør('rens'); krav('ingen tal imellem', t.søjle === 60, t);
   t = await gør('rens'); krav('900', t.fase === 'rest' && t.søjle === 900, t);
   t = await gør('lys'); krav('fotografiet', t.fase === 'foto', t);
@@ -3071,7 +3072,7 @@ for (const [width, height, rolig] of [[375, 667, false], [844, 390, true]]) {
   // Vejen videre (C5) åbner skuret
   await page.tap('#opdBog .tg-videre');
   krav('vejen til skuret', await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'skuret' && atomlabTest.opdagelser.scene?.()?.visSkuret), slut);
-  tjek(`Curies gåde ${rolig ? 'med knapperne og "reducer bevægelse"' : 'med fingeren på tegningen'} på ${width}×${height}: det svage glas giver et vink og en vej tilbage, 400, 60 og 900 kommer, det gule glas stråler stadig, og stregen uden makker er radium. Alle knapper kan ses hele vejen`,
+  tjek(`Curies gåde ${rolig ? 'med knapperne og "reducer bevægelse"' : 'med fingeren på tegningen'} på ${width}×${height}: det svage glas giver et vink og en vej tilbage, 400, 60 og 900 kommer, det gule glas stråler for meget (og lyser først, når man har målt), og stregen uden makker er radium. Alle knapper kan ses hele vejen`,
     !fejlG.length && !ude.length, JSON.stringify({ fejlG, ude: [...new Set(ude)] }));
   await ctx.close();
 }
