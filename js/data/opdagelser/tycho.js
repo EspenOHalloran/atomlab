@@ -454,6 +454,7 @@ export const OM = {
       'Afstanden i dag: ca. 8.000-12.000 lysår (skønnene er uenige). Resten blev fundet med radio i 1952 og kan ses i røntgen.',
       'Bogens titel, De nova stella, gav navnet: I dag hedder sådan en "nova" eller "supernova".',
       'Stjerneparallaksen, Tycho ledte efter, blev målt af Friedrich Bessel i 1838: 0,3 buesekunder for stjernen 61 Cygni (et buesekund er 1/3600 af en grad).',
+      { tekst: 'At måle fra to steder er en god idé til meget andet. Under første verdenskrig fandt Marie Curie granatsplinter på samme måde: med to røntgenbilleder fra hver sit sted.', gaa: 'opdagelser:curie:splinten', knap: 'Find splinten' }, // Curie C8
     ],
   },
   ærligt: {

@@ -10,6 +10,7 @@ export const BOGEN = {
   titel: 'Siderne fra 1898',
   intro: 'De fire sider er fra et fransk tidsskrift for videnskab, der kom hver uge. Her står tallene og navnene, som de blev trykt i 1898.',
   næste: 'Næste side',
+  sidst: 'Men hvad gjorde Marie selv?', // C8: det første spørgsmål i "Om Curie"
   vælg: 'Tryk på et sted, der lyser. Så kommer den franske tekst og vores oversættelse.',
   stedLatin: 'Fransk',
   stedDansk: 'På dansk',

@@ -8,6 +8,7 @@ export const HVORFOR = {
     spørgsmål: 'Er det farligt?',
     svar: 'Strålingen fra et henfald har så meget energi, at den kan slå elektroner løs fra atomerne i din krop. Så kan molekylerne gå i stykker, også DNA\'et i dine celler. Lidt stråling får du hele tiden fra naturen, og kroppen reparerer det meste. Det farlige er meget stråling på kort tid, eller radioaktive stoffer, der kommer ind i kroppen. Det kommer an på, hvor meget, hvor længe og hvilken slags.',
     næste: 'dna',
+    link: { tekst: 'Hvad vidste Marie Curie om det? ›', gaa: 'opdagelser:curie:skuret' }, // Curies bog, C8
   },
   dna: {
     spørgsmål: 'Hvad gør strålingen ved DNA\'et?',

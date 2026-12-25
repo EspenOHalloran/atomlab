@@ -2,6 +2,8 @@
 
 *Skrevet 25. december 2026 efter C7 (spor Videnskabsfolkene). Alt andet i bogen er lavet. C8 er den sidste side og linkene begge veje. Så er bogen hel. Én PR. **Model: Opus. Effort: høj** (fakta om faren, Nobelprisen og kisten).*
 
+**Status: lavet 25. december 2026.** Bogen er hel.
+
 **Kan ikke køre samtidig med** en anden session i sporet Videnskabsfolkene. C8 retter én linje i andre dele, så spørg orkestratoren, om nogen arbejder i Værkstedet, Lys, Tychos eller Einsteins bog.
 
 ## Prompt (kopiér)
