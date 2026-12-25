@@ -17,6 +17,7 @@ Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestra
 3. **Væsken i Liv** (`docs/prompt-liv-vaeske.md`), når cellen er merget.
 4. **Curies bog C6, C7 og C8** ([C6](prompt-curie-7.md)). Har brugerens go fra 23. december. Bogen mangler tre dele.
 5. **Drejebogen om kvantecomputeren og kryptering** ([prompt](prompt-kvantecomputer-drejebog.md), kun dokumenter, Opus, xhigh). Brugerens go 25. december: "Go til kvantecomputer og krypro." Kan tage enhver fri plads. Byg først, når brugeren har set drejebogen.
+6. **Kog [Ikke afprøvet](ikke-afproevet.md) ned** fra ca. 80 til ca. 10 punkter, resten til arkivet (kun dokumenter, Småting, Opus, medium). Lovet brugeren 25. december. Kan tage enhver fri plads, helst når nr. 1-3 er merget.
 
 ## Spørgsmål til brugeren, ét ad gangen
 1. **Besvaret 25. december:** Drejebogen om kvantecomputeren og kryptering har go (nr. 5 i køen).
@@ -25,4 +26,4 @@ Navngiv chatten "Orkestrator (41)". Læs [prompt-orkestrator.md](prompt-orkestra
 4. **En lydknap, mens introturen kører,** anbefalet ja, ikke bygget.
 
 ## Brugerens spørgsmål 25. december: "Har vi ikke snart alt indholdet på plads til den første version af atomlab?"
-(40)'s svar: Ja, næsten. Af det, der har go, mangler Curies tre dele. Kvantecomputeren (forløb 4) har kun faktagrundlag og en kort skitse, intet er bygget. Forslaget er at lukke for nyt indhold efter Curie og kvantecomputeren og derefter bruge tiden på prøverne ([Ikke afprøvet](ikke-afproevet.md) er vokset til ca. 80 punkter, målet er ca. 10) og på [Før vi deler](foer-vi-deler.md). **Det er et forslag, brugeren har ikke sagt ja endnu.** Blender i introturen: Kun hylden er en kandidat, og den røres ikke uden et ja.
+(40)'s svar: Ja, næsten. Af det, der har go, mangler Curies tre dele. Kvantecomputeren (forløb 4) har kun faktagrundlag og en kort skitse, intet er bygget. Forslaget er at lukke for nyt indhold efter Curie og kvantecomputeren og derefter bruge tiden på prøverne ([Ikke afprøvet](ikke-afproevet.md) er vokset til ca. 80 punkter, målet er ca. 10) og på [Før vi deler](foer-vi-deler.md). **Brugerens svar samme dag: "ja, luk for nye emner efter kvantecomputeren og kryptering"** (skrevet øverst i [køreplanen](koereplan.md)). Start derfor ingen andre nye emner. Blender i introturen: Kun hylden er en kandidat, og den røres ikke uden et ja.
