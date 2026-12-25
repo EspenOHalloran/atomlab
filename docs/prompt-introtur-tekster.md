@@ -4,10 +4,10 @@
 
 **Brugerens ord (25. december 2026):** "Kunne der stå en lille tekst til hver sekvens? Altså eksempelvis "se livet opstå i bla bla bla", se "en stjerne eksponere i...", læs de store forskeres teorier i opdagrlserne" etc. […] Fonten til den øvrige tekst kan vi måske også gøre mere elegant."
 
-**Brugerens valg:** *(udfyldes før start: skrift A, B eller C, og ja eller nej til de fire ændrede tekster)*
+**Brugerens valg:** *(udfyldes før start: skrift A, B eller C, ja eller nej til de fire ændrede tekster på skiltene, og ja eller nej til hver af ændringerne i historien, afsnit 3)*
 
 ## Prompt (kopiér)
-> Navngiv chatten "Forløb · Introturen: skilte og skrift". Læs `docs/prompt-introtur-tekster.md` (brugerens valg står øverst), `docs/kode/introtur.md`, `js/data/introtur.js` og `introtur.css`, og kun de steder i `js/introtur.js`, der nævnes i prompten. Tjek først, at lyden er merget. Byg skriften og skiltene, tag billeder, og send dem med en ærlig vurdering til orkestratoren, før der merges.
+> Navngiv chatten "Forløb · Introturen: skilte og skrift". Læs `docs/prompt-introtur-tekster.md` (brugerens valg står øverst), `docs/kode/introtur.md`, `js/data/introtur.js` og `introtur.css`, og kun de steder i `js/introtur.js`, der nævnes i prompten. Tjek først, at lyden er merget. Byg skriften, skiltene og de valgte sætninger, tag billeder, og send dem med en ærlig vurdering til orkestratoren, før der merges.
 
 ## 1. Skriften
 Anbefalet: **A, Marcellus.** Den holder på den lyse is, passer til de gamle bøger og er tydeligt tyndere end i dag (systemskrift, 600).
@@ -30,20 +30,20 @@ Nye felter i scenerne i `HEL`: `skilt: [navn, opfordring]` og `skiltFra` (sekund
 |---|---|---|---|
 | `flammen` | Ild | Tænd lyset, / og find ud af, hvad en flamme er | 6,5 |
 | `dna` | Liv | Rejs ind i en celle, / og læs i opskriften på dig | 5 |
-| `stjernen` | Stjerneovnen | Smelt atomkerner sammen | 3 |
+| `stjernen` | Stjerneovnen | Smelt atomkerner sammen | 14 (3 s efter svaret, se afsnit 3) |
 | `supernova` | Kosmos | Få en stjerne til at eksplodere | 9 |
 | `sorthul` | Kosmos | Kom tæt på et sort hul | 5 |
 | `nystjerne` | Kosmos | Se en stjerne blive født | 8,5 (den tænder ved 7,4) |
 | `saturn` | Solsystemet | Besøg planeterne | 6 |
 | `enceladus` | Solsystemet | Land på en måne / dækket af is | 6 |
-| `boegerne` | Opdagelserne | Åbn forskernes bøger, / og gør opdagelserne selv | 7,8 (sætningen går ved 7,2) |
+| `boegerne` | Opdagelserne | Åbn forskernes bøger, / og gør dem kunsten efter | 7,8 (sætningen går ved 7,2) |
 | `solopgang` | (intet) | | |
 
 **Ændret fra det første udkast** (brugeren skal sige ja):
 - "læs i opskriften", for man læser et stykke gen og ikke det hele.
 - "Få en stjerne til at eksplodere", for man trykker selv på "Lad stjernen eksplodere", og turen har lige vist den. "Se en stjerne eksplodere" passer også.
 - "dækket af is", for kun skallen er is. Under den er der et hav og en stenkerne (`docs/fakta-solsystemet/del1-saturn-og-maanerne.md`).
-- Bøgerne: "Løs de gåder, forskerne selv stod med" kan forveksles med delen Gåderne, som får sin egen scene ([prompt-introtur-6.md](prompt-introtur-6.md)).
+- Bøgerne: "Løs de gåder, forskerne selv stod med" kan forveksles med delen Gåderne, som får sin egen scene ([prompt-introtur-6.md](prompt-introtur-6.md)). "Opdagelse" står allerede i den store sætning, så skiltet siger det ikke igen.
 
 **Udseende og plads** (målt i skitsen på 1280 × 720 og 360 × 640):
 - Øverst til venstre: `left: max(24px, 3.4vw); top: max(22px, 5vh)`, plus `env(safe-area-inset-*)`. Tekst `clamp(17px, 1.85vmax, 28px)`, navnet 1,32 gange større, en tynd streg på 1,9em under navnet, `white-space: pre-line`, højst 18em bred, og den samme bløde skygge bag. Ingen kant (stilguiden A4: en kant betyder "tryk her").
@@ -52,7 +52,24 @@ Nye felter i scenerne i `HEL`: `skilt: [navn, opfordring]` og `skiltFra` (sekund
 - Knappen "Skjul teksten" (`uden-tekst`), pausen og slutkortet gælder også skiltet. Det toner som `.intro-tekst`, og `prefers-reduced-motion` gælder.
 - Nye scener (stregkoden, gåderne og carbonatomet) skal også have et skilt.
 
-## 3. Koden
+## 3. Historiens sætninger (review 25. december 2026)
+**Brugerens ord:** "Lav også review af teksterne i Introen. Altså dem der fortalte historien i forvejen." Kun det, brugeren siger ja til, rettes. Alt, der ikke står her, bliver.
+
+| Hvor | Nu | Forslag | Hvorfor |
+|---|---|---|---|
+| `HEL` DNA **(vigtig)** | Dit DNA er lavet af atomer, ligesom lyset. | I er begge lavet af atomer. Her er dit DNA. | "Lyset" kan læses som lys, og lys er ikke lavet af atomer. Svarer på turens spørgsmål |
+| `HEL` stjernen **(vigtig)** | Carbonatomerne i jer begge blev til inde i gamle stjerner. | `tekst: undefined, tekster: [[2.5, 'Carbon er i jer begge, men hvor kommer det fra?'], [9.8, ''], [11, 'Det blev til inde i gamle stjerner.']]` | Spørgsmålet før svaret. 11 sekunder var uden tekst, og carbon var ikke nævnt før |
+| `HEL` Enceladus **(vigtig)** | Derfor er isen på Saturns måne … | Selv isen på Saturns måne Enceladus er lavet af atomer, du også har i dig. | Is er hydrogen og oxygen overalt, så "Derfor" er en forkert årsag |
+| `HEL` det sorte hul | Midten falder sammen og kan blive til et sort hul. | Nogle gange bliver stjernens midte til et sort hul. | "Midten" af hvad? Og den falder sammen før eksplosionen |
+| `KORT` stjernen | De blev til her. | Mange af dem blev til her. | Ca. 6 af 10 atomer i kroppen er hydrogen fra Big Bang |
+| `SLUT.ærligt` | Ca. 9 ud af 10 kilo af dig blev til i stjerner. … | Vejer du 50 kilo, er ca. 45 af dem lavet i stjerner. Resten er mest hydrogen fra Big Bang, og det er endnu ældre. | Lettere at se for sig. 50 × 0,905 = 45,25 |
+| Startkortet (`længde()`) | Ca. 2 minutter | Ca. 2½ minut | Hele turen er 146 s og rundes ned. Rund til halve minutter |
+
+- **Den tomme tekst imellem** (`[9.8, '']`) er nødvendig: `visTekst` skifter ordene med det samme, hvis der ikke er en pause.
+- **Bygges carbonatomet som sin egen scene** ([prompt-introtur-6.md](prompt-introtur-6.md), punkt 4), flytter spørgsmålet derhen, og stjernen beholder kun svaret.
+- Rettes en sætning, så ret den også i `docs/drejebog-introtur.md` ("Scenerne" og "Den korte udgave"), i kommentaren øverst i `js/data/introtur.js` ("De blev til her") og i `tests/introtur.mjs`, hvis den står der.
+
+## 4. Koden
 - `js/introtur.js`: et `<p class="intro-skilt">` med `<b>` og `<span>` i `lavLag()` (`textContent`, ikke HTML), `el.skilt`, og `visSkilt()` ved siden af `visTekst()` i `opdater()`, i `visSlut()` og alle de steder, `visTekst('')` kaldes. `tilstand()` får `skilt`.
 - `introtur.css`: en egen blok. Lyden har også rettet i `js/introtur.js`, så merge `main` ind først.
 
