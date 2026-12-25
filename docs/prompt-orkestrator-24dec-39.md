@@ -16,3 +16,14 @@ Navngiv chatten "Orkestrator (39)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Musikken er "Filmen"** (brugerens valg), og **sammenstødet "lyder kunstig"**: Ny lytteprøve med optagede lyde i "Forløb · Introturen: lyde og musik 2", som får den første ledige plads. Prompten ligger på grenen `claude/introtur-lyd`. Den første lydsession er arkiveret. Mangler svar: de andre nye lyde og de stille scener.
 - **Is, vand og damp og drivhuseffekten** er noteret i [ideer.md](ideer.md) (brugeren er enig, intet go til at bygge).
 - **Natten 25. december:** Grænsen stoppede alt kl. ca. 23.59-00.18 til 02.50 dansk tid. Portalen er merget (#1056). Kører fra kl. 02.57: hylden, "lyde og musik 2" og "Ret Bohrs bog 2" (den første Bohr-session var for stor og er arkiveret). **Næste plads:** den stillere dock med navne ved musen ([prompt-dock-stille.md](prompt-dock-stille.md), brugerens ja til at se den, merges først efter valget), så Galilei.
+- **Lytteprøve 2, sammenstødet** (sendt til brugeren kl. 03.05): https://claude.ai/artifact/BMvCJwdXrNpB5DhAkXFPDs. Fem bud: Slaget, Gongen (anbefalet), Glasset, Tordenen, Næsten ingenting. **Mangler valget.** Derefter ét ad gangen: kraftigere eller svagere, de andre nye lyde, de stille scener.
+- **Lyde og musik 3** (Opus, xhigh, grenen `claude/introtur-lyd`, prompten `docs/prompt-introtur-lyd-3.md` på grenen): bygger lyden ind i turen med "Gongen" indtil videre. Må startes, når hylden er færdig. Ingen PR og intet merge før valget, og Tjajkovskijs licens skal bekræftes først.
+- **Hylden:** årsagen er fundet (to lamper talt to gange). Reolen må tegnes efter bøgerne (valgt af orkestratoren, kun hvis billederne er ens pixel for pixel).
+- **Den stillere dock** kører (`claude/dock-stille`, kun trin 1: billeder).
+- **Docken, billeder klar** (brugeren mangler at vælge): https://claude.ai/artifact/S4e7Y7BG1FJkSKai59tem6. Grad 1, dæmpede farver (anbefalet), eller grad 2, grå. Session session_01VDmQu9QF8AaEsayuKCX7g4 venter og laver trin 2 efter valget. Tures tre knapper har ingen boble.
+- **Kører kl. 03.29:** hylden (test), "lyde og musik 3" (session_01VDmQu98DTnNn9VorCRDksr) og "Ret Galileis bog" (`claude/ret-galilei`). Derefter Huygens, Newton, Tycho, Ørsted, Curie, Rømer og Einstein.
+
+## Morgenlisten til brugeren (tilføj løbende)
+- **Merget i nat:** portalen ved Ture (#1056) og Bohrs bog, alle 14 fund (#1059).
+- **Valg, der kan ændres:** (1) Hylden: reolen tegnes efter bøgerne (ens billeder). (2) Bohr: "Kan man se lyset?" har et kort svar i trin 1, og sætningen om den halve centimeter er flyttet til "Ærligt talt" (linjen rullede på en telefon på langs). (3) Bohr: "næsten alle de andre er usynlige" og ikke "alle". (4) Bohr: "så vidt vi ved" ved ordet København (1955).
+- **Mangler svar:** sammenstødets lyd, docken, drejebogen om kvantecomputeren og kryptering, og Einsteins to steder.

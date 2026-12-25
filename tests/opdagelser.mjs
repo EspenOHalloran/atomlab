@@ -2116,6 +2116,16 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
   await page.keyboard.press('Enter');
   const hop = await vent(page, (y) => document.querySelector('#opdBog .bv-kasse').getAnimations().every((a) => a.playState === 'finished') && document.querySelector('#opdBog .bv-kasse').getBoundingClientRect().top < y - 5, y0, 6000);
   const kasse = await ord();
+  // Rettet 24. december 2026: Tanken fra 1927 blev hængende på tegningen og tog trykket på kassen
+  await page.click('#opdBog .bv-fane[data-aar="1927"]');
+  await page.click('#opdBog .bv-boble[data-tanke="et"]');
+  await page.click('#opdBog .bv-fane[data-aar="1930"]');
+  await page.click('#opdBog .bv-tegning svg');
+  const trykket = { ...await T(), ord: await ord() };
+  await page.click('#opdBog .bv-fane[data-aar="1927"]');
+  const forfra = await O(() => document.querySelector('#opdBog .bv-tegning').dataset.tanke ?? null);
+  tjek('Bohr og Einstein: efter en tanke i 1927 slipper et tryk på selve kassen stadig lyset ud, og 1927 begynder forfra med de to bobler',
+    trykket.her === '1930' && trykket.gjort.includes('1930') && /blev lettere/.test(trykket.ord) && forfra === null, JSON.stringify({ trykket, forfra }));
   await page.click('#opdBog .bv-fane[data-aar="1935"]');
   for (const id of ['einstein', 'bohr']) await page.click(`#opdBog [data-ark="${id}"]`);
   const svar = await O(() => [...document.querySelectorAll('#opdBog .bv-svar:not([hidden]) b')].map((e) => e.textContent).join());
@@ -2224,6 +2234,21 @@ const FRØ = (n) => { let a = n >>> 0; return () => { a = (a + 0x6d2b79f5) | 0; 
   const igen = await T();
   tjek('Svarsedlerne: uden et valg er der ingen linje om, hvem man holdt med, "Taler partiklerne sammen?" åbner og lukker med siden, med Einstein kommer hans linje, "Prøv sedlerne igen" starter forfra, og intet gemmes',
     /ikke være aftalt/.test(uden) && !/holdt med/.test(uden) && /sende en besked/.test(besked) && /Du holdt med Einstein.*hans spørgsmål/.test(holdt.ord) && !holdt.kort && !holdt.forord && igen.del === 1 && !igen.prøvet.length && !igen.udfyldt && (await O(() => JSON.stringify(localStorage))) === gemt, JSON.stringify({ uden, besked, holdt, igen }));
+  // Rettet 24. december 2026: "Hvad betyder det?" lige efter det sidste par frøs strålen fast. Alt sker i ét kald, så intet tegnes imellem
+  const lys = await O(() => {
+    const s = atomlabTest.opdagelser.scene(), stråle = () => +document.querySelector('#opdBog .sl-straale').getAttribute('opacity');
+    const hurtig = () => { s.send(); for (let i = 0; i < 400 && !s.tilstand().færdig; i++) s.spol(0.1); s.betyder(); return stråle(); };
+    s.tilLyset();
+    const før = hurtig();
+    s.spol(3);
+    const ud = { før, efter: stråle(), fotoner: document.querySelectorAll('#opdBog .sl-foton[visibility="visible"]').length, del: s.tilstand().del };
+    hurtig();
+    s.forfra();
+    ud.forfra = stråle();
+    return ud;
+  });
+  tjek('Svarsedlerne: går man videre, mens strålen lyser, toner den ud, og "Prøv sedlerne igen" slukker den',
+    lys.før > 0.3 && lys.efter < 0.02 && !lys.fotoner && lys.del === 3 && lys.forfra === 0, JSON.stringify(lys));
   await ctx.close();
 }
 // Det samme på telefonen med "reducer bevægelse": måleren går ned i fire trin, intet bevæger sig, og rummene, sedlen og måleren kan ses på én gang

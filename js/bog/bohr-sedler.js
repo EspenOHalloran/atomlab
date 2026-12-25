@@ -334,7 +334,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
   function glid(dt) {
     for (const x of plan) x.t -= dt;
     while (plan.length && plan[0].t <= 0) plan.shift().gør();
-    if (del === 2 && forsøg && !rolig) {
+    if (del >= 2 && forsøg && !rolig) { // også i del 3, så strålen toner ud, når man går hurtigt videre
       vistSiden += dt;
       if (sender) {
         if (sendt >= LANGSOMME) fart = Math.min(FART[1], fart * Math.exp(VOKS * dt));
@@ -367,7 +367,7 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
         sig(sendt <= LANGSOMME ? D2.linjer.første : n < TAL_FRA * 2 ? D2.linjer.få : D2.linjer.flere);
       }
     }
-    return plan.length > 0 || (del === 2 && forsøg && !rolig && (sender || fly.length > 0 || stråler > 0.01));
+    return plan.length > 0 || (del >= 2 && forsøg && !rolig && (sender || fly.length > 0 || stråler > 0.01));
   }
   function billede(nu) {
     ramme = 0;
@@ -386,6 +386,9 @@ export function lavSedler(felt, { rolig = false, tekster: T, tilfældig = Math.r
     seddel = [null, null, null]; prøvet = []; alle = false; linje = ''; travl = false; forsøg = null; færdig = false; sender = false; målt = null;
     for (const f of fly) skjul(f);
     fly = [];
+    stråler = 0;
+    stråle.setAttribute('opacity', '0');
+    boks.style.removeProperty('--sl-lys');
     boks.classList.remove('alle', 'knækket', 'færdig', 'prøvet');
     boks.dataset.del = '1';
     svg.setAttribute('aria-label', S.alt1);

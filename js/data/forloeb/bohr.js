@@ -26,7 +26,8 @@ export const DET_UMULIGE_ATOM = {
   // Introduktionen i trin 1: "En tur i N trin om …"
   om: 'et atom, der ikke burde kunne findes',
   bagefter: 'Bagefter leger du frit.',
-  kernesætning: 'Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger. Det passede kun med en regel om bestemte ringe.',
+  // "vi kan se": Hydrogen har mange flere streger, men næsten alle de andre er usynlige (faktafilen afsnit 1)
+  kernesætning: 'Et atom efter de gamle regler falder sammen og giver en regnbue. Rigtig hydrogen giver fire streger, vi kan se. Det passede kun med en regel om bestemte ringe.',
   opsamling: {
     // Bohr 1913, s. 7: "in obvious contrast to the ordinary ideas of electrodynamics, but appears to be necessary …"
     hvorfor: 'Bohr skrev selv, at hans regel gik imod det, man vidste, men så ud til at være nødvendig. Nogle gange er det modigste at sige: Jeg ved ikke hvorfor, men det passer.',
@@ -46,10 +47,10 @@ export const DET_UMULIGE_ATOM = {
       spørg: 'En elektron løber rundt om kernen. Når den drejer, sender den lys ud og mister energi. Det sagde reglerne i 1913. Hvad burde der så ske?',
       gæt: GÆT_FALD,
       gør: 'Tryk på elektronen ved den lyseblå ring, og slip den løs. Hold øje med lyset.',
-      så: 'Den faldt helt ind, og lyset gled gennem alle farver. Sådan burde alle atomer gøre. Men du er her endnu!',
-      mereSpørg: 'Hvor hurtigt ville det gå?',
-      // Regnet i faktafilen: 1,6 · 10⁻¹¹ s fra a₀, og lyset når 4,7 mm imens
-      mere: 'Et almindeligt hydrogenatom ville være væk, før lyset kunne nå en halv centimeter. Her går det meget langsommere, så du kan se det.',
+      så: 'Den faldt helt ind, og lyset gled gennem alle farver. Efter reglerne burde alle atomer falde sammen sådan. Men du er lavet af atomer, og du er her endnu. Så noget i reglerne må være forkert!',
+      mereSpørg: 'Kan man se lyset?',
+      // Lyset begynder ved 844 nm og ender i det ultraviolette. Kort, så den passer på lave skærme (at faldet er langsomt, står i "Ærligt talt")
+      mere: 'Kun noget af det. Resten er usynligt for øjet, både i begyndelsen og til sidst.',
       ord: [],
     },
     {
@@ -57,15 +58,16 @@ export const DET_UMULIGE_ATOM = {
       kapitel: 'Fire streger',
       spørg: 'Her er et rør med rigtig hydrogen (brint). Regnbuen viser, hvordan lyset burde være.',
       gør: 'Tænd for røret ved den lyseblå ring, og se, hvad det rigtige lys siger.',
-      så: 'Ikke en regnbue, kun fire streger. Rigtige elektroner falder altså ikke jævnt ind.',
+      så: 'Ikke en regnbue, kun fire streger, vi kan se. Rigtige elektroner falder altså ikke jævnt ind.',
       mereSpørg: 'Hvad er det for et rør?',
-      mere: 'Der er lidt hydrogen i glasset og strøm igennem. Strømmen giver elektronerne energi, og så lyser gassen. Du kan se flere rør i Lys og farver.',
+      // Sig ikke, at elektronen hopper mellem ringe: Det er svaret på næste trins gæt
+      mere: 'Det er et lukket glasrør med en lille smule hydrogen i, næsten som i et neonskilt. Når der er strøm på, farer løse elektroner gennem røret og støder ind i hydrogenatomerne. Stødet giver atomets elektron ekstra energi, og den energi kommer ud igen som lys. Du kan se flere rør i Lys og farver.',
       ord: [],
     },
     {
       id: 'regel',
       kapitel: 'Reglen',
-      spørg: 'Atomet mangler en regel. Hvilken regel kan lave præcis de fire streger?',
+      spørg: 'Atomet mangler en regel. Hvilken regel kan lave de fire streger, vi ser?',
       gæt: GÆT_REGEL,
       gør: 'Læg kortene på atomet ét ad gangen, og se lyset.',
       så: 'Kun bestemte ringe passer, streg for streg. Bohr skrev reglen ned, selv om han ikke kunne forklare den.',
