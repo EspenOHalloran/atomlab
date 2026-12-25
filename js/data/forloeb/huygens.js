@@ -92,7 +92,7 @@ export const SATURNS_ØRER = {
       gør: 'Find ordet ANNULO ("med en ring") i bunkerne af bogstaver.',
       // Trinet slutter ved ANNULO: Resten af sætningen er gåden på næste opslag (eftersynet, 25. december 2026). Beviset for,
       // at han var først, står i mere og i forordet til gåden. Resultat, hvorfor og navn (B11, B20). At armene kom igen i oktober 1656, står i svarene i trin 3
-      så: 'Han blandede bogstaverne i sin sætning, så ingen kunne læse den. Det hedder et anagram.',
+      så: 'Det hedder et anagram: Han blandede bogstaverne i sin sætning, så ingen kunne læse den.',
       // Fakta afsnit 3 ("Grunden til anagrammet"). Sætningen stod først på tryk i Systema Saturnium (1659, s. 47)
       mereSpørg: 'Hvorfor sagde han det ikke bare?',
       mere: 'Han var ikke helt sikker endnu, og andre kiggede også på Saturn. Tav han helt, kunne han ikke bagefter bevise, at han vidste det først. Han røbede sætningen for alle i sin bog fra 1659.',
