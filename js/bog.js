@@ -488,9 +488,17 @@ function lavSider(felt, bogId, b, rolig, bladrVidere, lav = false, lavArk = null
     });
   }
 
+  // Glødende linjer lige under hinanden (Curies tabel) har trykfelter, der overlapper, når siden er lille: Den linje, trykket er
+  // tættest på, vinder. Uden en plads (tastaturet: detail 0) er det knappen selv
+  const nærmest = (k, h) => {
+    if (!k.matches('.bs-glød') || !h.detail) return k;
+    const væk = (e) => { const f = e.getBoundingClientRect(); return Math.hypot(Math.max(f.left - h.clientX, 0, h.clientX - f.right), Math.max(f.top - h.clientY, 0, h.clientY - f.bottom)); };
+    return [...billede.querySelectorAll('.bs-glød')].reduce((a, e) => (væk(e) < væk(a) ? e : a), k);
+  };
   const klik = (h) => {
-    const k = h.target.closest('button');
+    let k = h.target.closest('button');
     if (!k) return;
+    k = nærmest(k, h);
     if (k.dataset.side) visSide(Number(k.dataset.side));
     else if (k.classList.contains('bs-videre')) {
       if (husk.side < b.sider.length - 1) visSide(husk.side + 1);

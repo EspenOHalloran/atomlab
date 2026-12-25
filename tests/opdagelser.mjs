@@ -3252,7 +3252,15 @@ await Promise.all([[375, 667, false], [844, 390, true]].map(async ([width, heigh
     lys.push(await page.evaluate(() => document.querySelectorAll('#opdBog .bs-glød').length));
     kilde += await page.evaluate(() => { const e = document.querySelector('#opdBog .bs-kilde'); return Number(e?.offsetHeight > 0 && e.textContent === 'Source gallica.bnf.fr / Bibliothèque nationale de France'); });
   }
-  await page.tap('#opdBog .bs-glød[data-sted="radium"] >> nth=1');
+  // Et tryk midt på en linje vælger den, også når nabolinjens trykfelt ligger over (tabellen på side 1101)
+  const trykSted = async (nr, id) => {
+    await page.tap(`#opdBog .bs-fane >> nth=${nr}`); await vent(page, () => atomlabTest.opdagelser.scene().hentet(), null, 15000);
+    const p = await page.evaluate((id) => { const e = document.querySelector(`#opdBog .bs-glød[data-sted="${id}"]`); e.scrollIntoView({ block: 'center' }); const f = e.getBoundingClientRect(); return [f.left + f.width / 2, f.top + f.height / 2]; }, id);
+    await page.touchscreen.tap(...p);
+    return vent(page, (id) => atomlabTest.opdagelser.scene().sted() === id, id, 4000);
+  };
+  krav('et tryk på uran i tabellen', await trykSted(0, 'uran'), await page.evaluate(() => atomlabTest.opdagelser.scene().sted()));
+  krav('et tryk på radium', await trykSted(3, 'radium'), await page.evaluate(() => atomlabTest.opdagelser.scene().sted()));
   const radium = await page.evaluate(() => ({ f: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.textContent, sprog: document.querySelector('#opdBog .bs-forklaring .bs-latin')?.lang, d: document.querySelector('#opdBog .bs-forklaring .bs-dansk')?.textContent }));
   krav('de fire sider', lys.join() === '3,8,5,6' && kilde === 4 && radium.sprog === 'fr' && /le nom de radium/.test(radium.f) && /navnet radium/.test(radium.d), { lys, kilde, radium });
   tjek(`Curies splint ${rolig ? 'med tastaturet og "reducer bevægelse"' : 'med fingeren'} på ${width}×${height}: fotoet hentes først her, ét billede siger ikke hvor dybt, og efter to billeder krydser snorene ved 5, 2 og 10 cm. Alt kan ses uden at rulle, linket går til Tychos bog, og vejen videre til de fire sider fra 1898, som først hentes dér, med BnF's linje ved hver`,

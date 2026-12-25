@@ -145,7 +145,7 @@ Fire rigtige sider med klodsen `sider` og de glødende steder. Ved hver side: "S
 
 **"Læg mærke til"** ved s. 1101: "Jeg har undersøgt" står i ental. Den artikel er Maries alene. På s. 177 står der "vi".
 
-**Bygget (C7, 25. december 2026):** De fire oversættelser er tjekket mod siderne. I nr. 2 mangler "par le procédé de Debray" (med Debrays metode), så den står helt i bogen. Der er ét glødende sted mere end i tabellen: prøven med Maries egen sten på s. 1102, for den er bogens bevis. "Læg mærke til" står i linjen ved siden. Hele teksten på de fire sider er oversat i "Linje for linje".
+**Bygget (C7, 25. december 2026):** De fire oversættelser er tjekket mod siderne. I nr. 2 mangler "par le procédé de Debray" (med Debrays metode), så den står helt i bogen. Der er ét glødende sted mere end i tabellen: prøven med Maries egen sten på s. 1102, for den er bogens bevis. "Læg mærke til" står i linjen ved siden. Hele teksten på de fire sider er oversat i "Linje for linje". Blender: nej, det er rigtige skanninger.
 
 ## 10. Opslag 7: Om Curie
 **Fremme:** "Marie Curie (1867-1934)". To tal: **9 mod 52** (stenene) og **2 nobelpriser**. Tre sætninger: "Marie Curie tog et tal alvorligt, der ikke passede, og viste, at der var et ukendt stof bag. Sammen med Pierre fandt hun to. Hun gav strålingen navnet radioaktivitet." Den vigtige knap: **"Se en radiumkerne henfalde ›"**.
