@@ -128,6 +128,7 @@ export function lavKerne() {
   const trin = LAV_KVALITET ? 34 : 56;
   const p = new THREE.Vector3();
   const centre = [];
+  const pos = [], nor = [], farver = [], nr = [];
   for (let k = 0; k < 46; k++) {
     // Områderne skal ikke ligge oven i hinanden
     let c;
@@ -149,8 +150,24 @@ export function lavKerne() {
     const kurve = new THREE.CatmullRomCurve3(punkter);
     const farve = new THREE.Color().setHSL((Math.floor(k / 2) / 23) * 0.92, 0.7, 0.36); // mørke nok til, at gløden ikke gør dem hvide
     const geo = new THREE.TubeGeometry(kurve, trin * (LAV_KVALITET ? 3 : 4), 0.22, LAV_KVALITET ? 4 : 6, false);
-    g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: farve, roughness: 0.5, emissive: farve.clone().multiplyScalar(0.06) })));
+    const start = pos.length / 3;
+    pos.push(...geo.attributes.position.array);
+    nor.push(...geo.attributes.normal.array);
+    for (let i = 0; i < geo.attributes.position.count; i++) farver.push(farve.r, farve.g, farve.b);
+    for (const i of geo.index.array) nr.push(start + i);
+    geo.dispose();
   }
+  // Alle 46 tråde tegnes på én gang (ét tegnekald i stedet for 46), med farven i punkterne
+  const samlet = new THREE.BufferGeometry();
+  samlet.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  samlet.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+  samlet.setAttribute('color', new THREE.Float32BufferAttribute(farver, 3));
+  samlet.setIndex(nr);
+  const trådMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5 });
+  trådMat.onBeforeCompile = (k) => { k.fragmentShader = k.fragmentShader.replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vColor.rgb * 0.06;'); }; // (de lyser lidt selv)
+  const tråde = new THREE.Mesh(samlet, trådMat);
+  tråde.name = 'tråde';
+  g.add(tråde);
   const tone = lavTone(g);
   return {
     gruppe: g, radius: R,

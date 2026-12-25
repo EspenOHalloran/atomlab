@@ -133,13 +133,13 @@ function lavBag(uMørk) {
   for (const billede of malSteder()) {
     const m = new THREE.Mesh(form, new THREE.ShaderMaterial({
       uniforms: { uBillede: { value: billede }, uOpacitet: { value: 1 }, uMoerk: uMørk },
-      vertexShader: 'varying vec2 vUv; varying vec3 vSyn; void main() { vUv = uv + vec2(0.25, 0.0); vSyn = mat3(modelViewMatrix) * position; gl_Position = projectionMatrix * vec4(vSyn, 1.0); }',
+      vertexShader: 'varying vec2 vUv; varying vec3 vSyn; void main() { vUv = uv + vec2(0.25, 0.0); vSyn = mat3(modelViewMatrix) * position; gl_Position = projectionMatrix * vec4(vSyn, 1.0); vSyn.x /= min(1.0, projectionMatrix[1][1] / projectionMatrix[0][0]); }',
       fragmentShader: /* glsl */ `
         uniform sampler2D uBillede; uniform float uOpacitet; uniform float uMoerk;
         varying vec2 vUv; varying vec3 vSyn;
         void main() {
           vec3 c = textureLod(uBillede, vUv, 0.0).rgb;
-          // Mørkere midt i billedet, bag det, man ser på, så DNA'et og bogstaverne beholder kontrasten
+          // Mørkere midt i billedet, bag det, man ser på, så DNA'et og bogstaverne beholder kontrasten (en smal skærm får en smal plet)
           if (uMoerk > 0.0) c *= 1.0 - uMoerk * smoothstep(0.45, 0.10, length(vSyn.xy) / max(-vSyn.z, 1.0));
           gl_FragColor = vec4(c, uOpacitet);
           ${SLUT}

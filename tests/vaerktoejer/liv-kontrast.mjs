@@ -13,6 +13,7 @@ await ctx.addInitScript(() => {
 const p = await ctx.newPage();
 p.setDefaultTimeout(90000);
 p.on('pageerror', (e) => console.log('pageerror:', e.message));
+p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL, tallene gælder ikke:', m.text().slice(0, 300)); }); // (en shader, der ikke kan oversættes, er hurtig: den tegner intet)
 await p.goto(`${ADRESSE}/?test#liv`);
 await p.waitForFunction(() => globalThis.atomlabTest?.liv?.aktiv() && atomlabTest.liv.celleKlar(), null, { polling: 200 });
 const tal = await p.evaluate(async () => {
@@ -46,7 +47,7 @@ const tal = await p.evaluate(async () => {
   const find = (ok) => { const r = []; verden.scene.traverseVisible((o) => { if (ok(o)) r.push(o); }); return r; };
   const vis = (id) => { L.gåTil(id); skridt(45); };
   const alt = () => find((o) => (o.isMesh || o.isPoints || o.isSprite) && !['væske', 'mælkevej', 'stjerner'].includes(o.name) && !(o.isPoints && !o.parent?.parent)).filter((o) => !o.parent.isScene);
-  vis('kerne'); mål('trådene i cellekernen', find((o) => o.geometry?.type === 'TubeGeometry'));
+  vis('kerne'); mål('trådene i cellekernen', find((o) => o.name === 'tråde' || o.geometry?.type === 'TubeGeometry'));
   vis('kromosom'); mål('kromosomet', alt());
   vis('stige'); mål('stigen', alt());
   vis('atomer'); mål('atomerne', alt());

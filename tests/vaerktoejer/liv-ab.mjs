@@ -17,6 +17,7 @@ for (const adresse of [process.env.FOER ?? 'http://localhost:8766', ADRESSE]) {
   const p = await ctx.newPage();
   p.setDefaultTimeout(90000);
   p.on('pageerror', (e) => console.log('pageerror:', e.message));
+  p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL, tallene gælder ikke:', m.text().slice(0, 300)); }); // (en shader, der ikke kan oversættes, er hurtig: den tegner intet)
   await p.goto(`${adresse}/?test#liv`);
   await p.waitForFunction(() => globalThis.atomlabTest?.liv?.aktiv() && atomlabTest.liv.celleKlar(), null, { polling: 200 });
   await p.evaluate(async () => {
