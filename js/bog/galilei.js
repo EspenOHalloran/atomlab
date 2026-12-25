@@ -730,7 +730,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       g.beginPath();
       g.arc(rx, ry, rr + 4, 0, 2 * Math.PI);
       g.stroke();
-      lærred.setAttribute('aria-label', 'Aftenhimlen over Padovas tage. Lavt i øst står Jupiter som en lysende prik. Kikkertens ring kan trækkes hen over den.');
+      lærred.setAttribute('aria-label', 'Aftenhimlen over Padovas tage. I øst står Jupiter som en lysende prik. Kikkertens ring kan trækkes hen over den.');
       if (!s.trukket && !s.glider && !rolig) tegnIgenSnart();
       return;
     }

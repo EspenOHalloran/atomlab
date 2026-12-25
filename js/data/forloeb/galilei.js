@@ -2,7 +2,7 @@
 // uden DOM, så det kan testes i Node. G2 (20. december 2026) har drejebogens fire trin og "Det så du". Vejene fra "Det så
 // du" står i js/data/opdagelser/galilei.js (VEJE). Det, der rører scenen (aftenhimlen, kikkerten, rækkerne på papiret,
 // sporene og ringene fra oven), står i js/bog/galilei.js under samme trin-id.
-// Fakta: docs/fakta-videnskabsfolk/galilei.md og drejebogens afsnit 14. Han kalder dem aldrig måner, kun "stjerner", så
+// Fakta: docs/fakta-videnskabsfolk/galilei.md og drejebogens afsnit 14. I bogen fra 1610 kalder han dem "stjerner", så
 // et citat fra ham siger "stjerner", mens fortælleren må sige "måner" (Opus' noter). Navnene Io, Europa, Ganymedes og
 // Callisto står ikke i turen (de var ikke opfundet i 1610). Skriv ikke, at han opdagede månerne den 7. januar (fælden):
 // Han forstod det den 11. og så fire den 13. Han gættede selv forkert to gange (stjerner langt ude, trin 1, og Jupiter,

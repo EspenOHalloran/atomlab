@@ -139,11 +139,12 @@ export const BOGEN = {
     {
       id: 'tavle', fane: 'Tavlen', fil: 'billeder/biblioteket/huygens-tavle.webp', b: 1000, h: 1069,
       alt: 'En sort tavle med 13 hvide tegninger af Saturn, nummereret I til XIII: kugler, ører og ringe.',
-      om: 'Først forvirringen: 13 tegninger af Saturn fra andre astronomer, som Huygens samlede ved s. 35. Kugler, ører og buer, og ingen vidste, hvorfor den skiftede form.',
+      om: 'Først forvirringen: 13 tegninger af Saturn fra andre astronomer, som Huygens samlede ved s. 35. Kugler, ører og buer, og ingen vidste, hvorfor den skiftede form. Huygens troede mest på nr. X.',
       steder: [{
         id: 'nr1', navn: 'Nr. I', felter: [[11, 9.5, 25, 12]],
-        latin: 'credibile est omnium emendatissimè nativam Saturni faciem nobis descripsisse (s. 37, om nr. X)',
-        dansk: 'Nr. I er Galileis tre kugler fra 1610. Om nr. X (Divini, 1646-1648) skrev Huygens: Det er troligt, at han har tegnet Saturns rigtige udseende mest nøjagtigt af alle. Kun skyggerne havde han nok selv lagt til.',
+        // s. 35 (set i skanningen, n54). Nr. X i om ovenfor er Divini: "credibile est omnium emendatissimè …" (s. 37)
+        latin: 'Ac prima quidem harum formarum est quam Galileus adnotavit anno 1610, in qua triceps Saturnus spectatur, minoribus duobus orbiculis majori utrinque adjacentibus (s. 35)',
+        dansk: 'Den første af formerne er den, Galilei skrev ned i 1610. Her ses Saturn med tre hoveder: to mindre kugler, der ligger op ad den store, én på hver side.',
       }],
     },
     {
@@ -153,7 +154,8 @@ export const BOGEN = {
       steder: [{
         id: 'jan16', navn: '16. januar 1656', felter: [[18, 12.6, 29, 2.8], [70.7, 15.3, 25.2, 2.6], [18, 17.9, 36.3, 2.6]],
         latin: 'Anno 1656. Jan. 16, hora 12 … Inveni autem brachiis suis spoliatum penitus',
-        dansk: 'Den 16. januar 1656 kl. 12 så han Saturn igen efter en rejse. Han fandt den helt uden sine arme. Tegningen viser, hvad han så.',
+        // "hora 12" er midnat: Midt på dagen stod Saturn under horisonten i Haag (regnet, eftersynet 25. december 2026)
+        dansk: 'Den 16. januar 1656 kl. 12 om natten så han Saturn igen efter en rejse. Han fandt den helt uden sine arme. Tegningen viser, hvad han så.',
       }],
     },
     {
@@ -164,7 +166,7 @@ export const BOGEN = {
         {
           id: 'dato', navn: '25. marts 1656', felter: [[52, 15, 31.8, 2.6], [5.5, 17.6, 3.5, 2.2]],
           latin: 'quam anno 1656 die 25 Martij permixtis literis … edidimus',
-          dansk: 'som vi udgav med blandede bogstaver den 25. marts 1656. Her husker han forkert: Skriftet med anagrammet er dateret 5. marts 1656 (s. 2).',
+          dansk: 'som vi udgav med blandede bogstaver den 25. marts 1656. Her står der en forkert dato: Skriftet med anagrammet er dateret 5. marts 1656 (s. 2).',
         },
         {
           id: 'raekken', navn: 'Bogstavrækken', felter: [[39.5, 22.6, 44.5, 2.5], [5.5, 25.4, 78.5, 2.4], [5.5, 27.8, 13.5, 2.6]],
@@ -197,7 +199,7 @@ export const BOGEN = {
     note: 'Oversættelsen fra latin er vores egen. Det lange s (ſ) er skrevet som s.',
     rækker: [
       { side: 's47', linjer: 's. 46, sidste linje, og linje 1-2', latin: 'Quibus proinde sic ordinatis, ac præterea adsumta ea quam dixi annuli inclinatione, omnes mirabiles Saturni facies sicut mox demonstrabitur, eo referri posse inveni.', dansk: 'Da det var ordnet sådan, og når jeg også regnede med den hældning af ringen, som jeg nævnte, fandt jeg, at alle Saturns forunderlige skikkelser kan føres tilbage til dette, som det snart skal vises.' },
-      { side: 's47', linjer: 'Linje 3-5', latin: 'Et hæc ea ipsa hypothesis est quam anno 1656 die 25 Martij permixtis literis una cum observatione Saturniæ Lunæ edidimus.', dansk: 'Og det er netop den hypotese, som vi udgav med blandede bogstaver den 25. marts 1656 sammen med iagttagelsen af Saturns måne. (Her husker han forkert: Det var 5. marts.)' },
+      { side: 's47', linjer: 'Linje 3-5', latin: 'Et hæc ea ipsa hypothesis est quam anno 1656 die 25 Martij permixtis literis una cum observatione Saturniæ Lunæ edidimus.', dansk: 'Og det er netop den hypotese, som vi udgav med blandede bogstaver den 25. marts 1656 sammen med iagttagelsen af Saturns måne. (Her står der en forkert dato: Det var 5. marts.)' },
       { side: 's47', linjer: 'Linje 6-10', latin: 'Erant enim Literæ aaaaaaacccccdeeeeegh iiiiiiillllmmnnnnnnnnnooooppqrrsttttt uuuuu; quæ suis locis repositæ hoc significant, Annulo cingitur, tenui, plano, nusquam cohærente, ad eclipticam inclinato.', dansk: 'Bogstaverne var nemlig aaaaaaa ccccc …, og sat tilbage på deres pladser betyder de: Den er omgivet af en tynd, flad ring, der ingen steder hænger fast, og som hælder mod ekliptika. (Ordret: "Med en ring omgives den, tynd, flad, ingen steder hængende fast, mod ekliptika hældende." Ekliptika er det plan, Jorden går rundt om Solen i.)' },
       { side: 's47', linjer: 'Linje 10-13', latin: 'Latitudinem vero spatij inter annulum globumque Saturni interjecti, æquare ipsius annuli latitudinem vel excedere etiam, figura Saturni ab aliis observata, certiusque deinde quæ mihi ipsi conspecta fuit, edocuit:', dansk: 'At mellemrummet mellem ringen og Saturns kugle er lige så bredt som selve ringen eller endnu bredere, lærte jeg af Saturns skikkelse, som andre havde set, og siden mere sikkert af den, jeg selv så:' },
       { side: 's47', linjer: 'Linje 13-15', latin: 'maximamque item annuli diametrum eam circiter rationem habere ad diametrum Saturni quæ est 9 ad 4.', dansk: 'og også, at ringens største diameter forholder sig til Saturns omtrent som 9 til 4 (godt dobbelt så bred).' },
@@ -228,11 +230,11 @@ export const OM = {
   hvorfor: [
     {
       spørgsmål: 'Hvorfor så Galilei tre kugler?',
-      svar: 'Hans kikkert forstørrede højst ca. 30 gange (Huygens\' tal). Huygens\' forklaring var, at armene er tykkest og klarest ude i spidserne. Så forsvinder resten, og spidserne ligner kugler. Han så selv to kugler, når han brugte en kort kikkert.',
+      svar: 'Hans kikkert forstørrede højst ca. 30 gange (Huygens\' tal). Huygens\' forklaring var, at armene er tykkest og klarest ude i spidserne. Så forsvinder resten, og spidserne ligner kugler. Huygens prøvede det selv: Med en kort kikkert blev armene til to små kugler, én på hver side af Saturn.',
     },
     {
       spørgsmål: 'Hvorfor et anagram?',
-      svar: 'For at vise, at han kendte svaret, uden at røbe det. Så kunne andre nå at melde sig, uden at nogen kunne sige, at den ene havde taget det fra den anden. Han kaldte det en bogstavgåde. Galilei havde gjort det samme med Saturn i 1610.',
+      svar: 'Det var en måde at vise, at man var først, uden at røbe svaret. Galilei havde gjort det samme med Saturn i 1610. Huygens kaldte sit anagram en bogstavgåde.',
     },
     {
       spørgsmål: 'Hvorfor lige en ring?',
@@ -248,8 +250,11 @@ export const OM = {
     linje: 'Kikkerten, Titan, ringens mål og lysets fart.',
     punkter: [
       'Kikkerten var 12 fod (over 3 m) med to linser og forstørrede ca. 50 gange efter hans egne tal (andre siger ca. 43). Senere byggede han kikkerter på 23 fod, der forstørrede næsten 100 gange. Galileis forstørrede højst ca. 30 gange (Huygens\' tal).',
-      'Titan går rundt om Saturn på ca. 16 døgn (Huygens), 15,95 døgn (i dag). ESA\'s sonde Huygens landede på Titan 14. januar 2005.',
-      'Ringen mod Saturn: 9 mod 4 (Huygens), 2,27 gange (yderkanten af A-ringen i dag). Hældningen: over 20° (han målte armenes linje mod ekliptika). Senere satte han ringen parallelt med Jordens ækvator, altså 23½°. I dag: ca. 28° mod ekliptika og 27° mod Saturns egen bane.',
+      // s. 30: "fiunt dies 15, horæ 22, scr. 39" i forhold til stjernerne. I dag 15,945 døgn = 15 d 22 t 41 min. Ikke 15 d 23 t 13 min
+      // (samme side), som er målt i forhold til Solen
+      'Titan går rundt om Saturn på ca. 16 døgn. I bogen regnede Huygens det ud til 15 døgn, 22 timer og 39 minutter. Det er kun ca. 2 minutter fra tallet i dag. ESA\'s sonde Huygens landede på Titan 14. januar 2005.',
+      'Huygens målte ringen til 9/4 af Saturns bredde, altså 2,25 gange så bred. I dag er tallet 2,27.',
+      'Ringen hælder ca. 28° i forhold til Jordens bane. Huygens skrev først "over 20°". Senere skrev han, at den ligger parallelt med Jordens ækvator, og det giver 23½°.',
       'Han regnede med, at himmelstoffet om Saturn drejede med (en idé fra hans tid, som er forkert). Men Saturn drejer faktisk rundt på under 11 timer.',
       'Ringen står på kant set fra Jorden hver 13-15 år, senest 23. marts 2025 og næste gang i oktober 2038.',
       'Lysets fart: Ud fra Rømers tal regnede Huygens den til ca. 214.000 km i sekundet (i dag 299.792). Rømer selv gav aldrig farten i km/s.',
@@ -261,7 +266,9 @@ export const OM = {
     punkter: [
       'I bogen vender man Saturn med et træk. I virkeligheden tager det år: Ringen peger hele tiden samme vej i rummet, og Saturn bruger 29½ år om Solen. To gange på den tur ser vi ringen fra kanten.',
       'Billederne i fortællingen er vores egne tegninger efter tegningerne i bogen. En rigtig kikkert fra 1655 gav et lille, rystende og farvet billede.',
-      'Galileis kugler kom nok af et uskarpt billede, hvor ringens ender flød ud til klatter. Ringen stod desuden mere åben i 1610 end i 1655 (vores udregning, usikker), så forskellen i fortællingens første kapitel er ikke kun linsen.',
+      'Galileis kugler kom nok af et uskarpt billede, hvor ringens ender flød ud til klatter. Ringen stod også mere åben i 1610 (ca. 12°) end i 1655 (ca. 7°, vores udregning), så forskellen i fortællingens første kapitel er ikke kun linsen. Men linsen betød meget: I april og maj 1655 så Riccioli og Hevelius stadig tre kugler, samme forår som Huygens så arme (s. 35).',
+      // Regnet to gange (JPL's baner og PyEphem): 16. januar 1656 Jorden 1,7° over ringens plan og Solen 0,5° under
+      'I fortællingen forsvinder armene, fordi vi ser ringen fra kanten. Den 16. januar 1656 var det ikke helt fra kanten, men ca. 2° ved siden af. Solen skinnede på ringens anden side, så den side, vi så, lå i mørke (vores udregning).',
       'Huygens ventede, at armene kom igen sidst i april 1656. Han så dem først igen 13. oktober (s. 17).',
       'Fortælleren er vores. Det, Huygens selv skrev, står i "Bogen fra 1659", og oversættelsen fra latin er vores egen.',
       'Huygens kaldte den bare "Saturns måne". Navnet Titan fik den først i 1847 (af John Herschel).',

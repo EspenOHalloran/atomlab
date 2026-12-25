@@ -23,7 +23,7 @@
 // stille med ringene.
 
 import {
-  NÆTTER, NAVNE, FARVER, OMLØB, JUPITER_RADIUS, RÆKKEVIDDE, GÅDE_NÆTTER, kanNå, tjekNat, månePlads, nattensTimer, datoKort,
+  NÆTTER, NAVNE, FARVER, OMLØB, JUPITER_RADIUS, RÆKKEVIDDE, GÅDE_NÆTTER, kanNå, tjekNat, månePlads, nattensTimer, datoEfter,
 } from '../data/opdagelser/galilei.js';
 import { lyd } from '../lyd.js';
 
@@ -458,11 +458,10 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       g.globalAlpha = 1;
     }
     // Datoen øverst: fast plads, så den ikke hopper
-    const døgn = nat().dag + Math.floor((friTimer + (nat().time ?? 17)) / 24);
     g.font = `italic ${Math.round(14 * p)}px ${skrift}`;
     g.textAlign = 'left';
     g.fillStyle = 'rgba(243, 223, 166, 0.85)';
-    g.fillText(døgn <= 31 ? datoKort({ dag: døgn }) : `${døgn - 31}. feb.`, mål.hx + 12, mål.hy + 21 * p);
+    g.fillText(datoEfter(nat().dag, (nat().time ?? 17) + friTimer), mål.hx + 12, mål.hy + 21 * p);
   }
 
   function skridt(dt) {
