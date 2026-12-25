@@ -71,6 +71,7 @@ async function tag(navn) {
       const a = Math.atan2(k.position.x - m.x, k.position.z - m.z) + om;
       verden.styring.autoRotate = false;
       verden.styring.minDistance = 1;
+      verden.målAfstand = null;
       k.position.set(m.x + d * Math.cos(op) * Math.sin(a), m.y + d * Math.sin(op), m.z + d * Math.cos(op) * Math.cos(a));
     }, [process.env.DREJ ?? '0,0.17', Number(process.env.TAET ?? 1)]);
   }

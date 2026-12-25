@@ -167,7 +167,7 @@ def lav_golgi():
         yy = Y - (i - 2.5) * 0.56 + 0.075 * ρ * ρ - 0.35 + 0.09 * støj(X.shape, 22, 30 + i)
         tyk = 0.10 + 0.13 * np.clip((ρ - R + 1.0) / 1.0, 0, 1) ** 2
         q = smax(np.abs(yy) - tyk, (ρ - R) * 0.9, 0.16)
-        q = smax(q, (støj(X.shape, 7, 40 + i) - 0.5 + 0.9 * np.clip((R - ρ) / 1.0, 0, 1)) * 0.9, 0.12)
+        q = smax(q, (støj(X.shape, 7, 40 + i) - 0.74 + 0.9 * np.clip((R - ρ) / 1.0, 0, 1)) * 0.9, 0.12)
         d = np.minimum(d, q)
     v, f = net_af(gaussian_filter(d, 0.5), trin, -B, 500)
     # Sæt den på plads: stakkens akse (y) væk fra kernen, den lange led i snittets plan
@@ -245,7 +245,7 @@ for i in range(g + 1):
 kflader = [(i * 2 * g + j, (i + 1) * 2 * g + j, (i + 1) * 2 * g + (j + 1) % (2 * g), i * 2 * g + (j + 1) % (2 * g)) for i in range(g) for j in range(2 * g)]
 
 ANTAL = {'': {'net': 21000, 'golgi': 7000, 'mito0': 4200, 'mito1': 5200, 'mito2': 3400, 'bean0': 260, 'bean1': 380},
-         '-lille': {'net': 11000, 'golgi': 3600, 'mito0': 2200, 'mito1': 2800, 'mito2': 1700, 'bean0': 150, 'bean1': 220}}
+         '-lille': {'net': 11000, 'golgi': 3600, 'mito0': 4000, 'mito1': 5000, 'mito2': 3200, 'bean0': 150, 'bean1': 220}}
 for udgave, tal in ANTAL.items():
     O, ud = {}, {}
     for navn, (v, f, inde) in former.items():

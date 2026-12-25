@@ -901,7 +901,7 @@ export function testAdgang() {
       k.position.copy(verden.styring.target).add(r.setLength(afstand(niveau === 'atomer' ? 'stige' : niveau) * faktor));
     },
     afstand: (id) => afstand(id),
-    nyCelle: () => (tegninger.celle.tilstand ? { ...tegninger.celle.tilstand(), åbn: tegninger.celle.åbn, U: tegninger.celle.U } : null), // (skitsen)
+    nyCelle: () => (tegninger.celle.tilstand ? { ...tegninger.celle.tilstand(), åbn: tegninger.celle.åbn, dele: tegninger.celle.dele } : null), // (skitsen)
     antal: () => ({ kugler: stige.kugler.count, pinde: stige.pinde.count, streger: stige.streger.count, trin: stige.trinene.count }),
     sekvens: () => stige.sekvens,
     byg: () => (byg ? { ...byg } : null),
