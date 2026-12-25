@@ -1054,6 +1054,11 @@ export class ProteinTegning {
     this.tegn();
   }
 
+  // Er vi ude af cellekernen? DNA'et bliver inde i den, og ribosomet er udenfor. RNA'et er halvvejs ude midt i 'ud' (til væsken bagved)
+  udeAfKernen() {
+    return ['oversæt', 'fold', 'færdig', 'ret'].includes(this.tilstand) || (this.tilstand === 'ud' && this.t > 0.4);
+  }
+
   // Kassen, kameraet skal se (halv bredde og højde), for hver tilstand
   halvMål() {
     if (this.tilstand === 'aflæs' || this.tilstand === 'ud') return [11, 5.5];

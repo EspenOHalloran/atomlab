@@ -1,6 +1,6 @@
 # Prompt: Liv PR 2, væsken og cellekernen
 
-*Skrevet 25. december 2026. Brugerens ja samme dag: "Ja, byg cellen og væsken ind i Liv". **Startes først, når PR 1 (den nye celle) er merget.** Model: Opus. Effort: høj. Spor: Molekyler. Gren: en ny fra `main`.*
+***Brugt og færdig 25. december 2026** (status i [molekyler.md](lige-nu/molekyler.md)).* *Skrevet 25. december 2026. Brugerens ja samme dag: "Ja, byg cellen og væsken ind i Liv". **Startes først, når PR 1 (den nye celle) er merget.** Model: Opus. Effort: høj. Spor: Molekyler. Gren: en ny fra `main`.*
 
 Navngiv chatten "Molekyler · Liv: væsken og cellekernen". Læs `docs/review-liv.md` (tabellen over skærmene og "Opdelingen"), `docs/kode/liv-cellen.md`, `docs/kode/liv.md`, `docs/erfaringer/blender.md`, `docs/fakta-liv/cellen.md` og tjekliste D, E, E3 og F.
 

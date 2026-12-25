@@ -1,19 +1,10 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (den nye celle i Liv).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (væsken og cellekernen i Liv).*
 
-**Senest lavet (25. december 2026): Den nye celle i Liv (PR 1)**. **Godkendt til alle** (jeres svar 25. december 2026: "Ja, det var Tab A11, og den føltes lige så glat"). Alle får cellen fra Blender, og den gamle er nødløsning (`?celle=gammel`). Tryk på tingene giver navne, og fire nye ord er i Ordbogen. Tablet-udgaven er gjort lettere: 72.000 trekanter mod skitsens 107.000, og 17 % tungere end den gamle i testbrowseren mod skitsens 30 % (pc: 21 %). Kode og tal: [liv-cellen.md](../kode/liv-cellen.md). Fakta: [cellen.md](../fakta-liv/cellen.md).
+**Senest lavet (25. december 2026): Væsken og cellekernen i Liv (PR 2)**, status prøve. Stjernerne er væk fra alle Livs skærme: Man er i en blågrøn væske i cellen og en violet i cellekernen, og i "Ud af cellekernen" skifter den undervejs. Cellekernen har fået hinden med porer fra cellen, og skiftet mellem dem er ét jævnt zoom, hvor de to kerner ligger oven i hinanden. Introturen har stadig stjerner. Kontrasten er næsten som før, og scenerne er lige så lette eller lettere på tablet i testbrowseren, men **farten på Tab A11 er ikke målt**. Kode og tal: [liv-cellen.md](../kode/liv-cellen.md). Billeder før og efter: grenen `claude/liv-vaeske-billeder`, `docs/review-liv/liv-vaeske-foer-efter.jpg` (merges ikke). Farten på Tab A11 er punkt L i [Ikke afprøvet](../ikke-afproevet.md).
 
-**Jeres målinger af cellen (25. december 2026, begge med tablet-udgaven):**
-
-| Enhed | I dag | Den nye |
-|---|---|---|
-| Telefon, 666 × 1240 punkter | 120 billeder/s, ca. 3,0 ms pr. billede, længste ventetid 9 ms | 120 billeder/s, ca. 4,0 ms, 9 ms |
-| Tab A11, 2258 × 1020 punkter | 74 billeder/s, ca. 7,4 ms, 33 ms | 67 billeder/s, ca. 9,7 ms, 67 ms |
-
-Begge er over kravet på 50 billeder/s. Målesiden tegner lige så mange punkter i alt som hele skærmen (1920 × 1200 på Tab A11), men i rammens form, så lærredet kan være bredere end skærmen.
-
-**Næste i Liv:** Væsken og cellekernen, PR 2 ([prompt](../prompt-liv-vaeske.md), jeres ja 25. december). PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
+**Næste i Liv:** PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 
 **Valgt af orkestratoren 2026-11-18, kan ændres af jer:** tre PR'er (1: Kemi og bordet, 2: turen, 3: knaldgassen flytter til Ild), hele laboratoriet nu, ingen ★-udfordringer før prøven, NASA's billede af rumflammen først i forløb 2. **Valgt af Opus (kan ændres):** Gasbrænderens panel viser luften og soden, ikke temperaturer (kilderne er uenige). Ordbogens `plasma` fik ikke spørgsmålet "Er ild plasma?" (svaret bor ét sted: kortet i Ild).
 
