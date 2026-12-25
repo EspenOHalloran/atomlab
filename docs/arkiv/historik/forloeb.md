@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/forloeb.md](../../lige-nu/forloeb.md), det nyeste øverst.*
 
+**Senest lavet (25. december 2026): Introturens skilte, skrift og rettede sætninger** ([koden](../../kode/introtur.md), "Sætningerne og skiltene", status prøve, nr. 82):
+- **Se den:** https://espenohalloran.github.io/atomlab/#introtur. Billeder: [pc](../../introtur/skilte-pc.jpg), [tablet](../../introtur/skilte-tablet.jpg) og [telefon](../../introtur/skilte-telefon.jpg).
+- **Jeres valg:** "Brug skrift c, byg de nye skilte og alle ændringerne." Skriften er Cormorant Garamond. Alle scener før solopgangen har et skilt med delens navn, og hvad man kan dér. Den korte tur har skriften, men ingen skilte.
+- **Svageste sted:** DNA på en telefon på højkant. Ordene kan læses, men står oven på atomerne.
+- **Lydknap, mens turen kører:** "Behøves ikke" (jeres svar 25. december 2026). Lyden vælges på startkortet.
+
 **Senest lavet (25. december 2026): Introturens lyde og musik** ([koden](../../kode/introtur.md), afsnittet "Lyden", status prøve, nr. 82):
 - **Hør den:** https://espenohalloran.github.io/atomlab/#introtur med lyden tændt på startkortet, eller som [film](https://claude.ai/artifact/MVXhhPSJytDvTMqqWhFs3b) (privat). Den korte tur (`#introtur:kort`) har også fået musik, men den har ingen hørt endnu.
 - **Jeres valg:** Musikken er "Filmen". De to sammenstød er Glasset (bud 3). Efter lytteprøven af hele turen: "Ja, merge lyden når testene er bestået", altså som den er, med Glassets styrke og de svage lyde i de stille scener.

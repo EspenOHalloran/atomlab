@@ -18,6 +18,7 @@ import { glød, ryd } from '../kosmos/faelles.js';
 import { skalaOrd } from '../data/gaader.js';
 import { fuld } from './streg.js';
 import { lavLys, lampeFarve } from './lys.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 
 const R = 30; // stiens radius: en svag bue, så naboerne glider lidt bagud, og de fjerne er uden for billedet
 const SKRIDT = 0.27; // vinklen mellem to gåder på stien (radianer), ca. 8 enheder
@@ -266,6 +267,7 @@ function stilKamera() {
   const { kamera, styring, hul } = verden;
   const dSkinne = skinneAfstand();
   skala = lysSkala(dSkinne); // lysene får størrelsen i opdater
+  if (film) return stilFilm(kamera, styring);
   const d = afstandVed(zoom, dSkinne);
   const a = vinkel(pos);
   // Spørgsmålet og knapperne nederst: lyset står midt i den frie del over dem
@@ -275,6 +277,42 @@ function stilKamera() {
   styring.target.set(mid.x, mid.y - ned, mid.z);
   kamera.position.set(Math.sin(a) * (R + d), HØJDE * (d / dSkinne) - ned, Math.cos(a) * (R + d));
   kamera.lookAt(styring.target);
+}
+
+// ---------- Introturen (js/gaader.js, tilIntro) ----------
+// En kamerarejse langs hele stien i stedet for én gåde ad gangen: Kameraet flyver tæt forbi lysene og ser skråt fremad langs rækken, og til sidst
+// ser det ud i mørket, hvor stien ender. film er nøglerne { t, pos (pladsen på stien), frem (så mange pladser længere fremme ser det hen), d, h }
+let film = null, filmTid = 0;
+export const filmSted = (t) => { filmTid = t; };
+function stilFilm(kamera, styring) {
+  let i = 0;
+  while (i < film.length - 2 && filmTid >= film[i + 1].t) i++;
+  const a = film[i], b = film[i + 1], x = Math.min(1, Math.max(0, (filmTid - a.t) / (b.t - a.t)));
+  const u = b.blød === false ? x : blød(x), nu = (n) => a[n] + (b[n] - a[n]) * u;
+  // (på højkant skal kameraet længere væk, så lysene kan være der)
+  const k = Math.max(1, 1.25 / Math.max(0.5, verden.hul.width / verden.hul.height));
+  pos = nu('pos');
+  const w = vinkel(pos), r = R + nu('d') * k;
+  punkt(pos + nu('frem'), mid, nu('mod'));
+  kamera.position.set(Math.sin(w) * r, nu('h') * k, Math.cos(w) * r);
+  styring.target.copy(mid);
+  kamera.lookAt(mid);
+}
+// Skinnen til turen: alle lysene er tændt, ingen er i fokus, og ingen knapper eller tryk virker. Løftet er opfyldt, når alle shadere og billeder
+// er i grafikkortet. De laves, mens skinnen er skjult: Uden baggrundsoversættelse laves ét program pr. billede, og et tomt billede er billigt
+export async function visFilm(gåder, nøgler) {
+  film = nøgler;
+  filmTid = 0;
+  vis(gåder, gåder[0].id, {}, { fokus: null, vælg: null });
+  const g = gruppe, her = () => gruppe === g && Boolean(film);
+  g.visible = false;
+  await new Promise((færdig) => { lavShadereFørst(g, () => her() || void færdig(), { færdig }); });
+  if (!her()) return;
+  g.traverse(({ material: m }) => {
+    if (m) for (const t of [m.map, m.alphaMap, ...Object.values(m.uniforms ?? {}).map((x) => x.value)]) if (t?.isTexture && !t.isRenderTargetTexture && t.image) verden.renderer.initTexture(t);
+  });
+  g.visible = true;
+  while (her() && lys.some((l) => l.lys?.test?.().klar === false)) await new Promise(requestAnimationFrame); // (hullet venter på sin linse)
 }
 
 // ---------- Toningen ----------
@@ -334,7 +372,7 @@ const påVejInd = () => tur.some((t) => t.ind); // også når flyvningen ind fø
 function opdater(dt, tid) {
   if (!aktiv) return;
   if (flyver()) kørTur(dt);
-  else if (!træk) {
+  else if (!træk && !film) {
     const før = pos;
     pos = ROLIG ? mål : pos + (mål - pos) * (1 - Math.exp(-dt * 5));
     if (Math.abs(mål - pos) < 0.001) pos = mål;
@@ -366,7 +404,7 @@ function opdater(dt, tid) {
     l.navn.styrke = ROLIG ? synlig : 1;
     l.navn.fokus = afst < 0.5;
     // Gåden i fokus står lidt større end naboerne (kun lyset, ikke stenen og navnet)
-    l.indre.scale.setScalar(skala * (1 + FOKUS * Math.max(0, 1 - afst)));
+    l.indre.scale.setScalar(skala * (1 + (film ? 0 : FOKUS * Math.max(0, 1 - afst))));
     if (l.ring.visible) l.ring.lookAt(verden.kamera.position);
   }
   stilNavne();
@@ -400,7 +438,7 @@ function punkterPrSkridt() {
 }
 
 function påNed(h) {
-  if (!aktiv || h.button > 0) return;
+  if (!aktiv || film || h.button > 0) return;
   if (flyver()) {
     træk = { id: h.pointerId, sprang: true };
     spring();
@@ -476,7 +514,7 @@ function gåTil(i) {
 }
 
 function påTast(h) {
-  if (!aktiv) return;
+  if (!aktiv || film) return;
   if (document.querySelector('.overlag:not(.skjult)') || h.target.closest?.('input, textarea, select')) return;
   if (flyver()) {
     // Enter eller mellemrum på knappen "Flyv ind" på vej ud af et kort er et tryk på knappen og springer ikke over
@@ -594,6 +632,7 @@ export function skjul() {
 export function fjern() {
   skjul();
   sætToning(0);
+  film = null;
   for (const l of lys) l.lys?.fjern?.(); // fx linsen bag det sorte hul (lag uden for gruppen)
   if (gruppe) {
     ryd(gruppe);

@@ -71,6 +71,19 @@ const SATURN = {
   id: 'saturn', del: 'solsystem', sted: 'saturn', sek: 14, ind: 'hvid', tekst: 'Sådan blev vores eget solsystem til for 4,6 milliarder år siden.', tekstFra: 2.2,
   skilt: ['Solsystemet', 'Besøg planeterne'], skiltFra: 6,
 };
+// Stregkoden: kameraet følger lyset fra røret med hydrogen gennem prismet hen til de fire streger på væggen (KILDE, prismet i 0 og VÆG i js/lys/bord.js)
+const STREGKODEN = {
+  id: 'stregkoden', del: 'lys', sek: 16, ind: 'sort', tændes: 1.2, langs: 3,
+  tekster: [[3.2, 'Vi ved, hvad stjerner er lavet af, fordi hvert stof har sin egen stregkode af lys.'], [11.8, '']], // (væk, så stregkoden står alene til sidst)
+  skilt: ['Lys og farver', 'Hold salt i en flamme,\nog se dets stregkode'], skiltFra: 9,
+  kamera: [
+    { t: 0, mål: [-4.2, 1.8, 0], az: -38, el: 6, r: 1.35 },
+    { t: 1.8, mål: [-3.7, 1.8, 0], az: -33, el: 8, r: 1.4 },
+    { t: 4.6, mål: [-0.4, 1.7, -0.2], az: -20, el: 13, r: 1.65 },
+    { t: 9, mål: [2.4, 1.5, -2.8], az: -14, el: 17, r: 2.4 },
+    { t: 16, mål: [3.85, 1.65, -5.7], az: -25, el: 23, r: 2.15 }, // (over viften, ikke inde i den)
+  ],
+};
 // Bøgerne: bagud i tiden langs hylden til Huygens (x = 0), hvor bogen åbner sig, og Saturn rejser sig fra siden (js/bog/intro-hylde.js)
 const BOEGERNE = {
   id: 'boegerne', del: 'opdagelser', sek: 17, ind: 'sort',
@@ -81,6 +94,16 @@ const BOEGERNE = {
     { t: 7.4, mål: [0.1, 0.82, 0.2], az: 17, el: 3, r: 1.62 },
     { t: 11.2, mål: [-0.12, 0.92, 1.75], az: 3, el: 5, r: 1.12 },
     { t: 17, mål: [-0.05, 0.98, 2.1], az: -11, el: 8, r: 0.78 },
+  ],
+};
+// Gåderne: forbi de elleve lys, fra det mindste til det største, og ud i mørket, hvor stien ender (kameraet er skinnens, js/gaader/skinne.js)
+const GAADERNE = {
+  id: 'gaaderne', del: 'gaader', sek: 12, ind: 'sort', tekst: 'Men der er gåder, som ingen har løst endnu.', tekstFra: 2.4,
+  skilt: ['Gåderne', 'Se, hvad forskerne\nstadig leder efter'], skiltFra: 5,
+  rejse: [ // pos: pladsen på stien, frem: så mange pladser foran kigger det, d: afstanden til stien, h og mod: kameraets og målets højde
+    { t: 0, pos: 0.1, frem: 1.4, d: 9, h: 2.4, mod: 0 },
+    { t: 10, pos: 8.9, frem: 1.4, d: 9, h: 2, mod: 0, blød: false },
+    { t: 12, pos: 10.3, frem: 1.5, d: 9.6, h: 2.3, mod: 0.3, blød: false },
   ],
 };
 export const HEL = [
@@ -104,8 +127,10 @@ export const HEL = [
   SATURN,
   { ...ENCELADUS, sek: 14, blik: [[-9, -4], [7, 13]], tekst: 'Selv isen på Saturns måne Enceladus er lavet af atomer, du også har i dig.', tekstFra: 2,
     skilt: ['Solsystemet', 'Land på en måne\ndækket af is'], skiltFra: 6 },
+  STREGKODEN,
   BOEGERNE,
-  { ...SOLOPGANG, sek: 16, dag: true, tekstFra: 6 },
+  GAADERNE,
+  { ...SOLOPGANG, sek: 16, dag: true, tekst: undefined, tekster: [[3, 'Én ting ved vi …'], [7.2, ''], [8, 'Du er lavet af stjerner.']] },
 ];
 export const LISTER = { kort: KORT, hel: HEL };
 

@@ -12,8 +12,8 @@ export const MUSIK = {
     { fil: 'musik-lys', ved: ['flammen', 0], fra: 0, ind: 1.5 }, // Tjajkovskij, Symfoni nr. 6
     { fil: 'musik-chok', ved: ['supernova', 0.08], fra: 0, ind: 0.3 },
     { fil: 'musik-steppe', ved: ['supernova', 12.8], fra: 0, ind: 2.6 }, // Borodin, I Centralasiens stepper
-    { fil: 'musik-morgen', ved: ['saturn', 5.1], fra: 0, ind: 1.6 }, // Grieg, Morgenstemning (toppen er 50 s inde, ved "Du er lavet af stjerner")
-    { fil: 'musik-slut', ved: ['slut', 8.4], fra: 0, ind: 1.4 },
+    { fil: 'musik-morgen', ved: ['stregkoden', 6.5], fra: 0, ind: 1.6 }, // Grieg, Morgenstemning (toppen er 50 s inde, ved "Du er lavet af stjerner"). Steppens melodi slutter 66 s inde
+    { fil: 'musik-slut', ved: ['slut', 9.8], fra: 0, ind: 1.4 },
   ],
   // Den korte tur: de samme steder i musikken falder på dens chok og dens solopgang. Steppens lange tone (17-26 s) ligger under det sorte hul
   kort: [

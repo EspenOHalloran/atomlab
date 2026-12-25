@@ -28,6 +28,7 @@ import { lavFyrværkeri } from './lys/fyrvaerkeri.js';
 import { lavShadereFørst } from './solsystem/shadere.js';
 import { lavKontakt } from './kontakt.js';
 import { visSti } from './sti.js';
+import { introKører } from './introflag.js';
 
 const $ = (id) => document.getElementById(id);
 const FANG = 52; // px: så tæt på en ting skal fingeren være for at tage fat …
@@ -182,7 +183,7 @@ function opdater(dt) {
   const lys = bord.lyset();
   if (lys !== lysFør && (lys === 'lampe' || lys === 'solen') && !STREGKODER[lysFør]?.salt) lyd.tændes();
   lysFør = lys;
-  if (bord.fremme() && STREGKODER[lys] && !koder.includes(lys)) {
+  if (bord.fremme() && STREGKODER[lys] && !koder.includes(lys) && !introKører()) {
     koder.push(lys);
     lyd.proton();
     nyKode = lys;
@@ -1104,6 +1105,26 @@ const DEL = {
 };
 
 // ---------- Til tests (?test) ----------
+// ---------- Introturens dør (js/introtur.js, docs/kode/introtur.md) ----------
+// Mørkt, og så tændes røret med hydrogen (tændes: sekunder inde i scenen). Lyset løber gennem prismet og hen på væggen (langs: sekunder)
+export function tilIntro({ tændes = 1, langs = 3 } = {}) {
+  bord.heleBordet(false);
+  bord.opstil({ kilde: 'roer', vent: Infinity });
+  bord.film(langs);
+  let tændt = false;
+  return {
+    kunSynligt: true,
+    klar: () => new Promise((klar) => { const se = () => (!aktiv || bord.klar() ? klar() : setTimeout(se, 80)); se(); }), // (bordet fra Blender hentes)
+    opdater(dt, t) {
+      if (tændt || t < tændes) return;
+      tændt = true;
+      bord.stil('roer');
+    },
+    slut() { bord.film(null); },
+  };
+}
+export const introFiler = () => import('./lys/bord-blender.js').then((m) => m.pyntFiler());
+
 export function testAdgang() {
   return {
     forløb: forløbTest(),
