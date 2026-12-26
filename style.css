@@ -1084,6 +1084,7 @@ button { font: inherit; color: inherit; }
 .liv-farver { position: absolute; left: 10px; bottom: 10px; z-index: 1; display: flex; flex-wrap: wrap; gap: 4px 10px; max-width: 60%; margin: 0; padding: 5px 9px; list-style: none; border-radius: 10px; background: rgba(8, 12, 28, 0.6); font-size: 12px; color: var(--svag); pointer-events: none; }
 .liv-farver li { display: flex; align-items: center; gap: 5px; font-weight: 700; }
 .liv-farver[hidden] { display: none; }
+.liv-farver:has(li:nth-child(5)) { max-width: calc(100% - 20px); } /* pladens fem farver på én række, så de dækker mindre af den */
 #livVindue:has(.undertekst) .liv-farver { display: none; }
 .liv-navn { position: absolute; z-index: 3; width: max-content; max-width: min(250px, calc(100% - 12px)); transform: translateX(-50%); padding: 7px 11px; border-radius: 11px; border: 1px solid rgba(95, 227, 255, 0.45); background: rgba(8, 12, 28, 0.86); color: var(--tekst); font-size: 14px; line-height: 1.35; pointer-events: none; }
 .liv-navn strong { display: block; color: #dff7ff; font-size: 15px; }

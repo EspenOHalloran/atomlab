@@ -84,7 +84,9 @@ const GAS = { // atomernes pladser i hvert molekyle (enheder) og bindingerne
   // Det nye stof, lynet laver: H, C og N på en linje (blåsyre, HCN, som afstandene i metan: C-H 1,07 Å, C≡N 1,16 Å)
   hcn: { atomer: [['H', -0.54, 0, 0], ['C', 0, 0, 0], ['N', 0.58, 0, 0]], bånd: [[0, 1], [1, 2]] },
 };
-const ATOM_R = { H: 0.13, C: 0.21, N: 0.2, O: 0.2 };
+const ATOM_R = { H: 0.145, C: 0.25, N: 0.24, O: 0.24 };
+// Farvernes styrke i gassen: H er mørkere end i Molekyler, ellers gør gløden og glasset alle gasserne hvide og ens
+const GAS_FARVE = { H: KERNE_FARVE.H.clone().multiplyScalar(0.62), C: KERNE_FARVE.C.clone().multiplyScalar(0.42), N: new THREE.Color(0.03, 0.13, 0.95), O: new THREE.Color(0.85, 0.05, 0.04) };
 const BLANDING = {
   // Fire metan og fire ammoniak: Tre lyn rammer hver et par uden skilt, og skiltene bliver stående
   miller: ['metan', 'metan', 'metan', 'metan', 'ammoniak', 'ammoniak', 'ammoniak', 'ammoniak', 'hydrogen', 'hydrogen', 'hydrogen', 'vand', 'vand'],
@@ -171,7 +173,7 @@ function lavKolbe() {
   g.add(kalk);
 
   // Elektroderne og lynet
-  const metal = new THREE.MeshStandardMaterial({ color: '#b8c0d6', metalness: 0.7, roughness: 0.3 });
+  const metal = new THREE.MeshStandardMaterial({ color: '#6b6f7d', metalness: 0.75, roughness: 0.45, envMapIntensity: 0.6 }); // (blankere lignede de lysstofrør)
   const spids = [new THREE.Vector3(-0.5, 1.2, 0), new THREE.Vector3(0.5, 1.2, 0)];
   for (const [i, s] of spids.entries()) {
     const fra = new THREE.Vector3(i ? 3.6 : -3.6, 2.2, 0);
@@ -229,7 +231,7 @@ function lavKolbe() {
   const atomGeo = new THREE.SphereGeometry(1, LAV_KVALITET ? 10 : 14, LAV_KVALITET ? 8 : 10);
   const båndGeo = new THREE.CylinderGeometry(0.045, 0.045, 1, 6);
   const atomMat = {};
-  for (const el of ['H', 'C', 'N', 'O']) atomMat[el] = new THREE.MeshStandardMaterial({ color: KERNE_FARVE[el].clone().multiplyScalar(el === 'C' ? 1.6 : 1.15), roughness: 0.4 });
+  for (const el of ['H', 'C', 'N', 'O']) atomMat[el] = new THREE.MeshStandardMaterial({ color: GAS_FARVE[el], roughness: 0.6, envMapIntensity: 0.6 });
   const båndMat = new THREE.MeshStandardMaterial({ color: '#8d97b5', roughness: 0.5 });
   const gasGruppe = new THREE.Group();
   g.add(gasGruppe);
@@ -694,63 +696,103 @@ const RNA_D = 0.95; // mellem to bogstaver
 const RYG_Y = 1.35; // rygraden på den gamle side (den nye i −RYG_Y)
 const BYG_TID = ROLIG ? 0.08 : 0.42; // sekunder pr. bogstav
 
+const BØLGE = 0.13; // kæderne bølger lidt (begge ens, så baserne stadig passer sammen)
+const BASE_L = { A: 1.1, G: 1.1, C: 0.8, U: 0.8 }; // A og G er de store baser: En stor og en lille når sammen
+const LØSE = LAV_KVALITET ? 14 : 24; // løse byggesten i vandet
+const FLYV = ROLIG ? 0.01 : 0.32; // sekunder om at komme på plads i kopien
+
 function lavRna() {
   const g = new THREE.Group();
   const n = RNA_START.length;
   const x = (i) => (i - (n - 1) / 2) * RNA_D;
+  // Vandet omkring, som ved boblerne, men tættere, så stjernerne ikke ses
+  const hav = new THREE.Mesh(new THREE.SphereGeometry(40, 24, 16), new THREE.MeshBasicMaterial({ color: '#081b38', side: THREE.BackSide })); // (ikke gennemsigtigt: Så dækker det stjernerne og bliver tegnet før bogstaverne)
+  g.add(hav);
   const kugleGeo = new THREE.SphereGeometry(1, 14, 10);
-  const pindGeo = new THREE.CylinderGeometry(0.07, 0.07, 1, 8);
-  const rygMat = [new THREE.MeshStandardMaterial({ color: '#4c62b8', roughness: 0.4 }), new THREE.MeshStandardMaterial({ color: '#8ea2ff', roughness: 0.4 })];
+  const pladeGeo = new THREE.CapsuleGeometry(0.2, 0.6, 4, 12); // en base: en flad, rund plade (1 høj)
+  const rygGeo = new THREE.CylinderGeometry(0.085, 0.085, 1, 8);
+  const rygMat = [new THREE.MeshStandardMaterial({ color: '#4c62b8', roughness: 0.4 }), new THREE.MeshStandardMaterial({ color: '#7f92ea', roughness: 0.4 })];
   const baseMat = {};
-  for (const [b, f] of Object.entries(BASE)) baseMat[b] = new THREE.MeshStandardMaterial({ color: new THREE.Color(f).multiplyScalar(0.72), roughness: 0.4 });
-  // En side: rygrad, pinde, baser og bogstaver. side 0 er den gamle (øverst), 1 den nye (nederst)
+  for (const [b, f] of Object.entries(BASE)) baseMat[b] = new THREE.MeshStandardMaterial({ color: new THREE.Color(f).multiplyScalar(0.72), roughness: 0.45 });
+  // En side: rygraden (et led mellem hver to kugler), baserne og bogstaverne. side 0 er den gamle (øverst), 1 den nye (nederst)
   function lavSide(side) {
     const s = side ? -1 : 1;
     const dele = [];
-    const ryg = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, (n - 1) * RNA_D, 8), rygMat[side]);
-    ryg.rotation.z = Math.PI / 2;
-    ryg.position.y = s * RYG_Y;
-    if (!side) g.add(ryg);
     for (let i = 0; i < n; i++) {
       const d = new THREE.Group();
-      d.position.set(x(i), s * RYG_Y, 0);
       const k = new THREE.Mesh(kugleGeo, rygMat[side]);
-      k.scale.setScalar(0.19);
-      const pind = new THREE.Mesh(pindGeo, baseMat.A);
-      pind.scale.y = 0.55;
-      pind.position.y = -s * 0.3;
-      const base = new THREE.Mesh(kugleGeo, baseMat.A);
-      base.scale.setScalar(0.25);
-      base.position.y = -s * 0.68;
-      const skilt = lavSkilt(128, 128, 0.62);
+      k.scale.setScalar(0.2);
+      const base = new THREE.Mesh(pladeGeo, baseMat.A);
+      const skilt = lavSkilt(128, 128, 0.66);
       skilt.position.y = s * 0.62;
-      d.add(k, pind, base, skilt);
-      d.userData = { pind, base, skilt };
+      d.add(k, base, skilt);
+      const led = i ? new THREE.Mesh(rygGeo, rygMat[side]) : null;
+      if (led) g.add(led);
+      d.userData = { base, skilt, led, s };
       dele.push(d);
       g.add(d);
     }
-    // Den nye sides rygrad vokser med
-    const nyRyg = side ? new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 1, 8), rygMat[1]) : null;
-    if (nyRyg) {
-      nyRyg.rotation.z = Math.PI / 2;
-      nyRyg.position.y = -RYG_Y;
-      nyRyg.visible = false;
-      g.add(nyRyg);
-    }
-    return { dele, nyRyg };
+    return dele;
   }
   function sætBogstav(d, b, fejl = false) {
-    d.userData.pind.material = baseMat[b];
-    d.userData.base.material = baseMat[b];
-    d.userData.skilt.tegn([[b, fejl ? FEJL_FARVE : BASE[b], 84]]);
+    const { base, skilt, s } = d.userData;
+    base.material = baseMat[b];
+    base.scale.set(1, BASE_L[b], 0.6);
+    base.position.y = -s * (0.12 + BASE_L[b] / 2);
+    skilt.tegn([[b, fejl ? FEJL_FARVE : BASE[b], 84]]);
   }
   const gammel = lavSide(0);
   const ny = lavSide(1);
-  [...RNA_START].forEach((b, i) => sætBogstav(gammel.dele[i], b));
+  [...RNA_START].forEach((b, i) => sætBogstav(gammel[i], b));
+  // Løse byggesten, der driver i vandet bag kæderne. Kopien bliver bygget af dem
+  const tilf = lavTilfældig(2026);
+  // Dæmpede farver, så de hører til baggrunden
+  const svag = (m) => { const k = m.clone(); k.color.multiplyScalar(0.3); return k; };
+  const løsMat = Object.fromEntries(Object.entries({ ryg: rygMat[0], ...baseMat }).map(([navn, m]) => [navn, svag(m)]));
+  const løse = Array.from({ length: LØSE }, (_, i) => {
+    const d = new THREE.Group();
+    const k = new THREE.Mesh(kugleGeo, løsMat.ryg);
+    k.scale.setScalar(0.2);
+    const b = 'AGCU'[i % 4];
+    const base = new THREE.Mesh(pladeGeo, løsMat[b]);
+    base.scale.set(1, BASE_L[b], 0.6);
+    base.position.y = 0.12 + BASE_L[b] / 2;
+    d.add(k, base);
+    d.position.set((tilf() - 0.5) * 30, (i % 2 ? 1 : -1) * (5.2 + tilf() * 4), -8 - tilf() * 9); // over og under kæderne, så bogstaverne har deres plads
+    d.rotation.set(tilf() * 6, tilf() * 6, tilf() * 6);
+    d.userData = { fart: 0.1 + tilf() * 0.18, drej: (tilf() - 0.5) * 0.5, fase: tilf() * 6 };
+    g.add(d);
+    return d;
+  });
   // Ringen om en fejl
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.05, 8, 32), new THREE.MeshBasicMaterial({ color: FEJL_FARVE, transparent: true }));
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.58, 0.05, 8, 32), new THREE.MeshBasicMaterial({ color: FEJL_FARVE, transparent: true }));
   ring.visible = false;
   g.add(ring);
+
+  let ur = 0;
+  const alder = new Array(n).fill(1); // hvor langt hvert bogstav i kopien er kommet på plads (0-1)
+  // Kædernes pladser: de bølger, og et nyt bogstav kommer op nedefra
+  function læg() {
+    const by = (i) => BØLGE * Math.sin(i * 0.62 + ur * 0.7);
+    for (const [side, dele] of [gammel, ny].entries()) {
+      for (let i = 0; i < n; i++) {
+        const d = dele[i];
+        const v = side ? 1 - blød(alder[i]) : 0;
+        d.position.set(x(i) + v * 0.7, (side ? -1 : 1) * RYG_Y + by(i) - v * 2.2, v * 1.2);
+        d.rotation.z = v * 1.1;
+        const { led } = d.userData;
+        if (!led) continue;
+        led.visible = d.visible && v < 0.3;
+        const f = dele[i - 1].position;
+        tV.subVectors(d.position, f);
+        led.scale.y = tV.length();
+        led.quaternion.setFromUnitVectors(Y, tV.normalize());
+        led.position.addVectors(d.position, f).multiplyScalar(0.5);
+      }
+    }
+    const f = fejlNr();
+    if (f >= 0) ring.position.set(x(f), -RYG_Y + 0.6 + by(f), 0.02);
+  }
 
   let kopi = null; // [{ b, fejl }]
   let bygget = 0; // så mange bogstaver er sat på
@@ -761,19 +803,15 @@ function lavRna() {
 
   function vis() {
     for (let i = 0; i < n; i++) {
-      const d = ny.dele[i];
+      const d = ny[i];
+      if (i < bygget && !d.visible) alder[i] = 0; // et nyt bogstav er på vej
       d.visible = i < bygget;
       if (i < bygget) sætBogstav(d, kopi[i].b, kopi[i].fejl);
     }
-    ny.nyRyg.visible = bygget > 1;
-    if (bygget > 1) {
-      ny.nyRyg.scale.y = (bygget - 1) * RNA_D;
-      ny.nyRyg.position.x = (x(0) + x(bygget - 1)) / 2;
-    }
-    const f = fejlNr();
-    ring.visible = f >= 0;
-    if (f >= 0) ring.position.set(x(f), -RYG_Y + 0.62 - 0.06, 0.02);
+    ring.visible = fejlNr() >= 0;
+    læg();
   }
+  vis();
 
   return {
     gruppe: g,
@@ -802,6 +840,18 @@ function lavRna() {
         ringTid += dt;
         ring.material.opacity = ROLIG ? 0.9 : 0.6 + 0.4 * Math.sin(ringTid * 5);
       }
+      if (!ROLIG) {
+        ur += dt;
+        for (const d of løse) {
+          const u = d.userData;
+          d.position.x += u.fart * dt;
+          if (d.position.x > 16) d.position.x = -16;
+          d.position.y += Math.sin(ur * 0.4 + u.fase) * 0.06 * dt;
+          d.rotation.z += u.drej * dt;
+        }
+      }
+      for (let i = 0; i < bygget; i++) alder[i] = Math.min(1, alder[i] + (dt * fart) / FLYV);
+      læg();
       if (!kopi || bygget >= n) return;
       t += dt * fart;
       const nu = Math.min(n, Math.floor(t / BYG_TID));

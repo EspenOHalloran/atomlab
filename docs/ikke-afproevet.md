@@ -63,3 +63,6 @@
   - *Vælg:* Skal alle have det nye bord (`?miller=blender#begyndelsen`)? Kører det lige så glat som det enkle?
   - *Indgangen i turen* (Miller PR 3): Tag turen med ▶ Tur. Er de knap fire sekunder for lange eller for korte, og kan man se, at man kommer ind i den store kolbe? Kører det glat på Tab A11?
   - *Hold øje med / spørg:* Kan han følge dampen hele vejen rundt? Prøver han en uge uden gnist? Spørg bagefter: Hvad er havet, luften, lynet og regnen? Er skiltene lette at ramme med en finger?
+- **Q. Bogstaver og gasser i Liv** (ny, 26. december 2026)
+  - *Hvor:* Liv › "Tur 3: Kopien" og Begyndelsen › "Kolben" og "RNA'et".
+  - *Hold øje med:* Kan bogstaverne læses på tabletten? Kan han se, hvilke molekyler der er ens i kolben?

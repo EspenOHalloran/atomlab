@@ -371,7 +371,7 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
     if (lab) stopLab(false);
     lab = true;
     rydBeskeder();
-    ny({ lynlås: true, bygger: true, skilt: true });
+    ny({ lynlås: true, bygger: true, skilt: true, skiltNede: true });
     s.liste = labFejl(s.dna, Math.random, uden).map((f) => ({ ...f, auto: true }));
     visLag('liv-kopi'); // foldeboksen "Kopien" (også når man kommer fra turen)
     $('livKopiValg').hidden = true;
@@ -385,7 +385,7 @@ export function lavKopienDel({ tegning, vis, kamera, stråleVed, løs, panel, mi
     if (!lab) return;
     lyd.klik();
     const dna = nyKopistige();
-    ny({ dna, lynlås: true, bygger: true, skilt: true });
+    ny({ dna, lynlås: true, bygger: true, skilt: true, skiltNede: true });
     s.liste = labFejl(dna, Math.random, uden).map((f) => ({ ...f, auto: true }));
     skriv('En ny stige. Træk lynlåsen, eller tryk "Lyn op".');
     mission();

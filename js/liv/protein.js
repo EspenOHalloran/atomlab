@@ -39,6 +39,7 @@ const GRÅ = new THREE.Color(0.32, 0.35, 0.45); // DNA uden for den kodende del
 const RYG_DNA = new THREE.Color(0.25, 0.3, 0.55);
 const RYG_RNA = new THREE.Color(0.55, 0.3, 0.5);
 const TRNA_FARVE = new THREE.Color(0.75, 0.68, 0.95);
+const KÆDE_PIND = new THREE.Color(0.3, 0.28, 0.44); // pindene mellem byggestenene er mørke, ellers gør gløden dem hvide
 const A_TOP = new THREE.Vector3(1.35, 3.6, 0); // aminosyren på budbringeren i A-pladsen
 const P_TOP = new THREE.Vector3(-1.35, 3.6, 0);
 const STI_START = [[-1.3, 4.6, 0.15], [-1.0, 5.6, 0.3], [-0.7, 6.6, 0.4]]; // tunnelen op gennem ribosomet
@@ -62,9 +63,9 @@ const KOPI_DEL = 2.6;
 const KOPI_BOGSTAV = 0.8; // bogstaverne uden for rygraden
 const KOPI_BRED = 1.5; // så mange trin tager det et trin at åbne helt (lynlåsen er en blød gaffel)
 export const KOPI_LUK = 12 + KOPI_BRED; // z, når alle 12 trin er helt åbne
-const KOPI_SKILT_Y = 5.5;
+const KOPI_SKILT_Y = 5.8; // skiltet går lige fri af bogstaverne, når stigen er helt åben
 const GAMMEL_RYG = new THREE.Color(0.16, 0.2, 0.5); // de gamle sider er mørkeblå
-const NY_RYG = new THREE.Color(0.42, 0.6, 0.86); // de nye sider er lysere (ikke mere, ellers gør gløden dem hvide)
+const NY_RYG = new THREE.Color(0.27, 0.42, 0.68); // de nye sider er lysere (ikke mere, ellers gør gløden dem hvide)
 const LYNLÅS_FORAN = 1.0; // lynlåsen står så langt foran det trin, der lige er begyndt at åbne
 const kopiX = (k) => (k - 5.5) * KOPI_D;
 const kopiÅben = (z, k) => glat(Math.min(1, Math.max(0, (z - k) / KOPI_BRED)));
@@ -75,6 +76,7 @@ const VOKS_TID = 3; // sekunder
 const BYGGESTEN = new THREE.Color('#b9a2ff').multiplyScalar(0.8); // alle perler har samme farve i forløbet
 const ÆNDRET = new THREE.Color('#ff8a3d').multiplyScalar(0.9); // en byggesten, der er blevet en anden
 
+const BOGSTAV_FARVE = { ...BASE_FARVE, U: U_FARVE };
 const FARVE = {};
 for (const [b, f] of Object.entries({ ...BASE_FARVE, U: U_FARVE })) FARVE[b] = new THREE.Color(f).multiplyScalar(LYS);
 const AA_FARVE = {};
@@ -91,6 +93,7 @@ const tS = new THREE.Vector3();
 const tA = new THREE.Vector3();
 const tB = new THREE.Vector3();
 const tD = new THREE.Vector3();
+const tP = new THREE.Vector3(); // kun til pindMellem: Med tA blev den, der kaldte, ved med at regne fra pindens midte (rygraden gik uden om kuglerne)
 const OP = new THREE.Vector3(0, 1, 0);
 
 function instanser(geo, mat, antal) {
@@ -104,7 +107,7 @@ function pindMellem(mesh, i, a, b, r) {
   tD.subVectors(b, a);
   const l = tD.length();
   tQ.setFromUnitVectors(OP, tD.divideScalar(l || 1));
-  tM.compose(tA.addVectors(a, b).multiplyScalar(0.5), tQ, tS.set(r, l, r));
+  tM.compose(tP.addVectors(a, b).multiplyScalar(0.5), tQ, tS.set(r, l, r));
   mesh.setMatrixAt(i, tM);
 }
 function kugleVed(mesh, i, p, r) {
@@ -126,29 +129,32 @@ function frø(s) {
   };
 }
 
-// Bogstaver som små skilte (kanvas). Én tekstur pr. tegn, to materialer (lys og svag).
+// Bogstaver som små skilte (kanvas). Én tekstur pr. tegn, to materialer (lys og svag). base: bogstavet har basens farve (A, T, G, C og U).
+// Aminosyrernes bogstaver er de samme tegn (A er også alanin) og er derfor grå. Ingen af dem er hvide: Hvidt gløder til en tåge.
+const SKRIFT = '#c4cee6';
 const skilte = {};
-function skiltMat(tegn, lys) {
-  const nøgle = `${tegn}|${lys}`;
+function skiltMat(tegn, lys, base = false) {
+  const nøgle = `${tegn}|${lys}|${base}`;
   if (skilte[nøgle]) return skilte[nøgle];
   const bred = tegn.length > 1;
   const lang = tegn.length > 4; // navnet på en byggesten, fx "histidin"
   const c = document.createElement('canvas');
-  c.width = lang ? 320 : bred ? 128 : 64;
-  c.height = 64;
+  c.width = lang ? 640 : bred ? 256 : 128;
+  c.height = 128;
   const g = c.getContext('2d');
+  g.scale(2, 2); // målene herunder er i halve punkter
   g.font = `800 ${lang ? 40 : bred ? 38 : 46}px system-ui, sans-serif`;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.lineWidth = 8;
   g.strokeStyle = 'rgba(6, 10, 26, 0.9)';
-  g.strokeText(tegn, c.width / 2, 34);
-  g.fillStyle = tegn === 'STOP' ? '#ff6b6b' : '#ffffff';
-  g.fillText(tegn, c.width / 2, 34);
+  g.strokeText(tegn, c.width / 4, 34);
+  g.fillStyle = tegn === 'STOP' ? '#ff6b6b' : base ? BOGSTAV_FARVE[tegn] : SKRIFT;
+  g.fillText(tegn, c.width / 4, 34);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false });
-  m.userData.fuld = lys ? 1 : 0.42;
+  m.userData.fuld = lys ? 1 : 0.6;
   skilte[nøgle] = m;
   return m;
 }
@@ -161,7 +167,7 @@ function lavKopiSkilt(kort = false) {
   c.height = kort ? 126 : 196;
   const g = c.getContext('2d');
   g.fillStyle = 'rgba(10, 16, 40, 0.82)';
-  g.strokeStyle = 'rgba(255, 138, 61, 0.9)';
+  g.strokeStyle = 'rgba(200, 104, 44, 0.9)';
   g.lineWidth = 5;
   g.beginPath();
   if (g.roundRect) g.roundRect(6, 6, c.width - 12, c.height - 12, 34);
@@ -170,11 +176,11 @@ function lavKopiSkilt(kort = false) {
   g.stroke();
   g.textAlign = 'center';
   g.textBaseline = 'middle';
-  g.fillStyle = '#ffffff';
+  g.fillStyle = SKRIFT;
   g.font = '700 56px system-ui, sans-serif';
   g.fillText('Her: ca. 1 fejl pr. 30 bogstaver.', c.width / 2, kort ? c.height / 2 : 66);
   if (!kort) {
-    g.fillStyle = '#ffd2b0';
+    g.fillStyle = '#e0b08c';
     g.fillText('I dig: under 1 pr. milliard.', c.width / 2, 136);
   }
   const t = new THREE.CanvasTexture(c);
@@ -323,7 +329,7 @@ export class ProteinTegning {
       this.tilstand = 'ret';
     }
     this.sætGen(dna);
-    this.ret = { original, valgt, ekstra: 2 };
+    this.ret = { original, valgt, ekstra: 1 };
     this.tegn();
   }
 
@@ -344,7 +350,7 @@ export class ProteinTegning {
   // Kopien (js/liv-kopien.js): info er et objekt, som delen selv ændrer undervejs: { dna (side I, 12 bogstaver),
   // z (lynlåsen, 0 = lukket, KOPI_LUK = helt åben), ny: [halvdel 0 (får ny side II), halvdel 1 (får ny side I)], hver en
   // liste med 12 pladser (null eller { base, v }, hvor v 0-1 er, hvor langt bogstavet er kommet på), hul: { h, k } (ringen,
-  // hvor et bogstav skal sættes), fejl: { h, k } (den orange ring), lynlås (vises håndtaget?), skilt (vises skiltet?) }
+  // hvor et bogstav skal sættes), fejl: { h, k } (den orange ring), lynlås (vises håndtaget?), skilt (vises skiltet?), skiltNede (står det under stigen?) }
   visKopi(info) {
     if (this.tilstand !== 'kopi') {
       this.tøm();
@@ -732,7 +738,7 @@ export class ProteinTegning {
           this.rnaPinde.setColorAt(nrp++, RYG_RNA);
         }
         før = (før ?? new THREE.Vector3()).copy(tA);
-        if (a < HYBRID + 2 && s === 'aflæs') skilte.push([this.rna[n], tB.x, tB.y - 0.9, 1.3, true]);
+        if (a < HYBRID && s === 'aflæs') skilte.push([this.rna[n], tA.x, tA.y + 0.72, 0.3, true, 1, true]); // over RNA'et, i mellemrummet op til den anden side
         if (nr >= MAKS_RNA - 1) break;
       }
     }
@@ -764,7 +770,7 @@ export class ProteinTegning {
           const k = Math.floor(n / 3);
           const ændret = info.original[n] !== b;
           const valgt = k === info.lys && n % 3 === info.plads;
-          skilte.push([b, x, ORD_BOGSTAV + dy, 0.3, k === info.lys || ændret, valgt ? 1.45 : 1]);
+          skilte.push([b, x, ORD_BOGSTAV + dy, 0.3, k === info.lys || ændret, valgt ? 1.45 : 1, true]);
         }
       }
     }
@@ -799,10 +805,11 @@ export class ProteinTegning {
         const kodon = Math.floor(n / 3);
         if (ret) {
           const ændret = !ekstra && this.ret.original[n] !== this.dna[n];
-          if (!ekstra) skilte.push([b, x, -1.55, 0.6, kodon === this.ret.valgt || ændret]);
+          const valgt = kodon === this.ret.valgt;
+          if (!ekstra) skilte.push([b, x, -1.6, 0.6, valgt || ændret, valgt ? 1.5 : 1.15, true]);
         } else if (Math.abs(x) < 9.5 && s === 'oversæt') {
           const læses = kodon === this.k || (this.k === 0 && kodon === 0);
-          skilte.push([b, x, -1.55, 0.6, læses]);
+          skilte.push([b, x, -1.55, 0.6, læses, læses ? 1.25 : 1, true]);
         }
       }
       if (iUd) rnaA = glat(this.t * 2 - 1);
@@ -836,7 +843,7 @@ export class ProteinTegning {
             this.dnaPinde.setColorAt(ndp++, ny ? NY_RYG : GAMMEL_RYG);
           }
           før[side] = ny && v <= 0.5 ? null : (før[side] ?? new THREE.Vector3()).copy(tA);
-          if (!ny || v > 0.6) skilte.push([base, x, y - ind * KOPI_BOGSTAV, 0.3, true, 0.85]);
+          if (!ny || v > 0.6) skilte.push([base, x, y - ind * KOPI_BOGSTAV, 0.3, true, 0.95, true]);
         }
         if (!n0) før[2] = null;
         if (!n1) før[3] = null;
@@ -860,7 +867,8 @@ export class ProteinTegning {
     this.kopiSkilt.visible = Boolean(kopi?.skilt) && this.synlighed > 0.05;
     this.kopiSkilt.material = this.kopiSkiltMat[kopi?.skilt === 'kort' ? 'kort' : 'hel'];
     this.kopiSkilt.scale.y = this.kopiSkilt.material.userData.højde;
-    this.kopiSkilt.position.set(0, KOPI_SKILT_Y, 0);
+    // Øverst i turen, for dér er linjen nederst. Nederst i "Leg frit", for dér står "Næste skridt" øverst
+    this.kopiSkilt.position.set(0, kopi?.skiltNede ? -KOPI_SKILT_Y : KOPI_SKILT_Y, 0);
     this.kopiSkilt.material.opacity = this.synlighed;
 
     // Kæden
@@ -882,7 +890,7 @@ export class ProteinTegning {
         this.perler.setColorAt(np++, ændret ? ÆNDRET : BYGGESTEN);
         if (før && før.y === tA.y) { // på to rækker: ingen pind fra den ene række til den næste
           pindMellem(this.kædePinde, nkp, før, tA, 0.12);
-          this.kædePinde.setColorAt(nkp++, TRNA_FARVE);
+          this.kædePinde.setColorAt(nkp++, KÆDE_PIND);
         }
         før = (før ?? new THREE.Vector3()).copy(tA);
         if (i === info.navn) skilte.push([AMINOSYRER[aa].navn, x, ORD_NAVN + dy, 0.6, true]);
@@ -900,7 +908,7 @@ export class ProteinTegning {
         this.perler.setColorAt(np++, enkel ? BYGGESTEN : AA_FARVE[this.kæde[i]]);
         if (før && i !== brud) {
           pindMellem(this.kædePinde, nkp, før, tA, 0.12);
-          this.kædePinde.setColorAt(nkp++, TRNA_FARVE);
+          this.kædePinde.setColorAt(nkp++, KÆDE_PIND);
         }
         før = (før ?? new THREE.Vector3()).copy(tA);
         if (s === 'oversæt' && i >= this.kæde.length - 6) skilte.push([this.kæde[i], tA.x, tA.y, tA.z + 0.9, i === this.kæde.length - 1]);
@@ -921,11 +929,11 @@ export class ProteinTegning {
         this.perler.setColorAt(np++, AA_FARVE[aa]);
         if (før) {
           pindMellem(this.kædePinde, nkp, før, tA, 0.12);
-          this.kædePinde.setColorAt(nkp++, TRNA_FARVE);
+          this.kædePinde.setColorAt(nkp++, KÆDE_PIND);
         }
         før = (før ?? new THREE.Vector3()).copy(tA);
         const ændret = KODE[tilRNA(this.ret.original.slice(3 * i, 3 * i + 3))] !== aa;
-        skilte.push([aa, x, 4.55, 0.6, i === this.ret.valgt || ændret]);
+        skilte.push([aa, x, 4.5, 0.6, i === this.ret.valgt || ændret, i === this.ret.valgt ? 1.5 : 1.15]);
       }
     }
 
@@ -955,7 +963,7 @@ export class ProteinTegning {
     const k0 = ROLIG || s === 'tom' ? 1 : 1 - Math.exp(-(this.dt ?? 0.05) * 4);
     // Står kodehjulet fremme (øverst til højre), rykker tegningen lidt ned og til venstre
     this.indhold.position.x += (this.flyt.x - this.indhold.position.x) * k0;
-    const mål = this.flyt.y + (s === 'oversæt' ? -2 - 4.5 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? -0.5 : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
+    const mål = this.flyt.y + (s === 'oversæt' ? -2 - 4.5 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
     this.indhold.position.y += (mål - this.indhold.position.y) * k;
     if (s !== 'færdig') this.indhold.rotation.y = 0;
   }
@@ -1032,8 +1040,8 @@ export class ProteinTegning {
       const s = liste[i];
       sp.visible = Boolean(s) && this.synlighed > 0.05;
       if (!s) return;
-      const [tegn, x, y, z, lys, stor = 1] = s;
-      sp.material = skiltMat(tegn, lys);
+      const [tegn, x, y, z, lys, stor = 1, base = false] = s;
+      sp.material = skiltMat(tegn, lys, base);
       sp.position.set(x, y, z);
       const str = (tegn.length > 1 ? 1.1 : 0.85) * stor;
       sp.scale.set(str * (tegn.length > 4 ? 5 : tegn.length > 1 ? 2 : 1), str, 1);
@@ -1062,9 +1070,9 @@ export class ProteinTegning {
   // Kassen, kameraet skal se (halv bredde og højde), for hver tilstand
   halvMål() {
     if (this.tilstand === 'aflæs' || this.tilstand === 'ud') return [11, 5.5];
-    if (this.tilstand === 'ret') return [15.5, 4.5];
+    if (this.tilstand === 'ret') return [14.8, 4.5];
     if (this.tilstand === 'ord') return this.smal ? [9.2, 7.4] : [19.2, 3.6];
-    if (this.tilstand === 'kopi') return [7.5, 6.1]; // åben, med lynlåsen til venstre, bogstaverne og skiltet øverst
+    if (this.tilstand === 'kopi') return [7.5, 6.1]; // åben, med lynlåsen til venstre, bogstaverne og skiltet
     if (this.tilstand === 'vokser') return this.smal ? [9.2, 11] : [19.2, 9.5];
     if (this.tilstand === 'fold' || this.tilstand === 'færdig') return [6.5, 6.5];
     return [11, 9.5];

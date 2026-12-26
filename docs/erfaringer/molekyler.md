@@ -64,3 +64,9 @@
 - **Et glid fra en scene til en anden** (Millers indgang, 26. december 2026): Lad den ting, begge scener har, slutte på samme plads og i samme størrelse, før billedet toner. Så skifter indholdet og ikke stedet, og en kort, mørk toning er nok. Flyt kameraets mål i takt med afstanden, ellers svinger tingen ud til siden undervejs.
 - **En indgang kan røbe svaret på gættet:** De gyldne prikker (nye stoffer) drysser fra gnisten i Forsøget, og i linjen stod gættet "Der kommer nye stoffer i vandet". Det blev først set på skærmbillederne. Kører der noget i scenen under et gæt, så se efter svaret i det.
 - **"Næste ›" under en indgang** skal kun springe indgangen over. Klodsen ville ellers vise handlingen (`visMig`) og bruge gættet. Klikket fanges i `capture` på skærmen, og et dobbeltklik gør det samme som ét.
+
+## Skrift og småting i Liv (Liv PR 4, 26. december 2026)
+- **En fælles hjælpevektor, som en funktion skriver i, mens den, der kalder, stadig bruger den:** `pindMellem` brugte `tA`, som `tegn()` også havde punktet i. Bagefter regnede alt videre fra pindens midte: Rygraden gik uden om kuglerne, og bogstaverne stod forkert. Fejlen havde været der siden L2, og ingen test så den. En hjælpefunktion skal have sin egen vektor.
+- **Tekst i scenen må ikke være hvid.** `#c4cee6` eller basens egen farve gløder ikke. Farven gør også, at bogstavet passer sammen med det, det sidder på.
+- **Et skilt flyttes ikke uden at se turen efter:** Nederst var rigtigt i "Leg frit", men i turen stod linjen dér, og med stigen åben dækkede skiltet bogstaverne. Se begge steder, og både med stigen lukket og åben.
+- **En baggrund af vand skal være ugennemsigtig,** ellers tegnes stjernerne eller vandet hen over bogstaverne (gennemsigtige ting sorteres efter afstand).
