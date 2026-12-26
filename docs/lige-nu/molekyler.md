@@ -1,10 +1,12 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Millers forsøg).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Millers bord fra Blender).*
 
-**Senest lavet (26. december 2026): Millers forsøg som hel opstilling (Miller PR 1)**, status prøve. Ny scene "Forsøget" i Begyndelsen, den første under "Leg frit": Man tænder varmen og gnisten og spoler en uge på ti sekunder. Dampen stiger, det drypper fra køleren, og vandet bliver mørkerødt. Uden gnist er det stadig klart. Alt er i koden ([drejebog-miller.md](../drejebog-miller.md), kode: [begyndelsen.md](../kode/begyndelsen.md)). Millers artikel fra 1953 er læst: Den tegner gnisten i et kammer **under** kolben, hans tegning fra 1954 og fotoet **i** kolben. Vi viser den sidste og siger det i "Ærligt talt". Farten på Tab A11 er ikke målt.
+**Senest lavet (26. december 2026): Bordet, stativet og apparaterne om Millers glas fra Blender (Miller PR 2)**, vises kun med `?miller=blender#begyndelsen`, **til I har set det**. Nyt er træbordet, stativet med klemmer, varmen med en skål, der gløder, apparatet, der laver gnisten, med ledninger, køleslangerne, hanen og elektrodernes holdere. Glasset spejler svagt rummet. 321 KB nyt på pc og 227 KB på tabletten. Farten på Tab A11 er ikke målt (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)). Kode: [begyndelsen.md](../kode/begyndelsen.md).
 
-**Næste i Miller:** PR 2 (bord, stativ og apparater fra Blender) med [prompt-miller-2.md](../prompt-miller-2.md), Opus xhigh i en ny session. Så PR 3 (indgangen i turens trin 1), som kan tages med i PR 2.
+**Til jer:** Skal alle have det nye bord? Anbefaling: ja, hvis det kører lige så glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/begyndelsen.js` bliver sand, medmindre adressen siger `?miller=gammel`, og testen `miller-blender` rettes.
+
+**Næste i Miller:** PR 3 (indgangen i turens trin 1, ca. 4 sekunder) med [prompt-miller-3.md](../prompt-miller-3.md), Opus, effort høj, i en ny session.
 
 **Valgt af Opus (kan ændres):** Dagene står øverst til venstre i scenen (drejebogen sagde i midten, men dér går røret), og panelets andet tal er "Aminosyrer" i stedet for "Dag", så dagen ikke står to steder. Laboratoriet åbner nu med Forsøget i stedet for Kolben.
 
