@@ -544,6 +544,7 @@ export function lavOpstilling() {
     skilte: Object.keys(SKILTE),
     side: (id) => SKILTE[id][2],
     punkt: (id, ud) => cm.localToWorld(ud.set(SKILTE[id][0], SKILTE[id][1], 0)),
+    sted: (x, y, z) => cm.localToWorld(tV.set(x, y, z)).toArray(),
     // Den glasdel, strålen rammer: 'hav', 'luft', 'lyn', 'regn' eller null. Alt glas står i planen z = 0
     delVed(stråle) {
       const k = -stråle.origin.z / stråle.direction.z;

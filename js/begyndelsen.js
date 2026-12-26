@@ -621,6 +621,7 @@ export function testAdgang() {
     rna: () => ({ bygget: tegning.rna.bygget(), fejl: tegning.rna.fejl(), færdig: tegning.rna.færdig(), kopierer: tegning.rna.kopierer() }),
     opstilling: () => ({ ...tegning.opstilling.tilstand(), del, dagTekst: $('begDagNr').textContent, slut: $('begDagSlut').textContent, dagVist: !$('begDag').hidden && !$('begDag').classList.contains('tom'), færdig: færdigInfo()?.titel ?? null,
       skilte: [...skilte].map(([id, s]) => { const r = s.getBoundingClientRect(); return { id, x: r.x, y: r.y, b: r.width, h: r.height }; }) }),
+    sted: (x, y, z = 0) => tegning.opstilling.sted(x, y, z), // (cm i opstillingen til scenens koordinater)
     delVed: (x, y, z) => tegning.opstilling.delVed(new THREE.Ray(new THREE.Vector3(x, y, z ?? 20), new THREE.Vector3(0, 0, -1))),
     trappe: () => ({ valgt: tegning.trappe.valgt(), forsøg: tegning.trappe.forsøg(), prøver: tegning.trappe.prøver(), topNået: tegning.trappe.topNået() }),
     synlig: () => tegning.gruppe.visible,
