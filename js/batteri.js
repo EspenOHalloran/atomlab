@@ -232,7 +232,8 @@ export function lavBatteri() {
   for (const s of Object.values(skilte)) husk(s, 'op', 3.2);
 
   // Skilte. De nederste står foran og under kassens forkant, så kantlinjen ikke går gennem teksten.
-  for (const [tekst, x, y, z, farve] of [['− Grafit', -7.4, -6.3, 2.7, '#c5cad6'], ['Elektrolyt', 0, -6.3, 2.7, '#8fd3ff'], ['Metaloxid +', 7.4, -6.3, 2.7, '#ff9f8f'], ['Skillevæg', 0, 5.8, 0, '#e8eeff']]) {
+  // "Skillevæg" er lysegrå og ikke hvid, for hvid er over grænsen for gløden og fik et skær som lampen (ønsket 26. december 2026)
+  for (const [tekst, x, y, z, farve] of [['− Grafit', -7.4, -6.3, 2.7, '#c5cad6'], ['Elektrolyt', 0, -6.3, 2.7, '#8fd3ff'], ['Metaloxid +', 7.4, -6.3, 2.7, '#ff9f8f'], ['Skillevæg', 0, 5.8, 0, '#ccd4ea']]) {
     const s = lavSkilt(tekst, farve);
     s.position.set(x, y, z);
     s.material.depthTest = false; // skiltene tegnes altid oven på kassen
