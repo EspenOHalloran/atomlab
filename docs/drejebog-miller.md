@@ -2,6 +2,8 @@
 
 *Skrevet 24. december 2026 (Opus, effort xhigh) i sporet Molekyler efter [prompt-ti-minutter.md](prompt-ti-minutter.md), opgave 1. Nr. 5 i Blender-køen ([plan-grafisk-loeft.md](plan-grafisk-loeft.md)). **Bygges ikke, før orkestratoren har svaret på valgene til sidst.***
 
+**PR 1 er lavet 26. december 2026** (scenen "Forsøget" i kode, rettelserne 1-4 fra afsnit 1 og `/faktatjek`). Næste er PR 2 med [prompt-miller-2.md](prompt-miller-2.md).
+
 **Gennemgået:** alle tre afsnit er skrevet 24. december 2026. Millers egen artikel fra 1953 blev læst 26. december 2026 (afsnit 0). Teksterne er udkast og skal gennem `/faktatjek`, når der bygges. Intet er bygget, og intet i programmet er rettet.
 
 ## 0. Millers egen artikel er læst (26. december 2026, Miller PR 1)

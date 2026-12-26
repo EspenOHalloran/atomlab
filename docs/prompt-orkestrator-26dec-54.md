@@ -11,7 +11,7 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Kører
 1. **Skiltene i Batteriet** (session_01VDmQuBoasJ4yUmbs5A5ff4, `claude/batteri-skilte`). Brugeren skrev selv "Dæmp skæret" dér kl. 22.16, og det tages med. Den merger selv. **Når den er merget:** skriv det til målesessionen, så den spørger, om et stykke af "i" i "Skillevæg" stadig mangler på pc'en (Ctrl+F5). Spørg ikke selv også. Hjælper rettelsen ikke, er skrifttypen (Segoe UI på Windows) den næste mistanke, ikke undersøgt.
 2. **Ordbogen** (session_01VDmQuBa5moHzfkXnnedNfZ, `claude/ordbog-betahenfald`, spor Småting, high, [prompt](prompt-ordbog-betahenfald.md)). Vis brugeren de færdige tekster.
-3. **Miller PR 1** (session_01VDmQu7LgWfXjXr18DG8Cb5, `claude/miller-1`, spor Molekyler, xhigh, [prompt](prompt-miller-1.md)). `dosequis.colorado.edu` er åbnet.
+3. **Miller PR 1** (session_01VDmQu7LgWfXjXr18DG8Cb5, `claude/miller-1`, spor Molekyler, xhigh, [prompt](arkiv/prompt-miller-1.md)). `dosequis.colorado.edu` er åbnet.
 4. **Prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus medium, [prompt](prompt-proeven-soen.md)) og **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet medium, [prompt](prompt-maalinger.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De sender fund: læg rettelserne i køen. De tæller ikke som arbejdssessioner.
 
 "Se introen" er merget (PR #1173), vist til brugeren og arkiveret.
