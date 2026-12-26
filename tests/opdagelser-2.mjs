@@ -1362,6 +1362,14 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
     oppe.join() === '90,0' && del1.antal === 10 && del2.antal === 5 && [del1, del2].every((x) => !x.ude.length && x.ruller <= 1 && !x.bred) && tryk.nåle.vest.rigtig && ring.lukket && ring.drej === 0 && ring.højde === 0 && stille, JSON.stringify({ oppe, del1, del2, tryk: tryk.nåle, ring, stille }));
   await ctx.close();
 }
+// Den lille telefon på langs: Batteriet i trin 1 var skåret af i højre side (26. december 2026)
+{
+  const { page, ctx } = await nySide({ viewport: { width: 640, height: 360 }, hasTouch: true, isMobile: true }, '&forloeb=den-urolige-naal#opdagelser');
+  await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, 20000);
+  const fri = await page.evaluate(() => atomlabTest.opdagelser.scene().tilstand().fri);
+  tjek('Ørsteds tur, trin 1 på 640×360: hele batteriet er inden for siden', fri >= 0, `${fri} px`);
+  await ctx.close();
+}
 // Med "reducer bevægelse" på telefon på langs: "Næste ›" lukker kredsen og fylder kasserne i fire trin, og alt er på plads med det samme
 {
   const { page, ctx } = await nySide({ viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, '&forloeb=den-urolige-naal#opdagelser');

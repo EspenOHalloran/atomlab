@@ -3,6 +3,7 @@
 // gåde ›" og ROLIG), et kort fra start til slut, ✓, "Se det selv", linket fra Sort hul og Ordbogen, og at telefonen
 // ikke får en vandret rullebjælke.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
+import { langsomOversættelse } from './vaerktoejer/langsom-oversaettelse.mjs';
 import { GÅDER, bygget, STREG_FORKLARING, påSkinnen, skalaOrd, førsteLinje, FØRSTE_GÅDE, bangTider, læsetid, MÅDER_LINJE, svarUdenGæt } from '../js/data/gaader.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 import { LINKS } from '../js/data/ordbogliste.js';
@@ -1200,6 +1201,23 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   const skjult = await vent(page, () => atomlabTest.gaader.scene()?.klar() && !atomlabTest.gaader.scene().vist(), null, 15000);
   const vist = await vent(page, () => atomlabTest.gaader.scene()?.vist(), null, 4000);
   tjek('shaderne på forhånd: scenens fil hentes under flyvningen ind, og scenen er skjult, til shaderne er klar, og vises så', hentet && skjult && vist, JSON.stringify({ hentet, skjult, vist }));
+  await ctx.close();
+}
+
+// Sort hul åbnet direkte (fra Kosmos eller Ordbogen) på en pc, hvor linsens shader er 2,5 s om at blive oversat: Kortet og linjen kan bruges imens, og
+// siden venter aldrig på shaderen (26. december 2026, før frøs den 1-2 s)
+{
+  const ctx = await b.newContext({ viewport: { width: 640, height: 400 } });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
+  await page.addInitScript(langsomOversættelse, { linse: 2500, andre: 40 });
+  await page.goto(`${ADRESSE}/?test#gaader`);
+  await vent(page, påSkinne, null, 15000);
+  await page.evaluate(() => atomlabTest.gaader.visGåde('sorthul'));
+  const sagt = await vent(page, () => document.getElementById('gaadeLinje').textContent.startsWith('Et øjeblik') && atomlabTest.gaader.scene().scene().linse.tegnet === 0, null, 4000);
+  const vist = await vent(page, () => atomlabTest.gaader.scene()?.scene()?.linse?.tegnet > 0 && !document.getElementById('gaadeLinje').textContent.startsWith('Et øjeblik'), null, 15000);
+  const hak = await page.evaluate(() => window.langsomHak);
+  tjek('Sort hul: linsen vises først, når dens shader er klar, og siden fryser ikke imens', sagt && vist && !hak.length, JSON.stringify({ sagt, vist, hak }));
   await ctx.close();
 }
 

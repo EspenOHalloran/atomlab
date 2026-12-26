@@ -387,7 +387,7 @@ await page.context().close();
     await p.click('#batteri [data-batteri-tilstand="aflad"]');
     await p.evaluate(() => atomlabTest.batteri.kør(3));
     await p.waitForTimeout(500);
-    const aflad = await p.evaluate(() => ({ ...atomlabTest.batteri.plads(), graf: atomlabTest.batteri.info().grafVist, visMig: !document.getElementById('batteriVisMig').hidden && document.getElementById('batteriVisMig').offsetParent !== null }));
+    const aflad = await p.evaluate(() => ({ ...atomlabTest.batteri.plads(), graf: atomlabTest.batteri.info().grafVist, visMig: !document.getElementById('batteriVisMig').hidden && document.getElementById('batteriVisMig').offsetParent !== null, farver: document.querySelector('.batteri-farver').getBoundingClientRect().top }));
     const inde = (m) => m.kasse[0] >= m.hul[0] - 1 && m.kasse[2] <= m.hul[2] + 1 && m.ledningTop >= m.hul[1] - 1 && m.kasse[3] <= m.hul[3] + 1;
     mål[navn] = { hvile, aflad, inde: inde(hvile) && inde(aflad) };
     if (navn === 'tablet-langs') {
@@ -409,6 +409,27 @@ await page.context().close();
   tjek('plads: skiltene i scenen er mindst 12,5 px høje i alle størrelser', alle.every(([, m]) => m.hvile.skrift >= 12.5 && m.aflad.skrift >= 12.5), alle.map(([n, m]) => `${n} ${m.hvile.skrift}/${m.aflad.skrift}`).join(', '));
   tjek('plads: hele batteriet med ledningen står inden for scenen i alle størrelser', alle.every(([, m]) => m.inde), alle.filter(([, m]) => !m.inde).map(([n, m]) => `${n} ${JSON.stringify(m.hvile)}`).join(' '));
   tjek('plads: "Næste skridt" med grafen dækker ikke batteriets kasse i nogen størrelse', alle.every(([, m]) => m.aflad.graf && m.aflad.missionDækker === 0), alle.map(([n, m]) => `${n} ${m.aflad.graf} ${m.aflad.missionDækker} ${m.aflad.mission} ${m.aflad.kasse}`).join(', '));
+  tjek('plads: telefon på højkant (390×844): "Næste skridt" dækker hverken ledningen eller pæren', mål['tlf-hoejkant'].aflad.graf && mål['tlf-hoejkant'].aflad.missionDækkerAlt === 0, JSON.stringify(mål['tlf-hoejkant'].aflad));
+  tjek('plads: telefon på højkant (390×844): farvernes linje står under scenen og ikke oven i skiltene', mål['tlf-hoejkant'].aflad.farver >= mål['tlf-hoejkant'].aflad.hul[3] - 5, JSON.stringify([mål['tlf-hoejkant'].aflad.farver, mål['tlf-hoejkant'].aflad.hul]));
+  // Turen på pc: Boksen vokser op over scenen, når Så kommer. Kameraet følger med, så "Metaloxid +" under batteriet ikke bliver dækket
+  {
+    const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+    p.on('pageerror', (e) => fejl.push('turens boks: ' + e.message));
+    await p.goto(`${ADRESSE}/?test&forloeb=batteri#batteri`);
+    await p.waitForSelector('.forløb-linje .fl-næste');
+    const se = () => p.evaluate(() => ({ boks: document.querySelector('.forløb-linje').getBoundingClientRect().top, hul: atomlabTest.batteri.plads().hul[3], bund: atomlabTest.batteri.plads().kasse[3] }));
+    const rum = [];
+    for (let trin = 0; trin < 2; trin++) {
+      await p.evaluate(() => document.querySelector('.forløb-linje .fl-næste').click()); // ("Næste ›" viser handlingen)
+      for (let i = 0; i < 30 && !(await p.evaluate(() => document.querySelector('.forløb-linje').dataset.fase === 'så')); i++) { await p.evaluate(() => atomlabTest.batteri.kør(1)); await p.waitForTimeout(150); }
+      await p.waitForTimeout(1500);
+      rum.push(await se());
+      await p.evaluate(() => document.querySelector('.forløb-linje .fl-næste').click());
+      await p.waitForTimeout(800);
+    }
+    tjek('turen på pc: når boksen vokser i trin 1 og 2, passes batteriet ind over den med plads til skiltene', rum.every((m) => m.hul <= m.boks && m.bund <= m.boks - 45), JSON.stringify(rum));
+    await p.context().close();
+  }
   tjek('plads: "Vis mig" står ikke, mens grafen står', alle.every(([, m]) => !m.aflad.visMig), alle.map(([n, m]) => `${n} ${m.aflad.visMig}`).join(', '));
   tjek('plads: tablet på langs: knapperne står i en bjælke under scenen, og fanen folder den væk', mål.bjælke.under && mål.bjælke.efter.væk && mål.bjælke.efter.højde > mål.bjælke.før + 80, JSON.stringify(mål.bjælke));
   const d = mål.drejet;

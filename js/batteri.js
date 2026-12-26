@@ -12,7 +12,7 @@ import { visBesked } from './beskeder.js';
 import { forfraKnap } from './forfra.js';
 import { lavNæsteSkridt, lukHvorfor } from './lag.js';
 import { øvelse } from './paneler.js';
-import { startForløb, stopForløb, starterSelv, forløbFase, forløbRørt, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, forløbFase, forløbRørt, forløbTest, lavTurKnap, tegnForløb, forløbFokus } from './forloeb.js';
 import { tagVentForløb } from './gaa.js';
 import { hentSkærm } from './skaerme.js';
 import { BATTERI_1 } from './data/forloeb/batteri.js';
@@ -1494,16 +1494,18 @@ function pasBatteri() {
   };
   // "Næste skridt" (med grafen) er --kort-b bredt og --kort-h højt (med margen). Batteriet står enten under kortet (kun
   // kassen skal være under det, ledningen og skiltet over den må stå ved siden af) eller til højre for det. Det, der
-  // giver det største batteri, vælges
+  // giver det største batteri, vælges. Er kortet lige så bredt som scenen (telefon på højkant, --kort-bredt), skal det
+  // hele være under det, så pæren ikke ligger bag kortet
   const stil = getComputedStyle($('batteriHul'));
   const kortB = parseFloat(stil.getPropertyValue('--kort-b')) || 0;
   const kortH = parseFloat(stil.getPropertyValue('--kort-h')) || 0;
+  const bredt = stil.getPropertyValue('--kort-bredt').trim() === '1';
   const bund = hul.top + hul.height - HUL_MARGEN;
   const højre = hul.left + hul.width - HUL_SIDE;
   const pas = (venstre, forbehold) => {
     const mål = new THREE.Vector3(...FOKUS_HELE.mål);
     // Det øverste, det hele må starte: margenen, eller så højt, at kassens top lige kommer under forbeholdet
-    const øverst = (r) => Math.max(hul.top + HUL_MARGEN, hul.top + forbehold - r.a);
+    const øverst = (r) => Math.max(hul.top + HUL_MARGEN, hul.top + forbehold - (bredt ? 0 : r.a));
     let d = 40;
     for (let gang = 0; gang < 3; gang++) {
       // Den mindste afstand, hvor det hele kan være der (halvering mellem 8 og 300)
@@ -1530,11 +1532,12 @@ function pasBatteri() {
   const t = Math.tan(THREE.MathUtils.degToRad(k.fov / 2)) * (k.view?.enabled ? innerHeight / k.view.fullHeight : 1);
   return { mål: mål.toArray(), kasse: [(d / 1.06) * t * (hul.width / innerHeight), 0.01] };
 }
-// Hullet skifter størrelse (en drejet tablet, et panel foldet væk): Batteriet passes igen, blødt. Ikke i turen (klodsen
-// kalder selv fokus eller layout)
+// Hullet skifter størrelse (en drejet tablet, et panel foldet væk): Batteriet passes igen, blødt. I turen ser kameraet på
+// trinets fokus igen: Linjen vokser op over scenen, når Så kommer, og dækkede "Metaloxid +" (trin 1 og 2 på pc)
 const hulStørrelse = new ResizeObserver(() => requestAnimationFrame(() => {
-  if (!aktiv || $('batteri').classList.contains('i-forløb')) return;
+  if (!aktiv) return;
   centrerVindue();
+  if ($('batteri').classList.contains('i-forløb')) { forløbFokus(true); return; }
   fokusPå({ ...pasBatteri(), blødt: true });
 }));
 
