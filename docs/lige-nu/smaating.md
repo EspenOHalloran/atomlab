@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (fire rettelser).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Se introen).*
 
-**Senest lavet (26. december 2026): Fire rettelser fra Åbne punkter.** Det sorte hul i Gåderne fryser ikke længere siden, mens computeren gør det klar (målt i en efterligning af Windows, ikke på jeres pc). I Batteriet er pæren fri på telefon på højkant, og "Metaloxid +" er fri i turen på pc. Ørsteds batteri er helt på den lille telefon. [Før og efter](../review-3d/smaating-26dec-foer-efter.jpg). De løste punkter er flyttet til [arkivet](../arkiv/aabne-punkter-dec-2026.md).
+**Senest lavet (26. december 2026): "▶ Se introen" på forsiden** (jeres "Ja lav den"). En stille knap i hjørnet ved siden af "?" (på telefon på højkant i det andet hjørne, på to linjer) og et link i hjælpen under "Om AtomLab". Den åbner hele turens startkort, og introen starter aldrig selv. Browserens tilbage-knap fører til forsiden, også efter turen ([koden](../kode/introtur.md)). Næste: jeres prøve (punkt A).
 
 **Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87 i arkivet).
 
