@@ -58,3 +58,6 @@
 - **L. Farten i Liv** (ny, 25. december 2026, dig alene)
   - *Hvor:* `?maal#liv` på Tab A11: Cellen, Cellekernen og Stigen, og zoom ind og ud mellem cellen og kernen.
   - *Hold øje med:* Især Cellekernen. I testbrowseren svingede den fra 7 % hurtigere til 14 % langsommere end før, så det er ikke bevist, at den er lige så let.
+- **O. Uranus' flyby med syv stop** (ny, 26. december 2026)
+  - *Hvor:* Solsystemet › Uranus › "▶ Start flyby", hele turen på Tab A11. Nyt er Nordpolen (nr. 2) og Ariel (nr. 5).
+  - *Hold øje med / spørg:* Bliver turen for lang? Hvorfor er toppen af Uranus lysere? Hvordan kan man se, at Ariels overflade er ung?

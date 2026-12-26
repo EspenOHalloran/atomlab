@@ -139,15 +139,23 @@ export const STED_STOP = {
     nu: RINGE_NU,
   },
 };
-// Flybyen (jeres svar før UN5, plan-uranus-neptun.md): 5 stop. Stop 2 kører skyderen "År" tilbage til januar 1986, og
-// resten af turen er i 1986, som Voyager 2 så det. id: stedet (dets side står i panelet). nu: "Lige nu" ved stoppet.
+// Flybyen (plan-uranus-neptun.md: jeres svar før UN5, og 26. december 2026 "byg både nordpolen og Ariel"): 7 stop. De to
+// første er i dag. Stoppet "Et år er 84 år" kører skyderen "År" tilbage til januar 1986, og resten af turen er i 1986, som
+// Voyager 2 så det. Nordpolen ligger før året, for i 1986 havde den mørke. Titania, Umbriel og Oberon er med vilje ikke stop.
+// id: stedet (dets side står i panelet). nu: "Lige nu" ved stoppet.
 // år: skyderen "År" ('nu', 'tilbage' fra i dag til 1986 eller 'voyager' i januar 1986). kamera: 'side' er set fra Solens
 // retning ved jævndøgn i 2007, så begge poler ses, og man ser Solen vandre fra nordpolen til sydpolen.
+// længde (kun en måne): den østlige længde, der vender mod kameraet. Ariels kort har billeder fra ca. 130° V til 60° Ø.
 export const TUR = [
   {
     id: 'maaner', titel: 'Uranus og månerne', knap: 'månerne', år: 'nu',
     tekst: 'Uranus ligger på siden. Ringene og månerne kredser om den på tværs af banen, så de ligner en skydeskive.',
     nu: '<p><b>Lige nu:</b> Langt væk er månerne tegnet større, ellers kunne de ikke ses. Banerne har den rigtige størrelse.</p>',
+  },
+  {
+    // Teksten er stedets, men "Lige nu" er turens egen: Det næste stop kører selv året tilbage
+    id: 'nordpol', ...STED_STOP.nordpol, knap: 'nordpolen', år: 'nu',
+    nu: '<p><b>Lige nu:</b> Nordpolen har sommer, og Solen står højt over den. Ved næste stop går årene tilbage til 1986, og så får den mørke.</p>',
   },
   {
     id: 'uranus', titel: 'Et år er 84 år', knap: 'året', år: 'tilbage', kamera: 'side',
@@ -159,6 +167,11 @@ export const TUR = [
     tekst: 'Sådan så Voyager 2 Miranda i januar 1986: kæmpe kløfter og en af solsystemets højeste klipper. Den nordlige halvdel lå i mørke.',
     nu: '<p><b>Lige nu:</b> Det er januar 1986, og Solen står næsten over Mirandas sydpol, som da Voyager 2 kom. Den glatte, grå del er aldrig fotograferet tæt på.</p>',
   },
+  {
+    id: 'ariel', titel: 'Ariel i 1986', knap: 'Ariel', år: 'voyager', længde: -35,
+    tekst: 'Ariel er den lyseste af de fem store måner. Voyager 2 så ikke mange store kratere her, så overfladen er nok yngre end de andres.',
+    nu: '<p><b>Lige nu:</b> Det er januar 1986, og Solen lyser på den halvdel, Voyager 2 fotograferede. Kratere samler sig med tiden. Er der få store, må noget have visket de gamle ud.</p>',
+  },
   { id: 'ringe', ...STED_STOP.ringe, knap: 'ringene', år: 'voyager' },
   {
     id: 'skygge', titel: 'I Uranus\' skygge', knap: 'skyggen', år: 'voyager',
@@ -168,7 +181,7 @@ export const TUR = [
 ];
 export const TUR_SLUT = '<p><b>Turen er slut.</b> Skyderen <b>År</b> står på 1986. Træk den for at se Uranus i et andet år, tryk på en måne, eller vælg et sted i listen.</p>';
 
-const RINGE_SIDE = { // stop 5 på flybyen (I Uranus' skygge) viser Uranus' egen side, for den står ikke i træet
+const RINGE_SIDE = { // flybyens sidste stop (I Uranus' skygge) viser Uranus' egen side, for den står ikke i træet
   tal: [['Ringe', '13'], ['Opdaget', '1977'], ['Den største', 'epsilon, 20-96 km bred'], ['Fra midten', 'ca. 38.000-51.000 km']],
   kort: 'Uranus har 13 smalle ringe, som kredser om ækvator. De er mørke som kul, så forfra kan du næsten ikke se dem.',
   emner: [

@@ -1,8 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (stjernen i supernovaen).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Uranus' flyby).*
 
-**Senest lavet (25. december 2026): Stjernen, der eksploderer** (status **prøve**, nr. 88 i [arkivet](../arkiv/ikke-afproevet-25-dec-2026.md), [koden](../kode/supernova.md), [før og efter](../supernova-stjerne/foer-efter.jpg)). Jeres fund "ikke er ligeså flot som solen": Den er nu en rød kæmpestjerne med få, store bobler, mørk rand, ujævn kant og en tynd dis, bygget på Solens støj (Solen er uændret). Den lyser op, når chokbølgen når overfladen, og den skarpe ring lige før braget er væk, også i introturen. **Mål den på Tab A11:** Tæt på er den lidt dyrere end Solen på tablet (191 mod 174 ms pr. billede i testbrowseren).
+**Senest lavet (26. december 2026): Uranus' flyby har syv stop** (status **prøve**, punkt O i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md)). Jeres svar: "ja, byg både nordpolen og Ariel". Nordpolen (stop 2, i dag) og Ariel (stop 5, 1986) er nye. **Længden:** flyvningerne og årene tager 33,2 s mod 28,3 s før, og underteksterne 162 ord mod 116. Kameraet ved Nordpolen er flyttet, også i træet, så man ser kappens kant.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 

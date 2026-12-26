@@ -179,6 +179,9 @@ Hver får sit eget go. Model: Opus. Effort: høj, undtagen UN4 (medium, mest gen
 2. **Neptun får kontakten "Infrarødt (som JWST)"** som Uranus (planeten mørkere, ringene og buerne lysere).
 3. **Uranus får ikke "Voyagers farver (1986)".**
 
+### Jeres svar 26. december 2026: syv stop
+I spurgte: "Hvorfor besøger vi kun 1 måne på uranus I flyby?" og svarede "ja, byg både nordpolen og Ariel". Uranus' flyby har derfor **syv stop i stedet for fem**: Uranus og månerne (i dag), Nordpolen (ny, i dag), Et år er 84 år (tilbage til januar 1986), Miranda, Ariel (ny), De mørke ringe og I Uranus' skygge (alle fire i 1986). Titania, Umbriel og Oberon er med vilje ikke egne stop.
+
 ### Måner, der kan støde sammen (jeres spørgsmål, undersøgt 7. november 2026)
 Det passer, men det handler om to par af Uranus' små indre måner, ikke de fem store:
 - **Cressida og Desdemona** (ca. 41 og 35 km i radius) kredser kun ca. 900 km fra hinanden (61.800 og 62.700 km fra Uranus). Flere beregninger siden 1997 finder, at de sandsynligvis støder sammen inden for 100 millioner år (måske allerede om 4 millioner år).
