@@ -203,7 +203,7 @@ def main():
         fps = arg[0] if arg else '24'
         for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')):
             u = f'{D}/olympus-klip-{navn}.mp4'
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/klip/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', '21', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/klip/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
             print(u, f'{os.path.getsize(u) / 1e6:.2f} MB')
 
 
