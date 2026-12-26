@@ -490,13 +490,38 @@ export const ORDBOG = [
   },
   {
     id: 'alfapartikel', ord: 'Alfapartikel',
-    former: ['alfapartikel', 'alfapartiklen', 'alfapartikler', 'alfapartiklerne'],
+    former: ['alfapartikel', 'alfapartiklen', 'alfapartikler', 'alfapartiklerne', 'alfastråling', 'alfastrålingen'],
     tekst: 'En heliumkerne: 2 protoner og 2 neutroner, der sidder tæt sammen. Tunge kerner kan skyde den ud (alfahenfald). Et stykke papir kan stoppe den.',
+  },
+  // Alfa- og betahenfald og den svage kernekraft (26. december 2026). Kilder: docs/fakta-ordbog.md, "Betahenfald" m.fl.
+  {
+    id: 'alfahenfald', ord: 'Alfahenfald',
+    former: ['alfahenfald', 'alfahenfaldet'],
+    tekst: 'Når en kerne, som regel en tung, skyder 2 protoner og 2 neutroner ud i én klump (en alfapartikel). Så er atomet blevet til et andet grundstof, to pladser tidligere i det periodiske system. Uran-238 bliver fx til thorium-234.',
+    mere: [
+      ['Hvorfor skyder kernen netop den klump ud?', 'To protoner og to neutroner sidder usædvanligt godt fast i hinanden. Derfor slipper der energi ud, når en tung kerne skyder hele klumpen ud, mens det normalt ville koste energi at skyde en enkelt proton eller neutron ud. Men klumpen skal gennem en forhindring for at komme væk, og det lykkes kun takket være tunneleffekten. Derfor kan der gå milliarder af år, før det sker.'],
+      ['Hvor bliver klumpen af?', 'Den bliver bremset efter få centimeter i luft, fanger to elektroner og bliver til helium. Det meste af Jordens helium er lavet sådan, af uran og thorium nede i undergrunden. Så gassen i en heliumballon har for det meste engang været alfapartikler.'],
+      ['Hvorfor hedder det alfa?', 'Alfa (α) er det første bogstav i det græske alfabet. Historien om, hvordan strålingen fik sit navn, står under "Betahenfald".'],
+    ],
+  },
+  {
+    id: 'betahenfald', ord: 'Betahenfald',
+    former: ['betahenfald', 'betahenfaldet', 'beta-plus-henfald', 'beta-plus-henfaldet', 'betastråling', 'betastrålingen'],
+    tekst: 'Når en neutron i kernen bliver til en proton, og en helt ny elektron skydes ud. Så er atomet blevet til et andet grundstof, det næste i det periodiske system. Elektronerne, der flyver ud, kaldes betastråling. Det omvendte kan også ske (beta-plus).',
+    // Ikke "elektronen var gemt i neutronen", og ikke "massen bliver til energi" (fælden i fakta-faelder/tid.md)
+    mere: [
+      ['Hvor kommer elektronen fra, når der ingen er i kernen?', 'Den bliver skabt i samme øjeblik, som neutronen bliver til en proton. Den lå altså ikke gemt inde i neutronen. Samtidig bliver der skabt en antineutrino, som næsten aldrig reagerer med noget. Kernen vejer en lille smule mindre bagefter, og forskellen bliver til de to nye partikler og giver dem fart på.'],
+      ['Hvad er det omvendte?', 'Har kernen for få neutroner, kan en proton blive til en neutron. Så skyder kernen en positron ud, elektronens plusladede antistof-tvilling, og en neutrino. Det hedder beta-plus-henfald, og atomet bliver til grundstoffet lige før i det periodiske system. Nogle kerner fanger i stedet en af atomets egne elektroner (elektronindfangning).'],
+      ['Hvorfor hedder det alfa og beta?', 'Alfa (α) og beta (β) er de to første bogstaver i det græske alfabet. I 1899 skrev Ernest Rutherford, at uran sender mindst to slags stråling ud: én, der let bliver stoppet, og én, der når længere. Man vidste ikke, hvad de var, så han kaldte dem bare alfa og beta. Senere viste det sig, at beta er elektroner, og at alfa er heliumkerner. I 1900 fandt Paul Villard en tredje slags, der når endnu længere, og i 1903 kaldte Rutherford den gamma efter det tredje bogstav.'],
+    ],
   },
   {
     id: 'gammastraaling', ord: 'Gammastråling',
     former: ['gammastråling', 'gammastrålingen', 'gammastråler', 'gammastrålerne'],
     tekst: 'Lys med ekstremt meget energi, som regel endnu mere end røntgenstråler. Man kan ikke se det med øjnene. Det kommer fx fra atomkerner.',
+    mere: [
+      ['Hvorfor hedder det gamma?', 'Gamma (γ) er det tredje bogstav i det græske alfabet, og det var den tredje slags stråling, man fandt fra radioaktive stoffer. Hele historien står under "Betahenfald".'],
+    ],
   },
   {
     id: 'foton', ord: 'Foton',
@@ -535,6 +560,18 @@ export const ORDBOG = [
     // Pas på: "kernekraft" betyder også atomkraft. Bruges ordet om kraftværker, skal formen "kernekraften" fjernes her.
     former: ['stærke kernekraft', 'stærk kernekraft', 'kernekraften'],
     tekst: 'Den kraft, der holder protoner og neutroner sammen i atomkernen. Den er meget stærkere end frastødningen mellem protonerne, men den virker kun over meget korte afstande.',
+  },
+  {
+    id: 'svagkernekraft', ord: 'Den svage kernekraft',
+    former: ['svage kernekraft', 'svag kernekraft'],
+    // Rækkevidden er ca. 0,01-0,1 fm, og en proton er ca. 1,7 fm bred
+    tekst: 'En af naturens fire grundkræfter. Den holder ikke noget sammen, men kan lave en neutron om til en proton eller omvendt. Det er den, der står bag betahenfald. Den virker kun over afstande, der er meget kortere, end en proton er bred.',
+    // Samme forklaring af Solens ventetid som i js/data/forloeb/kvante-bakken.js, trin "solen"
+    mere: [
+      ['Hvorfor kaldes den svag?', 'Den virker meget sjældnere end den stærke kernekraft og den elektriske kraft. En neutron, der er alene, klarer sig i gennemsnit ca. et kvarter, før den henfalder. For så lille en partikel er det meget lang tid. Neutrinoer mærker næsten kun den svage kernekraft, og derfor flyver de fleste af dem lige gennem hele Jorden.'],
+      ['Hvad betyder den for os?', 'Uden den ville Solen ikke lyse, som den gør. Når to protoner i Solens midte skal smelte sammen, skal den ene blive til en neutron, og det kan kun den svage kernekraft klare. Det sker så sjældent, at Solen kan lyse i milliarder af år i stedet for at brænde ud med det samme.'],
+      ['Hvordan laver den en neutron om til en proton?', 'Neutronen er bygget af én op-kvark og to ned-kvarker. Den svage kernekraft laver den ene ned-kvark om til en op-kvark. Så er der to op og én ned, og det er en proton. Ingen af de andre kræfter kan lave en slags kvark om til en anden.'],
+    ],
   },
   {
     id: 'bindingsenergi', ord: 'Bindingsenergi',
