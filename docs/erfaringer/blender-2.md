@@ -35,3 +35,13 @@
 - **`F.skrue` er 0,07 høj** og bliver til pigge på små apparater. `hoved` i `lav_bakke.py` er et fladt skruehoved i alle størrelser.
 - **Billeder i flere størrelser kan køre samtidig** (4 kerner: tre til fire af gangen), men tiden pr. billede måles alene.
 - **Et før og efter-billede kan vise den gamle to gange.** Med `SKARP=2` er testmaskinen så langsom, at modellen ikke når frem på 6 sekunder, og så kommer nødløsningen uden en fejl. Værktøjet tjekker nu `blender().på` og stopper, hvis den nye ikke er på. Gør det samme i det næste værktøj, og se altid billedet, før det sendes.
+
+## Filmen over Olympus Mons, prøven (26. december 2026, `billeder/solsystem/lav_olympus_film.py` og `olympus_film_*.py`)
+- **Der findes et højdekort over Mars i 20 m** (USGS, CTX Analysis Ready Data på AWS, `astrogeo-ard`, CC0). Programmets kort har 220-520 m. Striberne passer ikke sammen af sig selv: En lå ca. 500 m forkert. Ret dem ind mod hinanden med krydskorrelation i felter, der er **normeret**. Uden det blev svaret altid 0.
+- **Knæk, ringe og sømme kommer ved kanten af det udfyldte.** Glat et bælte på ca. 14 punkter langs kanten. Gør det ikke, hvor der er skarpe kløfter: Ved skrænten blev de bløde.
+- **Se hele klippet, før det kaldes færdigt.** Tre små spidser i kortet blev til sorte ruder på væggen i de sidste to sekunder. De første 40 billeder var fine. Tegn hvert 12. billede i lille størrelse først.
+- **Himlen ved Solen blev hvid, fordi landet styrede lyset.** Med lavere eksponering, en filmkurve, der holder farven (90 % lysstyrke), og mere fremadrettet spredning i grønt blev den blå. Prøv farverne på gemt, utonet lys (`_lys.npz`). Det tager sekunder, ikke minutter.
+- **Støvluften regnes bagefter** ud fra afstanden (numba, ca. 3,5 s). Volumen i Cycles ville sandsynligvis tage meget længere uden grafikkort (ikke målt).
+- **Nettet må ikke regnes for hvert kamera i klippet.** Hvert ottende er nok, og nettet er det samme hele vejen, så intet flimrer.
+- **Kompositoren stopper uden grafikkort:** `scene.render.compositor_device = 'CPU'`.
+- **Fotos på 16.384 punkter bruger al hukommelsen.** Tag ét ad gangen, og kør ikke to tunge job samtidig.
