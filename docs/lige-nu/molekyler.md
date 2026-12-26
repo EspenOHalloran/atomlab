@@ -1,8 +1,12 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 25. december 2026 (væsken og cellekernen i Liv).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Millers forsøg).*
 
-**Senest lavet (25. december 2026): Væsken og cellekernen i Liv (PR 2)**, status prøve. Stjernerne er væk fra alle Livs skærme: Man er i en blågrøn væske i cellen og en violet i cellekernen, og i "Ud af cellekernen" skifter den undervejs. Cellekernen har fået hinden med porer fra cellen, og skiftet mellem dem er ét jævnt zoom, hvor de to kerner ligger oven i hinanden. Introturen har stadig stjerner. Kontrasten er næsten som før, og scenerne er lige så lette eller lettere på tablet i testbrowseren, men **farten på Tab A11 er ikke målt**. Kode og tal: [liv-cellen.md](../kode/liv-cellen.md). Billeder før og efter: grenen `claude/liv-vaeske-billeder`, `docs/review-liv/liv-vaeske-foer-efter.jpg` (merges ikke). Farten på Tab A11 er punkt L i [Ikke afprøvet](../ikke-afproevet.md).
+**Senest lavet (26. december 2026): Millers forsøg som hel opstilling (Miller PR 1)**, status prøve. Ny scene "Forsøget" i Begyndelsen, den første under "Leg frit": Man tænder varmen og gnisten og spoler en uge på ti sekunder. Dampen stiger, det drypper fra køleren, og vandet bliver mørkerødt. Uden gnist er det stadig klart. Alt er i koden ([drejebog-miller.md](../drejebog-miller.md), kode: [begyndelsen.md](../kode/begyndelsen.md)). Millers artikel fra 1953 er læst: Den tegner gnisten i et kammer **under** kolben, hans tegning fra 1954 og fotoet **i** kolben. Vi viser den sidste og siger det i "Ærligt talt". Farten på Tab A11 er ikke målt.
+
+**Næste i Miller:** PR 2 (bord, stativ og apparater fra Blender) med [prompt-miller-2.md](../prompt-miller-2.md), Opus xhigh i en ny session. Så PR 3 (indgangen i turens trin 1), som kan tages med i PR 2.
+
+**Valgt af Opus (kan ændres):** Dagene står øverst til venstre i scenen (drejebogen sagde i midten, men dér går røret), og panelets andet tal er "Aminosyrer" i stedet for "Dag", så dagen ikke står to steder. Laboratoriet åbner nu med Forsøget i stedet for Kolben.
 
 **Næste i Liv:** PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 

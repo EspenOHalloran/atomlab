@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/molekyler.md](../../lige-nu/molekyler.md) flyttes hertil ordret, nyeste øverst (fra 7. november 2026). Det, der er ældre, står i den lukkede [historik.md](../historik.md).*
 
+**Senest lavet (25. december 2026): Væsken og cellekernen i Liv (PR 2)**, status prøve. Stjernerne er væk fra alle Livs skærme: Man er i en blågrøn væske i cellen og en violet i cellekernen, og i "Ud af cellekernen" skifter den undervejs. Cellekernen har fået hinden med porer fra cellen, og skiftet mellem dem er ét jævnt zoom, hvor de to kerner ligger oven i hinanden. Introturen har stadig stjerner. Kontrasten er næsten som før, og scenerne er lige så lette eller lettere på tablet i testbrowseren, men **farten på Tab A11 er ikke målt**. Kode og tal: [liv-cellen.md](../../kode/liv-cellen.md). Billeder før og efter: grenen `claude/liv-vaeske-billeder`, `docs/review-liv/liv-vaeske-foer-efter.jpg` (merges ikke). Farten på Tab A11 er punkt L i [Ikke afprøvet](../../ikke-afproevet.md).
+
 **Senest lavet (25. december 2026): Den nye celle i Liv (PR 1)**. **Godkendt til alle** (jeres svar 25. december 2026: "Ja, det var Tab A11, og den føltes lige så glat"). Alle får cellen fra Blender, og den gamle er nødløsning (`?celle=gammel`). Tryk på tingene giver navne, og fire nye ord er i Ordbogen. Tablet-udgaven er gjort lettere: 72.000 trekanter mod skitsens 107.000, og 17 % tungere end den gamle i testbrowseren mod skitsens 30 % (pc: 21 %). Kode og tal: [liv-cellen.md](../../kode/liv-cellen.md). Fakta: [cellen.md](../../fakta-liv/cellen.md).
 
 **Jeres målinger af cellen (25. december 2026, begge med tablet-udgaven):**
