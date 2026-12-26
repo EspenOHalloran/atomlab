@@ -1,5 +1,5 @@
 // Apparaterne i "Gennem bakken" fra Blender (docs/kode/kvante-6.md): bordet, skinnen og de to fangere fra billeder/kvante/bakke.glb
-// (billeder/kvante/lav_bakke.py). Vises kun med ?bakke=blender. Bølgen, kuglerne, prikkerne, linjen og alt lys er kodens egne, og målene er de samme.
+// (billeder/kvante/lav_bakke.py). Alle får dem (?bakke=gammel viser de gamle former). Bølgen, kuglerne, prikkerne, linjen og alt lys er kodens egne, og målene er de samme.
 // Bakken er af lys (bakke-lys.js). Lampen over bordet (lampe.js) regnes her med ægte skygger. Rummets bløde lys på bordet og mørket under apparaterne
 // er bagt i bakke-lys.webp, og udsynet i hvert punkt. Træet og rummet er Ørsteds bords.
 import * as THREE from 'three';

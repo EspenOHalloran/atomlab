@@ -1,7 +1,7 @@
-// Atomets toner i dag og med apparaterne fra Blender (?toner=blender) ved siden af hinanden fra præcis samme vinkel: laboratoriet, dalen og turens
+// Atomets toner med de gamle former (?toner=gammel) og med apparaterne fra Blender, som alle får, ved siden af hinanden fra præcis samme vinkel: laboratoriet, dalen og turens
 // fem trin. Måler også, hvor tydelige strengen, skyen og trappens trin er (lysstyrken 0-255 på dem og lige ved siden af), og med TAL=1 hvad det
 // koster (hentning, tegnekald, trekanter og tid pr. billede).
-// SCENE=1: kun 3D-billedet uden panelerne. KUN=1: kun Blender (mens der bygges). SKARP=2: dobbelt så skarpt. TID=1: tid pr. billede.
+// SCENE=1: kun 3D-billedet uden panelerne. KUN=1: kun Blender. GAMMEL=1: kun de gamle former. SKARP=2: dobbelt så skarpt. TID=1: tid pr. billede.
 // Brug: node tests/vaerktoejer/toner-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/toner)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -109,14 +109,14 @@ async function tag(ekstra, kameraer = {}) {
     const billede = await p.screenshot({ type: 'jpeg', quality: 90, ...(process.env.SCENE ? { clip: r } : {}) });
     ud[navn] = { tal, billede, mål: process.env.SCENE ? [Math.round(r.width), Math.round(r.height)] : MÅL };
     const { kamera, linje, ...kort } = tal;
-    console.log(ekstra || '(i dag)', navn, JSON.stringify(kort), process.env.LINJE ? linje.join(' ') : '');
+    console.log(ekstra || '(Blender)', navn, JSON.stringify(kort), process.env.LINJE ? linje.join(' ') : '');
   }
   if (process.env.TAL) console.log('hentet:', (bytes / 1024 / navne.length).toFixed(0), 'KB pr. besøg');
   await ctx.close();
   return ud;
 }
-const gl = process.env.KUN ? null : await tag('');
-const ny = process.env.IDAG ? null : await tag('&toner=blender', gl ? Object.fromEntries(Object.entries(gl).map(([n, q]) => [n, q.tal.kamera])) : {});
+const gl = process.env.KUN ? null : await tag('&toner=gammel');
+const ny = process.env.GAMMEL ? null : await tag('', gl ? Object.fromEntries(Object.entries(gl).map(([n, q]) => [n, q.tal.kamera])) : {});
 for (const n of navne) {
   const dele = [gl?.[n], ny?.[n]].filter(Boolean);
   const [w, h] = dele[0].mål;

@@ -1,5 +1,11 @@
 # Historik: Kvantefysik
 
+Flyttet 26. december 2026 (da alle fik Atomets toner og Gennem bakken fra Blender):
+
+**Gennem bakken med apparater fra Blender og en bakke af lys, kun med `?bakke=blender` (26. december 2026):** Bordet, skinnen og fangerne er rigtige apparater, og bakken er rent lys, så den ikke ligner en ting. Bølgen inde i den ses tydeligere (forskellen i lysstyrke er 1,7 gange så stor på pc og dobbelt så stor på tablet) ([billedet](../../blender-proeve/bakke.jpg), [dommen](../../plan-grafisk-loeft.md#gennem-bakken-dommen-26-december-2026), [koden](../../kode/kvante-6.md)). Turen viser det samme som før, og ingen tekster er ændret.
+- **Valgt af Claude, kan ændres af jer:** Kuglerne er lyse og blanke og ikke af stål, for stål forsvandt på en telefon.
+- **Ikke prøvet:** Farten på Tab A11.
+
 Flyttet 26. december 2026 (efter Gennem bakken fra Blender):
 
 **Atomets toner med apparater fra Blender, kun med `?toner=blender` (26. december 2026):** Bordet, stolperne, motoren, lampen og skærmen er rigtige apparater, og trappens lys er dæmpet, så trinene kan ses hver for sig ([billedet](../../blender-proeve/toner.jpg), [dommen](../../plan-grafisk-loeft.md#atomets-toner-dommen-26-december-2026), [koden](../../kode/kvante-3.md)). Turen viser det samme som før, og ingen tekster er ændret.

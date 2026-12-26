@@ -1,4 +1,4 @@
-// Bakken af lys i "Gennem bakken" (kun med ?bakke=blender, docs/kode/kvante-6.md). Bakken er et billede på energi og ikke en ting, så den må ikke
+// Bakken af lys i "Gennem bakken" (ikke med ?bakke=gammel, docs/kode/kvante-6.md). Bakken er et billede på energi og ikke en ting, så den må ikke
 // ligne glas, træ eller metal eller se ud, som om den er bygget fast på skinnen. Derfor: Den lyser selv (lampen rammer den ikke, og den kaster ingen
 // skygge), den er stærkest øverst og toner ud nedad, før den når skinnen, og langs skinnen er der ingen streg. Formen er den samme som før.
 import * as THREE from 'three';

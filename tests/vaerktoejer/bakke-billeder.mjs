@@ -1,7 +1,7 @@
-// Gennem bakken i dag og med apparaterne fra Blender (?bakke=blender) ved siden af hinanden fra præcis samme vinkel: laboratoriet og turens fire
+// Gennem bakken med de gamle former (?bakke=gammel) og med apparaterne fra Blender, som alle får, ved siden af hinanden fra præcis samme vinkel: laboratoriet og turens fire
 // trin. Måler også, hvor tydelige bølgen, bakken og kuglen er (lysstyrken 0-255 på dem og lige ved siden af), og med TAL=1 og TID=1 hvad det
 // koster (hentning, tegnekald, trekanter og tid pr. billede).
-// SCENE=1: kun 3D-billedet uden panelerne. KUN=1: kun Blender (mens der bygges). IDAG=1: kun i dag. SKARP=2: dobbelt så skarpt.
+// SCENE=1: kun 3D-billedet uden panelerne. KUN=1: kun Blender (mens der bygges). GAMMEL=1: kun de gamle former. SKARP=2: dobbelt så skarpt.
 // Brug: node tests/vaerktoejer/bakke-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/bakke)
 import { writeFileSync } from 'node:fs';
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
@@ -47,7 +47,7 @@ async function tag(ekstra, kameraer = {}) {
     await p.waitForFunction(() => atomlabTest.kvante?.bakke, null, { polling: 200 });
     if (!s.trin) await p.evaluate(() => { atomlabTest.kvante.forløb.kører() && document.querySelector('#kvante .fl-luk')?.click(); atomlabTest.kvante.vælgScene('bakke'); });
     await p.waitForFunction((t) => atomlabTest.kvante.bakke.synlig() && (!t || atomlabTest.kvante.forløb.kører() === 'bakken'), Boolean(s.trin), { polling: 200 });
-    if (ekstra && !await p.evaluate(() => atomlabTest.kvante.bakke.blender().på)) throw new Error(`${navn}: modellen fra Blender kom ikke frem`);
+    if (!ekstra && !await p.evaluate(() => atomlabTest.kvante.bakke.blender().på)) throw new Error(`${navn}: modellen fra Blender kom ikke frem`);
     if (s.trin > 1) await p.evaluate((n) => document.querySelectorAll('#kvante .fl-prik')[n - 1].click(), s.trin);
     await p.waitForTimeout(2400);
     await p.waitForFunction(async () => !(await import('/js/scene3d.js')).fokusKører(), null, { polling: 200, timeout: 20000 }).catch(() => {});
@@ -129,14 +129,14 @@ async function tag(ekstra, kameraer = {}) {
     const billede = await p.screenshot({ type: 'jpeg', quality: 90, ...(process.env.SCENE ? { clip: r } : {}) });
     ud[navn] = { tal, billede, mål: process.env.SCENE ? [Math.round(r.width), Math.round(r.height)] : MÅL };
     const { kamera, ...kort } = tal;
-    console.log(ekstra || '(i dag)', navn, JSON.stringify(kort));
+    console.log(ekstra || '(Blender)', navn, JSON.stringify(kort));
   }
   if (process.env.TAL) console.log('hentet:', (bytes / 1024 / navne.length).toFixed(0), 'KB pr. besøg');
   await ctx.close();
   return ud;
 }
-const gl = process.env.KUN ? null : await tag('');
-const ny = process.env.IDAG ? null : await tag('&bakke=blender', gl ? Object.fromEntries(Object.entries(gl).map(([n, q]) => [n, q.tal.kamera])) : {});
+const gl = process.env.KUN ? null : await tag('&bakke=gammel');
+const ny = process.env.GAMMEL ? null : await tag('', gl ? Object.fromEntries(Object.entries(gl).map(([n, q]) => [n, q.tal.kamera])) : {});
 for (const n of navne) {
   const dele = [gl?.[n], ny?.[n]].filter(Boolean);
   const [w, h] = dele[0].mål;

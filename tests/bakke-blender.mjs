@@ -1,5 +1,5 @@
-// Gennem bakken med apparaterne fra Blender og bakken af lys (js/kvante/bakke-blender.js og bakke-lys.js, kun med ?bakke=blender): Uden adressen er alt
-// som før. Med den følger bakken formlen og kaster ingen skygge, kuglerne ruller frit ind i fangerne, lampen er dæmpet for bølgen og slukkes ved et
+// Gennem bakken med apparaterne fra Blender og bakken af lys (js/kvante/bakke-blender.js og bakke-lys.js): Alle får dem, og ?bakke=gammel
+// viser de gamle former og henter intet. Bakken følger formlen og kaster ingen skygge, kuglerne ruller frit ind i fangerne, lampen er dæmpet for bølgen og slukkes ved et
 // sceneskift, tabletten henter kun de små udgaver, og de gamle former kommer frem, hvis modellen ikke kan hentes, eller modulet er for langsomt.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 let ok = 0, dårlig = 0;
@@ -10,8 +10,8 @@ const PC = { viewport: { width: 1280, height: 800 } };
 const vent = (side, f, arg) => side.waitForFunction(f, arg, { timeout: 30000, polling: 100 }).then(() => true, () => false);
 const DELE = ['bakke_bord', 'skinne', 'apparat_lak', 'apparat_metal', 'lysbakke_flade', 'lysbakke_streg', 'lysbakke_skær'];
 
-// ny: med ?bakke=blender. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes. tur: turen starter selv
-async function åbn(valg, { ny = true, bryd = null, langsom = null, tur = false } = {}) {
+// valg: vinduet. adresse: '' (som alle får den), '&bakke=gammel' eller det gamle link '&bakke=blender'. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes. tur: turen starter selv
+async function åbn(valg, { adresse = '', bryd = null, langsom = null, tur = false } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { bakken: { taget: 1 } } })));
   const side = await ctx.newPage();
@@ -26,7 +26,7 @@ async function åbn(valg, { ny = true, bryd = null, langsom = null, tur = false 
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
   // (bænken er skiftet ud med den gamle, så kun denne models filer hentes)
-  await side.goto(`${ADRESSE}/?test&baenk=gammel${ny ? '&bakke=blender' : ''}${tur ? '&forloeb=bakken' : ''}#kvante`);
+  await side.goto(`${ADRESSE}/?test&baenk=gammel${adresse}${tur ? '&forloeb=bakken' : ''}#kvante`);
   await vent(side, () => atomlabTest.kvante?.bakke);
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); window.THREE = await import('three'); window.data = await import('/js/data/kvante-bakke.js'); });
   const miljø = await side.evaluate(() => scene3d.verden.scene.environmentIntensity);
@@ -47,18 +47,22 @@ const kun = (f, navne) => JSON.stringify(f.navne) === JSON.stringify([...navne].
 // Et skud og nok sekunder til, at det lander
 const skydOgSe = (side) => side.evaluate(() => { const l = atomlabTest.kvante.bakke; l.forfra(); l.skydÉn(); l.spol(5); const t = l.tal(); return t.tilbage + t.igennem; });
 
-const gammel = await åbn(PC, { ny: false });
+const gammel = await åbn(PC, { adresse: '&bakke=gammel' });
 const gl = await former(gammel.side);
-tjek('uden ?bakke=blender er scenen som før og henter intet af den nye',
+tjek('?bakke=gammel viser de gamle former og henter intet af den nye',
   gammel.hentet.length === 0 && gl.navne.length === 0 && await gammel.side.evaluate(() => atomlabTest.kvante.bakke.blender() === null), JSON.stringify([gammel.hentet, gl.navne]));
 await gammel.side.close();
+
+const link = await åbn(PC, { adresse: '&bakke=blender' });
+tjek('et gammelt link med ?bakke=blender viser stadig den nye', kun(await former(link.side), DELE) && await link.side.evaluate(() => atomlabTest.kvante.bakke.blender().på));
+await link.side.close();
 
 const pc = await åbn(PC);
 const s = pc.side;
 await s.evaluate(() => atomlabTest.kvante.bakke.spol(0.2));
 const nyt = await former(s);
 // (de gamle: bordet, skinnen, bakken og to fangere er 5 net, de nye er 7)
-tjek('med ?bakke=blender hentes modellen først, når scenen åbnes, alle dele er der, de gamle er væk, og det fylder under 1,5 MB',
+tjek('uden noget i adressen får alle den nye: Modellen hentes først, når scenen åbnes, alle dele er der, de gamle er væk, og det fylder under 1,5 MB',
   pc.førValg.length === 0 && kun(nyt, DELE) && nyt.antal === gl.antal + 2 && pc.bytes() > 3e5 && pc.bytes() < 1.5e6, JSON.stringify([pc.førValg, nyt, gl.antal, pc.bytes()]));
 
 // Bakken af lys: overkanten ligger på formlen for hver tykkelse og højde, og intet i den kaster eller får skygge
