@@ -61,3 +61,6 @@
 - **M. Atomets toner med nye apparater** (ny, 26. december 2026, dig alene)
   - *Hvor:* `?maal&toner=blender&forloeb=toner#kvante` på Tab A11, hele turen og så "Udforsk selv". Så det samme uden `toner=blender&`.
   - *Hold øje med:* Er de lige glatte (de to tal)? Kan trappens trin, strengen og skyen ses mindst lige så godt? Skal alle have den nye?
+- **N. Gennem bakken med nye apparater** (ny, 26. december 2026, dig alene)
+  - *Hvor:* `?maal&bakke=blender&forloeb=bakken#kvante` på Tab A11, hele turen og så "Udforsk selv" med tyk, tynd, høj og lav bakke. Så det samme uden `bakke=blender&`.
+  - *Hold øje med:* Er de lige glatte (de to tal), også mens kuglerne ruller? Ligner bakken lys og ikke en ting? Ses bølgen inde i den bedre? Skal alle have den nye?

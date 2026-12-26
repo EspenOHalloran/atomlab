@@ -240,7 +240,7 @@
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, og alle får den** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle", [prompten](arkiv/prompt-huygens-blender-3.md)) ([dommen](#huygens-sonden-dommen-24-december-2026)) |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **lavet 24. december 2026, og alle får det** (jeres svar samme dag: "Ilds bord til alle", [prompten](arkiv/prompt-ild-blender-4.md)) ([dommen](#ilds-bord-dommen-24-december-2026), [prompt 3](arkiv/prompt-ild-blender-3.md)) |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | [drejebogen](drejebog-miller.md) er skrevet 24. december 2026 og venter på jer. Byggeprompten skrives bagefter |
-| 6 | Atomets toner (derefter "Gennem bakken") | Kvantefysik | Ligger ét tryk fra kvantebænken og var grå plader ([review-visuelt.md](review-visuelt.md) nr. 4) | **lavet 26. december 2026, kun med `?toner=blender`,** til I har set billedet og prøvet den på Tab A11 ([dommen](#atomets-toner-dommen-26-december-2026), [prompten](arkiv/prompt-toner-blender.md)) |
+| 6 | Atomets toner (derefter "Gennem bakken") | Kvantefysik | Ligger ét tryk fra kvantebænken og var grå plader ([review-visuelt.md](review-visuelt.md) nr. 4) | **lavet 26. december 2026, kun med `?toner=blender`,** til I har set billedet og prøvet den på Tab A11 ([dommen](#atomets-toner-dommen-26-december-2026), [prompten](arkiv/prompt-toner-blender.md)). **"Gennem bakken" er lavet samme dag, kun med `?bakke=blender`** ([dommen](#gennem-bakken-dommen-26-december-2026), [prompten](arkiv/prompt-bakken-blender.md)) |
 
 **For alle:** Først vises den nye kun med en adresse (som `?baenk=blender`, mens kvantebænken blev prøvet) og med et billede af før og efter fra samme vinkel. Den bliver den, alle får, når I har set billedet og prøvet den på Tab A11. Det skift er lille og kan samles for flere. Viser målingerne, at gevinsten er lille eller for dyr på tabletten, siger orkestratoren det, før den næste startes. Prompterne følger mønstret i kvantebænkens.
 
@@ -301,3 +301,37 @@
 *(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt én gang. I turens trin 3 var det 225 mod 252 ms på pc og 107 mod 127 ms på tablet. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,61 MB på pc og 0,30 MB på tablet. Farten på Tab A11 er ikke målt.)* Én session. En ny bagning tager ca. 6 minutter.
 
 **Anbefaling:** Giv den til alle, hvis den kører glat på Tab A11. Hakker den, så behold de gamle apparater, men tag den dæmpede trappe med alligevel: Den koster ingenting.
+
+## Gennem bakken: dommen (26. december 2026)
+**Se selv:** [bakke.jpg](blender-proeve/bakke.jpg), i dag til venstre og Blender til højre, laboratoriet øverst og turens trin 2 nederst, fra præcis samme vinkel. Den nye udgave vises kun med adressen: https://espenohalloran.github.io/atomlab/?bakke=blender&forloeb=bakken#kvante (turen). Tryk "Udforsk selv" for laboratoriet.
+
+**Kort:** Tydeligt bedre, også i turen, for fangerne og skinnen er fremme i alle fire trin. Den største gevinst for forståelsen er bakken af lys, og den kommer ikke fra Blender, men fra koden.
+
+**Bedre:**
+- Bakken ligner ikke længere en klods af plastik på en skinne. Den lyser, er stærkest øverst og toner ud, før den når skinnen, så man kan se, at den ikke er bygget fast.
+- Bølgen inde i bakken er meget nemmere at se: Forskellen til bakken lige ved siden af er 140 mod 82 i dag på pc og 126 mod 61 på tablet (lysstyrke 0-255). Det er netop dét, turen handler om.
+- Kuglen er lige så tydelig eller tydeligere: forskellen er 140 mod 105 på pc og 154 mod 78 på telefon.
+- Fangerne ligner rigtige apparater, og scenen passer sammen med kvantebænken.
+- Det, der slipper igennem, og prikkerne er lige så tydelige som før (184 mod 21 lige ved siden af, før 184 mod 20).
+
+**Ikke bedre:**
+- Bakkens flade er mørkere end i dag (98 mod 132), fordi bølgen skal kunne ses. Kanten bærer formen. På en telefon på højkant er kanten lidt svagere end i dag i trin 3 (145 mod 169).
+- En lav bakke er sværere at se end en høj, og i laboratoriet dækker skiltet noget af den. Det gør det også i dag.
+- Skæret om protonen bag Solens bakke har en lige kant ved skinnen. Det har det også i dag.
+- Fødderne under fangerne ser lidt rødlige ud helt tæt på.
+- Bordet svæver stadig i rummet, som kvantebænken gør.
+
+**Hvad det koster:**
+| | I dag, pc | Blender, pc | I dag, tablet | Blender, tablet |
+|---|---|---|---|---|
+| Hentes | 0 | 0,60 MB | 0 | 0,25 MB |
+| Tegnekald (en proton) | 42 | 40 | 40 | 38 |
+| Trekanter (en proton) | 15.600 | 29.100 | 14.200 | 22.200 |
+| Trekanter (kugler, med skygge) | 11.700 | 38.400 | 11.700 | 27.700 |
+| Tid pr. billede, en proton | 219-242 ms | 236-246 ms | 95 ms | 97-99 ms |
+| Tid pr. billede, kugler | 221-253 ms | 233-236 ms | 93-95 ms | 96-99 ms |
+| Tid pr. billede, Solens bakke | 240-263 ms | 272-276 ms | 106-107 ms | 117-119 ms |
+
+*(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt to gange med kun én fane ad gangen. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,23 MB på pc og 0,15 MB på tablet. Farten på Tab A11 er ikke målt.)* To sessioner. En ny bagning tager ca. 2 minutter.
+
+**Anbefaling:** Giv den til alle, hvis den kører glat på Tab A11. Den koster mindre end Atomets toner og giver mere. Hakker den, så behold de gamle fangere, men tag bakken af lys med alligevel: Den skal ikke hentes.
