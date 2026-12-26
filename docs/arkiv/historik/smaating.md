@@ -1,5 +1,7 @@
 # Historik: Småting
 
+**Flyttet fra sporets fil 26. december 2026 (Ordbogen):** **Senest lavet (26. december 2026): "▶ Se introen" på forsiden** (jeres "Ja lav den"). En stille knap i hjørnet ved siden af "?" (på telefon på højkant i det andet hjørne, på to linjer) og et link i hjælpen under "Om AtomLab". Den åbner hele turens startkort, og introen starter aldrig selv. Browserens tilbage-knap fører til forsiden, også efter turen ([koden](../../kode/introtur.md)). Næste: jeres prøve (punkt A).
+
 **Flyttet fra sporets fil 26. december 2026 (Se introen):** **Senest lavet (26. december 2026): Fire rettelser fra Åbne punkter.** Det sorte hul i Gåderne fryser ikke længere siden, mens computeren gør det klar (målt i en efterligning af Windows, ikke på jeres pc). I Batteriet er pæren fri på telefon på højkant, og "Metaloxid +" er fri i turen på pc. Ørsteds batteri er helt på den lille telefon. [Før og efter](../../review-3d/smaating-26dec-foer-efter.jpg). De løste punkter er flyttet til [arkivet](../aabne-punkter-dec-2026.md).
 
 **Flyttet fra sporets fil 26. december 2026 (Fire rettelser):** **Senest lavet (25. december 2026): "Ikke afprøvet" er kogt ned til ti punkter** (kun dokumenter). [Listen](../../ikke-afproevet.md) er gået fra 77 KB til ca. 4 KB med punkterne A-J. De 83 gamle punkter står ordret i [arkivet](../ikke-afproevet-25-dec-2026.md), og de gamle numre ("nr. 14") hører til dér. **Pas på:** Grene fra før kan lægge gamle linjer tilbage ved en merge (`merge=union`). Så flyttes de nye punkter til arkivet igen.

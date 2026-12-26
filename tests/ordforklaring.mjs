@@ -132,6 +132,10 @@ await page.keyboard.press('h');
 await T(() => atomlabTest.vaerksted.spol(1.5));
 await page.waitForTimeout(800);
 tjek('det seneste henfald har markerede ord', await T(() => Boolean(document.querySelector('#sidsteHenfald .fagord'))), await page.textContent('#sidsteHenfald'));
+// Betahenfald, alfahenfald og den svage kernekraft (26. december 2026): ordene kan trykkes på der, hvor de bruges
+tjek('Værkstedet: "Betahenfald" i det seneste henfald er markeret', await T(() => document.querySelector('#sidsteHenfald .fagord[data-ord="betahenfald"]')?.textContent === 'Betahenfald'), await page.textContent('#sidsteHenfald'));
+const iHjælp = await T(() => ['alfahenfald', 'betahenfald', 'svagkernekraft'].map((id) => document.querySelector(`#hjælp .fagord[data-ord="${id}"]`)?.textContent).join());
+tjek('Værkstedets hjælp: de tre ord er markeret', iHjælp === 'alfahenfald,betahenfald,svage kernekraft', iHjælp);
 await tjekMærker('Værkstedet');
 
 // E = mc² (25. november 2026): formlen er et ord i Ordbogen, så den får prikker første gang, den står i Stjerneovnen og
