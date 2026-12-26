@@ -50,6 +50,32 @@ export const GAS_NAVN = {
 // "Hvad blev stykkerne til?" (jeres svar 1a, 3. december 2026).
 export const LYN_SKILT = { stykker: 'Stykker', nyt: 'Nyt stof' };
 
+// ---------- Forsøget (Millers opstilling, js/liv/opstilling.js, docs/drejebog-miller.md) ----------
+// Farven efter så mange dage med gnist: "noticeably pink after the first day, and by the end of the week the solution was
+// deep red and turbid" (Miller, Science 117:528, 15. maj 1953). 0,5 er lyserødt og 1 mørkerødt i VAND_FARVER.miller.
+export const UGE_DAGE = 7;
+export function ugeFarve(dage) {
+  if (dage <= 0) return 0;
+  return dage < 1 ? dage * 0.5 : Math.min(1, 0.5 + (0.5 * (dage - 1)) / (UGE_DAGE - 1));
+}
+export const OPSTILLING_NAVN = { lyn: 'Lynet', luft: 'Luften', regn: 'Regnen', hav: 'Havet' };
+// Panelerne: starten, de fire dele og ugen med og uden gnist. Tallene (Forsøget og Aminosyrer) sættes ind af js/begyndelsen.js.
+// Kilderne: Miller 1953 (5 liter, U-røret "prevents circulation in the opposite direction", syrerne "not being volatile", gnisten fra en
+// spole "designed for detection of leaks in vacuum apparatus"), Lazcano og Bada 2003 (wolfram, efteråret 1952, dampen som havet), Parker
+// m.fl. 2014 (køleren som regnen, eksplosionsfaren med ilt).
+export const OPSTILLING_PANEL = {
+  start: { titel: 'Millers forsøg', tekst: 'Stanley Miller byggede en lille Jord af glas. Tænd varmen og gnisten, og spol en uge frem.' },
+  hav: { titel: 'Havet', tekst: 'Her koger vandet, og dampen stiger op i røret. Det svarer til vand, der fordamper fra havet.' },
+  luft: { titel: 'Luften', tekst: 'Fem liter med metan, ammoniak, hydrogen og damp. Der er ingen ilt: Med ilt kunne gnisten få gasserne til at eksplodere.' },
+  lyn: { titel: 'Lynet', tekst: 'To tynde stænger af metallet wolfram. Gnisten sprang mellem spidserne dag og nat i en uge. Den kom fra et apparat, man ellers brugte til at finde utætheder.' },
+  regn: { titel: 'Regnen', tekst: 'Koldt vand løber uden om røret, så dampen bliver til dråber. Dråberne tager de nye stoffer med ned. Bøjningen nederst sørger for, at det kun kan løbe én vej rundt.' },
+  efter: { titel: 'Efter en uge', tekst: 'Vandet er mørkerødt, og Miller fandt fem slags aminosyrer i det. De koger ikke væk med dampen, så de samler sig i den lille kolbe.' },
+  uden: { titel: 'En uge uden gnist', tekst: 'Vandet kogte i en uge, men det er stadig klart. Der skal en gnist til. Tænd den, og spol igen.' },
+};
+export const OPSTILLING_ÅR = '1952-1953';
+// Linjen under dagene i scenen, når ugen er gået
+export const UGE_SLUT = { efter: '5 slags aminosyrer', uden: 'Vandet er stadig klart' };
+
 // ---------- RNA'et ----------
 // En kort RNA-kæde på 12 bogstaver. QT45 har 45, men 12 kan ses på tablet på højkant (som Kopien i Liv). Bogstaverne er
 // valgt af os, ikke QT45's.
