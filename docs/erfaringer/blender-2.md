@@ -41,7 +41,7 @@
 - **Knæk, ringe og sømme kommer ved kanten af det udfyldte.** Glat et bælte på ca. 14 punkter langs kanten. Gør det ikke, hvor der er skarpe kløfter: Ved skrænten blev de bløde.
 - **Se hele klippet, før det kaldes færdigt.** Tre små spidser i kortet blev til sorte ruder på væggen i de sidste to sekunder. De første 40 billeder var fine. Tegn hvert 12. billede i lille størrelse først.
 - **Himlen ved Solen blev hvid, fordi landet styrede lyset.** Med lavere eksponering, en filmkurve, der holder farven (90 % lysstyrke), og mere fremadrettet spredning i grønt blev den blå. Prøv farverne på gemt, utonet lys (`_lys.npz`). Det tager sekunder, ikke minutter.
-- **Støvluften regnes bagefter** ud fra afstanden (numba, ca. 3,5 s). Volumen i Cycles ville være langt dyrere uden grafikkort.
+- **Støvluften regnes bagefter** ud fra afstanden (numba, ca. 3,5 s). Volumen i Cycles ville sandsynligvis tage meget længere uden grafikkort (ikke målt).
 - **Nettet må ikke regnes for hvert kamera i klippet.** Hvert ottende er nok, og nettet er det samme hele vejen, så intet flimrer.
 - **Kompositoren stopper uden grafikkort:** `scene.render.compositor_device = 'CPU'`.
 - **Fotos på 16.384 punkter bruger al hukommelsen.** Tag ét ad gangen, og kør ikke to tunge job samtidig.
