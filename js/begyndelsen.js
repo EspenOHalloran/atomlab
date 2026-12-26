@@ -19,10 +19,13 @@ import { HVORFOR } from './data/hvorfor.js';
 import { BEGYNDELSEN } from './data/forloeb/begyndelsen.js';
 import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT, OPSTILLING_NAVN, OPSTILLING_PANEL, OPSTILLING_ÅR, UGE_DAGE, UGE_MÆRKE, UGE_SLUT } from './data/liv/begyndelsen.js';
 import { lavBegyndelsenTegning } from './liv/begyndelsen.js';
+import { lavHentModel } from './blender/hent.js';
 import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 const SCENER = ['opstilling', 'kolbe', 'hinde', 'rna', 'trappe'];
+// Bordet, stativet og apparaterne i Forsøget fra Blender (js/liv/opstilling-blender.js): kun med ?miller=blender, til I har set det
+const VIL_HAVE = new URLSearchParams(location.search).get('miller') === 'blender';
 const TONING = 260; // ms for hver halvdel af toningen mellem to scener (stilguiden A10)
 const VIS_LYN = ROLIG ? 120 : 380; // ms mellem lynene, når "Næste ›" viser handlingen
 // Nøglen midt under tegningen: hvad prikkerne og kuglerne er. I kolben står den kun i laboratoriet (i turen har gasserne
@@ -47,6 +50,7 @@ const kolbe = { luft: 'miller', kalk: false, lyn: 0, skiftet: false };
 let kalkKontakt = null;
 let varmeKontakt = null;
 let gnistKontakt = null;
+let model = null; // hentningen af det, der kommer fra Blender (js/blender/hent.js)
 let del = null; // den del af opstillingen, panelet fortæller om (hav, luft, lyn, regn, eller efter og uden, når ugen er gået)
 const skilte = new Map(); // id → skiltet (en knap) i scenen
 let skilteUr = 0;
@@ -119,6 +123,7 @@ export function start() {
 export function stop() {
   stopForløb(); // kalder DEL.slut
   aktiv = false;
+  model?.luk();
   rydTimere();
   clearTimeout(toningTimer);
   $('begToning').classList.remove('mørk');
@@ -131,6 +136,8 @@ export function stop() {
 }
 
 function opdater(dt, tid) {
+  // Mens Forsøgets bord hentes, står tiden stille, så dampen og ugen først går, når de kan ses
+  if (scene === 'opstilling' && !fremme()) dt = 0;
   const spolte = tegning.opstilling.spoler();
   tegning.opdater(dt, tid);
   if (scene === 'opstilling') {
@@ -162,6 +169,7 @@ function vælgScene(id, { straks = false, opsæt = null } = {}) {
   const gør = () => {
     scene = id;
     tegning.vis(id);
+    hentBordet();
     if (id === 'trappe' && !trin) tegning.trappe.vælg(-1);
     lukFærdig();
     visOpstillingen();
@@ -187,6 +195,24 @@ function kamera() {
 }
 
 // ---------- Forsøget: Millers opstilling ----------
+// Bordet fra Blender hentes, første gang scenen åbnes. Imens står der ingenting. Kommer det ikke, står det enkle bord der i stedet
+const fremme = () => !model || scene !== 'opstilling' || model.klar();
+function hentBordet() {
+  if (!VIL_HAVE) return;
+  model?.luk();
+  if (scene !== 'opstilling' || trin) return;
+  model ??= lavHentModel({
+    hent: () => import('./liv/opstilling-blender.js').then((m) => m.hentPynt()),
+    klæd: (p) => p.klæd(tegning.opstilling.dele),
+    vis: () => visOpstillingen(),
+    gruppe: tegning.opstilling.gruppe,
+    aktiv: () => aktiv && scene === 'opstilling' && !trin,
+    tekst: 'Henter forsøget …',
+    navn: 'Opstillingen',
+  });
+  model.åbn();
+}
+
 function lavOpstillingen() {
   varmeKontakt = lavKontakt($('begVarme'));
   gnistKontakt = lavKontakt($('begGnist'));
@@ -255,7 +281,8 @@ function vælgDel(id, trykket = false) {
 
 // Skiltene og dagene ses kun i Forsøget
 function visOpstillingen() {
-  const ses = scene === 'opstilling' && !trin;
+  const ses = scene === 'opstilling' && !trin && fremme();
+  tegning.opstilling.vis(fremme());
   $('begSkilte').hidden = $('begDag').hidden = !ses;
   vindueMål = null;
   if (ses) {
@@ -619,7 +646,7 @@ export function testAdgang() {
       skilt: tegning.kolbe.skilt()?.slags ?? null, nøgle: $('begNøgle').textContent, nøgleVist: $('begNøgle').offsetParent !== null }),
     hinde: () => ({ fase: tegning.hinde.fase(), antal: tegning.hinde.antal }),
     rna: () => ({ bygget: tegning.rna.bygget(), fejl: tegning.rna.fejl(), færdig: tegning.rna.færdig(), kopierer: tegning.rna.kopierer() }),
-    opstilling: () => ({ ...tegning.opstilling.tilstand(), del, dagTekst: $('begDagNr').textContent, slut: $('begDagSlut').textContent, dagVist: !$('begDag').hidden && !$('begDag').classList.contains('tom'), færdig: færdigInfo()?.titel ?? null,
+    opstilling: () => ({ ...tegning.opstilling.tilstand(), del, blender: VIL_HAVE ? { på: Boolean(model?.klædt() && model.klar()), klar: Boolean(model?.klar()) } : null, dagTekst: $('begDagNr').textContent, slut: $('begDagSlut').textContent, dagVist: !$('begDag').hidden && !$('begDag').classList.contains('tom'), færdig: færdigInfo()?.titel ?? null,
       skilte: [...skilte].map(([id, s]) => { const r = s.getBoundingClientRect(); return { id, x: r.x, y: r.y, b: r.width, h: r.height }; }) }),
     sted: (x, y, z = 0) => tegning.opstilling.sted(x, y, z), // (cm i opstillingen til scenens koordinater)
     delVed: (x, y, z) => tegning.opstilling.delVed(new THREE.Ray(new THREE.Vector3(x, y, z ?? 20), new THREE.Vector3(0, 0, -1))),
