@@ -1,6 +1,8 @@
 # Prompt: Atomets toner i Blender
 
-*Skrevet 26. december 2026 af orkestrator (50). Brugerens go: listen "Frem mod version 1" ([koereplan.md](koereplan.md), 25. december 2026). **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Én PR, kun med en adresse. Skiftet til alle er en lille PR for sig, når brugeren har set den.*
+**Kørt 26. december 2026** ([dommen](../plan-grafisk-loeft.md#atomets-toner-dommen-26-december-2026)).
+
+*Skrevet 26. december 2026 af orkestrator (50). Brugerens go: listen "Frem mod version 1" ([koereplan.md](../koereplan.md), 25. december 2026). **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Én PR, kun med en adresse. Skiftet til alle er en lille PR for sig, når brugeren har set den.*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Kvantefysik · Atomets toner fra Blender". Gren: `claude/toner-blender`, fra `origin/main`. Tjek først, at det ikke er lavet (`git log origin/main --oneline -30`, `git branch -r`). Læs `docs/lige-nu/kvantefysik.md`, nr. 4 i `docs/review-visuelt.md`, `docs/erfaringer/blender.md`, afsnittene om Atomets toner i `docs/kode/kvante-2.md` og `kvante-3.md`, dommen om kvantebænken i `docs/plan-grafisk-loeft.md` og tjekliste E og F. Læs store filer med grep. Se selv scenen igennem i turen og i laboratoriet, før du tegner noget.

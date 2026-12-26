@@ -58,3 +58,6 @@
 - **L. Farten i Liv** (ny, 25. december 2026, dig alene)
   - *Hvor:* `?maal#liv` på Tab A11: Cellen, Cellekernen og Stigen, og zoom ind og ud mellem cellen og kernen.
   - *Hold øje med:* Især Cellekernen. I testbrowseren svingede den fra 7 % hurtigere til 14 % langsommere end før, så det er ikke bevist, at den er lige så let.
+- **M. Atomets toner med nye apparater** (ny, 26. december 2026, dig alene)
+  - *Hvor:* `?maal&toner=blender&forloeb=toner#kvante` på Tab A11, hele turen og så "Udforsk selv". Så det samme uden `toner=blender&`.
+  - *Hold øje med:* Er de lige glatte (de to tal)? Kan trappens trin, strengen og skyen ses mindst lige så godt? Skal alle have den nye?

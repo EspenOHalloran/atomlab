@@ -240,6 +240,7 @@
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, og alle får den** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle", [prompten](arkiv/prompt-huygens-blender-3.md)) ([dommen](#huygens-sonden-dommen-24-december-2026)) |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **lavet 24. december 2026, og alle får det** (jeres svar samme dag: "Ilds bord til alle", [prompten](arkiv/prompt-ild-blender-4.md)) ([dommen](#ilds-bord-dommen-24-december-2026), [prompt 3](arkiv/prompt-ild-blender-3.md)) |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | [drejebogen](drejebog-miller.md) er skrevet 24. december 2026 og venter på jer. Byggeprompten skrives bagefter |
+| 6 | Atomets toner (derefter "Gennem bakken") | Kvantefysik | Ligger ét tryk fra kvantebænken og var grå plader ([review-visuelt.md](review-visuelt.md) nr. 4) | **lavet 26. december 2026, kun med `?toner=blender`,** til I har set billedet og prøvet den på Tab A11 ([dommen](#atomets-toner-dommen-26-december-2026), [prompten](arkiv/prompt-toner-blender.md)) |
 
 **For alle:** Først vises den nye kun med en adresse (som `?baenk=blender`, mens kvantebænken blev prøvet) og med et billede af før og efter fra samme vinkel. Den bliver den, alle får, når I har set billedet og prøvet den på Tab A11. Det skift er lille og kan samles for flere. Viser målingerne, at gevinsten er lille eller for dyr på tabletten, siger orkestratoren det, før den næste startes. Prompterne følger mønstret i kvantebænkens.
 
@@ -269,3 +270,34 @@
 **Besluttet 25. december 2026:** merget som skitse, og det bliver ikke standard, før Tab A11 er målt.
 
 **Jeres ja 25. december 2026, efter at have prøvet begge på Tab A11: "Ja, det nye er pænere og lige så glat".** Alle får det nu, og det gamle er nødløsningen og kan vises med `?batteri=gammel`. Målingen står i [lige-nu/batteriet.md](lige-nu/batteriet.md).
+
+## Atomets toner: dommen (26. december 2026)
+**Se selv:** [toner.jpg](blender-proeve/toner.jpg), i dag til venstre og Blender til højre, laboratoriet øverst og turens trin 3 nederst, fra præcis samme vinkel. Den nye udgave vises kun med adressen: https://espenohalloran.github.io/atomlab/?toner=blender&forloeb=toner#kvante (turen). Tryk "Udforsk selv" for laboratoriet.
+
+**Kort:** Tydeligt bedre i laboratoriet, og mindre i turen, for den viser med vilje næsten ingen apparater. Den største gevinst for forståelsen er trappen, og den kommer ikke fra Blender, men af at dæmpe lyset i koden.
+
+**Bedre:**
+- Trappens trin kan ses hver for sig. Før løb trin 3 til 6 sammen i ét hvidt skær (lysstyrken på trin 4: 245 ud af 255 før, 179 nu).
+- Motoren, klemmerne, lampen og skærmen ligner rigtige apparater, og man kan se, at strengen er spændt fast, og hvad der ryster den.
+- Scenen passer sammen med kvantebænken: det samme træ og messing, og lampen giver bløde skygger.
+- Skyen ses lidt bedre i trin 3, fordi bordet bag den er mørkere (67 mod 25 lige ved siden af, før 71 mod 37). Strengen er lige så tydelig som før.
+
+**Ikke bedre:**
+- I turens trin 1 og 2 ses kun stolperne og motoren, og i trin 3 til 5 kun bordet. Dér er forskellen lille.
+- Trin 5 og 6 står så tæt i virkeligheden, at de kun kan ses hver for sig, når man zoomer ind.
+- Den højre stolpe er stadig lidt brunlig tæt på, fordi den spejler et varmt rum.
+- Lyspletten på skærmen er stadig skåret af med en lige kant. Det er den også i dag, og den er en del af lyset i koden.
+- Bordet svæver stadig i rummet, som kvantebænken gør.
+
+**Hvad det koster:**
+| | I dag, pc | Blender, pc | I dag, tablet | Blender, tablet |
+|---|---|---|---|---|
+| Hentes | 0 | 0,98 MB | 0 | 0,40 MB |
+| Tegnekald (laboratoriet) | 58 | 58 | 56 | 56 |
+| Trekanter | 11.000 | 46.000 | 11.000 | 27.000 |
+| Tid pr. billede | 221 ms | 247 ms | 102 ms | 111 ms |
+| Billeder i grafikkortet (regnet) | 0 | 21 MB | 0 | 5 MB |
+
+*(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt én gang. I turens trin 3 var det 225 mod 252 ms på pc og 107 mod 127 ms på tablet. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,61 MB på pc og 0,30 MB på tablet. Farten på Tab A11 er ikke målt.)* Én session. En ny bagning tager ca. 6 minutter.
+
+**Anbefaling:** Giv den til alle, hvis den kører glat på Tab A11. Hakker den, så behold de gamle apparater, men tag den dæmpede trappe med alligevel: Den koster ingenting.

@@ -1,5 +1,13 @@
 # Historik: Kvantefysik
 
+Flyttet 26. december 2026 (efter Atomets toner fra Blender):
+
+**Låsen L2b, turen "Låsen, alle kan smække" er fremme for alle (25. december 2026, status prøve):** Fem trin, opsamlingen, tre nye ord (kryptering, primtal og kvantesikker kryptering) og laboratoriet "Byg din egen lås" ([arket](../../blender-proeve/laasen-frem.jpg), [laboratoriet](../../blender-proeve/laasen-egen.jpg), [koden](../../kode/kvante-5.md)).
+- **Faktatjekket:** Otte sætninger er skrevet mere præcist ([afsnit 10](../../fakta-kryptering.md)). Nyheden om NSA er udeladt, for www.nsa.gov er ikke åben.
+- **Valgt af orkestratoren 25. december 2026, kan ændres af jer:** Knappen "Din lås", at scenen starter og turen slutter i laboratoriet, og at Lås og Find rytmen står øverst på telefon.
+- **Valgt af Claude, kan ændres af jer:** Kisten med låsen som turens billede på forsiden, og Skyd øverst i bænkens panel på lave skærme, for den femte tur skubbede den ud.
+- **Ikke prøvet:** Farten på Tab A11 og skærmtastaturet på en rigtig tablet.
+
 Flyttet 25. december 2026 (efter låsen L2b):
 
 **Låsen L2a, turens trin 4 og 5 (25. december 2026, ses kun med `?laas#kvante`, til L2b er lavet):** Trin 4: Kransen med seks lamper, hvor rytmen 6 åbner låsen 21. Trin 5: Man skifter den gamle lås med en ny og sender kassen. Nogen på vejen gemmer en kopi, årene går, og de gamle låse springer op ([arket](../../blender-proeve/laasen-trin-5.jpg), [koden](../../kode/kvante-5.md)).
