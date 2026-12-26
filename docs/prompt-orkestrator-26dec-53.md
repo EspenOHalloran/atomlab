@@ -34,9 +34,10 @@ Navngiv chatten "Orkestrator (53)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Valgene, der skal fortælles brugeren,** står samlet i [prompten til (50)](prompt-orkestrator-26dec-50.md) under "Valgt af sessionerne eller orkestratoren".
 
 ## Køen
-1. Millers glasopstilling, når drejebogen er godkendt (2-3 PR'er).
-2. Låsen L3 (eftersyn af begge ture), når sønnen har prøvet dem.
-3. Filmen over Olympus Mons, kun hvis brugeren siger ja.
+1. **Betahenfald, alfahenfald og den svage kernekraft i ordbogen** ([prompten](prompt-ordbog-betahenfald.md), Opus, high). Brugeren sagde "Ja" 26. december kl. ca. 22.07. Start den, når `claude/intro-knap` er merget, hvis (52) ikke har gjort det.
+2. Millers glasopstilling, når drejebogen er godkendt (2-3 PR'er).
+3. Låsen L3 (eftersyn af begge ture), når sønnen har prøvet dem.
+4. Filmen over Olympus Mons, kun hvis brugeren siger ja.
 
 ## Oversigterne
 - **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 22 af 25 færdige, rettet af (52) 26. december kl. 21.20. Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`. De færdige rækker skal stå først.
