@@ -14,7 +14,17 @@
 **Klippet** (6 sekunder: ind over calderaens sydlige kant og ned langs den 3 km høje væg, mod morgensolen): [olympus-klip-1280x800.mp4](blender-proeve/olympus-klip-1280x800.mp4)
 
 ## Dommen
-@@DOM@@
+**Ja, det er flot nok til at bygge videre på, men det er en prøve, ikke en færdig film.** Skrænten og klippet er det bedste: Man kan mærke, hvor stort det er, og lyset ligner Mars. Calderaen er god. Siden er svagest og ligner klitter mere end lava.
+
+**Det, der ikke er godt nok endnu:**
+- **Forgrunden er blød tæt på.** Højdekortet har 20 m mellem punkterne, og der er ingen sten. Kommer kameraet under ca. 1 km fra jorden, kan man se det.
+- **Bløde felter på calderaens væg.** Der mangler CTX-data nogle steder, så væggen er skiftevis skarp og glat.
+- **Farverne er ens:** støv og sten, næsten uden lyse eller mørke lag.
+- **Kanten mod himlen er lidt takket** på det andet billede (Siden).
+- **Hele bjerget er ikke med,** kun skrænten. Åbningen af filmen er derfor ikke prøvet.
+- **To slags lys:** De tre billeder er eftermiddag og aften, klippet er morgen.
+
+**Det vil gøre den hele film bedre, vigtigst først:** 1) sten og grus tæt på kameraet, 2) lag og mørkere klippe i væggene efter fotos fra HiRISE-kameraet, 3) en rute, der holder sig, hvor kortet er skarpt, 4) flere samples og glattere kanter mod himlen, 5) åbningen med hele bjerget. Det er ca. to sessioner mere, før filmen skal regnes (et skøn, ikke målt).
 
 ## Målt og tilføjet
 **Målt (ægte data):**
@@ -25,9 +35,9 @@
 
 **Tilføjet eller valgt af os:**
 - Ujævnheder under ca. 20-150 m på de stejle klipper og små knolde på jorden er **støj**, ikke målt. Der er ingen sten.
-- Små huller i højdekortet er fyldt ud, og korn i de flade områder er dæmpet. Meget små, ægte former i det flade kan være forsvundet med det.
+- Små huller i højdekortet er fyldt ud, og korn i de flade områder er dæmpet. På calderaens væg er kanterne om hullerne glattet, og tre spidser, der var fejl i kortet, er fjernet. Små, ægte former kan være forsvundet med det.
 - Grundfarverne (støv på det flade, mørkere sten på det stejle), kontrasten og eksponeringen er valgt af os.
-- Støvet i luften er en enkel model: tyndere opad (halveret for hver ca. 7,6 km), en meget klar dag ved skrænten og lidt mere støv ved calderaen. Det blålige skær om Solen er rigtigt på Mars, men styrken er valgt.
+- Støvet i luften er en enkel model: tyndere opad (halveret for hver ca. 7,6 km), en meget klar dag ved skrænten og lidt mere støv ved calderaen. Det blålige skær om Solen er rigtigt på Mars, men styrken og den præcise farve er valgt af os.
 - Solen står 8-11° over horisonten. I klippet er det morgen (Solen i østnordøst, som sidst på foråret). De tre billeder blev tegnet, før stemningen med morgenen kom, og viser eftermiddag og aften (Solen i vest). I hele filmen skal alt være morgen.
 - **Fuglen flyver ca. 5.200 km/t** i klippet (8,6 km på 6 sekunder), 0,55-1,7 km over jorden. I en rigtig fugls fart ville man næsten stå stille på 6 sekunder, så stort er det hele.
 
@@ -65,7 +75,7 @@
 - **Anbefaling til hele filmen:** Skift HRSC ud med MOLA (`grund()` i dataskriptet). Så er alt frit, og filmen kan få den licens, I vil. Prisen er lidt blødere landskab i baggrunden, hvor CTX mangler.
 
 ## Spørgsmål til jer
-1. Skal hele filmen laves? (Min anbefaling: @@ANB@@)
+1. Skal hele filmen laves? (Min anbefaling: ja, men byg først åbningen og sten i forgrunden som én prøve til, for det er dér, det kan gå galt)
 2. Hvor skal den bo: som en knap ved stoppet Olympus Mons, eller som en lille film for sig?
 3. 30, 45 eller 60 sekunder? (Min anbefaling: 45.)
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.

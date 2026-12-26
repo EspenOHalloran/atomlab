@@ -200,8 +200,8 @@ class Luft:
     """tau: støvets dybde lodret ned til nulpunktet (0,3 = klar dag på Mars, 1 = støvet)"""
     def __init__(s, tau=.35, E=10.0, amb=(.46, .35, .27)):
         s.tau = np.array([1.0, 1.03, 1.10]) * tau
-        s.omega = np.array([.97, .83, .71])
-        s.g = np.array([.68, .69, .77])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars
+        s.omega = np.array([.97, .81, .71])
+        s.g = np.array([.68, .73, .77])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars. .69 i grøn blev lilla, .74 blev turkis
         s.E, s.amb = E, np.array(amb)
 
     def regn(s, cam, D, dist, sol, sk, n=48):
@@ -259,23 +259,23 @@ def bevægelse(c, d, dist, kam, næste, lukker):
 
 
 def tone(c, lys=1.0, kontrast=1.0):
-    """Filmkurve: det lyseste bliver aldrig helt hvidt, og farven holdes for det meste (60 % lysstyrke, 40 % pr. farve)."""
+    """Filmkurve: det lyseste bliver aldrig helt hvidt, og farven holdes (90 % lysstyrke, 10 % pr. farve)."""
     c = np.maximum(c * lys, 0)
-    k = lambda x: x * (1 + x / 49) / (1 + x) * 1.12  # blød top: himlen ved Solen brænder ikke ud
+    k = lambda x: x * (1 + x / 900) / (1 + x) * 1.12  # blød top: himlen ved Solen brænder ikke ud
     Y = (c @ np.array([.2126, .7152, .0722], np.float32))[..., None]
     a = c * (k(Y) / np.maximum(Y, 1e-6)); b = k(c)
-    r = np.clip(.6 * a + .4 * b, 0, 1)
+    r = np.clip(.9 * a + .1 * b, 0, 1)
     s = np.where(r <= .0031308, 12.92 * r, 1.055 * np.power(r, 1 / 2.4) - .055)
     if kontrast != 1:
         s = np.clip(s, 0, 1); q = s * s * (3 - 2 * s); s = s + (q - s) * (kontrast - 1) * 2  # blød S-kurve
     return s
 
 
-def færdig(c, land, lys=1.0, e=None, kontrast=1.42, glød=.05, mørkning=.26, mæt=1.12):
+def færdig(c, land, lys=1.0, e=None, kontrast=1.5, glød=.05, mørkning=.26, mæt=1.12):
     """Fra lys til billede: eksponering efter landet, en smule glød, filmkurve og mørkere hjørner. Returnerer uint8."""
     Y = c @ np.array([.2126, .7152, .0722], np.float32)
     if e is None:
-        e = .42 / max(float(np.percentile(Y[land], 75)), 1e-6)
+        e = .29 / max(float(np.percentile(Y[land], 75)), 1e-6)
     H, W = Y.shape
     if glød:
         from scipy import ndimage as nd

@@ -29,6 +29,8 @@ OMR = {
 }
 # Fejlpletter i calderaens striber (række, søjle, radius i pixel på 120 m), fundet på et skyggebillede
 PLETTER = {'caldera': [(210, 565, 34), (890, 665, 46), (1025, 682, 24), (715, 232, 24), (655, 8, 12), (210, 556, 30)]}
+# Små, skarpe spidser på calderaens væg (række, søjle i 20 m), set i klippet. De erstattes af en skrå flade gennem omgivelserne
+SPIDSER = {'caldera': [(4967, 3396), (4972, 3400), (4996, 3384)]}
 G = lambda a, s: nd.gaussian_filter(a, s, truncate=3, output=np.float32)
 if os.path.exists('/root/.ccr/ca-bundle.crt'):
     os.environ.setdefault('CURL_CA_BUNDLE', '/root/.ccr/ca-bundle.crt')
@@ -84,6 +86,21 @@ def vælg_og_hent(D, M, navn):
     with cf.ThreadPoolExecutor(12) as ex:
         list(ex.map(hent, r))
     return r
+
+
+def puds(H, ok, spidser=()):
+    """Fjerner knækket langs kanten af det målte (ok), hvor det udfyldte begynder, og enkelte spidser."""
+    kant = nd.binary_dilation(ok) & ~ok
+    w = np.clip(1 - (nd.distance_transform_edt(~kant) - 3) / 11, 0, 1).astype(np.float32); w = w * w * (3 - 2 * w)
+    H = (H * (1 - w) + G(H, 7) * w).astype(np.float32)
+    for r, c in spidser:
+        f = (slice(r - 16, r + 17), slice(c - 16, c + 17)); y, x = np.mgrid[-16:17, -16:17]; q = np.hypot(y, x)
+        o = q > 6
+        for a, b in spidser:  # en nabospids må ikke trække i fladen
+            o &= np.hypot(y + r - a, x + c - b) > 6
+        A = np.stack([np.ones_like(x), x, y, x * x, x * y, y * y], -1).astype(float); k = np.linalg.lstsq(A[o], H[f][o], rcond=None)[0]
+        w = np.clip((8 - q) / 3, 0, 1); H[f] = H[f] * (1 - w) + (A @ k) * w
+    return H
 
 
 class Mosaik:
@@ -175,6 +192,8 @@ class Mosaik:
         for q in (1.6, 3.6):  # korn: bånd, der ikke er stærkere end støjen i de fladeste områder, dæmpes
             lp = G(H, q); hf = H - lp; E = G(hf * hf, q * 2.2); n = 2.6 * float(np.percentile(E[::7, ::7][o[::7, ::7] > 0], 22))
             H = lp + hf * np.clip(1 - n / np.maximum(E, 1e-9), 0, 1) ** .8
+        if s.navn in SPIDSER:  # ikke ved skrænten: der ville de skarpe kløfter blive bløde
+            H = puds(H, ok, SPIDSER[s.navn])
         np.save(f'{s.D}/{s.navn}_g.npy', H.astype(np.float32)); print(s.navn, f'CTX dækker {ok.mean():.0%}', flush=True)
 
 

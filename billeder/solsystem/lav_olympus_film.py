@@ -192,7 +192,7 @@ def main():
             nabo = s.kameraer[i + 1] if i + 1 < len(s.kameraer) else s.kameraer[i - 1]  # lukketiden er et halvt billede
             c = bevægelse(c, s.d, s.dist, kam, nabo, .5 if i + 1 < len(s.kameraer) else -.5)
             if e is None:  # den samme eksponering i hele klippet
-                m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .38 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
+                m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .20 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
                 json.dump(e, open(f'{ud}/e.json', 'w'))
             Image.fromarray(færdig(c, land, e=e)).save(f, compress_level=2)
             if i % 6 == 0:
