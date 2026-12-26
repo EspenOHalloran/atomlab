@@ -158,11 +158,11 @@ class Aabning:
     def tegn(s, kamera, navn='a'):
         p, akser, fov = kamera; s.bl.sæt_kamera(s.sc, p, akser, fov); s.fil.file_name = navn; t = time.time(); s.bpy.ops.render.render(); a = time.time() - t; t = time.time()
         f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith(navn)), key=os.path.getmtime)
-        sol, him, dy, alfa = s.bl.læs_pas(f); os.remove(f); d, l = stråler(akser, fov, s.B, s.H); s.d = d
+        sol, him, dy, alfa, af = s.bl.læs_pas(f); os.remove(f); d, l = stråler(akser, fov, s.B, s.H); s.d = d
 
         def lys(T, Ts, dist):
             q = np.asarray(p) + d * dist[..., None] + np.array([0, 0, R]); return T * (sol * s.luft.E * Ts + him * s.him((q @ s.sol) / np.linalg.norm(q, axis=-1)))
-        c, s.dist = læg_sammen(lambda d, q: s.regn(p, d, q, 96), d, np.where(dy > 4900, 0, dy * l), alfa, lys)
+        c, s.dist = læg_sammen(lambda d, q: s.regn(p, d, q, 96), d, np.where(dy > 4900, 0, dy * l), alfa, lys, af)
         return c, s.dist > 0, a, time.time() - t
 
 

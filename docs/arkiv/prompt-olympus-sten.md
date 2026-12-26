@@ -4,7 +4,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-sten` fra `origin/main`. Ret kun `docs/`, `billeder/solsystem/` og prøvefilerne. Effort xhigh.
 
-**Læs først:** "Prøve 2" i [plan-olympus-film.md](plan-olympus-film.md), `billeder/solsystem/lav_olympus_film.py` og `olympus_film_scene.py`, og [erfaringer/blender.md](erfaringer/blender.md) med `grep` (sten, Jezero, `lav_sten.py`).
+**Læs først:** "Prøve 2" i [plan-olympus-film.md](../plan-olympus-film.md), `billeder/solsystem/lav_olympus_film.py` og `olympus_film_scene.py`, og [erfaringer/blender.md](../erfaringer/blender.md) med `grep` (sten, Jezero, `lav_sten.py`).
 
 **Lav:**
 1. **Ét stillbillede i 1920 × 1080 lavt over jorden (1-2 m) ved calderaens sydlige kant i morgenlys.** Forgrunden skal være skarp og troværdig, og man skal kunne se ned i calderaen bagved. Prøv to retninger i 640 × 360: mod nordøst (Solen skråt forfra, lange skygger) og mod nord (Solen fra højre).
