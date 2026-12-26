@@ -1,4 +1,4 @@
-// Atomets toner med apparaterne fra Blender (js/kvante/toner-blender.js, kun med ?toner=blender): Uden adressen er alt som før, tabletten henter kun de
+// Atomets toner med apparaterne fra Blender (js/kvante/toner-blender.js): Alle får dem, ?toner=gammel viser de gamle former og henter intet, tabletten henter kun de
 // små udgaver, foden står på bordet og klemmen ved strengens ende i alle højder, strålen er fri fra lampen til skærmen, turen viser kun det, trinet
 // handler om, lampen dæmpes og slukkes igen, og de gamle former kommer frem, hvis modellen ikke kan hentes, eller modulet er langsomt.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
@@ -12,8 +12,8 @@ const LYSET = ['lampe_lak', 'lampe_metal', 'skaerm_lak', 'skaerm_metal'];
 const MOTOREN = ['arm', 'hjul', 'motor_lak2', 'motor_metal', 'soejle'];
 const DELE = [...LYSET, ...MOTOREN, 'klemme', 'stolpe', 'toner_bord'];
 
-// ny: med ?toner=blender. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes. tur: turen starter selv
-async function åbn(valg, { ny = true, bryd = null, langsom = null, tur = false } = {}) {
+// valg: vinduet. adresse: '' (som alle får den), '&toner=gammel' eller det gamle link '&toner=blender'. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes. tur: turen starter selv
+async function åbn(valg, { adresse = '', bryd = null, langsom = null, tur = false } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { toner: { taget: 1 } } })));
   const side = await ctx.newPage();
@@ -28,7 +28,7 @@ async function åbn(valg, { ny = true, bryd = null, langsom = null, tur = false 
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
   // (bænken er skiftet ud med den gamle, så kun denne models filer hentes)
-  await side.goto(`${ADRESSE}/?test&baenk=gammel${ny ? '&toner=blender' : ''}${tur ? '&forloeb=toner' : ''}#kvante`);
+  await side.goto(`${ADRESSE}/?test&baenk=gammel${adresse}${tur ? '&forloeb=toner' : ''}#kvante`);
   await vent(side, () => atomlabTest.kvante?.synlig() || atomlabTest.kvante?.toner);
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); window.THREE = await import('three'); });
   const før = await side.evaluate(() => scene3d.verden.scene.environmentIntensity);
@@ -47,17 +47,21 @@ const former = (side) => side.evaluate(() => {
 });
 const kun = (f, navne) => JSON.stringify([...new Set(f.navne)].sort()) === JSON.stringify([...navne].sort());
 
-const gammel = await åbn(PC, { ny: false });
+const gammel = await åbn(PC, { adresse: '&toner=gammel' });
 const gl = await former(gammel.side);
-tjek('uden ?toner=blender er scenen som før og henter intet af den nye',
+tjek('?toner=gammel viser de gamle former og henter intet af den nye',
   gammel.hentet.length === 0 && gl.navne.length === 0 && await gammel.side.evaluate(() => atomlabTest.kvante.toner.blender() === null), JSON.stringify([gammel.hentet, gl.navne]));
 await gammel.side.close();
+
+const link = await åbn(PC, { adresse: '&toner=blender' });
+tjek('et gammelt link med ?toner=blender viser stadig den nye', kun(await former(link.side), DELE) && await link.side.evaluate(() => atomlabTest.kvante.toner.blender().på));
+await link.side.close();
 
 const pc = await åbn(PC);
 const s = pc.side;
 await s.evaluate(() => atomlabTest.kvante.toner.spol(0.2));
 const nyt = await former(s);
-tjek('med ?toner=blender hentes modellen først, når scenen åbnes, alle dele er der, og det fylder under 1,5 MB',
+tjek('uden noget i adressen får alle den nye: Modellen hentes først, når scenen åbnes, alle dele er der, og det fylder under 1,5 MB',
   pc.førValg.length === 0 && kun(nyt, DELE) && pc.bytes() > 3e5 && pc.bytes() < 1.5e6, JSON.stringify([pc.førValg, nyt.navne, pc.bytes()]));
 
 // Foden på bordet og klemmen ved strengens ende, også når strengen hænger højere (et smalt billede)

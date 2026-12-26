@@ -1,5 +1,5 @@
 // Apparaterne i Atomets toner fra Blender (docs/kode/kvante-3.md): bordet, stolperne, motoren, lampen og skærmen fra billeder/kvante/toner.glb
-// (billeder/kvante/lav_toner.py). Vises kun med ?toner=blender. Strengen, strålen, atomet, trappen og alt lys er kodens egne, og målene er de samme.
+// (billeder/kvante/lav_toner.py). Alle får dem (?toner=gammel viser de gamle former). Strengen, strålen, atomet, trappen og alt lys er kodens egne, og målene er de samme.
 // Lampen over bordet (lampe.js) regnes her med ægte skygger. Rummets bløde lys på bordet er bagt i toner-lys.webp, mørket under fødderne i
 // toner-kontakt.webp (rød: lampen og skærmen, grøn: stolperne, så det går væk sammen med dem), og udsynet i hvert punkt. Træet og rummet er Ørsteds bords.
 import * as THREE from 'three';

@@ -240,7 +240,7 @@
 | 3 | Huygens-sonden | Måner | Lille, og turens hovedperson. Først kildetjek af form og mål | **lavet 24. december 2026, og alle får den** (jeres svar samme dag: "Det kører glat på Tab A11, giv Huygens til alle", [prompten](arkiv/prompt-huygens-blender-3.md)) ([dommen](#huygens-sonden-dommen-24-december-2026)) |
 | 4 | Ilds stage, brænder, hane, gryde og bord | Molekyler | Kun former og overflader. Flammens lys bliver i browseren | **lavet 24. december 2026, og alle får det** (jeres svar samme dag: "Ilds bord til alle", [prompten](arkiv/prompt-ild-blender-4.md)) ([dommen](#ilds-bord-dommen-24-december-2026), [prompt 3](arkiv/prompt-ild-blender-3.md)) |
 | 5 | Millers glasopstilling | Molekyler | Sidst: Glas vinder mindst, og den kræver kildetjek og nyt indhold (en kort drejebog, som I ser først) | [drejebogen](drejebog-miller.md) er skrevet 24. december 2026 og venter på jer. Byggeprompten skrives bagefter |
-| 6 | Atomets toner (derefter "Gennem bakken") | Kvantefysik | Ligger ét tryk fra kvantebænken og var grå plader ([review-visuelt.md](review-visuelt.md) nr. 4) | **lavet 26. december 2026, kun med `?toner=blender`,** til I har set billedet og prøvet den på Tab A11 ([dommen](#atomets-toner-dommen-26-december-2026), [prompten](arkiv/prompt-toner-blender.md)). **"Gennem bakken" er lavet samme dag, kun med `?bakke=blender`** ([dommen](#gennem-bakken-dommen-26-december-2026), [prompten](arkiv/prompt-bakken-blender.md)) |
+| 6 | Atomets toner (derefter "Gennem bakken") | Kvantefysik | Ligger ét tryk fra kvantebænken og var grå plader ([review-visuelt.md](review-visuelt.md) nr. 4) | **lavet 26. december 2026, og alle får den fra samme dag** ([dommen](#atomets-toner-dommen-26-december-2026), [prompten](arkiv/prompt-toner-blender.md)). **"Gennem bakken" er også lavet og givet til alle samme dag** ([dommen](#gennem-bakken-dommen-26-december-2026), [prompten](arkiv/prompt-bakken-blender.md)) |
 
 **For alle:** Først vises den nye kun med en adresse (som `?baenk=blender`, mens kvantebænken blev prøvet) og med et billede af før og efter fra samme vinkel. Den bliver den, alle får, når I har set billedet og prøvet den på Tab A11. Det skift er lille og kan samles for flere. Viser målingerne, at gevinsten er lille eller for dyr på tabletten, siger orkestratoren det, før den næste startes. Prompterne følger mønstret i kvantebænkens.
 
@@ -272,7 +272,7 @@
 **Jeres ja 25. december 2026, efter at have prøvet begge på Tab A11: "Ja, det nye er pænere og lige så glat".** Alle får det nu, og det gamle er nødløsningen og kan vises med `?batteri=gammel`. Målingen står i [lige-nu/batteriet.md](lige-nu/batteriet.md).
 
 ## Atomets toner: dommen (26. december 2026)
-**Se selv:** [toner.jpg](blender-proeve/toner.jpg), i dag til venstre og Blender til højre, laboratoriet øverst og turens trin 3 nederst, fra præcis samme vinkel. Den nye udgave vises kun med adressen: https://espenohalloran.github.io/atomlab/?toner=blender&forloeb=toner#kvante (turen). Tryk "Udforsk selv" for laboratoriet.
+**Se selv:** [toner.jpg](blender-proeve/toner.jpg), i dag til venstre og Blender til højre, laboratoriet øverst og turens trin 3 nederst, fra præcis samme vinkel. Alle får den nye: https://espenohalloran.github.io/atomlab/?forloeb=toner#kvante (turen). Den gamle vises med `?toner=gammel`. Tryk "Udforsk selv" for laboratoriet.
 
 **Kort:** Tydeligt bedre i laboratoriet, og mindre i turen, for den viser med vilje næsten ingen apparater. Den største gevinst for forståelsen er trappen, og den kommer ikke fra Blender, men af at dæmpe lyset i koden.
 
@@ -298,12 +298,16 @@
 | Tid pr. billede | 221 ms | 247 ms | 102 ms | 111 ms |
 | Billeder i grafikkortet (regnet) | 0 | 21 MB | 0 | 5 MB |
 
-*(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt én gang. I turens trin 3 var det 225 mod 252 ms på pc og 107 mod 127 ms på tablet. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,61 MB på pc og 0,30 MB på tablet. Farten på Tab A11 er ikke målt.)* Én session. En ny bagning tager ca. 6 minutter.
+*(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt én gang. I turens trin 3 var det 225 mod 252 ms på pc og 107 mod 127 ms på tablet. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,61 MB på pc og 0,30 MB på tablet.)* Én session. En ny bagning tager ca. 6 minutter.
 
 **Anbefaling:** Giv den til alle, hvis den kører glat på Tab A11. Hakker den, så behold de gamle apparater, men tag den dæmpede trappe med alligevel: Den koster ingenting.
 
+**Jeres måling 26. december 2026** (Android, Mali-G615 MC2, 1280×800, pixelRatio 1,5, grafik Tablet, undertrin Skarp), "Kører fint:": gennemsnit 64 billeder/s, median 13 ms, 95 % under 28 ms, 99 % under 43 ms over 28 s. 11 ryk over 50 ms, de største 293 ms (8 nye shadere) og 250 ms (6 nye shadere, lige efter "Udforsk selv"). Teksturer ca. 101 MB. Hakkene ved indlæsningen står i [Åbne punkter](lige-nu/aabne-punkter.md).
+
+**Jeres svar 26. december 2026: "ja, skift begge til alle".** Alle får den nu, og de gamle former er nødløsningen.
+
 ## Gennem bakken: dommen (26. december 2026)
-**Se selv:** [bakke.jpg](blender-proeve/bakke.jpg), i dag til venstre og Blender til højre, laboratoriet øverst og turens trin 2 nederst, fra præcis samme vinkel. Den nye udgave vises kun med adressen: https://espenohalloran.github.io/atomlab/?bakke=blender&forloeb=bakken#kvante (turen). Tryk "Udforsk selv" for laboratoriet.
+**Se selv:** [bakke.jpg](blender-proeve/bakke.jpg), i dag til venstre og Blender til højre, laboratoriet øverst og turens trin 2 nederst, fra præcis samme vinkel. Alle får den nye: https://espenohalloran.github.io/atomlab/?forloeb=bakken#kvante (turen). Den gamle vises med `?bakke=gammel`. Tryk "Udforsk selv" for laboratoriet.
 
 **Kort:** Tydeligt bedre, også i turen, for fangerne og skinnen er fremme i alle fire trin. Den største gevinst for forståelsen er bakken af lys, og den kommer ikke fra Blender, men fra koden.
 
@@ -332,6 +336,10 @@
 | Tid pr. billede, kugler | 221-253 ms | 233-236 ms | 93-95 ms | 96-99 ms |
 | Tid pr. billede, Solens bakke | 240-263 ms | 272-276 ms | 106-107 ms | 117-119 ms |
 
-*(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt to gange med kun én fane ad gangen. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,23 MB på pc og 0,15 MB på tablet. Farten på Tab A11 er ikke målt.)* To sessioner. En ny bagning tager ca. 2 minutter.
+*(Testmaskinen har intet grafikkort, så tiderne kan kun sammenlignes med hinanden: midterste af 14 billeder, målt to gange med kun én fane ad gangen. Træet og rummet deles med kvantebænken, så har man været dér, hentes kun 0,23 MB på pc og 0,15 MB på tablet.)* To sessioner. En ny bagning tager ca. 2 minutter.
 
 **Anbefaling:** Giv den til alle, hvis den kører glat på Tab A11. Den koster mindre end Atomets toner og giver mere. Hakker den, så behold de gamle fangere, men tag bakken af lys med alligevel: Den skal ikke hentes.
+
+**Jeres måling 26. december 2026** (Android, Mali-G615 MC2, 1280×800, pixelRatio 1,5, grafik Tablet, undertrin Skarp): gennemsnit 73 billeder/s, median 11 ms, 95 % under 22 ms, 99 % under 33 ms over 24 s. 6 ryk over 50 ms, alle i de første sekunder, det største 442 ms (13 nye shadere, 358 ms). Teksturer ca. 100 MB. Målingen viser ikke, om hele turen blev kørt. Hakkene ved indlæsningen står i [Åbne punkter](lige-nu/aabne-punkter.md).
+
+**Jeres svar 26. december 2026: "ja, skift begge til alle".** Alle får den nu, og de gamle former er nødløsningen.
