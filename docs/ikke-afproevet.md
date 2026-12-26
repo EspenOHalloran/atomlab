@@ -55,9 +55,6 @@
   - *Hold øje med / spørg:* Går han i stå ved "Bind sammen"? Hvordan finder den stjernen med ét kig?
   - *Låsen (ny, 25. december 2026):* Atomer › Kvantefysik › "Låsen, alle kan smække", hele turen, og så "Byg din egen lås". Spørg bagefter: Hvorfor kan du ikke åbne låsen, du selv har smækket? Hvad er let, og hvad er svært? Hvorfor skifter man låse nu? *Siger han "kvantecomputere kan hacke alt", skal trin 4 og 5 laves om.* Finder han selv Find rytmen?
   - *Farten (dig alene):* `?maal&forloeb=laasen#kvante` på tabletten: Kører kassen og rejsen glat, og kører trin 5 glat, når hylden kommer, og årene går? Dækker skærmtastaturet feltet til beskeden i "Byg din egen lås"?
-- **L. Farten i Liv** (ny, 25. december 2026, dig alene)
-  - *Hvor:* `?maal#liv` på Tab A11: Cellen, Cellekernen og Stigen, og zoom ind og ud mellem cellen og kernen.
-  - *Hold øje med:* Især Cellekernen. I testbrowseren svingede den fra 7 % hurtigere til 14 % langsommere end før, så det er ikke bevist, at den er lige så let.
 - **O. Uranus' flyby med syv stop** (ny, 26. december 2026)
   - *Hvor:* Solsystemet › Uranus › "▶ Start flyby", hele turen på Tab A11. Nyt er Nordpolen (nr. 2) og Ariel (nr. 5).
   - *Hold øje med / spørg:* Bliver turen for lang? Hvorfor er toppen af Uranus lysere? Hvordan kan man se, at Ariels overflade er ung?
