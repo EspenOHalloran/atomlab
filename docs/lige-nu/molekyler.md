@@ -1,14 +1,14 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Millers bord fra Blender).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (indgangen i turen).*
 
-**Senest lavet (26. december 2026): Bordet, stativet og apparaterne om Millers glas fra Blender (Miller PR 2)**, vises kun med `?miller=blender#begyndelsen`, **til I har set det**. Nyt er træbordet, stativet med klemmer, varmen med en skål, der gløder, apparatet, der laver gnisten, med ledninger, køleslangerne, hanen og elektrodernes holdere. Glasset spejler svagt rummet. 321 KB nyt på pc og 227 KB på tabletten. Farten på Tab A11 er ikke målt (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)). Kode: [begyndelsen.md](../kode/begyndelsen.md).
+**Senest lavet (26. december 2026): Indgangen i turen "Begyndelsen" (Miller PR 3)**, status prøve. Trin 1 begynder med hele Millers opstilling: Varmen og gnisten er tændt, dampen og dråberne løber rundt, og efter knap fire sekunder er man gledet ind i den store kolbe, hvor turen er som før. "Næste ›" og et tryk i scenen springer over, og med "reducer bevægelse" begynder turen i Kolben. Kode: [begyndelsen.md](../kode/begyndelsen.md).
 
-**Til jer:** Skal alle have det nye bord? Anbefaling: ja, hvis det kører lige så glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/begyndelsen.js` bliver sand, medmindre adressen siger `?miller=gammel`, og testen `miller-blender` rettes.
+**Til jer:** Skal alle have bordet fra Blender (Miller PR 2, kun med `?miller=blender#begyndelsen` til da)? Anbefaling: ja, hvis det kører lige så glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/begyndelsen.js` bliver sand, medmindre adressen siger `?miller=gammel`, og testen `miller-blender` rettes. Indgangen virker med begge borde. Turen venter ikke på hentningen, så første gang viser den stadig det enkle.
 
-**Næste i Miller:** PR 3 (indgangen i turens trin 1, ca. 4 sekunder) med [prompt-miller-3.md](../prompt-miller-3.md), Opus, effort høj, i en ny session.
+**Næste i Miller:** Alle tre PR'er er lavet. Tilbage er jeres svar om bordet og prøven (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)).
 
-**Valgt af Opus (kan ændres):** Dagene står øverst til venstre i scenen (drejebogen sagde i midten, men dér går røret), og panelets andet tal er "Aminosyrer" i stedet for "Dag", så dagen ikke står to steder. Laboratoriet åbner nu med Forsøget i stedet for Kolben.
+**Valgt af Opus (kan ændres):** Under indgangen er de gyldne prikker fra gnisten skjult, for de er svaret på gættet, og "Udforsk selv ›" midt i den åbner Forsøget. Dagene står øverst til venstre i scenen (drejebogen sagde i midten, men dér går røret), og panelets andet tal er "Aminosyrer" i stedet for "Dag", så dagen ikke står to steder. Laboratoriet åbner nu med Forsøget i stedet for Kolben.
 
 **Næste i Liv:** PR 3 (proteinet og ribosomet) og PR 4 i [reviewet](../review-liv.md) venter på jeres ja.
 

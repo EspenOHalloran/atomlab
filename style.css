@@ -1222,6 +1222,8 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 #beg-opstilling .kontakt { min-height: 44px; }
 @media (max-width: 1150px), (max-height: 500px) { .beg-dag { left: 6px; top: 6px; width: 104px; font-size: 15px; } .beg-dag-prikker { gap: 4px; } .beg-dag-prikker i { width: 8px; height: 8px; } .beg-dag-slut { font-size: 13px; line-height: 1.25; } }
 @media (max-height: 500px) and (orientation: landscape) { #beg-opstilling:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; } #beg-opstilling .knap { grid-column: 1 / -1; } }
+/* Turens indgang viser hele opstillingen: Kolbens skilte venter, til man er inde i kolben */
+#begyndelsen.indgang .fl-skilte { visibility: hidden; }
 /* Ikonet i menuen: en rund kolbe med rødt vand og et lyn */
 .ikon-begyndelsen { background:
   linear-gradient(160deg, #fff3bf, #ffd43b) 30px 12px / 9px 13px no-repeat,

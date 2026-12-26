@@ -2,9 +2,9 @@
 
 *Skrevet 26. december 2026, da PR 2 blev færdig. **Model: Opus. Effort: høj.** Spor: Molekyler. Gren: `claude/miller-3` fra `origin/main`. Navngiv chatten "Molekyler · Miller PR 3".*
 
-**Brugerens go:** givet 26. december 2026 ("gå med din anbefaling", [drejebog-miller.md](drejebog-miller.md) afsnit 3, valg 1a: en ny scene og en kort indgang i turens trin 1).
+**Brugerens go:** givet 26. december 2026 ("gå med din anbefaling", [drejebog-miller.md](../drejebog-miller.md) afsnit 3, valg 1a: en ny scene og en kort indgang i turens trin 1).
 
-**Læs først:** "Hvor den skal bo" i drejebogen, "Forsøget" og "Delen" i [kode/begyndelsen.md](kode/begyndelsen.md), [kode/forloeb.md](kode/forloeb.md) (kun det om `fokus` og `layout`), `docs/lige-nu/molekyler.md` og tjekliste D, E og F.
+**Læs først:** "Hvor den skal bo" i drejebogen, "Forsøget" og "Delen" i [kode/begyndelsen.md](../kode/begyndelsen.md), [kode/forloeb.md](../kode/forloeb.md) (kun det om `fokus` og `layout`), `docs/lige-nu/molekyler.md` og tjekliste D, E og F.
 
 **Byg:** Turens trin 1 begynder med hele opstillingen i ca. 4 sekunder: Varmen og gnisten er tændt, dampen er på vej rundt, og så glider billedet ind i den store kolbe og toner over til scenen "Kolben", hvor turen er som i dag.
 - "Næste ›" og et tryk i scenen springer over. `ROLIG` hopper direkte til Kolben. "‹" og "Stop" må ikke efterlade scenen eller kameraet halvvejs.

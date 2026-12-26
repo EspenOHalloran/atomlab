@@ -24,6 +24,7 @@ const MIDTE = [-7, -13.6]; // midt i opstillingen: den står midt i billedet
 
 export const UGE_TID = 10; // sekunder for en hel uge
 const RUNDE = 9; // sekunder for dampen fra vandet til køleren
+const FORSPRING = 12; // sekunder, kredsløbet har kørt, når turens indgang begynder (dampen når køleren efter RUNDE)
 const HURTIG = 3; // så meget hurtigere løber det hele, mens ugen spoles
 const DAMP = LAV_KVALITET ? 80 : 150;
 const DRÅBER = LAV_KVALITET ? 14 : 20;
@@ -372,6 +373,7 @@ export function lavOpstilling() {
   // ---------- Tilstanden ----------
   let varme = false;
   let gnist = false;
+  let skjulNye = false; // turens indgang: de nye stoffer ses ikke, for de er svaret på gættet i trin 1
   let dag = 0; // 0-7
   let gnistDage = 0; // så mange af dagene var gnisten tændt
   let spoler = false;
@@ -446,7 +448,7 @@ export function lavOpstilling() {
       x.t += d / 6.5;
       if (x.t < 0) { dråber.setMatrixAt(i, NUL); continue; }
       if (før < 0) {
-        x.gylden = gnist && i % 2 === 0;
+        x.gylden = gnist && !skjulNye && i % 2 === 0;
         dråber.setColorAt(i, x.gylden ? GYLDEN : KLAR);
         dråber.instanceColor.needsUpdate = true;
       }
@@ -468,7 +470,7 @@ export function lavOpstilling() {
     // De nye stoffer drysser fra gnisten ned mod køleren
     for (let i = 0; i < NYE; i++) {
       const x = nyeData[i];
-      if (x.t < 0 && !(gnist && dampen > 0.5 && front > A)) { nye.setMatrixAt(i, NUL); continue; }
+      if (x.t < 0 && !(gnist && !skjulNye && dampen > 0.5 && front > A)) { nye.setMatrixAt(i, NUL); continue; }
       x.t += d / 5;
       if (x.t >= 1) x.t = -0.05 - 0.3 * ((i * 7) % 5) / 5;
       if (x.t < 0) { nye.setMatrixAt(i, NUL); continue; }
@@ -547,10 +549,21 @@ export function lavOpstilling() {
     forfra,
     nulstil() {
       forfra();
-      varme = gnist = false;
+      varme = gnist = skjulNye = false;
       dampen = front = glød = lysstyrke = blink = 0;
+      nyeData.forEach((x, i) => { x.t = -(i + 0.5) / NYE; });
+      dråbeData.forEach((x, i) => { x.t = -(i + 0.5) / DRÅBER; x.gylden = false; });
     },
-    tilstand: () => ({ varme, gnist, dag, gnistDage, spoler, farve, front, dampen, nåetNed, prikker: prikker.count, lysstyrke, tempo,
+    // Indgangen i turens trin 1 (js/begyndelsen.js): Varmen og gnisten er tændt, og kredsløbet har allerede kørt et stykke tid, så dampen og
+    // de første dråber er på vej rundt, når man ser det. Vandet er klart, for der er ikke gået nogen dage, og de nye stoffer ses ikke (skjulNye)
+    iGang() {
+      this.nulstil();
+      varme = gnist = skjulNye = true;
+      for (let t = 0; t < FORSPRING; t += 0.05) opdater(0.05, t);
+    },
+    // Midten af den store kolbe i scenens koordinater (gruppen står i midten af scenen)
+    kolbeMidte: [-MIDTE[0] * S, -MIDTE[1] * S, 0],
+    tilstand: () => ({ varme, gnist, dag, gnistDage, spoler, farve, front, dampen, nåetNed, nye: nyeData.filter((x) => x.t >= 0).length, gyldne: dråbeData.filter((x) => x.t >= 0 && x.gylden).length, prikker: prikker.count, lysstyrke, tempo,
       dråber: dråbeData.filter((x) => x.t >= 0).length, dampVist: dampData.filter((x) => x.t <= front && dampen > 0.05).length }),
     spoler: () => spoler,
     dag: () => dag,
