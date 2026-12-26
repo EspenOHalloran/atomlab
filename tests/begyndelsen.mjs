@@ -81,7 +81,10 @@ for (let i = 0; i < 4 && (await T(() => location.hash)) !== '#begyndelsen'; i++)
 }
 await page.waitForFunction(() => atomlabTest.aktiv() === 'begyndelsen' && atomlabTest.begyndelsen, null, { timeout: 20000 });
 await page.waitForFunction(() => atomlabTest.begyndelsen.forløb.kører() === 'begyndelsen', null, { timeout: 20000 });
-tjek('delen er en knap i Livs kort i menuen, åbner derfra, og turen starter af sig selv første gang', link && (await T(() => atomlabTest.begyndelsen.synlig() && atomlabTest.begyndelsen.vist() === 'kolbe')));
+tjek('delen er en knap i Livs kort i menuen, åbner derfra, og turen starter af sig selv første gang (med indgangen, som "Næste ›" springer over)', link && (await T(() => atomlabTest.begyndelsen.synlig() && atomlabTest.begyndelsen.vist() === 'opstilling' && atomlabTest.begyndelsen.indgang())));
+// (indgangen med hele opstillingen testes i begyndelsen-miller: her springes den over)
+await næste();
+await page.waitForFunction(() => atomlabTest.begyndelsen.vist() === 'kolbe' && !atomlabTest.begyndelsen.indgang(), null, { timeout: 10000, polling: 100 });
 
 // Trin 1: skiltene på gasserne, mens man gætter, og ingen nøgle i kolben (plan-begyndelsen-lyn.md afsnit 2)
 await page.waitForTimeout(600);

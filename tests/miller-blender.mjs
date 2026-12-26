@@ -103,6 +103,10 @@ tjek('mangler filen eller modulet, kommer det enkle bord frem, og ugen kan spole
 // Et langsomt net: Der står intet halvt, og ugen begynder først, når den kan ses
 {
   const { side, giv, luk } = langsom;
+  // Turens indgang venter ikke på filen: Den går i gang med det enkle bord. Ud af turen midt i den venter laboratoriet på filen igen
+  const tur = () => side.evaluate(() => { const B = atomlabTest.begyndelsen; B.startTur(); B.spol(1); const ud = { t: B.indgang()?.t, synlig: B.opstilling().synlig }; return ud; });
+  const førFilen = { ...await tur(), enkelt: ingen(await navne(side)) };
+  const ude = await side.evaluate(() => { const B = atomlabTest.begyndelsen; B.startTur(); B.spol(1); document.querySelector('#begyndelsen .fl-spring').click(); return { scene: B.vist(), synlig: B.opstilling().synlig, i: B.indgang() }; });
   const imens = await side.evaluate(() => { document.getElementById('begUge').click(); atomlabTest.begyndelsen.spol(3); const o = atomlabTest.begyndelsen.opstilling(); return { synlig: o.synlig, dag: o.dag, spoler: o.spoler, skilte: !document.getElementById('begSkilte').hidden }; });
   giv();
   const fremme = await vent(side, () => { const o = atomlabTest.begyndelsen.opstilling(); return o.synlig && o.blender.på; });
@@ -111,6 +115,8 @@ tjek('mangler filen eller modulet, kommer det enkle bord frem, og ugen kan spole
   // Væk og tilbage igen: Det nye står der med det samme
   await side.evaluate(() => { atomlabTest.begyndelsen.vælgScene('hinde'); atomlabTest.begyndelsen.vælgScene('opstilling'); });
   tjek('væk til Boblerne og tilbage igen: Forsøget står der med det samme', await side.evaluate(() => { const o = atomlabTest.begyndelsen.opstilling(); return o.synlig && o.blender.på; }));
+  const medFilen = { ...await tur(), nyt: har(await navne(side)) };
+  tjek('turens indgang venter ikke på filen (det enkle bord), og når laboratoriet har hentet den, har indgangen bordet fra Blender', førFilen.t > 0.9 && førFilen.synlig && førFilen.enkelt && ude.scene === 'opstilling' && !ude.synlig && !ude.i && medFilen.t > 0.9 && medFilen.synlig && medFilen.nyt, JSON.stringify([førFilen, ude, medFilen]));
   await luk();
 }
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));

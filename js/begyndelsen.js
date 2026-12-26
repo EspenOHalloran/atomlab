@@ -1,7 +1,7 @@
 // Begyndelsen (#begyndelsen, L5): en egen del i verdenen Liv. Turen "Begyndelsen" (forløb 5, drejebogen i
 // docs/drejebog-liv.md, afsnit 4) og laboratoriet "Leg frit: kolben og trappen". Teksterne står i
 // js/data/forloeb/begyndelsen.js og js/data/liv/begyndelsen.js, tegningerne i js/liv/begyndelsen.js.
-// Fem scener: Forsøget (Millers hele opstilling, hvor man tænder varmen og gnisten og spoler en uge, kun i laboratoriet), Millers kolbe (lyn i tre gasser over vand, og den nye luft med kalk), boblerne af fedtstof (hinden), et RNA,
+// Fem scener: Forsøget (Millers hele opstilling, hvor man tænder varmen og gnisten og spoler en uge, i laboratoriet og som turens indgang), Millers kolbe (lyn i tre gasser over vand, og den nye luft med kalk), boblerne af fedtstof (hinden), et RNA,
 // der næsten kopierer sig selv, og trappen med fem trin, hvor det øverste ikke kan nås.
 // Efter turen er laboratoriet altid fremme: Venstre panel vælger scenen og styrer den, højre panel viser forsøget bag.
 // Et kort tryk i scenen gør scenens handling (et lyn, et dryp, kopiér) eller vælger et trin på trappen.
@@ -27,6 +27,9 @@ const SCENER = ['opstilling', 'kolbe', 'hinde', 'rna', 'trappe'];
 // Bordet, stativet og apparaterne i Forsøget fra Blender (js/liv/opstilling-blender.js): kun med ?miller=blender, til I har set det
 const VIL_HAVE = new URLSearchParams(location.search).get('miller') === 'blender';
 const TONING = 260; // ms for hver halvdel af toningen mellem to scener (stilguiden A10)
+// Turens indgang (sekunder på scenens ur, dt): Hele opstillingen står stille til glid, så glider billedet ind i den store kolbe til fremme.
+// Fra mørk toner det ud, og ved skift er scenen Kolben (og toner ind igen). Næsten fire sekunder i alt
+const INDGANG = { glid: 1.1, fremme: 3.9, mørk: 3.5, skift: 3.8 };
 const VIS_LYN = ROLIG ? 120 : 380; // ms mellem lynene, når "Næste ›" viser handlingen
 // Nøglen midt under tegningen: hvad prikkerne og kuglerne er. I kolben står den kun i laboratoriet (i turen har gasserne
 // skilte, plan-begyndelsen-lyn.md afsnit 2)
@@ -43,6 +46,9 @@ let tegning = null;
 let aktiv = false;
 let scene = 'kolbe';
 let trin = null; // turens trin, mens den kører
+let indgang = null; // turens indgang, mens den kører: { t, ud } (ud: sprunget over, billedet toner over til Kolben)
+let lysnOm = 0; // billeder, til toningen må gå væk efter indgangen (Kolbens første billede laver shaderne og kan tage tid)
+let skalIndgang = false; // turen er lige startet: Trin 1 begynder med indgangen ("‹" og prikkerne viser den ikke igen)
 let timere = [];
 let toningTimer = null;
 let skiftNr = 0;
@@ -93,6 +99,15 @@ export function lav() {
   $('begKopier').addEventListener('click', () => kopiér());
   $('begRnaForfra').addEventListener('click', () => { lyd.klik(); tegning.rna.nulstil(); visStyring(); panel(); });
   $('begyndelsenHjælp').addEventListener('click', () => { lyd.klik(); $('hjælpBegyndelsen').classList.remove('skjult'); });
+  // Et tryk i turens linje under indgangen (før klodsen får det): "Næste ›" springer kun indgangen over, så gættet stadig venter. Et gæt
+  // tæller og springer også over. Lyn klarer lyn() selv
+  $('begyndelsen').addEventListener('click', (h) => {
+    if (!indgang) return;
+    const b = h.target.closest?.('.fl-næste, .fl-gæt');
+    if (!b) return;
+    if (b.matches('.fl-næste')) { h.stopPropagation(); lyd.klik(); }
+    springIndgang();
+  }, true);
   $('begHjælpTur').addEventListener('click', () => {
     lyd.klik();
     $('hjælpBegyndelsen').classList.add('skjult');
@@ -116,11 +131,14 @@ export function start() {
   tegning.trappe.nulstil();
   // Turen starter af sig selv første gang, og når man kommer fra dens link, "Din fremgang" eller tur 4 i Liv
   const tur = tagVentForløb([BEGYNDELSEN.id]) || starterSelv(BEGYNDELSEN);
-  vælgScene(tur ? 'kolbe' : 'opstilling', { straks: true });
+  if (tur) trin = 'kolbe'; // (så scenen ikke når at vise laboratoriets skilte eller hente bordet)
+  vælgScene(tur && ROLIG ? 'kolbe' : 'opstilling', { straks: true });
   if (tur) startTur();
 }
 
 export function stop() {
+  slutIndgang(); // før klodsen stopper, så DEL.slut ikke åbner Forsøget
+  lysIgen();
   stopForløb(); // kalder DEL.slut
   aktiv = false;
   model?.luk();
@@ -140,6 +158,8 @@ function opdater(dt, tid) {
   if (scene === 'opstilling' && !fremme()) dt = 0;
   const spolte = tegning.opstilling.spoler();
   tegning.opdater(dt, tid);
+  if (lysnOm && !--lysnOm) lysIgen();
+  if (indgang && scene === 'opstilling') kørIndgang(dt);
   if (scene === 'opstilling') {
     if (spolte && !tegning.opstilling.spoler()) ugeSlut();
     tegnDag();
@@ -161,7 +181,8 @@ let sidsteLynSkilt = '';
 
 // ---------- Scenerne ----------
 // Skifter scene. Billedet toner kort ud og ind, og scenen sættes op, når det er mørkt (straks: uden toning).
-function vælgScene(id, { straks = false, opsæt = null } = {}) {
+// hop: Kameraet står på plads med det samme i stedet for at zoome derhen
+function vælgScene(id, { straks = false, opsæt = null, hop = false } = {}) {
   if (!SCENER.includes(id)) return;
   const nr = ++skiftNr;
   clearTimeout(toningTimer);
@@ -175,6 +196,7 @@ function vælgScene(id, { straks = false, opsæt = null } = {}) {
     visOpstillingen();
     opsæt?.();
     kamera();
+    if (hop) stilKamera([0, 0, 0], afstandTil(...tegning.kasse(id)));
     visStyring();
     panel();
     toning.classList.remove('mørk');
@@ -186,6 +208,7 @@ function vælgScene(id, { straks = false, opsæt = null } = {}) {
 
 // Kameraet står forfra og lidt over, og scenens kasse passer i billedet
 function kamera() {
+  if (indgang && scene === 'opstilling') return tegnIndgang(); // (også når linjen giver scenen en ny størrelse)
   const { kamera: k, styring } = verden;
   const [b, h] = scene === 'opstilling' && verden.hul?.height < 430 ? tegning.opstilling.kasseLav : tegning.kasse(scene);
   const d = Math.max(k.position.distanceTo(styring.target), 10);
@@ -194,9 +217,88 @@ function kamera() {
   passerTilBoks(b, h);
 }
 
+// Den afstand, hvor en kasse passer i scenen (passerTilBoks uden zoomet), og kameraet lige dér, forfra og lidt over som i kamera()
+function afstandTil(b, h) {
+  passerTilBoks(b, h);
+  const d = verden.målAfstand;
+  verden.målAfstand = null;
+  return d;
+}
+function stilKamera([x, y, z], afstand) {
+  const { kamera: k, styring } = verden;
+  verden.målAfstand = null;
+  styring.target.set(x, y, z);
+  k.position.set(0, 0.16, 1).setLength(afstand).add(styring.target);
+}
+
+// ---------- Turens indgang (Miller PR 3) ----------
+// Trin 1 begynder med hele opstillingen i gang, og så glider billedet ind i den store kolbe. Til sidst står kolben præcis, hvor Kolbens
+// kolbe står bagefter (de er lige store), så toningen skifter indholdet og ikke stedet. Uret er dt: Pause virker, og et langsomt billede
+// springer intet over. Med "reducer bevægelse" begynder turen i Kolben.
+// Bordet er det, der er på (det enkle, eller Blenders, hvis laboratoriet har hentet det): Turen venter ikke på en hentning.
+function startIndgang() {
+  indgang = { t: 0, ud: false };
+  verden.styring.enabled = false; // (et træk drejer ikke kameraet, mens det glider)
+  $('begyndelsen').classList.add('indgang'); // (style.css skjuler Kolbens skilte så længe)
+  nyKolbe('miller', false);
+  vælgScene('opstilling', { opsæt: () => tegning.opstilling.iGang() });
+}
+function kørIndgang(dt) {
+  if (indgang.ud) return;
+  indgang.t += dt;
+  if (indgang.t >= INDGANG.skift) {
+    $('begToning').style.opacity = '1';
+    tilKolben(true);
+    lysnOm = 2;
+    return;
+  }
+  tegnIndgang();
+}
+function tegnIndgang() {
+  const { t, ud } = indgang;
+  const o = tegning.opstilling;
+  const fra = afstandTil(...(verden.hul?.height < 430 ? o.kasseLav : o.kasse));
+  const til = afstandTil(...tegning.kasse('kolbe'));
+  const s = THREE.MathUtils.smootherstep(t, INDGANG.glid, INDGANG.fremme);
+  const d = fra * (til / fra) ** s;
+  // Målet følger afstanden, så kolben glider lige ind mod sin plads
+  const k = fra === til ? s : (fra - d) / (fra - til);
+  const [x, y] = o.kolbeMidte;
+  stilKamera([x * k, (y - tegning.kolbe.gruppe.position.y) * k, 0], d);
+  if (ud) return;
+  const toning = $('begToning');
+  toning.style.transition = 'none';
+  toning.style.opacity = String(THREE.MathUtils.clamp((t - INDGANG.mørk) / (INDGANG.skift - INDGANG.mørk), 0, 1));
+}
+// Rydder op efter indgangen (også midt i den: "Udforsk selv ›", en anden skærm eller et andet trin)
+function slutIndgang() {
+  if (!indgang) return;
+  indgang = null;
+  verden.styring.enabled = true;
+  $('begyndelsen').classList.remove('indgang');
+  tegning.opstilling.nulstil();
+}
+// Toningen er CSS'ens igen (den toner blødt videre fra det, den nåede til)
+function lysIgen() {
+  lysnOm = 0;
+  $('begToning').style.transition = $('begToning').style.opacity = '';
+}
+const tilKolben = (straks) => vælgScene('kolbe', { straks, hop: true, opsæt: slutIndgang });
+function springStraks() {
+  lysIgen();
+  tilKolben(true);
+}
+// "Næste ›", et gæt eller et tryk i scenen
+function springIndgang() {
+  if (!indgang || indgang.ud) return;
+  indgang.ud = true;
+  lysIgen();
+  tilKolben(false);
+}
+
 // ---------- Forsøget: Millers opstilling ----------
 // Bordet fra Blender hentes, første gang scenen åbnes. Imens står der ingenting. Kommer det ikke, står det enkle bord der i stedet
-const fremme = () => !model || scene !== 'opstilling' || model.klar();
+const fremme = () => !model || trin || scene !== 'opstilling' || model.klar();
 function hentBordet() {
   if (!VIL_HAVE) return;
   model?.luk();
@@ -345,6 +447,7 @@ function nyKolbe(luft, kalk, straks = false) {
 }
 
 function lyn() {
+  if (indgang) springStraks(); // (knappen i linjen under indgangen: Lynet kommer med det samme)
   if (scene !== 'kolbe') return;
   kolbe.lyn++;
   lyd.elektron();
@@ -402,6 +505,7 @@ function lavTryk() {
 
 function tryk(x, y) {
   if (!aktiv || (kørerForløb() && !forløbVenter())) return;
+  if (indgang) return springIndgang();
   const r = verden.renderer.domElement.getBoundingClientRect();
   stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
   if (kørerForløb()) forløbRørt(); // et tryk i scenen, mens man gætter, lader gættet tone væk
@@ -497,6 +601,7 @@ function nøgle() {
 function startTur() {
   if (!aktiv) return;
   lukHvorfor();
+  skalIndgang = !ROLIG;
   startForløb(BEGYNDELSEN, DEL);
 }
 
@@ -504,8 +609,11 @@ function startTur() {
 function trinStart(id, sceneId, opsæt) {
   rydTimere();
   rydBeskeder();
+  slutIndgang();
+  lysIgen();
+  skalIndgang = false;
   trin = id;
-  vælgScene(sceneId, { opsæt });
+  if (sceneId) vælgScene(sceneId, { opsæt });
 }
 
 // Åbner en knap med data-gaa et andet sted (js/gaa.js lytter på klik i hele dokumentet)
@@ -533,13 +641,18 @@ function kolbeSkilte() {
 const lynKnap = { id: 'lyn', tekst: 'Lyn', kugle: 'beg-lyn', gør: () => lyn(), tæller: () => `${Math.min(kolbe.lyn, LYN_FULD)}/${LYN_FULD}` };
 // "Næste ›" før handlingen: lynene en ad gangen, så man ser vandet skifte farve
 function visLyn() {
+  if (indgang) springStraks();
   for (let i = kolbe.lyn; i < LYN_FULD; i++) vent((i - kolbe.lyn) * VIS_LYN, () => lyn());
 }
 
 const DEL = {
   trin: {
     kolbe: {
-      start: () => trinStart('kolbe', 'kolbe', () => nyKolbe('miller', false)),
+      start: () => {
+        const ind = skalIndgang;
+        trinStart('kolbe', ind ? null : 'kolbe', () => nyKolbe('miller', false));
+        if (ind) startIndgang();
+      },
       knapper: [lynKnap],
       // De gule prikker i vandet (aminosyrerne, PRIKKER i js/liv/begyndelsen.js) i Så, gassernes navne og lynets stykker før
       skilte: () => [...kolbeSkilte(), { tekst: 'Aminosyrer', punkt: iScene('kolbe', 0.9, -1.7, 1.1) }],
@@ -618,6 +731,12 @@ const DEL = {
     trin = null;
     rydTimere();
     kolbe.skiftet = false;
+    // Ud af turen midt i indgangen: Laboratoriet åbner med hele Forsøget, slukket og klar til at prøve
+    if (indgang) {
+      slutIndgang();
+      lysIgen();
+      vælgScene('opstilling', { straks: true });
+    }
     visStyring();
     visOpstillingen();
     panel();
@@ -640,6 +759,16 @@ export function testAdgang() {
     startTur: () => startTur(),
     scene: () => scene,
     trin: () => trin,
+    // Turens indgang: uret, om den er sprunget over, hvor mørkt der er, og hvor den store kolbe står på skærmen (midten og radius i px)
+    indgang: () => (indgang ? { t: indgang.t, ud: indgang.ud, mørkt: Number(getComputedStyle($('begToning')).opacity) } : null),
+    kolbePlads: () => {
+      const r = verden.renderer.domElement.getBoundingClientRect();
+      const m = scene === 'opstilling' ? tegning.opstilling.kolbeMidte : tegning.kolbe.gruppe.position.toArray();
+      verden.kamera.updateMatrixWorld();
+      const p = [0, 3].map((dx) => new THREE.Vector3(m[0] + dx, m[1], 0).project(verden.kamera));
+      return { x: ((p[0].x + 1) / 2) * r.width, y: ((1 - p[0].y) / 2) * r.height, r: ((p[1].x - p[0].x) / 2) * r.width };
+    },
+    styringTil: () => verden.styring.enabled,
     vælgScene: (id) => vælgScene(id, { straks: true }),
     kolbe: () => ({ ...kolbe, farve: tegning.kolbe.farve(), mål: tegning.kolbe.mål(), kalkVist: tegning.kolbe.kalk(), lyser: tegning.kolbe.lyser(),
       arbejder: tegning.kolbe.arbejder(), bånd: tegning.kolbe.bånd(), nåetVand: tegning.kolbe.nåetVand(), prikker: tegning.kolbe.prikker(), antal: tegning.kolbe.antal(),

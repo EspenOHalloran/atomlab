@@ -1,6 +1,8 @@
 // Forsøget i Begyndelsen (Millers opstilling, docs/drejebog-miller.md, js/liv/opstilling.js): teksterne holder panelets budget, farven
 // følger dagene med gnist, dampen kommer før dråberne, ugen giver rødt vand med gnist og klart vand uden, skiltene står inden for scenen på
-// telefon og tablet, glasset kan trykkes på, "Kig ind i kolben" åbner Kolben, turen viser ikke opstillingen, og "reducer bevægelse" virker.
+// telefon og tablet, glasset kan trykkes på, "Kig ind i kolben" åbner Kolben, og "reducer bevægelse" virker. Turens indgang (PR 3): hele opstillingen i gang i knap fire
+// sekunder, og så Kolben med den store kolbe på samme sted, "Næste ›", et gæt, et tryk og Lyn springer over, pause, "Udforsk selv ›" og et skærmskift
+// midt i den, og ingen indgang med "reducer bevægelse" eller med "‹".
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { OPSTILLING_PANEL, OPSTILLING_NAVN, UGE_DAGE, UGE_SLUT, ugeFarve } from '../js/data/liv/begyndelsen.js';
 const b = await chromium.launch({ args: ARGS });
@@ -104,12 +106,97 @@ const tab = await åbn(1024, 768);
   const kolbe = await T(() => ({ skilte: document.getElementById('begSkilte').hidden, dag: document.getElementById('begDag').hidden, kig: document.getElementById('begKig').hidden }));
   tjek('et tryk på den store kolbe viser Luften, og "Kig ind i kolben" åbner Kolben, hvor skiltene, dagene og knappen er væk',
     luft.del === 'luft' && luft.valgt === 'luft' && luft.kig && kolbe.skilte && kolbe.dag && kolbe.kig, JSON.stringify({ luft, kolbe }));
-  // Turen viser ikke opstillingen
-  const tur = await T(() => { atomlabTest.begyndelsen.vælgScene('opstilling'); atomlabTest.begyndelsen.startTur(); return true; });
-  await p.waitForFunction(() => atomlabTest.begyndelsen.vist() === 'kolbe' && atomlabTest.begyndelsen.trin() === 'kolbe', null, { timeout: 10000, polling: 100 });
-  tjek('turen starter i Kolben uden opstillingens skilte og dage', tur && (await T(() => document.getElementById('begSkilte').hidden && document.getElementById('begDag').hidden)));
 }
 await tab.luk();
+
+// ---------- Turens indgang ----------
+{
+  const ind = await åbn(1024, 768);
+  const { p, T } = ind;
+  // Starter turen forfra (fra Forsøget, så der ikke er nogen toning først) og stiller uret på t sekunder
+  // og trykker så på vælger i samme kald (uret går i rigtig tid mellem to kald)
+  const start = (t, vælger = null, hash = null) => T(([t, vælger, hash]) => {
+    const B = atomlabTest.begyndelsen;
+    B.vælgScene('opstilling');
+    B.startTur();
+    B.spol(t);
+    const i = B.indgang();
+    if (vælger) document.querySelector(vælger).click();
+    if (hash) location.hash = hash;
+    return i;
+  }, [t, vælger, hash]);
+  const iKolben = () => p.waitForFunction(() => atomlabTest.begyndelsen.vist() === 'kolbe' && !atomlabTest.begyndelsen.indgang(), null, { timeout: 10000, polling: 50 }).then(() => true, () => false);
+  const linjen = () => T(() => ({ fase: atomlabTest.begyndelsen.forløb.fase(), nr: atomlabTest.begyndelsen.forløb.nr(), lyn: atomlabTest.begyndelsen.kolbe().lyn, til: atomlabTest.begyndelsen.styringTil() }));
+  await start(0);
+  await T(() => new Promise((f) => requestAnimationFrame(() => requestAnimationFrame(f)))); // (linjen har givet scenen sin størrelse)
+  const forløb = await T(() => {
+    const B = atomlabTest.begyndelsen;
+    const ud = { o: B.opstilling(), skilte: document.getElementById('begSkilte').hidden && document.getElementById('begDag').hidden, kolbensSkilte: getComputedStyle(document.querySelector('#begyndelsen .fl-skilte')).visibility, til: B.styringTil(), pladser: [B.kolbePlads()], tid: B.indgang().t };
+    while (B.indgang() && ud.tid < 9) { B.spol(0.049); ud.tid += 0.05; if (B.indgang()) { const o = B.opstilling(); ud.pladser.push(B.kolbePlads()); ud.nye = Math.max(ud.nye ?? 0, o.nye + o.gyldne); } }
+    ud.scene = B.vist();
+    ud.kolbe = B.kolbePlads();
+    B.spol(0.3);
+    ud.slut = { fase: B.forløb.fase(), til: B.styringTil(), inline: document.getElementById('begToning').style.opacity, skilte: getComputedStyle(document.querySelector('#begyndelsen .fl-skilte')).visibility };
+    return ud;
+  });
+  const [først, sidst] = [forløb.pladser[0], forløb.pladser.at(-1)];
+  tjek('turen begynder med hele opstillingen: varme, gnist, damp og dråber er i gang, vandet er klart, der er ingen skilte eller dage, og de nye stoffer (svaret på gættet) ses ikke',
+    forløb.o.varme && forløb.o.gnist && forløb.o.dampVist > 40 && forløb.o.dråber > 0 && forløb.o.farve === 0 && forløb.nye === 0 && forløb.skilte && forløb.kolbensSkilte === 'hidden' && !forløb.til, JSON.stringify({ ...forløb, pladser: 0 }));
+  tjek('efter 3-4,5 sekunder er scenen Kolben, gættet venter stadig, og toningen, skiltene og styringen er som før',
+    forløb.scene === 'kolbe' && forløb.tid > 3 && forløb.tid < 4.5 && forløb.slut.fase === 'gæt' && forløb.slut.til && forløb.slut.inline === '' && forløb.slut.skilte === 'visible', JSON.stringify({ tid: forløb.tid, slut: forløb.slut }));
+  tjek('kameraet glider ind i den store kolbe (den vokser hele vejen), og Kolbens kolbe står samme sted og er lige så stor',
+    forløb.pladser.every((q, i) => !i || q.r >= forløb.pladser[i - 1].r - 0.01) && forløb.kolbe.r > først.r * 1.4 && Math.hypot(forløb.kolbe.x - sidst.x, forløb.kolbe.y - sidst.y) < 4 && Math.abs(forløb.kolbe.r - sidst.r) < 4, JSON.stringify({ først, sidst, kolbe: forløb.kolbe }));
+  // Pause: Uret står stille (dt er 0), og så går det videre
+  await start(1);
+  const pause = await T(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    const billeder = (n) => new Promise((f) => { const g = () => (n-- ? requestAnimationFrame(g) : f()); g(); });
+    const B = atomlabTest.begyndelsen;
+    verden.stille = true;
+    await billeder(2);
+    const t = [B.indgang().t];
+    await billeder(8);
+    t.push(B.indgang().t);
+    verden.stille = false;
+    await billeder(8);
+    t.push(B.indgang()?.t ?? 9);
+    return t;
+  });
+  tjek('på pause står indgangen stille, og bagefter går den videre', pause[0] === pause[1] && pause[2] > pause[1], JSON.stringify(pause));
+  // "Næste ›" to gange hurtigt: Kun indgangen springes over, og gættet venter
+  await start(1);
+  await T(() => { const n = () => document.querySelector('#begyndelsen .fl-næste').click(); n(); n(); });
+  const næste = [await iKolben(), await linjen()];
+  await start(1);
+  const midt = await T(() => { const r = document.getElementById('begyndelsenVindue').getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 3]; });
+  await p.touchscreen.tap(...midt);
+  const tryk = [await iKolben(), await linjen()];
+  tjek('"Næste ›" (også to gange) og et tryk i scenen springer indgangen over, og gættet venter stadig uden lyn',
+    [næste, tryk].every(([k, l]) => k && l.fase === 'gæt' && l.nr === 0 && l.lyn === 0 && l.til), JSON.stringify({ næste, tryk }));
+  await start(1, '#begyndelsen .fl-handling[data-knap="lyn"]');
+  const lyn = [await iKolben(), await linjen()];
+  await start(1, '#begyndelsen .fl-gæt');
+  const gæt = [await iKolben(), await linjen()];
+  tjek('Lyn midt i indgangen giver det første lyn i Kolben, og et gæt tæller og springer over', lyn[0] && lyn[1].lyn === 1 && gæt[0] && gæt[1].fase === 'gør' && gæt[1].lyn === 0, JSON.stringify({ lyn, gæt }));
+  // "‹" fra trin 2: Kolben med det samme, ikke indgangen igen
+  await T(() => atomlabTest.begyndelsen.forløb.visMigNu());
+  await p.waitForFunction(() => atomlabTest.begyndelsen.forløb.fase() === 'så' || (atomlabTest.begyndelsen.spol(0.5), false), null, { timeout: 20000, polling: 100 });
+  await p.click('#begyndelsen .fl-næste');
+  await p.waitForFunction(() => atomlabTest.begyndelsen.forløb.nr() === 1, null, { timeout: 10000, polling: 100 });
+  const tilbage = await T(() => { document.querySelector('#begyndelsen .fl-tilbage').click(); const B = atomlabTest.begyndelsen; return { nr: B.forløb.nr(), i: B.indgang(), scene: B.vist() }; });
+  tjek('"‹" fra trin 2 går til Kolben uden at vise indgangen igen', tilbage.nr === 0 && !tilbage.i && tilbage.scene === 'kolbe', JSON.stringify(tilbage));
+  // "Udforsk selv ›" midt i toningen: hele Forsøget, slukket, med skiltene og kameraet på plads
+  const før = await start(3.65, '#begyndelsen .fl-spring');
+  const ud = await T(() => { const B = atomlabTest.begyndelsen; const o = B.opstilling(); return { i: B.indgang(), scene: B.vist(), trin: B.trin(), varme: o.varme, gnist: o.gnist, skilte: !document.getElementById('begSkilte').hidden, til: B.styringTil(), inline: document.getElementById('begToning').style.opacity, kører: B.forløb.kører() }; });
+  const s4 = await skiltene(ind);
+  tjek('"Udforsk selv ›" midt i toningen åbner hele Forsøget: slukket, lyst, med skiltene i scenen, og man kan dreje igen',
+    før?.mørkt > 0 && !ud.i && ud.scene === 'opstilling' && !ud.trin && !ud.varme && !ud.gnist && ud.skilte && ud.til && ud.inline === '' && !ud.kører && s4.inden && s4.fri, JSON.stringify({ ud, s4 }));
+  const før2 = await start(3.65, null, '#');
+  await p.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000, polling: 100 });
+  const væk = await T(() => ({ i: atomlabTest.begyndelsen.indgang(), til: atomlabTest.begyndelsen.styringTil(), klasse: document.getElementById('begyndelsen').classList.contains('indgang'), inline: document.getElementById('begToning').style.opacity }));
+  tjek('et skærmskift midt i indgangen rydder op (styringen, toningen og klassen)', før2 && !væk.i && væk.til && !væk.klasse && væk.inline === '', JSON.stringify(væk));
+  await ind.luk();
+}
 
 // ---------- Telefon på langs og tablet på højkant, og "reducer bevægelse" (sammen, for de er uafhængige) ----------
 const [tel, høj] = await Promise.all([åbn(892, 412), åbn(768, 1024, { rolig: true })]);
@@ -133,6 +220,8 @@ const rolig = await høj.T(() => {
   return { spring: Math.max(...lys) - Math.min(...lys), lys: lys[0], o: B.opstilling() };
 });
 tjek('med "reducer bevægelse" lyser gnisten roligt uden blink, og ugen giver stadig rødt vand', rolig.lys > 0.4 && rolig.spring < 0.05 && rolig.o.farve === 1 && rolig.o.varme, JSON.stringify(rolig));
+const roligTur = await høj.T(() => { const B = atomlabTest.begyndelsen; B.startTur(); return { i: B.indgang(), scene: B.vist(), fase: B.forløb.fase() }; });
+tjek('med "reducer bevægelse" begynder turen i Kolben uden indgangen', !roligTur.i && roligTur.scene === 'kolbe' && roligTur.fase === 'gæt', JSON.stringify(roligTur));
 await høj.T(() => { location.hash = '#'; });
 await høj.p.waitForFunction(() => atomlabTest.aktiv() === 'menu', null, { timeout: 20000, polling: 100 });
 tjek('et skærmskift rydder op', await høj.T(() => !atomlabTest.begyndelsen.opdateres() && !atomlabTest.begyndelsen.synlig() && !document.getElementById('begyndelsen').classList.contains('højre-tonet')));

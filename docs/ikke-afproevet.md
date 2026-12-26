@@ -61,4 +61,5 @@
 - **P. Millers forsøg** (ny, 26. december 2026)
   - *Hvor:* Liv › Begyndelsen › Forsøget. Først uden hjælp: Tænder han varmen og gnisten og spoler ugen af sig selv? Så `?maal#begyndelsen` på Tab A11, mens ugen spoles, og det samme med det nye bord: `?maal&miller=blender#begyndelsen`.
   - *Vælg:* Skal alle have det nye bord (`?miller=blender#begyndelsen`)? Kører det lige så glat som det enkle?
+  - *Indgangen i turen* (Miller PR 3): Tag turen med ▶ Tur. Er de knap fire sekunder for lange eller for korte, og kan man se, at man kommer ind i den store kolbe? Kører det glat på Tab A11?
   - *Hold øje med / spørg:* Kan han følge dampen hele vejen rundt? Prøver han en uge uden gnist? Spørg bagefter: Hvad er havet, luften, lynet og regnen? Er skiltene lette at ramme med en finger?
