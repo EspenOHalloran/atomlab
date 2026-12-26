@@ -153,8 +153,8 @@
 | **K1** ✅ | Regnestykkerne (`js/data/kvantecomputer.js`), scenen med kuglen, trin 2-3 og laboratoriet med én qubit | mellem |
 | **K2** ✅ | Kvantecomputeren i Blender og trin 1 (skitse med to-tre vinkler først) | mellem til stor |
 | **K3** ✅ | Trin 4-5, opsamling, kort med dato, ord, links. Tallene slås op igen | mellem |
-| **L1** | Lås, kasse, hjul og bord i Blender, regnestykkerne (`js/data/laas.js`) og trin 1-3 | mellem til stor |
-| **L2** | Trin 4-5, laboratoriet "Byg din egen lås", opsamling, ord og links. Faktatjek med NSA's egen side | mellem |
+| **L1** ✅ | Lås, kasse, hjul og bord i Blender, regnestykkerne (`js/data/laas.js`) og trin 1-3 | mellem til stor |
+| **L2** ✅ | Trin 4-5, laboratoriet "Byg din egen lås", opsamling, ord og links. Faktatjek (NSA's egen side var ikke åben, så nyheden er udeladt) | mellem |
 | **L3** | Eftersyn af begge: wow, telefon og tablet, ydelse | lille |
 
 Én session pr. PR. Forløb 4 har status "prøve" efter K3 og kan prøves, før L1 er færdig. Turen startes først af sig selv, når den er hel. Prompten til K1 er [prompt-kvantecomputer-1.md](prompt-kvantecomputer-1.md).

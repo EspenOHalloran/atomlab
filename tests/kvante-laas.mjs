@@ -1,10 +1,12 @@
-// Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", trin 1-3, L1 i docs/drejebog-kvantecomputer.md, 25. december 2026):
-// regnestykkerne og teksterne i Node, at intet ses eller hentes uden ?laas, turens tre trin med rigtige tryk og rigtige træk i blokken og
+// Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", trin 1-5, L1 og L2a i docs/drejebog-kvantecomputer.md, 25. december 2026):
+// regnestykkerne og teksterne i Node, at rækken ses, og filerne først hentes, når den vælges, turens fem trin med rigtige tryk og rigtige træk i blokken og
 // hjulet, et skærmskift midt i et træk, mærkerne inden for scenen på telefonen, "Næste ›" uden selv at gøre noget, og laboratoriet bagefter.
-import { chromium, ADRESSE, ARGS, sætningerI } from './hjaelp.mjs';
+import { chromium, ADRESSE, ARGS, sætningerI, læsSlutKort } from './hjaelp.mjs';
 import { readFileSync } from 'node:fs';
 import * as L from '../js/data/laas.js';
 import { LÅSEN } from '../js/data/forloeb/kvante-laasen.js';
+import { HVORFOR } from '../js/data/hvorfor.js';
+import { ORDBOG } from '../js/data/ordbog.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
 let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
@@ -15,20 +17,26 @@ tjek('primtallene: hjulet har 2 til 37, 143 er 11 · 13, og 391 er 17 · 23 fund
   ens(L.HJUL, [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37]) && L.GANGE[0] * L.GANGE[1] === 143 && ens(L.findPrimtal(143), { p: 11, q: 13, antal: 5 })
   && ens(L.findPrimtal(L.LÅS_3), { p: 17, q: 23, antal: 7 }) && L.findPrimtal(8) === null && L.forsøgTekst(391, 7) === '391 : 7 = 55, og 6 til rest' && L.forsøgTekst(391, 17) === '391 = 17 · 23');
 const lille = L.lavLås(61, 53);
-tjek('rytmen (til L2): 6 for 21 og 4 for 15 med 2 som start, 12, 60 og 72 for 35, 143 og 323, og 21 åbnes med 2, men ikke med 4. Den lille lås: 65 bliver til 2790 og tilbage',
+tjek('rytmen: 6 for 21 og 4 for 15 med 2 som start, 12, 60 og 72 for 35, 143 og 323, og 21 åbnes med 2, men ikke med 4. Den lille lås: 65 bliver til 2790 og tilbage',
   ens(L.række(2, 21), [2, 4, 8, 16, 11, 1]) && ens([15, 35, 143, 323].map((n) => L.rytme(2, n)), [4, 12, 60, 72]) && ens(L.åbnMedRytme(2, 21), { p: 3, q: 7, halv: 3, tal: 8 }) && L.åbnMedRytme(4, 21) === null && L.rytme(3, 21) === 0
   && ens(lille, { lås: { n: 3233, e: 17 }, nøgle: { n: 3233, d: 2753 } }) && L.lås(65, lille.lås) === 2790 && L.åbn(2790, lille.nøgle) === 65);
+
+const regn = [1, 2, 3, 4, 5, 6, 7].map(L.rytmeTekst);
+tjek('trin 4: regnestykkerne på skiltet passer med rækken, og nøglen er 3 og 7 (tal nummer 3 er 8, og 8 − 1 = 7)',
+  ens(regn, ['Begynd med 2', '2 · 2 = 4', '4 · 2 = 8', '8 · 2 = 16', '16 · 2 = 32, og 32 − 21 = 11', '11 · 2 = 22, og 22 − 21 = 1', '1 · 2 = 2, og så forfra']) && ens(L.RYTME, [2, 4, 8, 16, 11, 1]) && L.rytme(2, 143) === 60
+  && L.rytmeSkilt(7, true, false).titel === 'Rytmen er 6' && L.rytmeSkilt(7, true, true).titel === '21 = 3 · 7' && L.rytmeSkilt(7, true, true).ekstra === 'Tal nummer 3 er 8, og 8 − 1 = 7', JSON.stringify(regn));
 
 // ---------- Teksterne ----------
 const paneler = Object.values(L.PANEL).map((x) => x.tekst);
 const lange = LÅSEN.trin.flatMap((t) => [[t.spørg, 3], [t.gør, 2], [t.så, 3], [t.mere, 3]].filter(([x, højst]) => sætningerI(x) > højst).map(([x]) => x)).concat(paneler.filter((x) => sætningerI(x) > 3));
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const ærligt = html.match(/data-lag="kvl-ærligt"[\s\S]*?<\/details>/)[0];
-const alt = JSON.stringify([LÅSEN, L.PANEL, L.KASSEN, L.MÆRKER]) + ærligt;
-const fælder = [/universet/i, /umulig/i, /kan ikke brydes/i, /kun en kvantecomputer/i, /al kryptering/i, /alle svar/i, /kvantekryptering/i].filter((f) => f.test(alt)).map(String);
-const tilbage = LÅSEN.trin[2];
+const alt = JSON.stringify([LÅSEN, L.PANEL, L.KASSEN, L.SKIFTET, L.MÆRKER]) + ærligt;
+const fælder = [/universet/i, /umulig/i, /kan ikke brydes/i, /kun en kvantecomputer/i, /al kryptering/i, /alle svar/i, /kvantekryptering/i, /aldrig(?! har mødt)/i, /73 %/].filter((f) => f.test(alt)).map(String);
+const tilbage = LÅSEN.trin[2], skift = LÅSEN.trin[4];
 tjek('teksterne: korte og uden de kendte fælder, 617 cifre står med "offentligt kendt", og rekorden på 270 cifre har en dato',
-  !lange.length && !fælder.length && /617 cifre/.test(tilbage.så) && /mange millioner år/.test(tilbage.så) && /offentligt kendt/.test(tilbage.så) && /270 cifre \(september 2026\)/.test(tilbage.mere) && /billede/.test(ærligt), JSON.stringify({ lange, fælder }));
+  !lange.length && !fælder.length && sætningerI(LÅSEN.opsamling.hvorfor) <= 2 && sætningerI(LÅSEN.opsamling.betydning) <= 3 && !/RSA er brudt|kan ikke brydes|ikke kan brydes/i.test(html + JSON.stringify([HVORFOR, ORDBOG])) && /617 cifre/.test(tilbage.så) && /mange millioner år/.test(tilbage.så) && /offentligt kendt/.test(tilbage.så) && /270 cifre \(september 2026\)/.test(tilbage.mere) && /billede/.test(ærligt) && /stor nok kvantecomputer/.test(LÅSEN.trin[3].så) && /2012.*med hjælp/.test(L.MÆRKER.rekord)
+  && /ingen kender en genvej til/.test(skift.så) && /Cloudflare/.test(skift.mere) && /slutningen af 2026/.test(skift.mere) && /Ingen ved/.test(L.SKIFTET.år.skilt) && /ingen har bevist/.test(L.PANEL.skiftÅben.tekst), JSON.stringify({ lange, fælder }));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -44,7 +52,8 @@ async function side(vis, adresse, ekstra = {}) {
   await p.waitForFunction(() => atomlabTest.kvante?.synlig, null, { timeout: 60000, polling: 100 });
   return p;
 }
-const låsKlar = (p) => p.waitForFunction(() => atomlabTest.kvante.laas?.scene().klar && atomlabTest.kvante.scene() === 'laas', null, { timeout: 60000, polling: 100 });
+const vælgLåsen = (p) => p.evaluate(() => { if (atomlabTest.kvante.scene() !== 'laas') document.querySelector('[data-kv-scene="laas"]').click(); });
+const låsKlar = async (p) => { await vælgLåsen(p); await p.waitForFunction(() => atomlabTest.kvante.laas?.scene().klar && atomlabTest.kvante.scene() === 'laas', null, { timeout: 60000, polling: 100 }); };
 const fase = (p, f) => p.waitForFunction((f) => atomlabTest.kvante.forløb.fase() === f, f, { timeout: 40000, polling: 100 });
 const trin = (p, id) => p.waitForFunction((id) => atomlabTest.kvante.forløb.trin() === id && !document.querySelector('.færdig-lag'), id, { timeout: 40000, polling: 100 });
 const GØR = '#kvante .forløb-linje [data-knap="goer"]';
@@ -57,11 +66,15 @@ const ro = async (p, hvad) => { let før = null; for (let i = 0; i < 40; i++) { 
 const u = await side({ width: 1024, height: 768 }, '?test#kvante');
 await u.waitForFunction(() => atomlabTest.kvante.synlig(), null, { timeout: 40000, polling: 100 });
 const uden = await u.evaluate(() => ({ række: document.querySelector('[data-kv-scene="laas"]').offsetWidth, scene: atomlabTest.kvante.scene() }));
-tjek('uden ?laas: rækken er skjult, bænken er fremme, låsens filer hentes ikke, og turen er ikke på listen over ture',
-  !uden.række && uden.scene === 'baenk' && !u.hentet.some((x) => /kvante-laas\.js|kvante\/laas|laas.*\.glb/.test(x)) && !FORLØB.some((t) => t.id === LÅSEN.id), JSON.stringify(uden));
+const LÅSFILER = /kvante-laas\.js|kvante\/laas|laas.*\.glb/;
+const førValg = u.hentet.filter((x) => LÅSFILER.test(x)).length;
+await låsKlar(u);
+await u.waitForFunction(() => atomlabTest.kvante.laas.scene().klædt, null, { timeout: 60000, polling: 100 });
+tjek('rækken ses, bænken er fremme fra starten, låsens filer hentes først, når rækken vælges, og turen er på listen over ture',
+  uden.række > 40 && uden.scene === 'baenk' && !førValg && u.hentet.some((x) => /kvante-laas\.js/.test(x)) && u.hentet.some((x) => /laas.*\.glb/.test(x)) && FORLØB.some((t) => t.id === 'laasen') && LÅSEN.id === 'laasen', JSON.stringify({ uden, førValg }));
 await u.context().close();
 
-const p = await side({ width: 1024, height: 768 }, '?test&laas#kvante');
+const p = await side({ width: 1024, height: 768 }, '?test#kvante');
 await låsKlar(p);
 await p.evaluate(() => atomlabTest.kvante.laas.startTur());
 await trin(p, 'smaek');
@@ -120,13 +133,58 @@ tjek('trin 3: hjulet begynder på 2, et træk giver 3 og 5, 13 går ikke op, og 
   && nøgle.fundet === 17 && nøgle.antal === 7 && nøgle.åbnet === 1 && !nøgle.knap, JSON.stringify({ start3, trukket, tretten, skilt13, nøgle }));
 await fase(p, 'så');
 
-// Turen slutter, og de tre knapper og Forfra virker i laboratoriet
+// Trin 4: seks tryk, til 2 kommer igen. Ringen røber ikke antallet fra starten
+await p.click(NÆSTE);
+await trin(p, 'rytme');
+await spol(p, 0.5);
+const krans = (s) => s.evaluate(() => { const l = atomlabTest.kvante.laas; const { rytme, lukket, åbnet, låsTal } = l.scene(); return { rytme, lukket, åbnet, låsTal, knap: l.tal().knap, skilt: document.getElementById('kvSkilt').textContent }; });
+const rækken = [await krans(p)];
+for (let i = 0; i < 6; i++) { await p.click(GØR); await spol(p, 0.6); rækken.push(await krans(p)); }
+await spol(p, 4);
+const ring = await krans(p);
+tjek('trin 4: 2 er fremme fra starten, seks tryk lukker ringen (ikke før), og rytmen 6 åbner låsen 21',
+  rækken[0].rytme === 1 && rækken[0].låsTal === '21' && !rækken[5].lukket && !rækken[5].åbnet && /11 · 2 = 22, og 22 − 21 = 1/.test(rækken[5].skilt) && rækken[6].lukket && !rækken[6].knap && /Rytmen er 6/.test(rækken[6].skilt)
+  && ring.åbnet === 1 && /21 = 3 · 7/.test(ring.skilt), JSON.stringify({ rækken, ring }));
+await fase(p, 'så');
+
+// Trin 5: den nye lås på, kassen afsted, hylden (først nu), og de fem gamle låse springer op
+await p.click(NÆSTE);
+await trin(p, 'skift');
+await spol(p, 0.3);
+const hylde = (s) => s.evaluate(() => { const l = atomlabTest.kvante.laas; return { ...l.scene().skift, knap: l.tal().knap, skilt: document.getElementById('kvSkilt').textContent }; });
+const gæt5 = await hylde(p);
+await p.locator('#kvante .fl-gæt', { hasText: 'De gamle låse er for langsomme' }).click();
+await p.click(GØR); // Skift låsen
+await spol(p, 1);
+const midt = await hylde(p);
+await spol(p, 2);
+const skiftet = await hylde(p);
+await p.click(GØR); // Send kassen
+await spol(p, 6.1);
+const år = await hylde(p);
+await spol(p, 0.8);
+const nat = await hylde(p);
+await spol(p, 6);
+const op5 = await hylde(p);
+await spol(p, 4);
+const slut5 = await hylde(p);
+await fase(p, 'så');
+const svar5 = await p.evaluate(() => document.querySelector('#kvante .forløb-linje').textContent);
+tjek('trin 5: hylden ses først, når kassen er sendt, årene går med nat og dag, fem gamle låse springer op, og Så svarer på gættet',
+  gæt5.fase === 'gammel' && gæt5.kopier === 9 && !gæt5.hylde && gæt5.knap === 'Skift låsen' && !midt.hylde && !midt.knap && skiftet.fase === 'skiftet' && !skiftet.hylde && skiftet.knap === 'Send kassen' && år.fase === 'år' && år.hylde && !år.åbne && nat.farve !== gæt5.farve
+  && op5.fase === 'springer' && op5.åbne > 0 && op5.åbne < 5 && slut5.fase === 'åbne' && slut5.åbne === 5 && !slut5.knap && slut5.farve === gæt5.farve && /farten er ikke grunden/.test(svar5), JSON.stringify({ gæt5, midt, skiftet, år, nat, op5, slut5, svar5 }));
+
+// Turen slutter ved ens egen lås, og de fem andre knapper og Forfra virker i laboratoriet
 await p.click(NÆSTE);
 await fase(p, 'slut');
-await p.locator('#kvante .fl-vej', { hasText: 'Leg frit med låsen' }).click();
+const kort = await læsSlutKort(p, 'kvante'); // begge sider, og den ender på side 2
+tjek('"Det så du": hele kernesætningen, hvorfor og betydning, vejene "Byg din egen lås" og "Pilen på kuglen", og intet rulles',
+  kort.ok && kort.side1.tekst.includes(LÅSEN.kernesætning) && kort.side1.tekst.includes(LÅSEN.opsamling.hvorfor) && kort.side2.tekst.includes(LÅSEN.opsamling.betydning)
+  && kort.veje.length === 2 && /Byg din egen lås/.test(kort.veje[0]) && /Pilen på kuglen/.test(kort.veje[1]) && kort.næste && kort.primære === 1, JSON.stringify(kort));
+await p.locator('#kvante .fl-vej', { hasText: 'Byg din egen lås' }).click();
 await p.waitForFunction(() => !atomlabTest.kvante.forløb.kører(), null, { timeout: 20000, polling: 100 });
-const lab = {};
-for (const m of ['hjul', 'gange', 'kasse']) {
+const lab = { slut: (await stand(p)).måde };
+for (const m of ['hjul', 'gange', 'rytme', 'skift', 'kasse']) {
   await p.click(`[data-kvl-maade="${m}"]`);
   await p.click('#kvlGør');
   await spol(p, 3);
@@ -135,8 +193,8 @@ for (const m of ['hjul', 'gange', 'kasse']) {
   await p.click('#kvlForfra');
   lab[`${m}Forfra`] = await stand(p);
 }
-tjek('laboratoriet: de tre knapper viser hver sin måde, knappen gør det næste, og Forfra begynder igen',
-  lab.hjul.sidste === 3 && lab.hjulForfra.sidste === 2 && lab.hjulForfra.antal === 1 && lab.gange.låsTal === '143' && lab.efterGange && lab.gangeForfra.låsTal === '?' && lab.kasse.fase === 'lukket' && lab.kasseForfra.fase === 'hent' && lab.kasseForfra.trin === null, JSON.stringify(lab));
+tjek('laboratoriet: turen slutter ved "Din lås", de fem andre knapper viser hver sin måde, knappen gør det næste, og Forfra begynder igen',
+  lab.slut === 'egen' && lab.rytme.låsTal === '21' && lab.rytme.knap === 'Næste tal' && lab.skift.fase === 'skiftet' && lab.skiftForfra.fase === 'gammel' && lab.hjul.sidste === 3 && lab.hjulForfra.sidste === 2 && lab.hjulForfra.antal === 1 && lab.gange.låsTal === '143' && lab.efterGange && lab.gangeForfra.låsTal === '?' && lab.kasse.fase === 'lukket' && lab.kasseForfra.fase === 'hent' && lab.kasseForfra.trin === null, JSON.stringify(lab));
 
 // Til bænken og tilbage, og et skærmskift midt i et træk
 await p.click('[data-kv-scene="baenk"]');
@@ -158,14 +216,14 @@ tjek('til bænken og tilbage slukker og tænder lampen, og et skærmskift midt i
 await p.context().close();
 
 // Telefonen på højkant med de simple klodser: "Næste ›" viser hvert trin, og mærkerne og delene er inden for scenen
-const t = await side({ width: 375, height: 667 }, '?test&laas&simpel#kvante', { hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+const t = await side({ width: 375, height: 667 }, '?test&simpel#kvante', { hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
 await låsKlar(t);
 await t.evaluate(() => atomlabTest.kvante.laas.startTur());
 const uenige = [];
 const set = new Set();
-const mærker = async (hvor) => { const r = await t.evaluate(() => { const l = atomlabTest.kvante.laas; l.spol(0.05); const v = document.getElementById('kvanteVindue').getBoundingClientRect(); return l.mærkeKasser().map((k) => ({ hvad: k.hvad, inde: k.left >= v.left && k.right <= v.right && k.top >= v.top && k.bottom <= v.bottom })); }); for (const m of r) { set.add(m.hvad); if (!m.inde) uenige.push(`${hvor}: ${m.hvad}`); } };
+const mærker = async (hvor) => { const r = await t.evaluate(() => { const l = atomlabTest.kvante.laas; l.spol(0.05); const v = document.getElementById('kvanteVindue').getBoundingClientRect(); return l.mærkeKasser().map((k) => ({ hvad: k.hvad, inde: k.left >= v.left && k.right <= v.right && k.top >= v.top && k.bottom <= v.bottom, kant: [k.left - v.left, v.right - k.right, k.top - v.top, v.bottom - k.bottom].map(Math.round) })); }); for (const m of r) { set.add(m.hvad); if (!m.inde) uenige.push(`${hvor}: ${m.hvad} ${m.kant}`); } };
 const vist = {};
-for (const id of ['smaek', 'gange', 'tilbage']) {
+for (const id of ['smaek', 'gange', 'tilbage', 'rytme', 'skift']) {
   await trin(t, id);
   await t.waitForTimeout(400);
   await mærker(id);
@@ -176,9 +234,9 @@ for (const id of ['smaek', 'gange', 'tilbage']) {
   await t.tap(NÆSTE);
 }
 await fase(t, 'slut');
-tjek('telefonen, ?simpel og rolig bevægelse: "Næste ›" viser alle tre trin, uden at man selv gør noget, og ingen modeller hentes',
-  !vist.smaek.klædt && vist.smaek.fase === 'åbnet' && vist.gange.låsTal === '143' && vist.tilbage.fundet === 17 && vist.tilbage.antal === 7 && !t.hentet.some((x) => /laas.*\.glb/.test(x)), JSON.stringify(vist));
-tjek('telefonen: alle mærkerne har været fremme og stod inden for scenen', !uenige.length && ['lås', 'tegning', 'fast', 'vej', 'nøgle', 'træk', 'hjul'].every((m) => set.has(m)), JSON.stringify({ uenige, set: [...set] }));
+tjek('telefonen, ?simpel og rolig bevægelse: "Næste ›" viser alle fem trin, uden at man selv gør noget, og ingen modeller hentes',
+  !vist.smaek.klædt && vist.smaek.fase === 'åbnet' && vist.gange.låsTal === '143' && vist.tilbage.fundet === 17 && vist.tilbage.antal === 7 && vist.rytme.åbnet === 1 && vist.skift.fase === 'åbne' && !t.hentet.some((x) => /laas.*\.glb/.test(x)), JSON.stringify(vist));
+tjek('telefonen: alle mærkerne har været fremme og stod inden for scenen', !uenige.length && ['lås', 'tegning', 'fast', 'vej', 'nøgle', 'træk', 'hjul', 'rekord', 'gammel', 'ny', 'kopi'].every((m) => set.has(m)), JSON.stringify({ uenige, set: [...set] }));
 await t.context().close();
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 4).join(' | '));
 await b.close();

@@ -36,7 +36,7 @@ const blød = (u) => u * u * (3 - 2 * u);
 const HANDLING = { kvart: { akse: AKSE.op, vinkel: KVART, tid: DREJ_TID }, rundt: { akse: AKSE.rundt, vinkel: -Math.PI, tid: DREJ_TID * 1.4 } };
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. efterTur: kaldes, når turen slutter.
-export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
+export function lavKugleDel({ vindue, skilt, efterTur = () => {}, startLåsen }) {
   const kugle = lavKugle();
   kugle.gruppe.visible = false;
   verden.scene.add(kugle.gruppe);
@@ -584,6 +584,7 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {} }) {
     layout: () => kamera({ blødt: true }),
     veje: [
       { tekst: 'Leg frit med kuglen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+      { tur: 'laasen', gør: startLåsen },
       { tekst: 'Kan de have aftalt svaret? Prøv Bells leg', gør: () => åbnBog('bohr', 'sedlerne') },
     ],
     slut: () => {

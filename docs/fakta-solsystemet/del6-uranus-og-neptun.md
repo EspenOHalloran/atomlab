@@ -166,6 +166,14 @@ Teksterne om Uranus' måner (`js/data/sider/uranus.js`: `MÅNE_STOP`, `SMÅ_STOP
 - **Rettet før det kom med:** "13 små måner tæt på ringene" er 14 (S/2025 U1 fra JWST er en indre måne). "Ariel sender 39 % af lyset tilbage" er fjernet: Den geometriske albedo er ikke andelen af lyset (ny fælde i `docs/erfaringer/fakta-faelder.md`).
 - **Forsigtigt:** Verona Rupes' højde skrives som "5-10 km, senere skøn ca. 20 km". At den nordlige halvdel er "aldrig fotograferet tæt på" (ingen sonde efter Voyager 2, og Hubble og Webb kan ikke se detaljer). Pladserne i banerne er tegnet.
 
+## Faktatjek af flybyens nye stop (26. december 2026, Opus selv, 6 påstande)
+- **Ariel er den lyseste af de fem store:** NASA (science.nasa.gov/uranus/moons/ariel): "the brightest surface of the five largest Uranian moons". **S**.
+- **Få store kratere, og overfladen er nok yngre end de andres:** Samme side: "appears to be the youngest of all the moons of Uranus. It has few large craters and many small ones". Teksten siger "ikke mange store kratere" og "nok", for der er mange små. **S**.
+- **"Noget må have visket de gamle ud":** NASA's side nævner senere små nedslag, og billedteksterne PIA00041 og PIA01534 nævner yngre materiale, der delvist fylder de største dale. Årsagen er ikke sikker, så teksten nævner den ikke. **S**.
+- **Solen på den halvdel, Voyager 2 fotograferede:** "Ariel's southern hemisphere", 24. januar 1986 (PIA00041). **S**.
+- **Nordpolen har sommer nu og mørke i 1986:** Solens bredde +74° og −82° (afsnit 2). **S**.
+- Wikipedia svarede 429 og er ikke brugt.
+
 ## Faktatjek UN5 (8. november 2026, Opus selv, ca. 30 påstande, de fleste fra afsnittene ovenfor)
 Teksterne i `js/data/sider/uranus.js` og `neptun.js` (flybyerne `TUR`, stederne `STED_STOP` og `SIDER`, de nye emner og nørd), to "Hvorfor?"-kort i `js/data/hvorfor.js` og to ord i Ordbogen. Nye opslag i Wikipedias wikitekst 8. november 2026 ("Uranus", "Neptune", "Rings of Uranus", "Rings of Neptune", "Triton (moon)", "Discovery of Neptune" og "Great Dark Spot"):
 - **Uranus' opdagelse:** Herschel så den 13. marts 1781, meldte den først som en komet og ville kalde den "Georgium Sidus" efter kong Georg 3. Bodes forslag Uranus vandt (helt i 1850). Den første planet fundet med en kikkert. At Herschel selv byggede kikkerten, er **RS** (velkendt). **S**.

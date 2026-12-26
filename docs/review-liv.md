@@ -1,6 +1,6 @@
 # Review af Livs grafik og en skitse af en ny celle
 
-*Lavet 25. december 2026 af Opus (xhigh) efter jeres ønske: "skal vi løfte "liv" grafisk? Evt. med blender?" og "Sæt Liv i køen". "Ja, byg cellen og væsken ind i Liv" (jeres svar samme dag): PR 1 (cellen) er bygget og venter på målingen på Tab A11, og PR 2 (væsken) har sin [prompt](prompt-liv-vaeske.md). Teksten herunder er skrevet før, så `?celle=ny` og skitsens tal gælder ikke mere. De nye tal står i [liv-cellen.md](kode/liv-cellen.md).*
+*Lavet 25. december 2026 af Opus (xhigh) efter jeres ønske: "skal vi løfte "liv" grafisk? Evt. med blender?" og "Sæt Liv i køen". "Ja, byg cellen og væsken ind i Liv" (jeres svar samme dag): PR 1 (cellen) og PR 2 (væsken og cellekernen, [prompten](prompt-liv-vaeske.md)) er bygget. Teksten herunder er skrevet før, så `?celle=ny` og skitsens tal gælder ikke mere. De nye tal står i [liv-cellen.md](kode/liv-cellen.md).*
 
 **Sådan læses det:** **Set** = prøvet i testbrowseren (pc 1440×810, tablet 1340×800 og 800×1340, telefon 390×844 og 844×390). **Regnet** = regnet ud fra koden. **Smag** = min vurdering. Fart og fingre kan kun mærkes på Tab A11.
 

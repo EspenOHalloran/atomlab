@@ -86,7 +86,8 @@ const skyd = await page.$('#kvante .forløb-linje [data-knap="skyd"]');
 const kb = await skyd.boundingBox();
 await page.mouse.move(kb.x + kb.width / 2, kb.y + kb.height / 2);
 await page.mouse.down();
-await page.waitForTimeout(1500);
+// (ventes på den anden kugle og ikke på et ur: på en travl maskine nåede kun én ud på 1,5 s. Kommer den ikke, bliver tjekket rødt)
+await page.waitForFunction(() => { const t = atomlabTest.kvante.bakke.tal(); return t.iLuften + t.tilbage >= 2; }, null, { timeout: 30000, polling: 100 }).catch(() => {});
 const holdt = await F();
 await page.mouse.up();
 await page.waitForTimeout(200);
@@ -153,9 +154,9 @@ const lab = await T(() => ({ kører: atomlabTest.kvante.forløb.kører(), valg: 
 await page.click('#kvante .tur-knap');
 const turListe = await T(() => [...document.querySelectorAll('.tur-liste button')].map((x) => x.textContent));
 await page.keyboard.press('Escape');
-tjek('"Det så du" står i scenen uden at rulle (Eddington på side 2), og bagefter er laboratoriet standardbakken med protoner, listen har ✓, og "▶ Tur" har alle fire ture (bænken, tonerne, bakken og kuglen)',
+tjek('"Det så du" står i scenen uden at rulle (Eddington på side 2), og bagefter er laboratoriet standardbakken med protoner, listen har ✓, og "▶ Tur" har alle fem ture (bænken, tonerne, bakken, kuglen og låsen)',
   slut.ok && /Eddington/.test(slut.lille) && slut.veje.length === 3 && lab.kører === null && lab.valg.slags === 'proton' && !lab.valg.sol && lab.valg.tykkelse === STANDARD.tykkelse
-  && lab.valg.energi === 0.85 && lab.ring === null && lab.skyd && lab.ture.find((t) => t.scene === 'bakke')?.tekst.startsWith('✓') && turListe.length === 4,
+  && lab.valg.energi === 0.85 && lab.ring === null && lab.skyd && lab.ture.find((t) => t.scene === 'bakke')?.tekst.startsWith('✓') && turListe.length === 5,
   JSON.stringify({ slut: { ok: slut.ok, lille: slut.lille, veje: slut.veje }, lab, turListe }));
 
 // ---------- Telefon på langs og tablet på højkant: Solens bakke og mærkerne ----------

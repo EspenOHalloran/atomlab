@@ -34,3 +34,22 @@ Lavet af `lav_laas.py` på samme måde (25. december 2026). Kassen, hængelåsen
 | `laas.glb` | Formerne som løse dele (565 KB) |
 | `laas-lys.webp` | Rummets bløde lys på det tomme bord |
 | `laas-lille.glb`, `laas-lys-lille.webp` | Mindre udgaver til tablet og telefon (372 KB) |
+
+## Apparaterne i Atomets toner
+Lavet af `lav_toner.py` på samme måde (26. december 2026). Stolperne, motoren, lampen og skærmen er vores egne former. Træet og rummet er Ørsteds bords.
+
+| Fil | Hvad |
+|---|---|
+| `toner.glb` | Formerne som løse dele (605 KB) |
+| `toner-lys.webp` | Rummets bløde lys på det tomme bord |
+| `toner-kontakt.webp` | Mørket under fødderne: rød fra lampen og skærmen, grøn fra stolperne |
+| `toner-lille.glb`, `toner-lys-lille.webp`, `toner-kontakt-lille.webp` | Mindre udgaver til tablet og telefon (294 KB) |
+
+## Apparaterne i Gennem bakken
+Lavet af `lav_bakke.py` på samme måde (26. december 2026). Skinnen og de to fangere er vores egne former og ligner med vilje ikke bestemte instrumenter. Træet og rummet er Ørsteds bords. Bakken selv er af lys og tegnes i browseren.
+
+| Fil | Hvad |
+|---|---|
+| `bakke.glb` | Formerne (222 KB) |
+| `bakke-lys.webp` | Rummets bløde lys på bordet med mørket under apparaterne |
+| `bakke-lille.glb`, `bakke-lys-lille.webp` | Mindre udgaver til tablet og telefon (146 KB) |

@@ -1,4 +1,5 @@
 // Måler cellen i Liv uden grafikkort: tid pr. billede, trekanter og tegnekald (docs/review-liv.md). Kun forholdet mellem tallene betyder noget.
+// TRIN="kerne stige protein plade" måler de skærme i stedet for cellen (og ADRESSE=… en anden udgave, fx main i en anden mappe).
 // Brug: node tests/vaerktoejer/liv-tid.mjs [tablet|pc|telefon] [adresse-del …]      fx "celle=gammel" "" (én fane ad gangen, hver måles RUNDER gange)
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const STØRRELSER = {
@@ -9,7 +10,8 @@ const STØRRELSER = {
 const RUNDER = Number(process.env.RUNDER ?? 3);
 const [størrelse = 'tablet', ...valgt] = process.argv.slice(2);
 const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
-for (const del of valgt.length ? valgt : ['celle=gammel', '']) {
+const TRIN = process.env.TRIN?.split(' ') ?? ['celle'];
+for (const trin of TRIN) for (const del of valgt.length ? valgt : TRIN[0] === 'celle' ? ['celle=gammel', ''] : ['']) {
   const ctx = await b.newContext(STØRRELSER[størrelse]);
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { opskriften: { taget: 1 } } })));
   const p = await ctx.newPage();
@@ -18,6 +20,11 @@ for (const del of valgt.length ? valgt : ['celle=gammel', '']) {
   await p.goto(`${ADRESSE}/?test${del ? `&${del}` : ''}#liv`);
   // Cellen er fremme og åbnet, og kameraet står stille
   await p.waitForFunction(() => { const L = globalThis.atomlabTest?.liv; const c = L?.aktiv() && L.celle(); return L?.aktiv() && L.stille() && L.celleKlar() && (!c?.på || c.åbnet >= 1); }, null, { polling: 300 });
+  if (trin !== 'celle') {
+    await p.evaluate((t) => { const L = atomlabTest.liv; if (t === 'protein') L.proteinStart('ret'); else if (t === 'kopien') L.kopiLab(); else if (t === 'plade') L.pladeLab(); else L.gåTil(t); }, trin);
+    await p.waitForTimeout(1500);
+    await p.waitForFunction(() => atomlabTest.liv.stille(), null, { polling: 300 });
+  }
   await p.waitForTimeout(2500);
   const tal = await p.evaluate(async (runder) => {
     const { verden } = await import('/js/scene3d.js');
@@ -44,7 +51,7 @@ for (const del of valgt.length ? valgt : ['celle=gammel', '']) {
     }
     return { alene, tider, triangles, calls, programmer: r.info.programs.length, teksturer: r.info.memory.textures };
   }, RUNDER);
-  console.log(`${størrelse} ${(del || '(standard)').padEnd(14)} ${tal.tider.join(' / ')} ms pr. billede (scenen alene ${tal.alene.join(' / ')}), ${tal.triangles} trekanter, ${tal.calls} kald, ${tal.programmer} shadere, ${tal.teksturer} teksturer`);
+  console.log(`${størrelse} ${trin} ${(del || '(standard)').padEnd(14)} ${tal.tider.join(' / ')} ms pr. billede (scenen alene ${tal.alene.join(' / ')}), ${tal.triangles} trekanter, ${tal.calls} kald, ${tal.programmer} shadere, ${tal.teksturer} teksturer`);
   await ctx.close();
 }
 await b.close();

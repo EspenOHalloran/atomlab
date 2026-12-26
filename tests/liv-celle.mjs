@@ -39,6 +39,7 @@ async function åbn(valg, { adresse = '', tur = false, bryd = null, langsom = nu
 }
 const stille = (side) => vent(side, () => atomlabTest.liv.stille());
 const himmel = (side) => side.evaluate(() => { let o = null; scene3d.verden.scene.traverse((x) => { if (x.name === 'mælkevej') o = x.parent; }); return o.visible; });
+const støv = (side) => side.evaluate(() => scene3d.rumstøvVist());
 const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpeed);
 
 // Hvad der hentes
@@ -76,7 +77,43 @@ const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpee
   await L('gåTil', 'kerne');
   tjek('skiltet står inden for vinduet og går væk, når man zoomer ind', inde && (await L('celleNavn')) === null && !(await side.isVisible('.liv-navn')));
   await vent(side, () => !atomlabTest.liv.overgang());
-  tjek('på det næste trin drejer kameraet igen, og himlen er tændt', (await fart(side)) > 0 && await himmel(side), await fart(side));
+  tjek('på det næste trin drejer kameraet igen, og himlen er stadig slukket', (await fart(side)) > 0 && !(await himmel(side)), await fart(side));
+  // Skiftet mellem cellen og cellekernen: De to kerner ligger oven i hinanden, og kameraet hopper ikke. Løkken er stoppet imens
+  const skift = await side.evaluate(async () => {
+    const T = atomlabTest.liv, V = scene3d.verden, løkke = [...V.opdateringer], ud = [];
+    V.opdateringer.clear();
+    const skridt = (n) => { for (let i = 0; i < n; i++) for (const f of løkke) f(0.05, 1); };
+    const d = () => V.kamera.position.distanceTo(V.styring.target);
+    for (const [til, retning] of [['celle', 'ud'], ['kerne', 'ind']]) {
+      const før = d();
+      T.gåTil(til, retning);
+      const hop = Math.abs(d() - før);
+      skridt(8);
+      const k = T.kerner();
+      ud.push({ hop, midt: Math.hypot(...k.celle.midt.map((x, i) => x - k.kerne.midt[i])), r: k.celle.r / k.kerne.r, i: k.kerne.r, begge: T.synlige().length });
+      skridt(30);
+    }
+    // Et hurtigt tryk midt i skiftet: kun den nye tegning bliver stående, og den står på sin plads
+    T.gåTil('celle');
+    skridt(6);
+    T.gåTil('stige');
+    skridt(30);
+    const efter = { synlige: T.synlige().join(), kerner: T.kerner() };
+    for (const f of løkke) V.opdateringer.add(f);
+    return { ud, efter };
+  });
+  tjek('mellem cellen og cellekernen ligger de to kerner oven i hinanden, og kameraet hopper ikke', skift.ud.every((x) => x.hop < 0.01 && x.midt < 0.4 && Math.abs(x.r - 1) < 0.01 && x.i > 7.5 && x.i < 19.5 && x.begge === 2), JSON.stringify(skift.ud));
+  tjek('et hurtigt tryk midt i skiftet efterlader kun den nye tegning, og alt står på sin plads', skift.efter.synlige === 'stige' && skift.efter.kerner.kerne.r === 20 && skift.efter.kerner.celle.r === 7, JSON.stringify(skift.efter));
+  // Væsken: det rigtige sted på hver skærm, ét billede ad gangen, og hverken stjerner eller rumstøv
+  const steder = [];
+  for (const [navn, kode, sted] of [['celle', 'L.gåTil("celle")', 'ude'], ['kerne', 'L.gåTil("kerne")', 'celle'], ['kromosom', 'L.gåTil("kromosom")', 'kerne'], ['stige', 'L.gåTil("stige")', 'kerne'], ['atomer', 'L.gåTil("atomer")', 'kerne'],
+    ['genet', 'L.proteinStart("genet")', 'kerne'], ['ribosom', 'for (let i = 0; i < 80 && L.tilstandProtein() !== "oversæt"; i++) L.proteinSpol(1)', 'celle'], ['kopien', 'L.kopiLab()', 'kerne'], ['plade', 'L.pladeLab()', 'plade'], ['stige', 'L.gåTil("stige")', 'kerne']]) {
+    await side.evaluate((k) => new Function('L', k)(atomlabTest.liv), kode);
+    const rolig = await vent(side, (s) => { const v = atomlabTest.liv.væske(); return v.til && v.sted === s && v.tegnes === 1 && Math.max(...v.vægte) === 1; }, sted);
+    if (!rolig || await himmel(side) || await støv(side)) steder.push(`${navn}: ${JSON.stringify(await L('væske'))}`);
+  }
+  tjek('væsken er bag alle skærme med det rigtige sted, og stjernerne og rumstøvet er slukket', !steder.length, steder.join(' | '));
+  await L('gåTil', 'kerne');
   // Zoomer man ud fra kernen, er cellen åben med det samme
   await stille(side);
   await L('gåTil', 'celle');
@@ -91,13 +128,13 @@ const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpee
   const besøg = async () => {
     await side.evaluate(() => { location.hash = '#'; });
     await vent(side, () => !atomlabTest.liv.aktiv());
-    const lys = await himmel(side);
+    const lys = await himmel(side) && await støv(side) && !(await L('væske')).tegnes;
     await side.evaluate(() => { location.hash = '#liv'; });
     await vent(side, () => atomlabTest.liv.aktiv() && atomlabTest.liv.celleKlar() && atomlabTest.liv.celle().åbnet === 1);
     return { lys, ...(await side.evaluate(() => { const m = scene3d.verden.renderer.info.memory; return { g: m.geometries, t: m.textures }; })) };
   };
   const b1 = await besøg(), b2 = await besøg(), b3 = await besøg();
-  tjek('himlen er tændt i menuen, og hukommelsen vokser ikke fra besøg til besøg', b1.lys && b2.lys && (b2.g <= b1.g || b3.g <= b2.g) && (b2.t <= b1.t || b3.t <= b2.t), JSON.stringify([b1, b2, b3]));
+  tjek('i menuen er himlen og rumstøvet tændt og væsken væk, og hukommelsen vokser ikke fra besøg til besøg', b1.lys && b2.lys && (b2.g <= b1.g || b3.g <= b2.g) && (b2.t <= b1.t || b3.t <= b2.t), JSON.stringify([b1, b2, b3]));
   await pc.luk();
 }
 
@@ -158,7 +195,7 @@ const fart = (side) => side.evaluate(() => scene3d.verden.styring.autoRotateSpee
   }
   await intro.side.evaluate(() => atomlabTest.introtur.tilTid(1));
   const s = await intro.side.evaluate(() => ({ synlige: atomlabTest.liv.synlige(), klar: atomlabTest.liv.celleKlar() }));
-  tjek('introturens DNA-scene viser stigen, henter ikke cellen og har himlen', fremme && s.synlige.join() === 'stige' && !s.klar && !intro.hentet.length && await himmel(intro.side), JSON.stringify([fremme, s, intro.hentet]));
+  tjek('introturens DNA-scene viser stigen, henter ikke cellen og har himlen og ikke væsken', fremme && s.synlige.join() === 'stige' && !s.klar && !intro.hentet.length && await himmel(intro.side) && !(await intro.L('væske')).tegnes, JSON.stringify([fremme, s, intro.hentet]));
   await intro.luk();
 }
 tjek('ingen fejl eller advarsler i konsollen', fejl.length === 0, fejl.slice(0, 4).join(' | '));

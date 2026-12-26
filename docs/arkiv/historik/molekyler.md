@@ -2,6 +2,17 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/molekyler.md](../../lige-nu/molekyler.md) flyttes hertil ordret, nyeste øverst (fra 7. november 2026). Det, der er ældre, står i den lukkede [historik.md](../historik.md).*
 
+**Senest lavet (25. december 2026): Den nye celle i Liv (PR 1)**. **Godkendt til alle** (jeres svar 25. december 2026: "Ja, det var Tab A11, og den føltes lige så glat"). Alle får cellen fra Blender, og den gamle er nødløsning (`?celle=gammel`). Tryk på tingene giver navne, og fire nye ord er i Ordbogen. Tablet-udgaven er gjort lettere: 72.000 trekanter mod skitsens 107.000, og 17 % tungere end den gamle i testbrowseren mod skitsens 30 % (pc: 21 %). Kode og tal: [liv-cellen.md](../../kode/liv-cellen.md). Fakta: [cellen.md](../../fakta-liv/cellen.md).
+
+**Jeres målinger af cellen (25. december 2026, begge med tablet-udgaven):**
+
+| Enhed | I dag | Den nye |
+|---|---|---|
+| Telefon, 666 × 1240 punkter | 120 billeder/s, ca. 3,0 ms pr. billede, længste ventetid 9 ms | 120 billeder/s, ca. 4,0 ms, 9 ms |
+| Tab A11, 2258 × 1020 punkter | 74 billeder/s, ca. 7,4 ms, 33 ms | 67 billeder/s, ca. 9,7 ms, 67 ms |
+
+Begge er over kravet på 50 billeder/s. Målesiden tegner lige så mange punkter i alt som hele skærmen (1920 × 1200 på Tab A11), men i rammens form, så lærredet kan være bredere end skærmen.
+
 **Senest lavet (24. december 2026): Alle får Ilds bord fra Blender**, også på tabletten (jeres valg samme dag: "Ilds bord til alle"). `?ildbord=gammel` viser det gamle, og det kommer også, hvis modellen mangler eller er langsom. Studsen på brænderens fod går nu ind i en støbt knast og ligner ikke en spids mere. Introturens første scene er på det nye bord og viser ikke "Henter bordet …". Farten på Tab A11 er ikke målt (nr. 80 i [Ikke afprøvet](../../ikke-afproevet.md)). Kode: [ild.md](../../kode/ild.md).
 
 **Senest lavet (24. december 2026): Ilds bord fra Blender** (kun med `?ildbord=blender`, status **prøve**, nr. 80 i [Ikke afprøvet](../../ikke-afproevet.md)). Stagen, stearinlyset, gasbrænderen, hanen, skeen, kogepladen, gryden og låget er bygget i Blender og står på et bord af træ. Flammerne er de samme. Før og efter: [billedet](../../blender-proeve/ildbord.jpg). Kort dom: tydeligt flottere, mest tæt på flammen, men 30-40 % tungere at tegne på tabletten i testbrowseren ([dommen](../../plan-grafisk-loeft.md#ilds-bord-dommen-24-december-2026)). Kode: [ild.md](../../kode/ild.md).

@@ -22,6 +22,7 @@ import * as fremgang from './fremgang.js';
 import { DnaStige, S } from './liv/stige.js';
 import { lavKerne, lavKromosom } from './liv/celle.js';
 import { lavCellen } from './liv/cellen.js';
+import { lavVæske } from './liv/vaeske.js';
 import { lavNavneskilt } from './liv/navneskilt.js';
 import { CELLE_TING } from './data/liv/cellen.js';
 import { ProteinTegning } from './liv/protein.js';
@@ -50,6 +51,7 @@ const SYNSVINKEL = 40; // som i scene3d.js
 const IND = 0.55; // zoomer man tættere end så mange gange trinets afstand, kommer næste trin
 const UD = 1.9; // og længere væk end så mange gange, kommer det forrige
 const OVERGANG = 0.6; // sekunder om at tone fra et trin til det næste
+const ZOOM_KERNE = 0.9; // sekunder om at zoome mellem cellen og cellekernen
 const FARVER = {
   atomer: [['C', '#5a6070'], ['H', '#b8bcc8'], ['N', '#3d63e0'], ['O', '#d8392b'], ['P', '#f59a23']],
   stige: [['A', '#3ddc84'], ['T', '#ff5a5f'], ['G', '#ffc93c'], ['C', '#4ea8ff']],
@@ -60,7 +62,8 @@ let stige = null;
 let tegninger = {}; // id → { gruppe, radius, sætSynlighed, opdater }
 let niveau = 'celle';
 let vist = null; // den tegning, der står fremme
-let overgang = null; // { fra, til, t, retning }
+let overgang = null; // { fra, til, t, retning, zoom }
+let væske = null; // væsken bag alle skærmene (js/liv/vaeske.js)
 let besøgt = new Set();
 let byg = null; // { streng, bygget } mens man bygger stigen
 let visH = null;
@@ -115,6 +118,7 @@ export function lavLiv() {
   stige = new DnaStige();
   stige.sætSekvens(HBB_START);
   protein = new ProteinTegning();
+  væske = lavVæske();
   plade = lavPladeTegning();
   tegninger = { celle: lavCellen(), kerne: lavKerne(), kromosom: lavKromosom(), stige, protein, plade };
   for (const t of Object.values(tegninger)) {
@@ -337,11 +341,19 @@ function gåTil(id, retning = null) {
   const d = afstand(id);
   sætGrænser(id);
   if (ny !== vist) {
-    overgang = { fra: vist, til: ny, t: 0, retning: retning ?? (id === 'protein' || id === 'plade' || NIVEAU_IDER.indexOf(id) > fraIndeks ? 'ind' : 'ud') };
+    slutOvergang(); // (et hurtigt tryk midt i en overgang: den tegning, der var på vej ud, må ikke blive stående)
+    const zoom = [vist, ny].includes(tegninger.celle) && [vist, ny].includes(tegninger.kerne);
+    overgang = { fra: vist, til: ny, t: 0, zoom, retning: retning ?? (id === 'protein' || id === 'plade' || NIVEAU_IDER.indexOf(id) > fraIndeks ? 'ind' : 'ud') };
     vist = ny;
     if (ny === tegninger.celle) ny.fra(overgang.retning);
     // Kameraet starter lidt længere væk (ind) eller tættere på (ud) og glider til trinets afstand
-    if (!ROLIG) {
+    // Mellem cellen og cellekernen bliver det stående, for dér er det tegningerne, der vokser (zoomKerne)
+    if (zoom) {
+      const s = verden.styring, nu = verden.kamera.position.distanceTo(s.target);
+      s.maxDistance = Math.max(s.maxDistance, nu);
+      s.minDistance = Math.min(s.minDistance, nu);
+      if (ny === tegninger.kerne) tegninger.celle.mål.getWorldQuaternion(ny.gruppe.quaternion); // porerne på de samme steder
+    } else if (!ROLIG) {
       const k = verden.kamera;
       const r = k.position.clone().sub(verden.styring.target);
       k.position.copy(verden.styring.target).add(r.setLength(d * (overgang.retning === 'ind' ? 1.7 : 0.6)));
@@ -403,24 +415,63 @@ function tjekZoom() {
   else if (d > D * UD && næsteNiveau('ud')) gåTil(næsteNiveau('ud'), 'ud');
 }
 
+// Mellem cellen og cellekernen: De to tegninger af kernen ligger oven i hinanden hele vejen, så det er én kerne, der vokser og glider ind på
+// midten. n: 0 er cellen, 1 er kernen. Kernen ligger under cellens og er helt fremme, så cellen bare toner væk fra den
+const kerneSted = new THREE.Vector3();
+function zoomKerne(n) {
+  const { celle, kerne } = tegninger;
+  const gange = (kerne.radius / celle.målRadius) ** n; // så meget vokser cellen (jævnt for øjet)
+  celle.gruppe.position.set(0, 0, 0);
+  celle.gruppe.scale.setScalar(1);
+  celle.mål.getWorldPosition(kerneSted);
+  celle.gruppe.position.copy(kerneSted).multiplyScalar(1 - n - gange);
+  celle.gruppe.scale.setScalar(gange);
+  kerne.gruppe.position.copy(kerneSted).multiplyScalar(1 - n);
+  kerne.gruppe.scale.setScalar((gange * celle.målRadius) / kerne.radius);
+  const a = 1 - THREE.MathUtils.smoothstep(n, 0.3, 1);
+  celle.sætSynlighed(Math.max(a, n < 1 ? 0.006 : 0));
+  kerne.sætSynlighed(n > 0 && celle.ståFast() ? 1 : n);
+}
+
+// Overgangen er slut (eller afbrudt): den gamle tegning er væk, og de står begge på deres plads
+function slutOvergang() {
+  if (!overgang) return;
+  const { fra, til } = overgang;
+  fra?.sætSynlighed(0);
+  for (const t of [fra, til]) if (t) { t.gruppe.scale.setScalar(1); t.gruppe.position.set(0, 0, 0); }
+  til.sætSynlighed(1);
+  overgang = null;
+}
+
+// Hvilken væske der er bag det, man ser: uden om cellen, inde i cellen, inde i cellekernen eller bag pladen. Fra opskrift til protein går
+// RNA'et ud af cellekernen, så dér skifter den undervejs
+function væskeSted() {
+  if (niveau === 'celle') return 'ude';
+  if (niveau === 'kerne') return 'celle';
+  if (niveau === 'plade') return 'plade';
+  if (niveau === 'protein' && protein.udeAfKernen()) return 'celle';
+  return 'kerne';
+}
+
 function opdater(dt, tid) {
   // Overgangen mellem to tegninger: den gamle toner ud (og vokser, når man zoomer ind), den nye toner ind
   if (overgang) {
-    overgang.t = ROLIG ? 1 : Math.min(1, overgang.t + dt / OVERGANG);
+    overgang.t = ROLIG ? 1 : Math.min(1, overgang.t + dt / (overgang.zoom ? ZOOM_KERNE : OVERGANG));
     const t = overgang.t;
     const blød = t * t * (3 - 2 * t);
-    if (overgang.fra) {
-      overgang.fra.sætSynlighed(1 - blød);
-      overgang.fra.gruppe.scale.setScalar(overgang.retning === 'ind' ? 1 + blød * 1.5 : 1 - blød * 0.6);
-    }
-    overgang.til.sætSynlighed(blød);
-    overgang.til.gruppe.scale.setScalar(1);
-    if (t >= 1) {
+    if (overgang.zoom) zoomKerne(overgang.til === tegninger.kerne ? blød : 1 - blød);
+    else {
       if (overgang.fra) {
-        overgang.fra.sætSynlighed(0);
-        overgang.fra.gruppe.scale.setScalar(1);
+        overgang.fra.sætSynlighed(1 - blød);
+        overgang.fra.gruppe.scale.setScalar(overgang.retning === 'ind' ? 1 + blød * 1.5 : 1 - blød * 0.6);
       }
-      overgang = null;
+      overgang.til.sætSynlighed(blød);
+      overgang.til.gruppe.scale.setScalar(1);
+    }
+    if (t >= 1) {
+      const { zoom } = overgang;
+      slutOvergang();
+      if (zoom) sætGrænser(niveau);
     }
   }
   // Stigen: atomerne tæt på, båndene længere væk
@@ -438,6 +489,11 @@ function opdater(dt, tid) {
     stårFast = fast;
     if (fast || verden.styring.autoRotateSpeed === 0) verden.styring.autoRotateSpeed = fast ? 0 : DREJ;
   }
+  // (introturens DNA-scene har stjernerne)
+  væske.vis(!introKører());
+  væske.vælg(væskeSted(), niveau !== 'celle' && niveau !== 'kerne');
+  væske.sidst(!overgang && (vist === tegninger.kerne || (vist === tegninger.celle && tegninger.celle.hel())));
+  væske.opdater(dt);
   navneskilt.flyt();
   lp.opdater(dt);
   o2.opdater();
@@ -874,6 +930,7 @@ export function tilIntro() {
   gåTil('atomer', 'ind');
   overgang = null;
   for (const t of Object.values(tegninger)) { t.sætSynlighed(t === stige ? 1 : 0); t.gruppe.scale.setScalar(1); }
+  væske.vis(false);
   return {};
 }
 
@@ -885,11 +942,12 @@ export function stopLiv() {
   o3.stopLab(false);
   o4.stopLab(false);
   verden.opdateringer.delete(opdater);
-  overgang = null;
+  slutOvergang();
   for (const t of Object.values(tegninger)) {
     t.sætSynlighed(0);
     t.gruppe.scale.setScalar(1);
   }
+  væske.vis(false);
   vist = null;
   stårFast = false;
   navneskilt.skjul();
@@ -918,6 +976,12 @@ export function testAdgang() {
     celleKlar: () => tegninger.celle.klar(),
     celleÅbn: (t, hold) => tegninger.celle.blender()?.åbn(t, hold),
     celleNavn: () => navneskilt.id(),
+    væske: () => væske.test(), // { til, sted, vægte, tegnes }
+    // Hvor cellens og cellekernens kerne er (midten og radius), til skiftet mellem dem
+    kerner: () => {
+      const { celle, kerne } = tegninger;
+      return { celle: { midt: celle.mål.getWorldPosition(new THREE.Vector3()).toArray(), r: celle.målRadius * celle.gruppe.scale.x }, kerne: { midt: kerne.gruppe.position.toArray(), r: kerne.radius * kerne.gruppe.scale.x } };
+    },
     // Et punkt på skærmen, hvor et tryk rammer en ting (id fra js/data/liv/cellen.js), fundet ved at prøve et gitter over cellen
     cellePunkt: (id) => {
       const h = verden.hul, n = 40;

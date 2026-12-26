@@ -1,0 +1,66 @@
+# Blender, del 2: hele scener og borde
+
+*Delt fra [blender.md](blender.md) 26. december 2026, fordi den var over 20 KB. Reglen om, hvornår noget laves i Blender, og faldgruberne står dér.*
+
+## En hel scene fra Blender med datoen i koden (Stå i Danmark, 24. december 2026)
+- **Del det efter, hvad der flytter sig:** Hus, træets skelet, cykel og barn er modeller. Løv, græs, hæk, lys og himmel laves i koden, fordi de følger datoen. Hvert blad har sin egen grænse i shaderen, så `sæt(dag)` kun ændrer nogle få tal.
+- **Vis det, teksten siger:** "Næsten så lang som to biler" var svær at tro på, før der stod to biler. Kridt på græsset kunne ikke ses fra en lav vinkel (13°). Omrids, der står op og vender mod kameraet, virkede med det samme.
+- **Hele kuplen er for lille på en telefon.** Dér starter man tæt på det, trinet handler om, og "Hele haven" er knappen.
+- **Mål oprydningen fra besøg til besøg** (`renderer.info.memory`), ikke fra før det første. Andre billeder (Jordens) hentes undervejs og ligner en læk, også fra første til andet besøg, når maskinen har travlt. En rigtig læk vokser hver gang, så testen prøver op til fire besøg.
+- **Guld i kode uden Blender** (introturens hylde, 24. december 2026): Rent metal er sort, når det ikke har noget at spejle, og så kan titlerne ikke læses. Halvt metal med guldfarven under gav både glans og tekst, der kan læses. Et lille rum med tre lysende flader (`PMREMGenerator.fromScene`) er nok at spejle.
+- **Mange materialer koster ventetid uden grafikkort:** `lavShadereFørst` tager ét materiale pr. billede i testbrowseren. Saml materialerne om få slags, lav hver slags én gang, og hold scenen skjult imens (24 s blev til 5-7 s).
+
+## Batteriet på et bord (25. december 2026)
+- **Lodret aluminium blev brunt, også med en kølig tone.** Halvt metal (`metalness` 0,45) med lys fra rummet og lidt `uSelv` gav lyst metal med det samme.
+- **Sæt et skilt ved den ting, det handler om:** "Afbryder: slukket" stod ved siden af pæren. Det var lettere at bytte om på tingene i modellen end at flytte skiltet, for kortet dækker den anden side.
+- **Skal to billeder sammenlignes med tal, så stil alt ens:** Nyt batteri og samme frø lige før. Ionernes lysstyrke svingede 15 op og ned, før de sad ens. Kører flere sider på én gang, kan et tal stadig være forkert, så tag det om alene.
+- **Lyse flader, der peger op mod lampen, brænder ud** (hjulets tal og papiret i Låsen L1b): Giv dem en mørkere farve i materialet i stedet for at skrue ned for lampen.
+- **Nat på et bagt bord** (Låsen, trin 5, 25. december 2026): Dæmpes kun lampen, bliver messingen ved med at være lys, for den lever af spejlingen af rummet. Lad lampens farve og `uLampe` (ét fælles tal for alle materialerne) følges ad.
+- **Den samme model flere gange:** `InstancedMesh` virker med shaderen i `bagt.js`, også i skyggen. Tag formen og dens plads (`matrix`, for den pakkede `.glb` har sin egen skala) fra den, der allerede er i scenen, og giv kopierne deres eget materiale med de samme `onBeforeCompile` og `customProgramCacheKey`.
+
+## Atomets toner (26. december 2026, `billeder/kvante/lav_toner.py` og `js/kvante/toner-blender.js`)
+- **Lad koden beholde sine net, og skift kun formen og materialet.** Koden viser, skjuler, toner og flytter selv stolperne, motoren og lampen. Med de samme net og de samme nulpunkter virkede hele turen i første forsøg. Lav derfor hver del om sit eget nulpunkt, som er det samme som den gamle forms.
+- **En stang, der skal kunne blive længere,** strækkes ikke med `scale`, for så bliver foden også strakt. Flyt alle punkter under et knæk lige langt ned. Normalerne passer stadig, fordi stangen er lige.
+- **Toner delene hver for sig, skal de have hver deres materiale.** Shaderen er den samme, så det koster ikke en ny. Toningen læser materialernes styrke, når den laves, så lav den igen efter byttet, mens delene står fuldt fremme.
+- **`lavHentModel` henter med det samme, den laves.** Lav den først, når scenen åbnes (`henter ??= …`), ellers hentes modellen, også når man aldrig kommer derhen. Testen ser efter det.
+- **Lyset i trinene løb sammen på grund af gløden, ikke formen.** Farver under 1 og kanter på det halve gjorde trinene tydelige uden at flytte noget. Trin 5 og 6 står så tæt i virkeligheden, at de kun kan ses hver for sig tæt på.
+- **To flader i præcis samme højde flimrer** (glassets bund og bordets overside, også i den gamle). 0,006 op er nok.
+- **Messing, der mest spejler vægge, blev orange igen.** Tonen `GULD` (0,82, 0,77, 0,35) passede på kraver, klemmer og ringe.
+
+## Gennem bakken (26. december 2026, `billeder/kvante/lav_bakke.py`, `js/kvante/bakke-blender.js` og `bakke-lys.js`)
+- **Et billede på noget usynligt (energi) skal ikke ligne en ting.** Det lyser selv, kaster ingen skygge og toner ud, før det når bordet. Så ligner det ikke længere noget, der er skruet fast. Det laves i koden, fordi formen skifter med skyderne.
+- **Mål det svage ved siden af det lyse.** Den første bakke af lys var flot, men bølgen inde i den var sværere at se end før. Lysstyrken på bølgen og lige ved siden af viste det med det samme (`bakke-billeder.mjs`). Den svagere bakke gav en større forskel end i dag (1,7 gange på pc, dobbelt på tablet).
+- **Rent stål er mørkt i et mørkt rum.** Shaderen `metal` spejler kun rummet og får intet lys fra lampen, så kuglerne næsten forsvandt på en telefon. Små ting, der skal følges med øjet, får `lak` i en lys farve. Pas på gløden: Med farven 0,8 lyste kuglen som en pære, 0,4 var rigtigt.
+- **En toning i faste højder skjuler de lave udgaver.** Fladen tonede ind over 0,55, og så var en bakke på 0,6 næsten væk. Lad toningen følge højden, og prøv skydernes yderpunkter, ikke kun standarden.
+- **`F.skrue` er 0,07 høj** og bliver til pigge på små apparater. `hoved` i `lav_bakke.py` er et fladt skruehoved i alle størrelser.
+- **Billeder i flere størrelser kan køre samtidig** (4 kerner: tre til fire af gangen), men tiden pr. billede måles alene.
+- **Et før og efter-billede kan vise den gamle to gange.** Med `SKARP=2` er testmaskinen så langsom, at modellen ikke når frem på 6 sekunder, og så kommer nødløsningen uden en fejl. Værktøjet tjekker nu `blender().på` og stopper, hvis den nye ikke er på. Gør det samme i det næste værktøj, og se altid billedet, før det sendes.
+
+## Filmen over Olympus Mons, prøven (26. december 2026, `billeder/solsystem/lav_olympus_film.py` og `olympus_film_*.py`)
+- **Der findes et højdekort over Mars i 20 m** (USGS, CTX Analysis Ready Data på AWS, `astrogeo-ard`, CC0). Programmets kort har 220-520 m. Striberne passer ikke sammen af sig selv: En lå ca. 500 m forkert. Ret dem ind mod hinanden med krydskorrelation i felter, der er **normeret**. Uden det blev svaret altid 0.
+- **Knæk, ringe og sømme kommer ved kanten af det udfyldte.** Glat et bælte på ca. 14 punkter langs kanten. Gør det ikke, hvor der er skarpe kløfter: Ved skrænten blev de bløde.
+- **Se hele klippet, før det kaldes færdigt.** Tre små spidser i kortet blev til sorte ruder på væggen i de sidste to sekunder. De første 40 billeder var fine. Tegn hvert 12. billede i lille størrelse først.
+- **Himlen ved Solen blev hvid, fordi landet styrede lyset.** Med lavere eksponering, en filmkurve, der holder farven (90 % lysstyrke), og mere fremadrettet spredning i grønt blev den blå. Prøv farverne på gemt, utonet lys (`_lys.npz`). Det tager sekunder, ikke minutter.
+- **Støvluften regnes bagefter** ud fra afstanden (numba, ca. 3,5 s). Volumen i Cycles ville sandsynligvis tage meget længere uden grafikkort (ikke målt).
+- **Nettet må ikke regnes for hvert kamera i klippet.** Hvert ottende er nok, og nettet er det samme hele vejen, så intet flimrer.
+- **Kompositoren stopper uden grafikkort:** `scene.render.compositor_device = 'CPU'`.
+- **Fotos på 16.384 punkter bruger al hukommelsen.** Tag ét ad gangen, og kør ikke to tunge job samtidig.
+
+## Film af et landskab (Olympus Mons, prøve 2, 26. december 2026)
+- **Find udsigten først, i 640 × 360:** 16 små billeder tog under to minutter og ændrede valget. Vinklen fra nord så bedre ud end alle dem, der var tænkt på forhånd.
+- **"Skygge til form":** Et samlet foto med kendt retning til Solen kan regnes om til små højder og lægges oven på et groft højdekort. Så får hele bjerget ens detaljer, og lyset kan komme fra en anden side. Striber af finere kort gav lige streger i lav sol (`form()` i `billeder/solsystem/olympus_film_bjerg.py`).
+- **Et foto med skygger i må ikke males på, hvis Solen står et andet sted:** Kraterne bliver belyst fra den forkerte side (fejl i prøve 1).
+- **Kanten mod himlen:** Regn luften to gange i de pixel, der er både land og himmel, og bland efter alfa. Dybden alene giver takker.
+- **Lange kørsler:** Gem hvert billede under et midlertidigt navn og omdøb det. Så kan kørslen dræbes når som helst (prøvet).
+- **En stor, ukomprimeret fil hos USGS** hentes i 12 dele med `Range`: 9 sekunder i stedet for flere minutter.
+
+## Sten og jord tæt på (Olympus Mons, prøve 2 del B, 26. december 2026, `olympus_film_sten.py`)
+- **Læg nulpunktet ved kameraet, og regn i meter.** Så kan en sten på 1 cm og en calderavæg 60 km væk stå i den samme scene uden at ryste.
+- **Jorden i tre lag:** 5 mm mellem punkterne (41 m), 30 cm (2,5 km) og kortets 20 m. Trekanterne deles efter, hvad en pixel kan se. Det blev kun 2,3 mio. Regn normalerne fra den fulde højde, **før** et felt sænkes under et andet, ellers får det mørke kanter.
+- **143.000 sten kan sagtens være med** (33 s pr. billede i 16 samples) som kopier af 14 former (hver ca. 100.000-300.000 trekanter). Lav dem som almindelige objekter, der deler net.
+- **Stenene ser først rigtige ud, når jorden retter sig efter dem:** 16-44 % begravet, støv op ad siden og en lille hale i læ for vinden.
+- **Solen fra siden** gør sten til former. Med Solen forfra blev de mørke pletter.
+- **Find en fejl ved at slå stedet op, ikke ved at gætte.** En tynd, mørk streg blev rettet tre gange som en samling mellem to felter. Afstanden i de mørke pixel viste, at den lå 9 m væk, midt i et felt: Det var et klippetrin på få millimeter.
+- **Støj, der skal rulles (`np.roll`), skal gå rundt i ring.** Ellers kommer der lige streger på stenene.
+- **Kanter mellem land og land:** Skriv afstanden ud som en AOV (så blandes den over pixlen ligesom farven), og bland luften for den nærmeste og den fjerneste nabo efter den. Det er gratis i forhold til dobbelt opløsning.
+- **Ændres en fælles funktion (`læs_pas`, `læg_sammen`, `materiale`), så regn ét billede af hver scene, der bruger den.** Åbningen var gået i stykker, og det ses ikke i de automatiske tests.

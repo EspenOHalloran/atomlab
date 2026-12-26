@@ -91,5 +91,44 @@
 - Rytmen: 2ᵏ mod 21 = 2, 4, 8, 16, 11, 1. 2ᵏ mod 15 = 2, 4, 8, 1 (rytme 4, giver 3 og 5). Med 2 som starttal er rytmen 12 for 35, 60 for 143 og 72 for 323.
 - Lille RSA (til laboratoriet): 61 · 53 = 3233, offentlig nøgle 17, hemmelig nøgle 2753. Tallet 65 bliver til 2790 og tilbage til 65.
 
-## 8. Slå op igen, før teksterne skrives
-NSA's egen side og hvad der siden er kommet frem (bed om www.nsa.gov), rekorden med Shor (21), rekorden for almindelige computere (270 cifre), Cloudflares tal, og om Falcon og HQC er færdige.
+## 8. Teksterne i trin 4 og 5 (L2a)
+*Slået op igen 25. december 2026. Teksterne er valgt af orkestratoren 25. december 2026, kan ændres af jer. Begge trin er bygget samme dag. Svarene på gættet og panelets tekster i trin 5 følger de samme kilder.*
+
+| Tekst | Kilde | |
+|---|---|---|
+| Trin 4: "2, 4, 8, 16, 11, 1", rytmen 6, "Tal nummer 3 er 8, og 8 − 1 = 7", 7 går op i 21, og 9 og 21 kan begge deles med 3. Låsen 143 har rytmen 60 | regnet (afsnit 7, `tests/kvante-laas.mjs`) | S |
+| Trin 4: "En stor nok kvantecomputer kunne finde den, fordi bølgerne til de forkerte rytmer slukker hinanden" | Wikipedia "Shor's algorithm" (afsnit 3) | RS |
+| Mærket: "Kvantecomputerens rekord: 21 (2012), og med hjælp" | Wikipedia "Integer factorization records": "The largest number reliably factored by Shor's algorithm […] is 21 which was factored in 2012" (Nature Photonics 6, 773). "Med hjælp": afsnit 3. Større tal er delt med andre metoder, men det meste af arbejdet lå på en almindelig computer | RS |
+| Trin 5: "En låst kasse kan gemmes, til nogen en dag kan åbne den" | blog.cloudflare.com, "2026 Radar Year in Review": "Traffic encrypted now can be recorded and decrypted later" | S |
+| Trin 5: "ca. tre ud af fire besøg fra mennesker en ny slags lås i slutningen af 2026" | samme: "73% of human HTTPS connections" (forbindelser, ikke personer) | S |
+| Trin 5: "Den bruges sammen med en gammel, så begge skal åbnes" | samme: X25519MLKEM768, "the connection stays secure as long as either holds" | S |
+| Trin 5 (panelet): "Ingen ved, om og hvornår det sker i virkeligheden, og ingen har bevist, at den nye lås holder" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure". At der ingen er i dag: punkt 3 øverst | RS |
+| Trin 5: "et andet regnestykke, som ingen kender en genvej til" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure" | RS |
+
+- **Den grønne lås bliver siddende på hylden,** men ingen tekst må sige eller antyde, at den aldrig kan åbnes. Årene har intet tal, for ingen ved hvornår.
+
+## 9. Slå op igen, når teksterne rettes
+NSA's egen side og hvad der siden er kommet frem (www.nsa.gov er ikke åben), rekorden med Shor (21), rekorden for almindelige computere (270 cifre), Cloudflares tal, og om Falcon og HQC er færdige.
+
+## 10. Laboratoriet, kortene og opsamlingen (L2b)
+*Faktatjekket 25. december 2026, før turen kom frem for alle. Teksterne er valgt af orkestratoren 25. december 2026, kan ændres af jer. S, RS og U som øverst.*
+
+| Tekst | Resultat | Kilde | |
+|---|---|---|---|
+| "På papiret gør den en nøgle på 256 bit cirka lige så svær at finde, som en på 128 bit er for en almindelig computer. I praksis regner man med, at den hjælper endnu mindre" | **Rettet** (før uden "på papiret" og "i praksis") | Wikipedia "Grover's algorithm": 256 bit "in roughly 2^128 iterations". csrc.nist.gov, PQC FAQ: "quite likely that variants of Grover's algorithm will provide no advantage" | S |
+| "Er nøglen lang nok, regner man med, at koden holder" | OK | NIST IR 8547 (den færdige, 2026) afsnit 4.1.3: "significantly less vulnerable", og NIST venter ikke at skulle skifte dem | S |
+| "Så vidt man ved, kan den ikke åbne alt" | **Rettet** (før "Den kan ikke åbne alt"): Hvilke koder nyheden fra december rammer, er ikke offentligt | afsnit 5 | RS |
+| "et mønster af prikker … i hundredvis af retninger i stedet for to" | OK | FIPS 203: 𝑛 = 256 tal gange 2, 3 eller 4 (512 til 1024, som navnene ML-KEM-512, -768 og -1024). blog.cloudflare.com, "a beginner's guide to lattice cryptography": "easy in two dimensions, it gets harder in higher dimensions" | S |
+| "SLH-DSA … bygger på et andet regnestykke. Den er en reserve, hvis ML-DSA viser sig at være svag" | **Rettet** (før "noget andet" og "klogt med to slags") | nist.gov, 13. august 2024: "based on a different math approach than ML-DSA, and it is intended as a backup method in case ML-DSA proves vulnerable" | S |
+| Rivest, Shamir og Adleman 1977, Cocks 1973 og hemmeligt til 1997, Diffie og Hellman 1976 | OK | Wikipedia "RSA cryptosystem", "Clifford Cocks" og "Public-key cryptography" | RS |
+| 270 cifre (19. september 2026) og 21 (2012) | OK, stadig rekorderne | Wikipedia "Integer factorization records" | RS |
+| "I december 2026 har maskinerne hos IBM, Google og Quantinuum 98 til 156 qubits" | **Rettet** (før "de største maskiner i drift") | [kvantecomputeren.md](fakta-kvantefysik/kvantecomputeren.md) | S |
+| "Mange af de gamle låse bruger andre regnestykker end primtal, og en stor nok kvantecomputer kunne også åbne dem" | **Rettet** (før "mange rigtige låse" og "de fleste af dem": tre ud af fire besøg hos Cloudflare bruger nu en ny lås) | Wikipedia "Post-quantum cryptography": de tre regnestykker, som Shors metode løser | RS |
+| "Ingen har bevist, at låsene holder … ingen offentligt kendt måde at åbne dem hurtigt på med de computere, der findes i dag" | **Rettet** (en stor kvantecomputer ville have en hurtig vej til de gamle) | samme | RS |
+| "Som regel låser man kun en lille, tilfældig nøgle" og "Rigtige låse blander noget tilfældigt i" | OK | Wikipedia "Public-key cryptography" (hybrid cryptosystems) og "RSA cryptosystem" (padding) | RS |
+| "Vil du vide mere?": n, e, d, resten 1 ved (p − 1) · (q − 1), og rytmen med lige og ulige længde | OK | regnet (`tests/kvante-laas-egen.mjs`) | S |
+| Trin 5: "Derfor er man i gang med at skifte til nye låse" | **Rettet** (før "Derfor får nye beskeder nye låse nu", men ikke alle gør) | blog.cloudflare.com: 73 % | S |
+| Opsamlingen: "Beskeder og netbank er beskyttet af regnestykker, som er svære at regne baglæns. En stor nok kvantecomputer kunne gøre det ved de gamle låse" | **Rettet** fra drejebogens "som ingen kender en hurtig vej tilbage i" (Shors metode er en) | afsnit 2 og 3 | RS |
+| Ordbogen: kryptering, primtal og kvantesikker kryptering | OK. "Sikker" forklares som "så vidt man ved" | afsnit 1 og 4. 12 = 2 · 2 · 3 er regnet | RS |
+
+- **Udeladt:** Nyheden fra december 2026 (afsnit 5). `www.nsa.gov` var ikke åben 25. december 2026, og jeres svar var: kun med NSA's egen side og en uafhængig kilde.

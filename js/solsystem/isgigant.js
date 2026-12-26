@@ -69,11 +69,11 @@ const MÅNE_SEG = TEST_HURTIG || LAV_KVALITET ? 64 : 96;
 const LILLE_LYS = 5;
 const BANE_FRA = 30, BANE_TIL = 60; // banerne toner frem, når kameraet er så langt ude (enheder af 10.000 km)
 // Flybyen (UN5): "Start flyby" venter højst FORHÅND_TID på kortene (som ved Jupiter). ÅR_TID: så mange sekunder tager
-// det, når skyderen "År" kører af sig selv (Uranus' stop 2). VOYAGER_DATO: Voyager 2 ved Uranus.
+// det, når skyderen "År" kører af sig selv (Uranus' stop "Et år er 84 år"). VOYAGER_DATO: Voyager 2 ved Uranus.
 const FORHÅND_TID = 8000;
 const ÅR_TID = 8;
 const VOYAGER_DATO = { uranus: new Date(Date.UTC(1986, 0, 24)) };
-const JÆVNDØGN = { uranus: new Date(Date.UTC(2007, 11, 8)) }; // Uranus' stop 2 ses fra Solens retning ved jævndøgn
+const JÆVNDØGN = { uranus: new Date(Date.UTC(2007, 11, 8)) }; // "Et år er 84 år" ses fra Solens retning ved jævndøgn
 
 // Årstal (med decimaler) og dato
 export const årTilDato = (år) => new Date(Date.UTC(2000, 0, 1, 12) + (år - 2000) * 365.25 * 864e5);
@@ -429,17 +429,23 @@ export function lavIsgigant(cfg) {
       // Kameraet ved en måne: 60° fra Solen om aksen og på 0,65 gange Solens bredde, så der er lidt skygge at se. Det
       // følger skyderen "År" uden spring ved jævndøgn: I 2026 ses den nordlige halvdel (aldrig fotograferet), i 1986 den
       // sydlige (Voyagers billeder).
-      function måneRetning() {
+      // Et stop på flybyen kan vælge den østlige længde på månen, der vender mod kameraet (længde). Det bruges kun, når Solen
+      // står tæt på månens pol (1986), for så er lyset næsten ens hele vejen rundt.
+      function måneRetning(m, længde) {
         const b = Math.asin(THREE.MathUtils.clamp(sol.dot(akse), -1, 1));
-        const vandret = sol.clone().addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, 60 * GRAD);
+        const vandret = new THREE.Vector3();
+        if (længde != null) {
+          const v = m.vinkel + Math.PI + længde * GRAD; // længde 0° vender mod planeten (placerMåner)
+          vandret.set(Math.cos(v), 0, -Math.sin(v)).applyQuaternion(planetG.quaternion);
+        } else vandret.copy(sol).addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, 60 * GRAD);
         return vandret.multiplyScalar(Math.cos(b * 0.65)).addScaledVector(akse, Math.sin(b * 0.65)).normalize();
       }
-      const flyvTilMåne = (m) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(), min: m.r * 1.15, max: 450 });
-      function flyvBesøg(m) {
+      const flyvTilMåne = (m, længde) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(m, længde), min: m.r * 1.15, max: 450 });
+      function flyvBesøg(m, længde) {
         visning = m.id;
         udAfSkygge(m);
         hentKort(m);
-        flyvTilMåne(m);
+        flyvTilMåne(m, længde);
       }
       function besøg(m) {
         flyvBesøg(m);
@@ -448,7 +454,8 @@ export function lavIsgigant(cfg) {
       }
 
       // ---------- UN5: stederne (cfg.steder) ----------
-      // Nordpolen (Uranus): kameraet over polen på Solens side, så kappen ses i sollys
+      // Nordpolen (Uranus): hele planeten skråt oppefra på Solens side med polen øverst, så man ser både den lyse kappe og det
+      // blå uden for den (set lige ned fyldte kappen hele skiven, og man kunne ikke se, at det er en kappe)
       const polOp = new THREE.Vector3(), polPunkt = new THREE.Vector3();
       const vandretSol = (drej = 0) => {
         const v = sol.clone().addScaledVector(akse, -sol.dot(akse));
@@ -458,11 +465,10 @@ export function lavIsgigant(cfg) {
       function flyvPol() {
         visning = 'nordpol';
         polOp.copy(akse);
-        polPunkt.copy(akse).multiplyScalar(R * FLAD);
-        const v = 65 * GRAD;
+        polPunkt.copy(akse).multiplyScalar(R * 0.12);
+        const v = 20 * GRAD; // kappens kant ligger ved 35-60° bredde (prøvet med billeder: 15-65°)
         const retning = vandretSol().multiplyScalar(Math.cos(v)).addScaledVector(polOp, Math.sin(v));
-        const afstand = passer(R * 0.75); // kappen fra ca. 60° bredde og op
-        rejse.flyv({ fokus: () => polPunkt, op: () => polOp, afstand, retning, min: 0.3, max: Math.max(8, afstand * 1.3) });
+        rejse.flyv({ fokus: () => polPunkt, op: () => polOp, afstand: passer(R * 1.15), retning, min: R * 1.15, max: 450 });
       }
       // De mørke ringe (Uranus): tæt på fra den side, Solen lyser på, med epsilon-ringen foran og planeten bagved
       const ringPunkt = new THREE.Vector3(), ringOp = new THREE.Vector3();
@@ -478,7 +484,7 @@ export function lavIsgigant(cfg) {
         const retning = ud.multiplyScalar(Math.cos(e)).addScaledVector(ringOp, Math.sin(e)).normalize();
         rejse.flyv({ fokus: () => ringPunkt, op: () => ringOp, afstand: passer(3.6), retning, min: 0.2, max: 450 });
       }
-      // I skyggen (Uranus' stop 5 og Neptuns ringbuer): kameraet bag planeten, så Solen er skjult, og ringene ses i
+      // I skyggen (Uranus' sidste stop og Neptuns ringbuer): kameraet bag planeten, så Solen er skjult, og ringene ses i
       // modlys. Vinklen mellem planetens midte og Solen set fra kameraet er mindre end planetens vinkelradius.
       function flyvSkygge(id) {
         visning = id;
@@ -531,9 +537,9 @@ export function lavIsgigant(cfg) {
         rejse.flyv({ fokus: () => pletVed().punkt, op: () => pletRamme.op, afstand, retning, min: 0.12, max: Math.max(6, afstand * 1.25) });
       }
       // Et sted i træet: flyv derhen (flybyen sætter selv sin undertekst)
-      function flyvSted(id) {
+      function flyvSted(id, længde) {
         if (id === 'maaner') flyvMåner();
-        else if (erMåne(id)) flyvBesøg(måneMed(id));
+        else if (erMåne(id)) flyvBesøg(måneMed(id), længde);
         else if (id === 'nordpol') flyvPol();
         else if (id === 'ringe') flyvRinge();
         else if (id === 'skygge' || id === 'buer') flyvSkygge(id);
@@ -561,7 +567,7 @@ export function lavIsgigant(cfg) {
       }
 
       // ---------- UN5: flybyen (cfg.tur, js/solsystem/flyby.js) ----------
-      // Skyderen "År" kan køre af sig selv (Uranus' stop 2: fra i dag tilbage til 1986). Den stopper, når man selv
+      // Skyderen "År" kan køre af sig selv (Uranus' stop "Et år er 84 år": fra i dag tilbage til 1986). Den stopper, når man selv
       // trækker i skyderen eller går et andet sted hen.
       let årTur = null; // { fra, til, t } (t fra 0 til 1)
       const voyagerÅr = VOYAGER_DATO[cfg.id] ? datoTilÅr(VOYAGER_DATO[cfg.id]) : årNu;
@@ -585,7 +591,7 @@ export function lavIsgigant(cfg) {
           else if (stop.kamera === 'sol') helPlanet(BÅND_RETNING);
           else if (stop.kamera === 'side') helPlanet(sideRetning);
           else helPlanet(START);
-        } else flyvSted(v);
+        } else flyvSted(v, stop.længde);
         forklaring(stop.nu + (nr === TUR.length - 1 ? cfg.tur.slut : ''));
       }
       const flyby = TUR.length ? lavFlyby({ stop: TUR, fase, forklaring, flyvTil: flyvTilStop, skift: () => lavKnapper(), slut: cfg.tur.slut }) : null;
@@ -850,6 +856,14 @@ export function lavIsgigant(cfg) {
           },
           tur: () => ({ trin: flyby?.trin ?? null, flyver: rejse.flyver, skala: rejse.skala, afstand: rejse.afstand, årTur: !!årTur, klar: flybyKlar }),
           flybyStop: () => TUR.map((t) => ({ id: t.id, visning: t.visning ?? t.id, titel: t.titel, tekst: t.tekst, egenSide: !!cfg.sider?.[t.visning ?? t.id] })),
+          // Kameraet set fra det, det ser på: vinklen til IAU's nordpol og til Solen (grader)
+          kameraVed: () => {
+            const ret = kamera.position.clone().sub(orbit.target).normalize().applyQuaternion(rejse.drejning.clone().invert());
+            const m = erMåne(visning) ? måneMed(visning) : null; // og den østlige længde på månen, der vender mod kameraet
+            const lok = ret.clone().applyQuaternion(planetG.quaternion.clone().invert());
+            const længde = m ? THREE.MathUtils.euclideanModulo((Math.atan2(-lok.z, lok.x) - m.vinkel) / GRAD, 360) - 180 : null;
+            return { pol: ret.angleTo(akse) / GRAD, sol: ret.angleTo(sol) / GRAD, længde };
+          },
           // Er Solen skjult bag planeten set fra kameraet (I skyggen og ved ringbuerne)?
           solSkjult: () => {
             planet.mesh.getWorldPosition(midt);

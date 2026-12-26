@@ -485,3 +485,11 @@
   - Åbn Kosmos › Supernova. Er stjernen nu lige så flot som Solen? Zoom helt ind, og se boblerne skifte.
   - Tryk "Vis lagene", og drej. Tryk "Lad stjernen eksplodere": Er skiftet fra stjerne til brag glidende?
   - Se scenen i introturen på Tab A11: Hakker den, når stjernen kommer frem? Med `?maal#kosmos:supernova` kan farten kopieres (sammen med nr. 81).
+- **M. Atomets toner med nye apparater** (ny, 26. december 2026, dig alene)
+  - *Hvor:* `?maal&toner=blender&forloeb=toner#kvante` på Tab A11, hele turen og så "Udforsk selv". Så det samme uden `toner=blender&`.
+  - *Hold øje med:* Er de lige glatte (de to tal)? Kan trappens trin, strengen og skyen ses mindst lige så godt? Skal alle have den nye?
+  - *Svar 26. december 2026:* "Kører fint:" og "ja, skift begge til alle". Målt: gennemsnit 64 billeder/s, median 13 ms, 95 % under 28 ms, 99 % under 43 ms over 28 s. 11 ryk over 50 ms, de største 293 ms (8 nye shadere) og 250 ms (6 nye shadere, lige efter "Udforsk selv"). Teksturer ca. 101 MB.
+- **N. Gennem bakken med nye apparater** (ny, 26. december 2026, dig alene)
+  - *Hvor:* `?maal&bakke=blender&forloeb=bakken#kvante` på Tab A11, hele turen og så "Udforsk selv" med tyk, tynd, høj og lav bakke. Så det samme uden `bakke=blender&`.
+  - *Hold øje med:* Er de lige glatte (de to tal), også mens kuglerne ruller? Ligner bakken lys og ikke en ting? Ses bølgen inde i den bedre? Skal alle have den nye?
+  - *Svar 26. december 2026:* "ja, skift begge til alle". Målt: gennemsnit 73 billeder/s, median 11 ms, 95 % under 22 ms, 99 % under 33 ms over 24 s. 6 ryk over 50 ms, alle i de første sekunder, det største 442 ms (13 nye shadere, 358 ms). Teksturer ca. 100 MB. Målingen viser ikke, om hele turen blev kørt.

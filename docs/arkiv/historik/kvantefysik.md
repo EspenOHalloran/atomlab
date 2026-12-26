@@ -1,5 +1,40 @@
 # Historik: Kvantefysik
 
+Flyttet 26. december 2026 (da alle fik Atomets toner og Gennem bakken fra Blender):
+
+**Gennem bakken med apparater fra Blender og en bakke af lys, kun med `?bakke=blender` (26. december 2026):** Bordet, skinnen og fangerne er rigtige apparater, og bakken er rent lys, så den ikke ligner en ting. Bølgen inde i den ses tydeligere (forskellen i lysstyrke er 1,7 gange så stor på pc og dobbelt så stor på tablet) ([billedet](../../blender-proeve/bakke.jpg), [dommen](../../plan-grafisk-loeft.md#gennem-bakken-dommen-26-december-2026), [koden](../../kode/kvante-6.md)). Turen viser det samme som før, og ingen tekster er ændret.
+- **Valgt af Claude, kan ændres af jer:** Kuglerne er lyse og blanke og ikke af stål, for stål forsvandt på en telefon.
+- **Ikke prøvet:** Farten på Tab A11.
+
+Flyttet 26. december 2026 (efter Gennem bakken fra Blender):
+
+**Atomets toner med apparater fra Blender, kun med `?toner=blender` (26. december 2026):** Bordet, stolperne, motoren, lampen og skærmen er rigtige apparater, og trappens lys er dæmpet, så trinene kan ses hver for sig ([billedet](../../blender-proeve/toner.jpg), [dommen](../../plan-grafisk-loeft.md#atomets-toner-dommen-26-december-2026), [koden](../../kode/kvante-3.md)). Turen viser det samme som før, og ingen tekster er ændret.
+- **Valgt af Claude, kan ændres af jer:** Lampen står forrest til venstre (som ved Låsen), så motorens skygge ikke falder under atomet, og den er skruet ned i turen.
+- **Ikke prøvet:** Farten på Tab A11.
+
+Flyttet 26. december 2026 (efter Atomets toner fra Blender):
+
+**Låsen L2b, turen "Låsen, alle kan smække" er fremme for alle (25. december 2026, status prøve):** Fem trin, opsamlingen, tre nye ord (kryptering, primtal og kvantesikker kryptering) og laboratoriet "Byg din egen lås" ([arket](../../blender-proeve/laasen-frem.jpg), [laboratoriet](../../blender-proeve/laasen-egen.jpg), [koden](../../kode/kvante-5.md)).
+- **Faktatjekket:** Otte sætninger er skrevet mere præcist ([afsnit 10](../../fakta-kryptering.md)). Nyheden om NSA er udeladt, for www.nsa.gov er ikke åben.
+- **Valgt af orkestratoren 25. december 2026, kan ændres af jer:** Knappen "Din lås", at scenen starter og turen slutter i laboratoriet, og at Lås og Find rytmen står øverst på telefon.
+- **Valgt af Claude, kan ændres af jer:** Kisten med låsen som turens billede på forsiden, og Skyd øverst i bænkens panel på lave skærme, for den femte tur skubbede den ud.
+- **Ikke prøvet:** Farten på Tab A11 og skærmtastaturet på en rigtig tablet.
+
+Flyttet 25. december 2026 (efter låsen L2b):
+
+**Låsen L2a, turens trin 4 og 5 (25. december 2026, ses kun med `?laas#kvante`, til L2b er lavet):** Trin 4: Kransen med seks lamper, hvor rytmen 6 åbner låsen 21. Trin 5: Man skifter den gamle lås med en ny og sender kassen. Nogen på vejen gemmer en kopi, årene går, og de gamle låse springer op ([arket](../../blender-proeve/laasen-trin-5.jpg), [koden](../../kode/kvante-5.md)).
+- **Wow-øjeblikket:** De fem gemte kasser åbner sig én efter én med lys ud af kasserne, og den grønne lås bliver siddende.
+- **Valgt af orkestratoren, kan ændres af jer:** Teksterne og de to svar på gættet.
+- **Valgt af Claude, kan ændres af jer:** Kopien kommer ud af kassen, mens kassen selv rejser videre. Årene vises som tre nætter og dage uden noget tal.
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`), især trin 5 med de seks kasser.
+
+Flyttet 25. december 2026 (efter låsen L2a):
+
+**Låsen L1, turens trin 1-3 (25. december 2026, ses kun med `?laas#kvante`, til L2 er lavet):** Man smækker en hængelås, som kun vennen kan åbne, ganger 11 og 13 til låsens tal og prøver sig frem til 17 og 23 ([arket](../../blender-proeve/laasen-tur.jpg), [koden](../../kode/kvante-5.md)).
+- **Wow-øjeblikket:** Man trækker i låsen, man selv har smækket, og den sidder fast. Så rejser kassen forbi alle, og vennens nøgle åbner den.
+- **Valgt af Claude, kan ændres af jer:** 2 er prøvet fra starten i trin 3. Knappen "Gang dem" gør det samme som trækket. På rejsen står kassen stille, og bordet glider forbi.
+- **Ikke prøvet:** Farten på Tab A11 (`?maal&laas#kvante`) og trækkene med rigtige fingre.
+
 Flyttet 25. december 2026 (efter låsen L1):
 
 **Kvantecomputeren K3, hele turen "Pilen på kuglen" (25. december 2026, fremme for alle, status prøve):** Fem trin: ned gennem maskinen, pilen, to kvarte omgange, to sammenfiltrede qubits og fire kasser. Bagefter kan man lege frit med én qubit, to qubits, fire kasser eller maskinen ([arket](../../blender-proeve/kvantecomputer-tur.jpg), [koden](../../kode/kvante-4.md)).

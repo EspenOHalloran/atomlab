@@ -15,7 +15,7 @@ import { verden, visRumstøv, rumstøvVist } from '../scene3d.js';
 import { glød, skilt } from '../kosmos/faelles.js';
 import { lyd } from '../lyd.js';
 import { gådeMed } from '../data/gaader.js';
-import { lavLinse } from '../kosmos/linse.js';
+import { lavLinse, visNårKlar } from '../kosmos/linse.js';
 import { holdSkyggenSort } from '../kosmos/skygge-sort.js';
 import { fuld, stiplet, stempel } from './streg.js';
 
@@ -54,6 +54,7 @@ const STOR_SKALA = 1.8; // før gættet står hullet alene, større og midt i bi
 // ±3,2 enheder viste ±16,5 af linsens rum). Kosmos' skive er ca. 4 gange større.
 const ENHED = 3.2 / 16.5;
 const HÆLDNING = 0.2; // skiven vippes, så kameraet ser den lidt ovenfra (ca. 11°, som i Kosmos)
+const TÆND = 1; // sekunder: gassen lyser op, når der har været ventet på linsens shader (som i Kosmos)
 const DYK_TÆT = 6; // dykket slutter 6 enheder fra midten i linsens rum (8 M): Skyggen fylder hele billedet
 const BØLGE_Y = -3.35;
 const BØLGE_B = 5.3; // den halve bredde af kurven
@@ -107,7 +108,15 @@ export function lavNær(ctx) {
   const kanter = lavKanter(gruppe, N, ROLIG);
   let lisa = null;
 
+  // Linsens shader kan tage flere sekunder at oversætte (Windows). Kun linsen venter på den (kortet og teksten kan bruges imens), og den vises
+  // først, når den er klar. Før viste scenen sig efter højst 1 s, og så frøs hele siden, til shaderen var færdig (26. december 2026).
+  let åben = true;
+  let sigTil = 0;
   let tilstand = null; // 'hul' | 'tone' | 'ind' | 'inde' | 'svar' | 'lisa'
+  const venter = visNårKlar(linse, { aktiv: () => åben, færdig: () => { clearTimeout(sigTil); if (tilstand === 'hul') linje(T.start); } });
+  if (venter && !linse.flade.visible) sigTil = setTimeout(() => { if (åben && tilstand === 'hul') linje(T.vent); }, 1500);
+  let tændt = venter && !ROLIG ? 0 : 1; // 0-1: hvor meget gassen lyser
+
   let tDyk = 0;
   let dykSkala = 1; // hullets skala, når dykket slutter
   let tid0 = 0;
@@ -210,7 +219,8 @@ export function lavNær(ctx) {
       const k = ROLIG ? 1 : 1 - Math.exp(-dt * 2.5);
       sætHul(hulNu.y + (hulMål.y - hulNu.y) * k, hulNu.skala + (hulMål.skala - hulNu.skala) * k);
     }
-    linse.opdater(tid, 0);
+    if (linse.flade.visible) tændt = Math.min(1, tændt + dt / TÆND);
+    linse.opdater(tid, tændt - 1); // (-1 = mørk gas, 0 = som i Kosmos)
     if (tilstand === 'tone') bølge.opdater(dt, hul.position);
     if (tilstand === 'ind') {
       tDyk += dt;
@@ -232,13 +242,12 @@ export function lavNær(ctx) {
     if (tilstand === 'inde' || tilstand === 'svar') kanter.opdater(dt);
     if (tilstand === 'lisa') lisa.opdater(dt);
     sort.følg(kamera);
-    skygge.slå(hul.visible); // (ellers tog den gløden fra LISA og horisonten midt i billedet)
+    skygge.slå(hul.visible && linse.flade.visible); // (ellers tog den gløden fra LISA og horisonten midt i billedet)
   }
 
   return {
     get drejer() { return tilstand === 'hul' || tilstand === 'tone'; },
     egetKamera: false,
-    iLag: linse.materialer, // (linsens billede tegnes i et lag for sig: shaderne på forhånd, js/gaader/scene.js)
     trin,
     opdater,
     // Et tryk under flyvningen hen mod horisonten springer den over
@@ -251,6 +260,8 @@ export function lavNær(ctx) {
       bølge: bølge.test(), sort: sort.test(), kanter: kanter.test(), lisa: lisa?.test() ?? null,
     }),
     fjern: () => {
+      åben = false;
+      clearTimeout(sigTil);
       skygge.fjern();
       linse.fjern();
       visRumstøv(støvFør);

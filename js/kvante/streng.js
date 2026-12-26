@@ -29,6 +29,7 @@ const STÅ = 0.05; // den stående bølges udsving (af længden)
 const STÅ_SKIFT = 0.45; // s, den stående bølge skifter antal buer
 export const SKINNE_Y = -0.95; // skinnen under strengen (gruppens enheder)
 const SKINNE_Z = 0.3;
+const KNÆK = -1.5; // apparaterne fra Blender: Alt på en stolpe under denne højde følger bordet, når strengen kommer højere op
 
 export function lavStreng() {
   const gruppe = new THREE.Group();
@@ -69,6 +70,7 @@ export function lavStreng() {
   stolpeV.visible = knopV.visible = false;
   gruppe.add(stolpeV, knopV);
   const motorDele = [søjle, motor, hjul, prik, arm];
+  let høje = null; // apparaterne fra Blender: [formen, punkternes y] for stolpen og søjlen (klædOm)
 
   // Skinnen under strengen: motorens fart fra "Langsomt" (venstre) til "Hurtigt" (højre, en pil), en knop og et mærke for
   // hver tone, man har fundet
@@ -302,6 +304,16 @@ export function lavStreng() {
     // Højden over bordet: stolpen og motorens søjle bliver længere, så de stadig står på bordet (gruppens y sættes udefra)
     sætHøjde(h) {
       højde = h;
+      if (høje) {
+        // Stangen bliver længere, og foden beholder sin form
+        for (const [g, y0] of høje) {
+          const p = g.attributes.position;
+          for (let i = 0; i < y0.length; i++) p.array[i * 3 + 1] = y0[i] < KNÆK ? y0[i] - (h - HØJDE) : y0[i];
+          p.needsUpdate = true;
+          g.computeBoundingSphere();
+        }
+        return;
+      }
       for (const st of [stolpe, stolpeV]) {
         st.scale.y = (h + 0.12) / (HØJDE + 0.12);
         st.position.y = -h / 2 + 0.06;
@@ -309,6 +321,36 @@ export function lavStreng() {
       søjle.scale.y = (h - 0.3) / (HØJDE - 0.3);
       søjle.position.y = -h / 2 - 0.15;
     },
+    // Apparaterne fra Blender (js/kvante/toner-blender.js): de samme net får nye former, så resten af koden ikke mærker det.
+    // form(navn) giver formen, og m er { metal, lak }
+    klædOm(form, m) {
+      const nyt = (net, navn, mat, kaster = true) => {
+        net.geometry = form(navn);
+        net.material = mat;
+        net.name = navn;
+        net.castShadow = kaster;
+        net.receiveShadow = true;
+        return net;
+      };
+      for (const net of [stolpe, knop, søjle, motor, hjul, arm]) net.geometry.dispose();
+      nyt(stolpe, 'stolpe', m.metal);
+      nyt(knop, 'klemme', m.metal);
+      nyt(søjle, 'soejle', m.metal);
+      nyt(motor, 'motor_lak2', m.lak);
+      motor.add(nyt(new THREE.Mesh(), 'motor_metal', m.metal));
+      nyt(hjul, 'hjul', m.metal, false); // (drejer og flytter sig hele tiden, så de kaster ingen skygge)
+      nyt(arm, 'arm', m.metal, false);
+      for (const [v, h] of [[stolpeV, stolpe], [knopV, knop]]) Object.assign(v, { geometry: h.geometry, material: h.material, name: h.name, castShadow: true, receiveShadow: true });
+      stolpe.position.set(LÆNGDE, 0, 0);
+      stolpeV.position.set(0, 0, 0);
+      søjle.position.set(-0.42, 0, 0);
+      for (const st of [stolpe, stolpeV, søjle]) st.scale.y = 1;
+      høje = [stolpe, søjle].map((st) => { const p = st.geometry.attributes.position; return [st.geometry, Float32Array.from({ length: p.count }, (_, i) => p.getY(i))]; });
+      this.sætHøjde(højde);
+      tegn();
+    },
+    // Står der stolper på bordet lige nu? (skyggen og mørket under dem)
+    stolper: () => stolpe.visible || søjle.visible,
     kasse: () => new THREE.Box3(new THREE.Vector3(-0.75, -højde, -0.3), new THREE.Vector3(LÆNGDE + 0.1, 0.5, 0.3)),
   };
 }

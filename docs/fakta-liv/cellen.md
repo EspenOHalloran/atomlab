@@ -13,5 +13,7 @@
 | En rigtig celle er næsten gennemsigtig | OK | OpenStax [4.1](https://openstax.org/books/biology-2e/pages/4-1-studying-cells): "individual cells are generally transparent" |
 | Hinderne er tegnet meget tykkere, end de er | OK (cellens hinde ca. 30 gange) | OpenStax [5.1](https://openstax.org/books/biology-2e/pages/5-1-components-and-structure): 5-10 nm |
 | Nogle celler har over 1.000 mitokondrier | OK | [Mitochondrion](https://en.wikipedia.org/wiki/Mitochondrion): en levercelle kan have mere end 2.000, et modent rødt blodlegeme ingen |
+| Væsken er blågrøn i cellen og violet inde i cellekernen: Det er valgt og ikke rigtige farver (PR 2) | OK, når det siges. En rigtig celle er næsten gennemsigtig | OpenStax 4.1 (ovenfor) |
+| Hullerne i cellekernens hinde (porerne) er tegnet lidt for store (PR 2) | OK. Ringen er ca. 0,2 µm bred i tegningen mod ca. 0,12 µm, altså ca. 1½ gange | [Nuclear pore complex](https://en.wikipedia.org/wiki/Nuclear_pore_complex) (ca. 120 nm bred). Antallet står i [review-liv.md](../review-liv.md) |
 
 **Ikke brugt i programmet:** Antallet af ribosomer i en HeLa-celle er 3-10 millioner (BioNumbers [107347](https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107347) og andre). Tegningen har 3.300 på tablet og 7.800 på pc.
