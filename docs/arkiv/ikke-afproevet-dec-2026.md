@@ -135,3 +135,9 @@
   - *Se efter:* Er det nye flottere, også når I ikke er tæt på? Er noget for mørkt eller for blankt? Er der mærker på bordet, hvor batteriet stod, når I skifter til Dynamoen?
   - *Godt nok:* I vil hellere have det nye, og billeder/s på tabletten er næsten som på det gamle. Så bliver det det rigtige bord.
   - **Jeres svar 23. december 2026:** "Brug Blender-bordet, det kører glat på Tab A11".
+
+
+*Målt 26. december 2026 på Tab A11 (docs/maalinger/version-1-2026-12.md): langt over 30 billeder/s.*
+- **L. Farten i Liv** (ny, 25. december 2026, dig alene)
+  - *Hvor:* `?maal#liv` på Tab A11: Cellen, Cellekernen og Stigen, og zoom ind og ud mellem cellen og kernen.
+  - *Hold øje med:* Især Cellekernen. I testbrowseren svingede den fra 7 % hurtigere til 14 % langsommere end før, så det er ikke bevist, at den er lige så let.
