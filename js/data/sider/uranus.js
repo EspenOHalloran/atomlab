@@ -145,6 +145,7 @@ export const STED_STOP = {
 // id: stedet (dets side står i panelet). nu: "Lige nu" ved stoppet.
 // år: skyderen "År" ('nu', 'tilbage' fra i dag til 1986 eller 'voyager' i januar 1986). kamera: 'side' er set fra Solens
 // retning ved jævndøgn i 2007, så begge poler ses, og man ser Solen vandre fra nordpolen til sydpolen.
+// længde (kun en måne): den østlige længde, der vender mod kameraet. Ariels kort har billeder fra ca. 130° V til 60° Ø.
 export const TUR = [
   {
     id: 'maaner', titel: 'Uranus og månerne', knap: 'månerne', år: 'nu',
@@ -167,7 +168,7 @@ export const TUR = [
     nu: '<p><b>Lige nu:</b> Det er januar 1986, og Solen står næsten over Mirandas sydpol, som da Voyager 2 kom. Den glatte, grå del er aldrig fotograferet tæt på.</p>',
   },
   {
-    id: 'ariel', titel: 'Ariel i 1986', knap: 'Ariel', år: 'voyager',
+    id: 'ariel', titel: 'Ariel i 1986', knap: 'Ariel', år: 'voyager', længde: -35,
     tekst: 'Ariel er den lyseste af de fem store måner. Voyager 2 så ikke mange store kratere her, så overfladen er nok yngre end de andres.',
     nu: '<p><b>Lige nu:</b> Det er januar 1986, og Solen lyser på den halvdel, Voyager 2 fotograferede. Kratere samler sig med tiden. Er der få store, må noget have visket de gamle ud.</p>',
   },

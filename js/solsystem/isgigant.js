@@ -429,17 +429,23 @@ export function lavIsgigant(cfg) {
       // Kameraet ved en måne: 60° fra Solen om aksen og på 0,65 gange Solens bredde, så der er lidt skygge at se. Det
       // følger skyderen "År" uden spring ved jævndøgn: I 2026 ses den nordlige halvdel (aldrig fotograferet), i 1986 den
       // sydlige (Voyagers billeder).
-      function måneRetning() {
+      // Et stop på flybyen kan vælge den østlige længde på månen, der vender mod kameraet (længde). Det bruges kun, når Solen
+      // står tæt på månens pol (1986), for så er lyset næsten ens hele vejen rundt.
+      function måneRetning(m, længde) {
         const b = Math.asin(THREE.MathUtils.clamp(sol.dot(akse), -1, 1));
-        const vandret = sol.clone().addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, 60 * GRAD);
+        const vandret = new THREE.Vector3();
+        if (længde != null) {
+          const v = m.vinkel + Math.PI + længde * GRAD; // længde 0° vender mod planeten (placerMåner)
+          vandret.set(Math.cos(v), 0, -Math.sin(v)).applyQuaternion(planetG.quaternion);
+        } else vandret.copy(sol).addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, 60 * GRAD);
         return vandret.multiplyScalar(Math.cos(b * 0.65)).addScaledVector(akse, Math.sin(b * 0.65)).normalize();
       }
-      const flyvTilMåne = (m) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(), min: m.r * 1.15, max: 450 });
-      function flyvBesøg(m) {
+      const flyvTilMåne = (m, længde) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(m, længde), min: m.r * 1.15, max: 450 });
+      function flyvBesøg(m, længde) {
         visning = m.id;
         udAfSkygge(m);
         hentKort(m);
-        flyvTilMåne(m);
+        flyvTilMåne(m, længde);
       }
       function besøg(m) {
         flyvBesøg(m);
@@ -448,7 +454,8 @@ export function lavIsgigant(cfg) {
       }
 
       // ---------- UN5: stederne (cfg.steder) ----------
-      // Nordpolen (Uranus): kameraet over polen på Solens side, så kappen ses i sollys
+      // Nordpolen (Uranus): hele planeten skråt oppefra på Solens side med polen øverst, så man ser både den lyse kappe og det
+      // blå uden for den (set lige ned fyldte kappen hele skiven, og man kunne ikke se, at det er en kappe)
       const polOp = new THREE.Vector3(), polPunkt = new THREE.Vector3();
       const vandretSol = (drej = 0) => {
         const v = sol.clone().addScaledVector(akse, -sol.dot(akse));
@@ -458,11 +465,10 @@ export function lavIsgigant(cfg) {
       function flyvPol() {
         visning = 'nordpol';
         polOp.copy(akse);
-        polPunkt.copy(akse).multiplyScalar(R * FLAD);
-        const v = 65 * GRAD;
+        polPunkt.copy(akse).multiplyScalar(R * 0.12);
+        const v = 20 * GRAD; // kappens kant ligger ved 35-60° bredde (prøvet med billeder: 15-65°)
         const retning = vandretSol().multiplyScalar(Math.cos(v)).addScaledVector(polOp, Math.sin(v));
-        const afstand = passer(R * 0.75); // kappen fra ca. 60° bredde og op
-        rejse.flyv({ fokus: () => polPunkt, op: () => polOp, afstand, retning, min: 0.3, max: Math.max(8, afstand * 1.3) });
+        rejse.flyv({ fokus: () => polPunkt, op: () => polOp, afstand: passer(R * 1.15), retning, min: R * 1.15, max: 450 });
       }
       // De mørke ringe (Uranus): tæt på fra den side, Solen lyser på, med epsilon-ringen foran og planeten bagved
       const ringPunkt = new THREE.Vector3(), ringOp = new THREE.Vector3();
@@ -531,9 +537,9 @@ export function lavIsgigant(cfg) {
         rejse.flyv({ fokus: () => pletVed().punkt, op: () => pletRamme.op, afstand, retning, min: 0.12, max: Math.max(6, afstand * 1.25) });
       }
       // Et sted i træet: flyv derhen (flybyen sætter selv sin undertekst)
-      function flyvSted(id) {
+      function flyvSted(id, længde) {
         if (id === 'maaner') flyvMåner();
-        else if (erMåne(id)) flyvBesøg(måneMed(id));
+        else if (erMåne(id)) flyvBesøg(måneMed(id), længde);
         else if (id === 'nordpol') flyvPol();
         else if (id === 'ringe') flyvRinge();
         else if (id === 'skygge' || id === 'buer') flyvSkygge(id);
@@ -585,7 +591,7 @@ export function lavIsgigant(cfg) {
           else if (stop.kamera === 'sol') helPlanet(BÅND_RETNING);
           else if (stop.kamera === 'side') helPlanet(sideRetning);
           else helPlanet(START);
-        } else flyvSted(v);
+        } else flyvSted(v, stop.længde);
         forklaring(stop.nu + (nr === TUR.length - 1 ? cfg.tur.slut : ''));
       }
       const flyby = TUR.length ? lavFlyby({ stop: TUR, fase, forklaring, flyvTil: flyvTilStop, skift: () => lavKnapper(), slut: cfg.tur.slut }) : null;
@@ -853,7 +859,10 @@ export function lavIsgigant(cfg) {
           // Kameraet set fra det, det ser på: vinklen til IAU's nordpol og til Solen (grader)
           kameraVed: () => {
             const ret = kamera.position.clone().sub(orbit.target).normalize().applyQuaternion(rejse.drejning.clone().invert());
-            return { pol: ret.angleTo(akse) / GRAD, sol: ret.angleTo(sol) / GRAD };
+            const m = erMåne(visning) ? måneMed(visning) : null; // og den østlige længde på månen, der vender mod kameraet
+            const lok = ret.clone().applyQuaternion(planetG.quaternion.clone().invert());
+            const længde = m ? THREE.MathUtils.euclideanModulo((Math.atan2(-lok.z, lok.x) - m.vinkel) / GRAD, 360) - 180 : null;
+            return { pol: ret.angleTo(akse) / GRAD, sol: ret.angleTo(sol) / GRAD, længde };
           },
           // Er Solen skjult bag planeten set fra kameraet (I skyggen og ved ringbuerne)?
           solSkjult: () => {
