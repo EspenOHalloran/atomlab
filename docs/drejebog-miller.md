@@ -2,7 +2,23 @@
 
 *Skrevet 24. december 2026 (Opus, effort xhigh) i sporet Molekyler efter [prompt-ti-minutter.md](prompt-ti-minutter.md), opgave 1. Nr. 5 i Blender-køen ([plan-grafisk-loeft.md](plan-grafisk-loeft.md)). **Bygges ikke, før orkestratoren har svaret på valgene til sidst.***
 
-**Gennemgået:** alle tre afsnit er skrevet 24. december 2026. **Mangler:** Millers egen artikel fra 1953 er ikke læst (lukket domæne), så tre punkter er åbne (valg 5). Teksterne er udkast og skal gennem `/faktatjek`, når der bygges. Intet er bygget, og intet i programmet er rettet.
+**Gennemgået:** alle tre afsnit er skrevet 24. december 2026. Millers egen artikel fra 1953 blev læst 26. december 2026 (afsnit 0). Teksterne er udkast og skal gennem `/faktatjek`, når der bygges. Intet er bygget, og intet i programmet er rettet.
+
+## 0. Millers egen artikel er læst (26. december 2026, Miller PR 1)
+**Kilden [M]:** Miller, S. L. 1953, "A Production of Amino Acids Under Possible Primitive Earth Conditions", Science 117: 528-529 ([artiklen](https://dosequis.colorado.edu/Courses/MethodsLogic/papers/Miller1953.pdf), begge sider læst og figur 1 set). Den afgør de tre åbne punkter og viser én ny uenighed. Det her gælder over tabellerne i afsnit 1.
+
+| Spørgsmål | Svaret i artiklen | Betyder |
+|---|---|---|
+| Hvor sad farven? | "the water in the flask became noticeably pink after the first day, and by the end of the week the solution was deep red and turbid", og det var opløsningen "in the boiling flask", der blev tappet | **Sikker:** i den lille kolbe. Lyserød efter en dag og mørkerød efter en uge |
+| Hvad er U-røret til? | "The U-tube prevents circulation in the opposite direction" | **Sikker:** Dampen kan kun gå én vej rundt |
+| Hvordan blev vandet varmet? | Kun "boiled". Varmekappen står i [J], ikke her | Sig "Varme", og nævn ikke apparatet |
+| Mængden af vand | "200 ml of water" | **Sikker** (kalotten i modellen er 200 ml) |
+| Gnisten | "a small corona, was provided by an induction coil designed for detection of leaks in vacuum apparatus" | **Sikker:** en lille gnist fra et apparat, der ellers fandt utætheder. Den er tegnet tydeligere |
+| Hvorfor samler aminosyrerne sig? | "not being volatile, accumulate in the water phase" | **Sikker** |
+| Fem aminosyrer | Glycin, α-alanin og β-alanin er sikre, asparaginsyre og α-aminosmørsyre "less certain" | **Sikker** |
+
+**Ny uenighed: hvor sad gnisten?** I figuren fra 1953 er den store kolbe tom, og elektroderne sidder i **et lille kammer under den** ("mixes with the gases in the 5-l flask, circulates past the electrodes, condenses"). [L] viser Millers tegning fra 1954 og et foto med elektroderne **inde i den store kolbe** og skriver, at det var den, der blev brugt til artiklen fra 1953. Begge er Millers egne.
+**Valgt af Opus (kan ændres):** Drejebogens udgave bliver (gnisten i kolben, som tegningen fra 1954, fotoet og scenen "Kolben"), og "Ærligt talt" siger, at den første artikel tegner den i et kammer under kolben.
 
 ## 1. Kildetjek
 **Kilderne, og hvor meget der er læst:**
