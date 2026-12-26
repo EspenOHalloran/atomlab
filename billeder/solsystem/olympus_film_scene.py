@@ -125,11 +125,11 @@ class Skygge:
 @njit(fastmath=True)
 def _masse(mu):  # luftmassen for solens vej ind (Chapman, 1 = lodret)
     X = R / SKALA
-    y = math.sqrt(X / 2) * mu
-    if y >= 0:
-        e = (1.0606963 + 0.55643831 * y) / (1.0619896 + 1.7245609 * y + y * y) if y < 8 else 0.56498823 / (0.06651874 + y)
-        return math.sqrt(math.pi * X / 2) * e
-    return 22 * 2 * math.exp(min(y * y, 6))
+    y = math.sqrt(X / 2) * mu; v = abs(y)
+    e = (1.0606963 + 0.55643831 * v) / (1.0619896 + 1.7245609 * v + v * v) if v < 8 else 0.56498823 / (0.06651874 + v)
+    if y < 0:  # Solen er under horisonten: strålen er først nede i den tætte luft
+        e = 2 * math.exp(min(y * y, 6)) - e
+    return math.sqrt(math.pi * X / 2) * e
 
 
 @njit(fastmath=True)
@@ -207,6 +207,18 @@ class Luft:
     def regn(s, cam, D, dist, sol, sk, n=48):
         return _luft(np.asarray(cam, float), D.astype(np.float32), dist.astype(np.float32), np.asarray(sol, float), sk.S, sk.halv, sk.d,
                      sk.sh[0], sk.sh[1], s.tau, s.omega, s.g, s.amb, s.E, n)
+
+
+# ---------- Landet, lyset og luften lagt sammen ----------
+def læg_sammen(regn, d, dist, alfa, lys):
+    """regn(d, dist) giver luften, lys(T, Ts) landets lys (allerede ganget med alfa). I kanten mod himlen er en pixel både land og himmel:
+    Landets del får luften foran landet og himlens del luften hele vejen ud, så kanten bliver blød. Returnerer billedet og afstanden."""
+    from scipy import ndimage as nd
+    alfa = np.clip(alfa, 0, 1); n = nd.minimum_filter(np.where(dist > 0, dist, 1e9), 3); dist = np.where(alfa < .004, 0, np.where(n < 1e8, np.where(alfa < .996, n, dist), 0))
+    T, L, Ts = regn(d, dist); k = (dist > 0) & (alfa < .996); ud = lys(T, Ts, dist) + L
+    if k.any():
+        H = regn(d[k][None], np.zeros((1, int(k.sum()))))[1][0]; a = alfa[k][:, None]; ud[k] = ud[k] - L[k] * (1 - a) + H * (1 - a)
+    return ud, dist
 
 
 # ---------- Kameraet ----------

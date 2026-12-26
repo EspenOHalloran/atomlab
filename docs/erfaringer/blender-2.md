@@ -45,3 +45,11 @@
 - **Nettet må ikke regnes for hvert kamera i klippet.** Hvert ottende er nok, og nettet er det samme hele vejen, så intet flimrer.
 - **Kompositoren stopper uden grafikkort:** `scene.render.compositor_device = 'CPU'`.
 - **Fotos på 16.384 punkter bruger al hukommelsen.** Tag ét ad gangen, og kør ikke to tunge job samtidig.
+
+## Film af et landskab (Olympus Mons, prøve 2, 26. december 2026)
+- **Find udsigten først, i 640 × 360:** 16 små billeder tog under to minutter og ændrede valget. Vinklen fra nord så bedre ud end alle dem, der var tænkt på forhånd.
+- **"Skygge til form":** Et samlet foto med kendt retning til Solen kan regnes om til små højder og lægges oven på et groft højdekort. Så får hele bjerget ens detaljer, og lyset kan komme fra en anden side. Striber af finere kort gav lige streger i lav sol (`form()` i `billeder/solsystem/olympus_film_bjerg.py`).
+- **Et foto med skygger i må ikke males på, hvis Solen står et andet sted:** Kraterne bliver belyst fra den forkerte side (fejl i prøve 1).
+- **Kanten mod himlen:** Regn luften to gange i de pixel, der er både land og himmel, og bland efter alfa. Dybden alene giver takker.
+- **Lange kørsler:** Gem hvert billede under et midlertidigt navn og omdøb det. Så kan kørslen dræbes når som helst (prøvet).
+- **En stor, ukomprimeret fil hos USGS** hentes i 12 dele med `Range`: 9 sekunder i stedet for flere minutter.

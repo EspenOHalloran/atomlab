@@ -3,7 +3,10 @@
 # Kør:  python lav_olympus_film.py data <mappe>                      højdekort og fotos hentes og lægges sammen (olympus_film_data.py)
 #       python lav_olympus_film.py billede <mappe> <navn,navn> [bredde] [samples]    1920 bred som standard, fx 640 8 til at finde vinkler
 #       python lav_olympus_film.py klip <mappe> [bredde] [samples] [fps] [sekunder]  billederne lægges i <mappe>/klip (fortsætter, hvor den slap)
-#       python lav_olympus_film.py film <mappe> [fps]               samler klippet i 1920 × 1080 og 1280 × 800 (ffmpeg)
+#       python lav_olympus_film.py bjerg <mappe>                    hele bjerget i 100 m, kun frie data (olympus_film_bjerg.py)
+#       python lav_olympus_film.py aabning-billede <mappe> [0-1] [samples]    ét billede af åbningen (0 = mørkt, 1 = lyst)
+#       python lav_olympus_film.py aabning <mappe> [bredde] [samples] [fps] [sekunder]    solopgangen (olympus_film_aabning.py)
+#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten]     samler klippet (ffmpeg)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
 #
 # Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers HRSC+MOLA (200 m, CC BY-SA 3.0 IGO), og MOLA (463 m, CC0) længst væk.
@@ -12,7 +15,7 @@ import json, math, os, subprocess, sys, time
 import numpy as np
 from scipy import ndimage as nd
 from scipy.interpolate import CubicSpline, RectBivariateSpline
-from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, bevægelse, færdig, kamera_akser, stråler
+from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, bevægelse, færdig, kamera_akser, læg_sammen, stråler
 
 HER = os.path.dirname(os.path.abspath(__file__))
 G = 8192            # det fine kort: 8193 × 8193 punkter med 20 m (164 × 164 km)
@@ -139,11 +142,10 @@ class Scene:
         p, akser, fov = kamera; s.bl.sæt_kamera(s.sc, p, akser, fov); s.fil.file_name = navn
         t = time.time(); s.bpy.ops.render.render(); a = time.time() - t; t = time.time()
         f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith(navn)), key=os.path.getmtime)
-        sol, him, dy = s.bl.læs_pas(f); os.remove(f)
-        d, l = stråler(akser, fov, s.B, s.H); dist = np.where(dy > 4000, 0, dy * l)
-        s.d, s.dist = d, dist
-        T, L, Ts = s.luft.regn(p, d, dist, s.sol, s.skygge)
-        return T * (sol * s.luft.E * Ts + him) + L, dist > 0, a, time.time() - t
+        sol, him, dy, alfa = s.bl.læs_pas(f); os.remove(f)
+        d, l = stråler(akser, fov, s.B, s.H); s.d = d
+        c, s.dist = læg_sammen(lambda d, q: s.luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * s.luft.E * Ts + him))
+        return c, s.dist > 0, a, time.time() - t
 
 
 def stå(b, l, h, kompas, vinkel, fov, kræng):  # et kamera h km over jorden under det
@@ -174,6 +176,8 @@ def main():
     hvad, D = sys.argv[1], os.path.abspath(sys.argv[2]); arg = sys.argv[3:]
     if hvad == 'data':
         import olympus_film_data; olympus_film_data.alt(D)
+    elif hvad == 'bjerg':
+        import olympus_film_bjerg as bj, olympus_film_data as da; os.makedirs(D, exist_ok=True); da.grundkort(D, 'mola'); da.bredt(D); bj.lav(D); bj.form(D)
     elif hvad == 'billede':
         B = int(arg[1]) if len(arg) > 1 else 1920; spp = int(arg[2]) if len(arg) > 2 else 64
         for n in arg[0].split(','):
@@ -194,16 +198,19 @@ def main():
             if e is None:  # den samme eksponering i hele klippet
                 m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .20 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
                 json.dump(e, open(f'{ud}/e.json', 'w'))
-            Image.fromarray(færdig(c, land, e=e)).save(f, compress_level=2)
+            Image.fromarray(færdig(c, land, e=e)).save(f + '.tmp', 'PNG', compress_level=2); os.replace(f + '.tmp', f)  # aldrig et halvt billede
             if i % 6 == 0:
                 s.ur(f'billede {i}: Cycles {a:.1f} s, luften {b:.1f} s')
         t = np.array(tid); json.dump(dict(bredde=B, hoejde=H, samples=spp, billeder=len(t), cycles=t[1:, 0].mean(), luft=t[1:, 1].mean(), foerste=t[0].sum()), open(f'{ud}/tid.json', 'w'))
         s.ur(f'færdig: {len(t)} billeder, i snit {t[1:].sum(1).mean():.1f} s')
+    elif hvad in ('aabning', 'aabning-billede'):
+        import olympus_film_aabning as å
+        å.aabning(D, *map(int, arg)) if hvad == 'aabning' else å.aabning(D, 1920, int(arg[1]) if len(arg) > 1 else 48, kun=float(arg[0]) if arg else .85)
     elif hvad == 'film':
-        fps = arg[0] if arg else '24'
-        for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')):
-            u = f'{D}/olympus-klip-{navn}.mp4'
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/klip/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
+        fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning eller sten
+        for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')) if mappe == 'klip' else (('1920x1080', 'scale=1920:1080:flags=lanczos'),):
+            u = f'{D}/olympus-{mappe}-{navn}.mp4'
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/{mappe}/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
             print(u, f'{os.path.getsize(u) / 1e6:.2f} MB')
 
 

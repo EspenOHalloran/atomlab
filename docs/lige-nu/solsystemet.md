@@ -4,7 +4,7 @@
 
 **Senest lavet (26. december 2026): Uranus' flyby har syv stop** (status **prøve**, punkt O i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md)). Jeres svar: "ja, byg både nordpolen og Ariel". Nordpolen (stop 2, i dag) og Ariel (stop 5, 1986) er nye. **Længden:** flyvningerne og årene tager 33,2 s mod 28,3 s før, og underteksterne 162 ord mod 116. Kameraet ved Nordpolen er flyttet, også i træet, så man ser kappens kant.
 
-**Prøve, venter på jer (26. december 2026): filmen over Olympus Mons** (Blender). Tre billeder, et klip på 6 sekunder og et udkast til hele filmen på 45 sekunder står i [plan-olympus-film.md](../plan-olympus-film.md) med dom, målinger og fire spørgsmål. Intet er ændret i programmet.
+**Filmen over Olympus Mons** (Blender, prøve, 26. december 2026): Prøve 2, del A er lavet: åbningen, hvor Solen står op over hele bjerget ([plan-olympus-film.md](../plan-olympus-film.md)). Næste er del B, sten og grus tæt på ([prompten](../prompt-olympus-sten.md)). Intet er ændret i programmet.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 

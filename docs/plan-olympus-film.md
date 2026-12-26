@@ -1,10 +1,82 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: prøve, venter på brugeren** (26. december 2026, lavet i sporet Solsystemet). Der er kun ja til prøven: tre billeder, ét kort klip og målinger. Der er ikke ja til hele filmen eller til noget i programmet.
+**Status: prøve 2 er i gang** (26. december 2026, sporet Solsystemet). Åbningen (del A) er lavet, og sten og grus tæt på (del B) er næste ([prompten](prompt-olympus-sten.md)). Der er kun ja til prøverne, ikke til hele filmen eller til noget i programmet.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
-## Resultatet
+## Prøve 2, del A: åbningen (26. december 2026)
+*Jeres svar på "Skal jeg få lavet én prøve til af Olympus Mons, med åbningen med hele bjerget og sten tæt på?": "Ja".*
+
+![Åbningen](blender-proeve/olympus-aabningen.jpg)
+
+**Klippet** (4 sekunder, 38 Mars-minutter af en solopgang): [1920 × 1080 (1,3 MB)](blender-proeve/olympus-aabning-klip-1920x1080.mp4)
+
+### Dommen
+**Ja, åbningen er flot nok til at bære filmen, og den er det bedste billede til nu.** Olympus Mons ligner ét kæmpe bjerg og ikke en flad plet. Lyset kommer ind fra øst, og bjerget dukker op af mørket: først kanten af Mars, så skrænten og til sidst calderaens kant. Stemningen fra jeres idé er der. Målt i 20 billeder midt i klippet er der næsten intet flimmer (i snit under 0,1 af 255).
+
+**Det, der ikke er godt nok endnu:**
+- **Den nederste del er lidt mat og brun,** især i højre side, hvor bjergets egen skygge ligger. Det er rigtigt, men ikke spændende.
+- **Skrænten er lidt blød,** når man ser efter i fuld størrelse. Kommer kameraet meget tættere på end her, skal CTX-kortet i 20 m bruges.
+- **Den sorte himmel fylder en tredjedel.** Det er en god plads til en titel, men ellers kan kameraet vinkles lidt ned.
+- **Det blå bånd kan ligne Jorden.** Det er rigtigt nok (se nedenfor), men det kan gøres svagere, hvis I synes, det ligner for meget.
+- **4 sekunder er for kort.** Som åbning bør den vare 8, så man når at se lyset flytte sig.
+
+### Udsigterne, der blev prøvet
+| Udsigt | Dom |
+|---|---|
+| **Fra nord, 550-580 km fra midten, 120 km oppe** (valgt) | Bjerget samles til én form: skjoldet, den flossede skrænt forrest og toppen med calderaen op over horisonten |
+| Højt oppe (1.500 km) med grænsen mellem nat og dag hen over bjerget | Nummer to. Hele omridset ses, men det ligner et kort og ikke et bjerg |
+| Fra vest mod Solen, 190-230 km oppe | Smukt lys, men bjerget er næsten kun en skygge |
+| Fra syd, 1.000 km væk og 400 km oppe | Hele bjerget ses, men fladt |
+| Fra nordvest, 110-120 km oppe | Godt omriss, men siden ligger i dis og skygge |
+| Tæt på fra syd, 95 km oppe | Siden fylder det hele, og man mister formen |
+| Langt væk og lavt (620-1.100 km væk, 45-60 km oppe) | Virker ikke: Disen æder bjerget |
+
+### Data: alt er frit nu
+- **HRSC er væk.** MOLA (NASA, CC0) var lige så god i denne afstand, og HRSC var plettet. Åbningen har derfor ingen krav fra ESA/DLR.
+- **De små former er regnet ud fra skyggerne i et foto** ("skygge til form"): USGS' samlede CTX-fotokort i 100 m (Robbins, Kirchoff og Hoover 2023) dækker hele bjerget. Solen stod i vest (kompas 261), så en skråning mod vest er lys. Det er regnet om til højder og lagt oven på MOLA, så lyset om morgenen falder rigtigt. Sammenlignet med de målte CTX-højder passer det rimeligt (r = 0,61). Former på langs af lyset bliver svagere, og enkelte steder mangler fotoet, så dér er det blødt.
+- CTX-højdekortene i 20 m blev også prøvet (670 striber): De dækker kun 36 % af bjerget og gav lige streger i kanterne. De bruges kun til at kalibrere.
+- **Licensen for fotokortet** er ikke fundet skrevet ud. Kameraet er NASA/JPL/MSSS, og kortet ligger hos USGS. Tjek den, før filmen deles.
+
+### Målt og tilføjet
+**Målt:** højderne (MOLA, ikke gjort større), krumningen, lavastrømmene og kraterne (fra fotoet, se ovenfor), farveforskellene i stort (Viking) og Solens bane den dag (Solen 10° nord for ækvator, som om foråret). Bjergets skygge mod vest er regnet med.
+
+**Tilføjet eller valgt af os:**
+- **Luften er klarere end normalt** (støvdybde 0,10), ellers forsvinder bjerget i dis.
+- **Det blå bånd** er en tynd dis af vandis i ca. 44 km højde. Den er rigtig nok: NASA's Odyssey så is-skyer op til ca. 50 km over Olympus Mons 11. marts 2024 ([PIA26305](https://science.nasa.gov/photojournal/odysseys-themis-views-olympus-mons/), hele siden er læst). Styrken og den blå farve er valgt af os.
+- Grundfarver, kontrast og eksponering. Der er ingen stjerner, for de er for svage ved siden af en solbelyst planet.
+- **Tiden går ca. 600 gange for hurtigt,** og kameraet flyttes 34 km.
+
+### Målingerne (skyen, 4 kerner, intet grafikkort)
+**Målt:**
+| | Størrelse | Samples | Blender (Cycles) | Luften | I alt pr. billede |
+|---|---|---|---|---|---|
+| Åbningen, stillbillede | 1920 × 1080 | 64 | 43,4 s | 4,1 s | 51,1 s (96,3 s med opstart) |
+| Klippet (94 billeder i træk, 24 i sekundet) | 1920 × 1080 | 16 | 11,2 s | 3,8 s | **17,2 s** (27½ minut med opstart) |
+
+Klippet fylder **1,3 MB**. Åbningen er over dobbelt så hurtig at regne som flyveturen i prøve 1 (40,8 s), for der er færre trekanter i billedet. Data til hele bjerget tager ca. 4 minutter at hente og samle.
+
+**Regnet for 45 sekunder, uden sten:** 8 sekunder åbning (192 billeder á 17,2 s) er ca. 55 minutter, og 37 sekunder flyvetur (888 billeder á 40,8 s som i prøve 1) er ca. 10 timer. **I alt ca. 11 timer og ca. 22 MB** i 1920 × 1080. Tallet med sten kommer i del B.
+
+**Kan en lang kørsel stoppes og fortsætte? Ja, prøvet.** Kørslen blev slået ihjel efter tre billeder og startet igen med den samme kommando. Den sprang de færdige billeder over. Ét billede blev slettet og regnet om efter stoppet: Den største forskel var 1 ud af 255 og kan ikke ses. Hvert billede gemmes nu først under et midlertidigt navn, så der aldrig ligger et halvt. **Husk i skyen:** Lukker containeren, er billederne væk, så de skal skubbes til en gren undervejs (ca. 1,3 MB pr. billede).
+
+### Rettet undervejs
+- **Kanten mod himlen er glat:** En pixel i kanten er nu både land og himmel (`læg_sammen`). Det gælder også prøve 1's scener, når de regnes om (prøvet med Calderaen i 640 × 360). **Ikke løst:** Hvor land står foran land (skrænten foran sletten bagved), er der stadig trappetrin på én pixel, for luften regnes efter én afstand pr. pixel.
+- **Fejl fundet i prøve 1:** De små kratere fra fotoet er belyst fra den forkerte side i klippet, for fotoet er taget om eftermiddagen (Solen i sydvest, målt), og klippet er om morgenen. Skal rettes i del B.
+- Luftmassen sprang med en faktor 2, når Solen gik under horisonten, og gav en hård streg.
+
+### Faktatjek af det nye
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Toppen får Sol før sletten | **Kun delvist, så det står ikke i underteksten.** Regnet i kortet: Østsiden af toppen får lys, når Solen står ca. 4° under horisonten dér, og sletten først ved ca. 0-1° (ca. et kvarter senere, hvis de lå lige langt mod øst). Men sletten øst for bjerget når Solen lidt før toppen, og sletten vest for ligger i bjergets skygge ca. en time længere | Egen udregning |
+| Luften er under 1 % så tæt som Jordens | OK, nu læst helt | [NASA, Ingenuity](https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/) |
+| Blåt skær om Solen, fordi støvet er så fint | OK, nu læst helt | [NASA, Gale-krateret](https://science.nasa.gov/photojournal/sunset-in-mars-gale-crater/) |
+| Calderaens væg har hundredvis af tynde lavalag | OK, læst helt (kan bruges i filmen) | [HiRISE](https://www.uahirise.org/PSP_007959_1980) |
+| Skorpen flytter sig ikke, og lava løb ud over skrænten | Stadig kun søgeuddrag: usgs.gov er lukket i miljøet, og DLR's side gav ingen tekst | Se tabellen nedenfor |
+
+**Forslag til underteksten i åbningen:** "Morgen på Mars. Sollyset kommer fra øst og kravler hen over Olympus Mons. Bjerget er over 20 km højt og ca. 600 km bredt." (tallene er tjekket 29. oktober 2026 i [faktafilen](fakta-solsystemet/del3a-mars-kloden.md))
+
+## Prøve 1: resultatet
 | | |
 |---|---|
 | **Skrænten**, set lavt | ![Skrænten](blender-proeve/olympus-skraenten.jpg) |
@@ -13,7 +85,7 @@
 
 **Klippet** (6 sekunder: ind over calderaens sydlige kant og ned langs den 3 km høje væg, mod morgensolen): [1280 × 800 (1,6 MB)](blender-proeve/olympus-klip-1280x800.mp4) og [1920 × 1080 (3,1 MB)](blender-proeve/olympus-klip-1920x1080.mp4)
 
-## Dommen
+## Prøve 1: dommen
 **Ja, det er flot nok til at bygge videre på, men det er en prøve, ikke en færdig film.** Skrænten og klippet er det bedste: Man kan mærke, hvor stort det er, og lyset ligner Mars. Calderaen er god. Siden er svagest og ligner klitter mere end lava.
 
 **Det, der ikke er godt nok endnu:**
@@ -26,7 +98,7 @@
 
 **Det vil gøre den hele film bedre, vigtigst først:** 1) sten og grus tæt på kameraet, 2) lag og mørkere klippe i væggene efter fotos fra HiRISE-kameraet, 3) en rute, der holder sig, hvor kortet er skarpt, 4) flere samples og glattere kanter mod himlen, 5) åbningen med hele bjerget. Det er ca. to sessioner mere, før filmen skal regnes (et skøn, ikke målt).
 
-## Målt og tilføjet
+## Prøve 1: målt og tilføjet
 **Målt (ægte data):**
 - **Højderne.** Der findes et meget finere kort end det, programmet bruger: USGS' højdekort fra CTX-kameraet med **20 m** pr. pixel (programmets kort har 220-520 m, og kilden HRSC+MOLA 200 m). 26, 11 og 21 striber er rettet ind og lagt sammen ved skrænten, siden og calderaen. De dækker lidt over halvdelen af de to områder ved skrænten og calderaen (57 % og 53 %), ved Siden kun 35 %, men det meste af det, man ser tæt på. Resten er HRSC+MOLA. En stribe af væggen i klippet er også HRSC+MOLA og derfor blødere.
 - **Højderne er ikke gjort større.** Alt er 1:1, også Mars' krumning, så der er ingen udgave med "rigtige højder" ved siden af. Målt i kortet: skrænten går 8,3 km op over 20 km ved 21,8° N, 137,9° V (fra −1,6 til 6,7 km).
@@ -41,7 +113,7 @@
 - Solen står 8-11° over horisonten. I klippet er det morgen (Solen i østnordøst, som sidst på foråret). Vinklerne på de tre billeder blev valgt, før stemningen med morgenen kom, og de viser eftermiddag og aften (Solen i vest). I hele filmen skal alt være morgen.
 - **Fuglen flyver ca. 5.200 km/t** i klippet (8,6 km på 6 sekunder), 0,55-1,7 km over jorden. I en rigtig fugls fart ville man næsten stå stille på 6 sekunder, så stort er det hele.
 
-## Målingerne (skyen, 4 kerner, intet grafikkort)
+## Prøve 1: målingerne (skyen, 4 kerner, intet grafikkort)
 **Målt:**
 | | Størrelse | Samples | Blender (Cycles) | Luften | I alt med opstart |
 |---|---|---|---|---|---|
@@ -92,10 +164,13 @@ Kørslen kan stoppes og fortsætte, hvor den slap. Det er ikke prøvet, om en se
 - **Anbefaling til hele filmen:** Skift HRSC ud med MOLA (`grund()` i dataskriptet). Så er alt frit, og filmen kan få den licens, I vil. Prisen er lidt blødere landskab i baggrunden, hvor CTX mangler.
 
 ## Spørgsmål til jer
-1. Skal hele filmen laves? (Min anbefaling: ja, men byg først åbningen og sten i forgrunden som én prøve til, for det er dér, det kan gå galt)
+1. Er åbningen (prøve 2) flot nok? Skal det blå bånd være svagere?
+1. Skal hele filmen laves? (Min anbefaling: vent med svaret, til I også har set stenene i del B. Åbningen holder.)
 2. Hvor skal den bo: som en knap ved stoppet Olympus Mons, eller som en lille film for sig?
 3. 30, 45 eller 60 sekunder? (Min anbefaling: 45.)
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
-`billeder/solsystem/lav_olympus_film.py` (kommandoerne står øverst), `olympus_film_data.py` (henter og samler), `olympus_film_scene.py` (nettet, luften, farverne) og `olympus_film_blender.py` (Blender). Data fylder ca. 6 GB, tager ca. en halv time at lave og ligger ikke i repoet. Dataskriptet er prøvet fra bunden for ét område, Siden: 8,6 minutter og næsten det samme kort (32 % dækning mod 35 % i prøven). Skrænten og calderaen er lavet med de kladder, skriptet er samlet af, så der kan være små forskelle.
+**Åbningen (prøve 2):** `lav_olympus_film.py bjerg`, `aabning-billede`, `aabning` og `film <mappe> 24 aabning`. Koden er i `olympus_film_aabning.py` (Solen, luften set udefra, kameraet) og `olympus_film_bjerg.py` (hele bjerget i 100 m).
+
+**Prøve 1:** `billeder/solsystem/lav_olympus_film.py` (kommandoerne står øverst), `olympus_film_data.py` (henter og samler), `olympus_film_scene.py` (nettet, luften, farverne) og `olympus_film_blender.py` (Blender). Data fylder ca. 6 GB, tager ca. en halv time at lave og ligger ikke i repoet. Dataskriptet er prøvet fra bunden for ét område, Siden: 8,6 minutter og næsten det samme kort (32 % dækning mod 35 % i prøven). Skrænten og calderaen er lavet med de kladder, skriptet er samlet af, så der kan være små forskelle.

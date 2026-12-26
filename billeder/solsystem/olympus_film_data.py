@@ -49,6 +49,28 @@ def grundkort(D, navn):
             t = d.window_transform(w); np.savez(f'{D}/{navn}.npz', a=d.read(window=w), t=np.array([t.c / f, t.a / f, t.f / f, t.e / f]))
 
 
+def bredt(D, N=54, S=-18, V=-172, O=-96):
+    """MOLA (926 m) og Viking for et meget større område til åbningen: mola_vid.npz og farve_vid.npz. MOLA-filen er ukomprimeret, så
+    rækkerne hentes i 12 dele på én gang (9 sekunder i stedet for flere minutter)."""
+    import rasterio
+    from rasterio.windows import from_bounds
+    if not os.path.exists(D + '/farve_vid.npz'):
+        with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR', CPL_VSIL_CURL_CHUNK_SIZE=8388608), rasterio.open(USGS + GRUND['farve'][0]) as d:
+            f = 1 if d.crs.is_geographic else K; w = from_bounds(V * f, S * f, O * f, N * f, d.transform).round_offsets().round_lengths(); t = d.window_transform(w)
+            np.savez(D + '/farve_vid.npz', a=d.read(window=w), t=np.array([t.c / f, t.a / f, t.f / f, t.e / f]))
+    if os.path.exists(D + '/mola_vid.npz'): return
+    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR'), rasterio.open(USGS + GRUND['mola'][0]) as d:
+        t, W = d.transform, d.width; start = int(d.get_tag_item('BLOCK_OFFSET_0_0', 'TIFF', 1))
+    url = USGS.replace('/vsicurl/', '') + GRUND['mola'][0]; r0, r1 = round((t.f - N * K) / -t.e), round((t.f - S * K) / -t.e); c0, c1 = round((V * K - t.c) / t.a), round((O * K - t.c) / t.a); r1 -= (r1 - r0) % 2; c1 -= (c1 - c0) % 2
+
+    def rækker(r):
+        k = min(r1 - r, 192); q = urllib.request.Request(url, headers={'Range': f'bytes={start + r * W * 2}-{start + (r + k) * W * 2 - 1}'})
+        return np.frombuffer(urllib.request.urlopen(q, timeout=60).read(), '<i2').reshape(k, W)[:, c0:c1].astype(np.float32).reshape(k // 2, 2, -1, 2).mean((1, 3))
+    with cf.ThreadPoolExecutor(12) as ex:
+        a = np.concatenate(list(ex.map(rækker, range(r0, r1, 192))))
+    np.savez(D + '/mola_vid.npz', a=np.round(a).astype(np.int16)[None], t=np.array([(t.c + c0 * t.a) / K, 2 * t.a / K, (t.f + r0 * t.e) / K, 2 * t.e / K]))
+
+
 def striber(D):  # beskrivelserne (json) af alle CTX-par ved Olympus Mons
     os.makedirs(D + '/meta', exist_ok=True)
     if not glob.glob(D + '/meta/*.json'):
