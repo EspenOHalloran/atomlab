@@ -96,6 +96,7 @@ class Felt:  # et kvadrat med N × N punkter, x mod øst og y mod nord (m)
         if hul is not None:  # det finere felt dækker her
             t = t[~hul.inde(X, Y, .4)[t].all(1)]; b, t = np.unique(t, return_inverse=True); t = t.reshape(-1, 3); r, c, X, Y = r[b], c[b], X[b], Y[b]
         P = np.stack([X, Y, s.H[r, c]], 1).astype(np.float32); q = lambda a, b: s.H[np.clip(a, 0, N - 1), np.clip(b, 0, N - 1)]; n = np.stack([q(r, c - 1) - q(r, c + 1), q(r - 1, c) - q(r + 1, c), np.full(len(r), 2 * s.d, np.float32)], 1); n /= np.linalg.norm(n, axis=1, keepdims=True)
+        if hul is None: P[(r == 0) | (r == N - 1) | (c == 0) | (c == N - 1), 2] -= .05  # et skørt i kanten, så der ikke er en sprække
         o = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]])[:, 2] < 0; t[o] = t[o][:, [0, 2, 1]]; return P, t, n, s.st[r, c]
 
 
@@ -125,13 +126,16 @@ def _fri(x, y, r):  # fjerner sten, der ligger oven i en større (de største f�
 
 def fordel(rng, kam, retning, fov, sol, pix, størst=.75):
     """Tilfældige sten i ringe om kameraerne: små kun tæt på, for længere væk er de mindre end en pixel. Returnerer x, y, D (m)."""
-    ud = []; ringe = [0, 2, 4, 7, 12, 20, 35, 60, 110, 200, 350]; D = np.geomspace(.003, størst, 400); c = np.mean([k[:2] for k in kam], 0); rk = max(np.linalg.norm(np.array(k[:2]) - c) for k in kam)
+    ud = []; ringe = [0, 2, 4, 7, 12, 20, 35, 60, 110, 200, 350]; D = np.geomspace(.003, størst, 400); GRUS = 2.6; c = np.mean([k[:2] for k in kam], 0); rk = max(np.linalg.norm(np.array(k[:2]) - c) for k in kam)
     for a, b in zip(ringe[:-1], ringe[1:]):
         lille = max(.004, 1.3 * pix * max(a - rk, .9)); n = antal_over(np.array([lille, størst])); F = math.pi * (b * b - a * a); m = rng.poisson((n[0] - n[1]) * F * 1.9)
         cdf = antal_over(D); d = np.interp(n[1] + rng.random(m) * (n[0] - n[1]), cdf[::-1], D[::-1]); v = rng.random(m) * 2 * np.pi; r = np.sqrt(a * a + rng.random(m) * (b * b - a * a)); x, y = c[0] + r * np.sin(v), c[1] + r * np.cos(v)
         tæt = np.array([_støj(p / 5.3, q / 5.3, 77) + .6 * _støj(p / 1.7, q / 1.7, 78) for p, q in zip(x, y)]); ok = rng.random(m) * 1.9 < np.clip(.92 + 1.5 * tæt, .12, 1.9)  # lidt i klynger
         af = (v - retning + np.pi) % (2 * np.pi) - np.pi; ok &= (np.abs(af) < math.radians(fov) / 2 + .12 + 2.2 * (rk + 1) / max(r.min(initial=9e9), .6) * (a < 12)) | ((np.hypot(x - c[0], y - c[1]) < 9) & (d > .03))  # uden for billedet kun dem, der kan kaste skygge
         ud.append(np.stack([x, y, d], 1)[ok])
+        if b <= 7:  # grus under 2 cm: 2,6 gange så tæt som formlen, valgt efter fotoet fra Spirit
+            m = rng.poisson((antal_over(.0035) - antal_over(.02)) * F * (GRUS - 1)); u = rng.random(m); d = np.interp(antal_over(.02) + u * (antal_over(.0035) - antal_over(.02)), cdf[::-1], D[::-1]); v = rng.random(m) * 2 * np.pi; r = np.sqrt(a * a + rng.random(m) * (b * b - a * a)); af = (v - retning + np.pi) % (2 * np.pi) - np.pi
+            ud.append(np.stack([c[0] + r * np.sin(v), c[1] + r * np.cos(v), d], 1)[np.abs(af) < math.radians(fov) / 2 + .15 + (1.2 if rk else 0)])
     q = np.concatenate(ud); q = q[np.argsort(-q[:, 2])]; return q
 
 
@@ -168,7 +172,7 @@ def materialer(farve, nav):
         q = n.new('ShaderNodeBump'); q.inputs['Distance'].default_value = dist; q.inputs['Strength'].default_value = styrke; L(h, q.inputs['Height'])
         if nor is not None: L(nor, q.inputs['Normal'])
         return q.outputs[0]
-    støv = tuple(np.array((.42, .232, .128)) * farve); mørk = tuple(np.array((.25, .132, .080)) * farve); basalt, lys = (.082, .077, .076), (.150, .134, .124)
+    støv = tuple(np.array((.385, .232, .142)) * farve); mørk = tuple(np.array((.22, .132, .090)) * farve); basalt, lys = (.082, .077, .076), (.150, .134, .124)
     m, n, L, d = ny('jord'); g = n.new('ShaderNodeNewGeometry'); P = g.outputs['Position']; a = n.new('ShaderNodeAttribute'); a.attribute_name = 'stejl'
     f = spænd(n, L, støj(n, L, P, .55, 6), .36, .66); c = bland(n, L, f, tuple(np.array(støv) * .80), tuple(np.array(støv) * 1.08)); korn = støj(n, L, P, 260, 3, .7); c = bland(n, L, spænd(n, L, korn, .60, .74, 0, .55), c, tuple(np.array(mørk) * .75))  # mørke korn i støvet
     s = n.new('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'], s.inputs[0]); kl = mat(n, L, 'MULTIPLY', a.outputs['Fac'], spænd(n, L, s.outputs[2], .93, .70)); kl = mat(n, L, 'MULTIPLY', kl, spænd(n, L, støj(n, L, P, .8, 6, .65), .30, .62, .25, .9)); c = bland(n, L, kl, c, tuple(np.array(basalt) * 1.1 + np.array(mørk) * .35))
@@ -201,6 +205,8 @@ class Nær:
         w = np.asarray(Image.open(q[0]))[int((sted[0] - t[2]) / -t[3]), int((sted[1] - t[0]) / t[1])] / 127.5; jord, stenmat = materialer(w, None)
         s.antal = 0; s.sten = 0
         if sten: s.læg_sten(np.random.default_rng(frø), alle, r, fov, pix, hånd, stenmat, sf)
+        A, F = s.A, s.F; _kant(A.H, A.x0, A.y0, A.d, F.H, F.x0, F.y0, F.d, 2.5); g = np.arange(N) * F.d; ind = lambda o, q: (o + g > q + .6) & (o + g < q + (N - 1) * A.d - .6)
+        F.H[np.ix_(ind(F.y0, A.y0), ind(F.x0, A.x0))] -= .3  # det grove felt ligger lidt nede under det fine, ellers skærer de hinanden i en mørk streg
         for navn2, fe, hul in (('naer', s.A, None), ('midt', s.F, s.A)):
             P, t, n, st = fe.net(alle, pix, grænse, åb, hul); m = bl.læg_net(navn2, P, t, np.zeros((len(P), 2)), jord); m.data.normals_split_custom_set_from_vertices(n); e = m.data.attributes.new('stejl', 'FLOAT', 'POINT'); e.data.foreach_set('value', st.astype(np.float32)); s.antal += len(t)
         del s.F.st, s.A.st; s.ur(f'jorden: {s.antal / 1e6:.2f} mio. trekanter')
@@ -233,7 +239,7 @@ class Nær:
         for i, (me, p, r, d, c) in enumerate(ob):
             o = bpy.data.objects.new(f's{i:06d}', me); o.location, o.rotation_euler, o.scale, o.color = p, r, (d, d, d), c; bpy.context.collection.objects.link(o)
         if drift: _driver(s.A.H, s.A.x0, s.A.y0, s.A.d, np.array(drift), math.sin(VIND), math.cos(VIND))
-        _kant(s.A.H, s.A.x0, s.A.y0, s.A.d, s.F.H, s.F.x0, s.F.y0, s.F.d, 2.5); s.sten = len(ob); s.ur(f'{len(ob)} sten, heraf {len(drift)} over 5 cm i det nære felt')
+        s.sten = len(ob); s.ur(f'{len(ob)} sten, heraf {len(drift)} over 5 cm i det nære felt')
 
     def fjernt(s, lf, da, y, f, S, navn, sted, alle, pix, lag):  # calderaen og resten af Mars, som i prøve 1, men i meter og med former fra fotoet
         bl, ra = s.bl, s.ramme; n = lf.G + 1; fil = lambda x: os.path.join(s.D, x); farve, *F = lf.farvekort(s.D); foto = da.fotoform(s.D, navn); åb = math.cos(math.radians(s.kam[0][2]) * .62); km = [(s.km(p), fr) for p, fr in (alle[0], alle[-1])]
@@ -284,8 +290,23 @@ def klip(D, B=1920, samples=16, fps=24, sek=2, hvor='n', fart=1.9):
         f = f'{ud}/{i:04d}.png'
         if os.path.exists(f): continue
         c, land, a, b = s.tegn(i, 'k'); tid.append((a, b)); kam = lambda j: (s.km(s.kam[j][0]), s.kam[j][1], s.kam[j][2]); j = i + 1 if i + 1 < n else i - 1; c = bevægelse(c, s.d, s.dist, kam(i), kam(j), .5 if j > i else -.5)
+        np.save(f'{ud}/{i:04d}_d.npy', s.dist.astype(np.float32)); np.savez(f'{ud}/{i:04d}_k.npz', p=kam(i)[0], a=np.array(kam(i)[1]), fov=kam(i)[2])  # til at måle flimmer
         if e is None:
             e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .29 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75)); json.dump(e, open(f'{ud}/e.json', 'w'))
         Image.fromarray(færdig(c, land, e=e)).save(f + '.tmp', 'PNG', compress_level=2); os.replace(f + '.tmp', f)
         if i % 6 == 0: s.ur(f'billede {i}: Cycles {a:.1f} s, luften {b:.1f} s')
     if len(tid) > 1: t = np.array(tid); json.dump(dict(bredde=B, samples=samples, billeder=len(t), cycles=t[1:, 0].mean(), luft=t[1:, 1].mean(), foerste=t[0].sum()), open(f'{ud}/tid.json', 'w')); s.ur(f'færdig: {len(t)} billeder, i snit {t[1:].sum(1).mean():.1f} s')
+
+
+def flimmer(D, par=range(4, 46, 4)):
+    """Hvor meget en sten eller et sandkorn blinker: Naboerne lægges oven på billedet ud fra afstanden og kameraet, og det, der er tilbage, er flimmer."""
+    from PIL import Image
+    from scipy import ndimage as nd
+    u = f'{D}/sten_klip'; læs = lambda i: (np.asarray(Image.open(f'{u}/{i:04d}.png')).astype(np.float32) @ np.array([.3, .59, .11], np.float32), np.load(f'{u}/{i:04d}_d.npy'), np.load(f'{u}/{i:04d}_k.npz')); ud = []
+    for i in par:
+        a, q, k = læs(i); H, W = a.shape; d, _ = stråler(k['a'], float(k['fov']), W, H); m = q > 0; P = k['p'] + d * np.where(m, q, 1)[..., None]; rest = np.zeros_like(a)
+        for j in (i - 1, i + 1):
+            b, qb, kb = læs(j); v = P - kb['p']; h, o, f = kb['a']; z = v @ f; t = W / 2 / math.tan(math.radians(float(kb['fov'])) / 2); x, y = v @ h / z * t + W / 2 - .5, -(v @ o) / z * t + H / 2 - .5
+            m &= (np.abs(nd.map_coordinates(qb, [y, x], order=0) / np.linalg.norm(v, axis=-1) - 1) < .02) & (x > 1) & (x < W - 2) & (y > 1) & (y < H - 2); rest += nd.map_coordinates(b, [y, x], order=1) * .5
+        r = np.abs(rest - a); n = m & (q < .05); f = m & (q > 2); ud.append((r[n].mean(), np.percentile(r[n], 99), (r[n] > 20).mean() * 100, r[f].mean(), np.percentile(r[f], 99)))
+    print('flimmer (af 255): tæt på i snit %.2f, 99 %% under %.1f, %.2f %% over 20. Calderaen i snit %.2f, 99 %% under %.1f' % tuple(np.mean(ud, 0)))
