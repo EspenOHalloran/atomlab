@@ -8,13 +8,12 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ugegrænsen:** 75 % var brugt 26. december kl. ca. 17.40 dansk tid. Den nulstilles 31. december kl. 22.
 
-## Kører
-1. **Skiltene i Batteriet** (session_01VDmQuBoasJ4yUmbs5A5ff4, `claude/batteri-skilte`). Brugeren skrev selv "Dæmp skæret" dér kl. 22.16, og det tages med. Den merger selv. **Når den er merget:** skriv det til målesessionen, så den spørger, om et stykke af "i" i "Skillevæg" stadig mangler på pc'en (Ctrl+F5). Spørg ikke selv også. Hjælper rettelsen ikke, er skrifttypen (Segoe UI på Windows) den næste mistanke, ikke undersøgt.
-2. **Ordbogen** (session_01VDmQuBa5moHzfkXnnedNfZ, `claude/ordbog-betahenfald`, spor Småting, high, [prompt](prompt-ordbog-betahenfald.md)). Vis brugeren de færdige tekster.
-3. **Miller PR 1** (session_01VDmQu7LgWfXjXr18DG8Cb5, `claude/miller-1`, spor Molekyler, xhigh, [prompt](arkiv/prompt-miller-1.md)). `dosequis.colorado.edu` er åbnet.
-4. **Prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus medium, [prompt](prompt-proeven-soen.md)) og **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet medium, [prompt](prompt-maalinger.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De sender fund: læg rettelserne i køen. De tæller ikke som arbejdssessioner.
+## Kører (kl. 22.55 dansk tid)
+1. **Miller PR 2** (session_01VDmQu9iS1N5uAYsRhV1XAX, `claude/miller-2`, spor Molekyler, xhigh, [prompt](prompt-miller-2.md)): bord og apparater fra Blender. Den må ikke gøre den nye model til standard: den vises med `?miller=blender`, til brugeren har set den. **Når den er færdig:** vis brugeren før og efter, og spørg, om alle skal have den. PR 3 (indgangen i turen) tager den med, hvis der er plads.
+2. **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet, [prompt](prompt-maalinger.md)) og **prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus, [prompt](prompt-proeven-soen.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De tæller ikke som arbejdssessioner.
+3. **Batteriets skilte** (session_01VDmQuBoasJ4yUmbs5A5ff4) er merget (PR #1175). Den kørte tests igen efter mergen og skriver kun, hvis noget fejler. Arkivér den, når den er stille. Målesessionen spørger brugeren, om bogstaverne er hele på pc'en. **Rettelsen er et forsøg.** Hjælper den ikke, er skrifttypen (Segoe UI) den næste mistanke, ikke undersøgt.
 
-"Se introen" er merget (PR #1173), vist til brugeren og arkiveret.
+**Færdigt hos (53), vist til brugeren og arkiveret:** "Se introen" (#1173), ordbogens tre opslag (#1177) og Miller PR 1 (#1178, scenen "Forsøget"). Efter #1177 er hele testsamlingen ikke kørt (kun de 22 berørte): kør den som afslutning, når Miller er færdig.
 
 ## Brugerens svar 26. december kl. ca. 22.20
 "1) gå med din anbefaling 2) start en session med konkrete spørgsmål du gerne vil have svar på. 1 ad gangen. 3) Lav en konkret session (evt sonnet) til at instruere mig og modtage måling / feedback. 4) hvad er det med forbedringer af Liv? Det kan vi da evt tage med hvis det ikke er alt for stort."
@@ -28,9 +27,14 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Valgene, der skal fortælles brugeren,** står i [prompten til (50)](prompt-orkestrator-26dec-50.md) under "Valgt af sessionerne eller orkestratoren".
 
 ## Køen
-1. Miller PR 2 (Blender) og PR 3 (indgangen i turen), hver sin session, når PR 1 er merget.
+1. Miller PR 3 (indgangen i turen), hvis PR 2 ikke fik den med.
 2. Liv PR 4 ([prompt](prompt-liv-4.md)), når Miller er færdig (samme spor).
-3. Rettelser fra prøverne og målingerne. De går forud for Liv.
+3. Rettelser fra prøverne og målingerne. De går forud for Liv. **Fundet indtil nu på Tab A11** (tallene står i `docs/maalinger/version-1-2026-12.md`, måske stadig på grenen `claude/maalinger-2026-12-26`):
+   - **Først: Stå på månerne** (kl. 22.50 dansk tid): 70 billeder/s i snit, men 53 ryk på 235 s. 377, 334 og 230 ms, når Europa, Enceladus og Titan hentes (nye shadere), og ca. 30 ryk på 50-124 ms på Europa efter "Næste >" (årsagen er ikke undersøgt). Målesessionen melder, at brugeren mærkede hakkene, så de vejer tungere end Kvantefysik.
+   - **Derefter: Stå på Mars (Naukluft):** 53 billeder/s, 48 ryk på 68 s, de største 325 ms (ny shader), 201 ms (når skarpheden skifter) og 184 ms (filer hentes). Målesessionen melder, at brugeren også mærkede hakkene her.
+   - Kvantefysik "Pilen på kuglen": 75 billeder/s, men ryk på 220 ms, når kassen kommer frem, og 107 ms ved turens start. Låsen: ryk på 78-154 ms. Nye shadere laves først, når de skal vises, og kan måske forvarmes. Brugeren: "det hakkede kun lidt der hvor kassen flytter sig til et nyt sted. tastaturet var ok." Haster ikke. Brugeren er lovet én samlet rettelse, når resten af målingerne er kommet.
+   - Liv: 76-90 billeder/s, fint.
+   - Batteriet: turens boks dækker skiltet "Metaloxid +" i trin 1 og 2 på pc (1440 × 900).
 4. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem.
 5. Liv PR 3, kun ved ja.
 
