@@ -178,6 +178,7 @@ export function lavTrappe({ prikker = PRIKKER } = {}) {
     kant.position.set(trinX(m) + b / 2, trinY(m) + 0.011, 0);
     trappeDel.add(kant);
   }
+  const kanter = [...trappeDel.children].filter((o) => o.material === kantMat);
   // "Fri": så højt skal elektronen for at slippe helt væk fra atomet (stiplet, over det øverste trin)
   const fri = new THREE.Group();
   const friMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(0.85, 0.9, 1.1), transparent: true, opacity: 0.75 });
@@ -294,6 +295,14 @@ export function lavTrappe({ prikker = PRIKKER } = {}) {
       if (m === n || m < 1 || m > TRIN_HØJST) return false;
       skiftTil(m);
       return true;
+    },
+    // Svagere lys i trinene (Atomets toner med ?toner=blender): Kanterne er tynde og under grænsen for gløden, så trin 4, 5 og 6 kan ses hver for sig
+    dæmp() {
+      kantMat.color.setRGB(0.30, 0.40, 0.66);
+      for (const k of kanter) k.scale.y = 0.55;
+      glas.material.color.set(0x5f79bd);
+      glas.material.opacity = 0.2;
+      glas.position.y = 0.006; // (bunden lå præcis i bordets overside og flimrede)
     },
     // Prikkerne ryster (0-1): mere bevægelse, når skyen er klemt
     sætUro(u) { uro = Math.max(0, Math.min(1, u)); },
