@@ -17,6 +17,7 @@ import { KOPIEN } from './kopien.js';
 import { STRIBER } from './kvante.js';
 import { BAKKEN } from './kvante-bakken.js';
 import { KUGLEN } from './kvante-kuglen.js';
+import { LÅSEN } from './kvante-laasen.js';
 import { TONER } from './kvante-toner.js';
 import { KNALDGAS_1 } from './knaldgas.js';
 import { LAND_MED_HUYGENS } from './land-med-huygens.js';
@@ -36,7 +37,7 @@ import { STÅ_PÅ_MÅNERNE } from './staa-paa-maanerne.js';
 
 // Rækkefølgen, turene foreslås i: verden for verden (bøgerne til sidst, i samme rækkefølge som på hylden)
 export const FORLØB = [
-  FØRSTE_ATOM, STRIBER, TONER, BAKKEN, KUGLEN, // Atomer
+  FØRSTE_ATOM, STRIBER, TONER, BAKKEN, KUGLEN, LÅSEN, // Atomer
   MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, // Kemi
   OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, // Liv
   BATTERI_1, STREGKODE, NÅLEN, // Elektricitet

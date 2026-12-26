@@ -41,7 +41,9 @@ export function lavKrans({ tal, lavSkrift }) {
   let blink = 0; // 0 til 1, når ringen er lukket
   let tid = 0;
 
+  const FARVE = lys.material.color.clone();
   function stil() {
+    lys.material.color.copy(FARVE);
     lys.visible = frem > 0;
     lys.geometry.setDrawRange(0, 6 * Math.round((LED * Math.min(n, frem)) / n));
     const færdig = blink >= 1;
@@ -76,6 +78,13 @@ export function lavKrans({ tal, lavSkrift }) {
       }
     },
     nulstil() { mål = 1; frem = blink = 0; stil(); },
+    // Laboratoriet (laas-egen.js): ingen lamper, for rytmen kan være 396 lang. k er, hvor langt lyset er nået (0-1), og styrke dets lys
+    egen(k, styrke) {
+      for (const { g } of lamper) g.visible = false;
+      lys.visible = k > 0 && styrke > 0.01;
+      lys.geometry.setDrawRange(0, 6 * Math.round(LED * k));
+      lys.material.color.copy(FARVE).multiplyScalar(styrke);
+    },
     næste() { if (mål <= n) mål++; },
     // Giver sand, når noget har flyttet sig (skyggen regnes igen)
     opdater(dt) {
