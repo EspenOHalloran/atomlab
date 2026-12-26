@@ -27,6 +27,8 @@ import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb }
 import { TONER } from './data/forloeb/kvante-toner.js';
 import { lavStreng, LÆNGDE, HØJDE, SKINNE_Y } from './kvante/streng.js';
 import { lavTrappe, ATOM_Y, SKY } from './kvante/trappe.js';
+import { lavLampe } from './kvante/lampe.js';
+import { lavHentModel } from './blender/hent.js';
 import {
   TONE, tone, toneSkyder, buer, svingninger, LYS, lysNm, lysSkyder, farve, løfterTil, springNm, faldTil, VENT, VENT_PÅ_2, PAUSE,
   lysFarve, synlig, erLinje, skiltTekst, panelTekst, panelTal, MÆRKER, lampeTekst, faldTekst, nmTekst, TONER_KORT, TRIN_HØJST,
@@ -42,6 +44,11 @@ const LAMPE = new THREE.Vector3(-3.1, ATOM_Y, 1.4);
 const SKÆRM_AFSTAND = 2.0; // fra atomets midte langs strålen
 const ABSORBER = 0.35; // s, strålen er inde i atomet, før elektronen løftes
 const FALD_MÆRKE = 1.8; // s, mærket "3 → 2: rødt lys" står ved atomet
+// Apparaterne fra Blender (js/kvante/toner-blender.js) vises kun med ?toner=blender. Uden den er alt som før, og intet nyt hentes
+const VIL_HAVE = new URLSearchParams(location.search).get('toner') === 'blender';
+// Lampen over bordet (kun med Blender), og hvor meget den er dæmpet (0-1), så strengen, skyen og trappen er det lyseste
+const BORDLAMPE = { pos: [-4.8, 7.4, 3.6], mål: [-0.4, 0.6, -0.4], styrke: 7, vinkel: 0.62 };
+const DÆMPET = { lab: 0.25, dal: 0.7, knips: 0.3, toner: 0.3, trin: 0.6, farver: 0.6, bund: 0.8 };
 const TRYK_PX = 60; // et tryk så tæt på atomet får elektronen til at falde
 const SKY_TID = 0.35; // s, skyen glider til den nye størrelse (eller tilbage til bunden)
 const DAL_TONING = 0.4; // s, strengen og lyset toner ud og ind, når dalen kommer frem og går væk
@@ -193,6 +200,52 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
     trappe: lavToning([trappe.trappeDel]),
   };
   const styrke = { streng: 1, lys: 1, atom: 1, trappe: 1 };
+  // ---------- Apparaterne fra Blender (?toner=blender) ----------
+  // De hentes, når scenen åbnes første gang. Imens er scenen skjult, og kommer de ikke i tide, vises de gamle former uden den nye lampe
+  let ny = null; // modellen, når den er på
+  let skyggeNøgle = '';
+  const bordlampe = VIL_HAVE ? lavLampe(gruppe, BORDLAMPE) : null;
+  let henter = null;
+  const hentModel = () => lavHentModel({
+    navn: 'Bordet', tekst: 'Henter bordet …', hent: () => import('./kvante/toner-blender.js').then((m) => m.hentPynt()),
+    gruppe, aktiv: () => aktiv, vis: () => frem(),
+    klæd(p) {
+      ny = p;
+      const { M } = p;
+      toning.streng(1); // (delene står fuldt fremme, når deres nye materialer læses af toningen)
+      toning.lys(1);
+      streng.klædOm(p.form, M.streng);
+      const nyt = (net, navn, mat, kaster = true) => Object.assign(net, { geometry: p.form(navn), material: mat, name: navn, castShadow: kaster, receiveShadow: true });
+      for (const m of [bord, bordKant, hus, fod, skærm, skærmFod]) m.geometry.dispose();
+      for (const m of [bordKant, hus, fod, skærmFod]) m.removeFromParent();
+      nyt(bord, 'toner_bord', M.bord, false).position.set(0, 0, 0);
+      lampe.add(nyt(new THREE.Mesh(), 'lampe_lak', M.lys.lak), nyt(new THREE.Mesh(), 'lampe_metal', M.lys.metal));
+      nyt(skærm, 'skaerm_lak', M.lys.lak).add(nyt(new THREE.Mesh(), 'skaerm_metal', M.lys.metal));
+      trappe.dæmp();
+      toning.streng = lavToning([streng.gruppe]);
+      toning.lys = lavToning([lampe, skærm], [strålMat.kerne, strålMat.glød, strålMat.uvKerne, strålMat.uvGlød, plet.material]);
+      toning.trappe = lavToning([trappe.trappeDel]);
+      tegnDele(0, true);
+    },
+  });
+  const klar = () => gruppe.visible; // falsk, mens modellen hentes
+  function frem() {
+    gruppe.visible = true;
+    if (bordlampe) bordlampe.lys.visible = Boolean(ny); // (de gamle former har ingen lampe, og næste gang kan den nye være klar)
+    if (ny) bordlampe.tænd();
+    skyggeNøgle = '';
+    tegnLampe(0, true);
+    if (aktiv) kamera({ straks: !turTrin, blødt: Boolean(turTrin) });
+  }
+  // Lampen dæmpes efter det, man ser på, og skyggerne regnes kun igen, når noget på bordet er kommet, gået eller flyttet
+  function tegnLampe(dt, straks = false) {
+    if (!ny) return;
+    bordlampe.opdater(straks ? 100 : dt, DÆMPET[turTrin ?? (dal ? 'dal' : 'lab')]);
+    ny.lys(bordlampe.lys.intensity / BORDLAMPE.styrke);
+    ny.står(styrke.lys, streng.stolper() ? styrke.streng : 0);
+    const n = `${styrke.lys > 0.5}|${styrke.streng > 0.5 && streng.stolper()}|${streng.motor()}|${streng.gruppe.position.y}|${streng.gruppe.scale.x}`;
+    if (n !== skyggeNøgle) { skyggeNøgle = n; bordlampe.nytSkygge(); }
+  }
   let atomSkala = 1;
   // Turens gule ring ved det, man skal trække i eller trykke på (stilguiden B9). Den vender mod kameraet og pulserer tre
   // gange, når den kommer frem (som bakkens ring i js/kvante/bakke.js).
@@ -258,7 +311,8 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
 
   function start() {
     aktiv = true;
-    gruppe.visible = true;
+    if (VIL_HAVE) henter ??= hentModel();
+    gruppe.visible = !henter || henter.åbn();
     verden.styring.autoRotate = false;
     begrænsDrejning({ vandret: 0.6, lodret: 0.7 });
     verden.styring.maxPolarAngle = Math.PI / 2 - 0.04;
@@ -269,10 +323,13 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
     panel(true);
     tegnStråle();
     kamera({ straks: true });
+    if (henter && gruppe.visible) frem();
   }
 
   function stop() {
     aktiv = false;
+    henter?.luk();
+    bordlampe?.sluk();
     absorber = 0;
     slipTræk();
     turTrin = null;
@@ -446,7 +503,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
 
   // ---------- Hvert billede (kaldes af js/kvante.js, når scenen er fremme) ----------
   function opdater(dt, tid) {
-    if (!aktiv) return;
+    if (!aktiv || !klar()) return;
     streng.opdater(dt);
     const n = trappe.trin();
     pause = Math.max(0, pause - dt);
@@ -493,6 +550,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
     }
     if (turTrin) opdaterTur(dt);
     trappe.opdater(dt);
+    tegnLampe(dt);
     // Stribernes løb i ultraviolet
     stribe.offset.y = -(tid * 1.4) % 1;
     faldTid = Math.max(0, faldTid - dt);
@@ -833,7 +891,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
   function lavTryk() {
     const lærred = verden.renderer.domElement;
     let ned = null;
-    lærred.addEventListener('pointerdown', (h) => { if (aktiv && h.button <= 0) ned = { x: h.clientX, y: h.clientY, t: performance.now() }; });
+    lærred.addEventListener('pointerdown', (h) => { if (aktiv && klar() && h.button <= 0) ned = { x: h.clientX, y: h.clientY, t: performance.now() }; });
     lærred.addEventListener('pointerup', (h) => {
       if (!aktiv || !ned) return;
       const kort = Math.hypot(h.clientX - ned.x, h.clientY - ned.y) < 8 && performance.now() - ned.t < 500;
@@ -975,7 +1033,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
   // Det, man kan tage fat i lige nu: knoppen (turens trin med skinnen), skyen (turens sidste trin) eller elektronen på
   // trappen (laboratoriet og turens trin med trappen, også når trinet er gjort, stilguiden B1)
   function grebVed(x, y) {
-    if (!aktiv || dal) return null;
+    if (!aktiv || !klar() || dal) return null;
     if (turTrin === 'toner') return nærGreb('knop', x, y) ? 'knop' : null;
     if (turTrin === 'bund') return nærGreb('sky', x, y) ? 'sky' : null;
     if ((!turTrin || turTrin === 'trin' || turTrin === 'farver') && styrke.trappe > 0.5) return nærGreb('markør', x, y) ? 'markør' : null;
@@ -1429,6 +1487,8 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
     // Til tests (?test): atomlabTest.kvante.toner
     testAdgang: () => ({
       synlig: () => gruppe.visible,
+      // Apparaterne fra Blender (null uden ?toner=blender): er de på, lampens lys lige nu (0-1), og modellens billeder
+      blender: () => (VIL_HAVE ? { på: Boolean(ny), lys: ny?.lysNu(), teksturer: ny?.teksturer() ?? [], lampe: bordlampe.tilstand() } : null),
       valg: () => ({ ...v, trin: trappe.trin(), sidst }),
       // Som skyderne (tonen fra 0-100 og farven fra 0-1000), og direkte med en tone eller en bølgelængde
       toneSkyder: (x) => { toneSkyderEl.value = String(x); toneSkyderEl.dispatchEvent(new Event('input')); },
