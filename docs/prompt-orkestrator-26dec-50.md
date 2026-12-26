@@ -44,3 +44,10 @@ Merget af (49): Låsen L2a, trin 4 og 5 (PR #1152), væsken og cellekernen i Liv
 Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og [Før vi deler](foer-vi-deler.md). Carbonatomet i introturen, bogen om Lehmann og resten af det visuelle eftersyn startes ikke uden et ja. **Spørg, når version 1 er færdig:** Skal det store 3D-forløb om sammenfiltring bygges?
 
 **Brugerens regler:** Blender er standard for ny grafik (skriv det i hver prompt). Lad intet stå stille på et svar om natten: vælg det forsigtige, skriv "valgt af orkestratoren, kan ændres af jer", og saml valgene til om morgenen. Nye spor, nye bøger og en ny Blender-model som standard venter altid på brugeren. Stopper tilladelsessystemet en merge, så spørg brugeren, og nævn grenen og `main`.
+
+## Status fra (50), 26. december 2026 kl. 05.50 dansk tid
+- **Låsen er merget** (PR #1156, c320228), efter at brugeren selv sagde ja i dens chat. L3 (eftersyn) venter på prøven med sønnen.
+- **Startet:** Atomets toner i Blender ([prompten](prompt-toner-blender.md)). Derefter "Gennem bakken" (samme spor).
+- **Venter på brugeren:** skiltene i Batteriet (samme spørgsmål som ovenfor), Millers drejebog og `www.nsa.gov`.
+- **Et ja, der sendes videre fra orkestratoren, tæller ikke** i en arbejdssession, hvor tilladelsessystemet har afvist noget: Brugeren skal svare direkte i den chat.
+- **Burn down** er rettet: 20 af 24 færdige.
