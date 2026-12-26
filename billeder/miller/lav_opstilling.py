@@ -143,8 +143,9 @@ def klemme(l, m, x, y, r):
     vingemoetrik(m, bag + side * 0.5, bag + side * 1.5)
 
 
-def slange(l, punkter, r, tone, glat=4, n=8):
-    l.roer(punkter, r, n, tone, glat)
+def slange(l, punkter, r, tone, glat=5, n=10):
+    """En slange eller ledning. Tabletten får næsten lige så mange kanter rundt om (med færre bliver den kantet)."""
+    l.roer(punkter, r, n if F.DETALJE == 1 else round(n * 0.8 / 0.6), tone, glat)
 
 
 def lav_dele():

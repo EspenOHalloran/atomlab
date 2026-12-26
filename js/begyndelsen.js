@@ -646,7 +646,7 @@ export function testAdgang() {
       skilt: tegning.kolbe.skilt()?.slags ?? null, nøgle: $('begNøgle').textContent, nøgleVist: $('begNøgle').offsetParent !== null }),
     hinde: () => ({ fase: tegning.hinde.fase(), antal: tegning.hinde.antal }),
     rna: () => ({ bygget: tegning.rna.bygget(), fejl: tegning.rna.fejl(), færdig: tegning.rna.færdig(), kopierer: tegning.rna.kopierer() }),
-    opstilling: () => ({ ...tegning.opstilling.tilstand(), del, blender: VIL_HAVE ? { på: Boolean(model?.klædt() && model.klar()), klar: Boolean(model?.klar()) } : null, dagTekst: $('begDagNr').textContent, slut: $('begDagSlut').textContent, dagVist: !$('begDag').hidden && !$('begDag').classList.contains('tom'), færdig: færdigInfo()?.titel ?? null,
+    opstilling: () => ({ ...tegning.opstilling.tilstand(), del, synlig: tegning.opstilling.synlig(), blender: VIL_HAVE ? { på: Boolean(model?.klædt() && model.klar()), klar: Boolean(model?.klar()) } : null, dagTekst: $('begDagNr').textContent, slut: $('begDagSlut').textContent, dagVist: !$('begDag').hidden && !$('begDag').classList.contains('tom'), færdig: færdigInfo()?.titel ?? null,
       skilte: [...skilte].map(([id, s]) => { const r = s.getBoundingClientRect(); return { id, x: r.x, y: r.y, b: r.width, h: r.height }; }) }),
     sted: (x, y, z = 0) => tegning.opstilling.sted(x, y, z), // (cm i opstillingen til scenens koordinater)
     delVed: (x, y, z) => tegning.opstilling.delVed(new THREE.Ray(new THREE.Vector3(x, y, z ?? 20), new THREE.Vector3(0, 0, -1))),

@@ -186,6 +186,7 @@ function lavGlas(uniforms) {
 // Enkelt med vilje: Det er reserven for bordet, stativet og apparaterne fra Blender (js/liv/opstilling-blender.js, vises med ?miller=blender)
 function lavHolder() {
   const holder = new THREE.Group();
+  holder.name = 'holder';
   const net = (geo, mat, x, y, z = 0) => {
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z);
@@ -530,6 +531,7 @@ export function lavOpstilling() {
     dele: { gruppe, cm, holder, glas, varmLys, uniforms },
     // Mens modellen hentes, står der ingenting
     vis(til) { cm.visible = til; },
+    synlig: () => gruppe.visible && cm.visible,
     kasse: [6.4, 8.3],
     // Lave skærme: glasset fylder højden, og pladen må gå lidt ud over kanten
     kasseLav: [6.2, 7.8],
