@@ -177,6 +177,9 @@ def _luft(cam, D, dist, sol, S, halv, d, shx, shy, tau, omega, g1, amb, E, n):
                 l1 += math.exp(-tau[1] * o2) * tau[1] * ro * ds * omega[1] * (_p(c, g1[1]) * lys * E * math.exp(-tau[1] * a) + amb[1] * math.exp(-tau[1] * a * .15))
                 l2 += math.exp(-tau[2] * o2) * tau[2] * ro * ds * omega[2] * (_p(c, g1[2]) * lys * E * math.exp(-tau[2] * a) + amb[2] * math.exp(-tau[2] * a * .15))
                 od += ro * ds
+            if rum and c > .99999:  # solskiven: 0,35 grader bred, så stor som set fra Mars
+                w = min(max((.0034 - math.sqrt(max(2 * (1 - c), 0.0))) / .0008, 0.0), 1.0) * E * 30
+                l0 += w * math.exp(-tau[0] * od); l1 += .97 * w * math.exp(-tau[1] * od); l2 += .93 * w * math.exp(-tau[2] * od)
             L[i, j, 0] = l0; L[i, j, 1] = l1; L[i, j, 2] = l2
             if not rum:
                 x, y, z = cam[0] + dx * slut, cam[1] + dy * slut, cam[2] + dz * slut
@@ -190,7 +193,7 @@ def _luft(cam, D, dist, sol, S, halv, d, shx, shy, tau, omega, g1, amb, E, n):
 
 @njit(fastmath=True)
 def _p(c, g):  # støvets spredning: mest fremad, lidt til alle sider
-    return .42 * _hg(c, g) + .58 * _hg(c, .12)
+    return .30 * _hg(c, g) + .70 * _hg(c, .14)
 
 
 class Luft:
@@ -198,7 +201,7 @@ class Luft:
     def __init__(s, tau=.35, E=10.0, amb=(.46, .35, .27)):
         s.tau = np.array([1.0, 1.03, 1.10]) * tau
         s.omega = np.array([.97, .80, .71])
-        s.g = np.array([.62, .63, .72])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars
+        s.g = np.array([.68, .69, .77])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars
         s.E, s.amb = E, np.array(amb)
 
     def regn(s, cam, D, dist, sol, sk, n=48):
@@ -229,21 +232,21 @@ def stråler(akser, fov, B, H):  # fov: vandret i grader
 def tone(c, lys=1.0, kontrast=1.0):
     """Filmkurve: det lyseste bliver aldrig helt hvidt, og farven holdes for det meste (60 % lysstyrke, 40 % pr. farve)."""
     c = np.maximum(c * lys, 0)
-    k = lambda x: (x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14)
+    k = lambda x: x * (1 + x / 49) / (1 + x) * 1.12  # blød top: himlen ved Solen brænder ikke ud
     Y = (c @ np.array([.2126, .7152, .0722], np.float32))[..., None]
     a = c * (k(Y) / np.maximum(Y, 1e-6)); b = k(c)
     r = np.clip(.6 * a + .4 * b, 0, 1)
     s = np.where(r <= .0031308, 12.92 * r, 1.055 * np.power(r, 1 / 2.4) - .055)
     if kontrast != 1:
-        s = np.clip(.40 + (s - .40) * kontrast, 0, 1)
+        s = np.clip(s, 0, 1); q = s * s * (3 - 2 * s); s = s + (q - s) * (kontrast - 1) * 2  # blød S-kurve
     return s
 
 
-def færdig(c, land, lys=1.0, e=None, kontrast=1.22, glød=.06, mørkning=.28, mæt=1.08):
+def færdig(c, land, lys=1.0, e=None, kontrast=1.42, glød=.05, mørkning=.26, mæt=1.12):
     """Fra lys til billede: eksponering efter landet, en smule glød, filmkurve og mørkere hjørner. Returnerer uint8."""
     Y = c @ np.array([.2126, .7152, .0722], np.float32)
     if e is None:
-        e = .22 / max(float(np.percentile(Y[land], 75)), 1e-6)
+        e = .42 / max(float(np.percentile(Y[land], 75)), 1e-6)
     H, W = Y.shape
     if glød:
         from scipy import ndimage as nd

@@ -25,19 +25,19 @@ HJØRNE = {'skraent': (23.55, -139.0), 'caldera': (19.45, -134.55), 'flanke': (1
 SCENER = {
     'skraent': dict(midt=(21.75, -137.75), foto=(21.75, -137.85), sol=(240, 11), tau=.16),
     'caldera': dict(midt=(18.3, -133.25), foto=(18.25, -133.3), sol=(282, 8), tau=.30),
-    'flanke': dict(midt=(18.1, -137.9), foto=(18.2, -137.9), sol=(262, 7), tau=.20),
+    'flanke': dict(midt=(18.1, -137.9), foto=(18.2, -137.9), sol=(250, 9), tau=.18),
 }
 BILLEDER = {
     'skraenten': ('skraent', (21.86, -137.86, 1.0, 165, 7, 72, 0)),
     'calderaen': ('caldera', (17.70, -133.62, 4.5, 33, -13, 72, 0)),
-    'siden': ('flanke', (18.2, -137.95, 2.5, 90, -4, 65, 0)),
+    'siden': ('flanke', (17.77, -138.43, 2.8, 212, -9, 70, 0)),
 }
 # Klippet: punkter på ruten (sekund, bredde, længde, km over nulpunktet, kompas, vinkel, krængning)
 RUTE = ('skraent', 70, [
     (0.0, 21.925, -137.800, -0.10, 148, 3, -4),
     (1.7, 21.900, -137.785, -0.25, 160, 4, 5),
-    (3.4, 21.872, -137.785, -0.20, 180, 4, 13),
-    (5.0, 21.842, -137.800, 0.05, 202, 3, 15),
+    (3.4, 21.872, -137.785, -0.20, 183, 4, 13),
+    (5.0, 21.842, -137.800, 0.05, 209, 3, 15),
 ])
 
 
@@ -186,7 +186,7 @@ def main():
                 continue
             c, land, a, b = s.tegn(kam, 'k'); tid.append((a, b))
             if e is None:  # den samme eksponering i hele klippet
-                m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .22 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
+                m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .42 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
                 json.dump(e, open(f'{ud}/e.json', 'w'))
             Image.fromarray(færdig(c, land, e=e)).save(f, compress_level=2)
             if i % 6 == 0:
