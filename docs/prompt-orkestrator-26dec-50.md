@@ -18,7 +18,7 @@ Merget af (49): Låsen L2a, trin 4 og 5 (PR #1152), væsken og cellekernen i Liv
 1. **Nyheden om NSA i Låsen:** udeladt nu. Anmodningen om `www.nsa.gov` (`update_environment`) er **ikke sendt**, fordi den venter på brugeren og ville standse orkestratoren om natten. Send den, når brugeren skriver. Bliver den godkendt: én sætning i "Ærligt talt", kun hvis NSA's egen side og en uafhængig kilde støtter den (brugerens svar nr. 5 i [drejebogen](drejebog-kvantecomputer.md)).
 2. **Låsen L3** (drejebogen, tabellen over byggetrin), når L2b er merget.
 3. **Blender, én ad gangen:** "Atomets toner", så "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og til sidst Millers glasopstilling med en drejebog, brugeren ser først ([køen](plan-grafisk-loeft.md)). De to første ikke samtidig med Låsen (samme spor).
-   **Forslag til i nat:** Millers drejebog er kun et dokument og rammer ingen af de to grene. "Atomets toner" og "Gennem bakken" retter i kvante-filerne og venter, til Låsen er merget.
+   **Rettet af (50):** Millers drejebog er allerede skrevet 24. december 2026 ([drejebog-miller.md](drejebog-miller.md)) og skal ikke skrives igen. Den venter på, at brugeren ser den, og på svar på valgene i afsnit 3. "Atomets toner" og "Gennem bakken" retter i kvante-filerne og venter, til Låsen er merget.
 4. **Liv PR 3** (proteinet og ribosomet) venter på brugerens ja ([review-liv.md](review-liv.md)).
 
 ## Spørgsmål til brugeren, ét ad gangen
