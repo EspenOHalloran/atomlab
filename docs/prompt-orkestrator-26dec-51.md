@@ -7,7 +7,7 @@ Navngiv chatten "Orkestrator (51)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ved overtagelsen:** Bestil dine egne tjek (et almindeligt højst 50 minutter frem, og 5 og 35 minutter efter `resetsAt`), send den kørende session dit id, og bed så (50) slette sine. Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
 ## Kører
-1. **"Kvantefysik · Gennem bakken fra Blender (2)"** (`claude/bakken-blender`, prompten `docs/prompt-bakken-blender-2.md` ligger på den gren), startet 26. december kl. ca. 06.45. Session 1 lavede modellen. Må selv merge, kun med `?bakke=blender`.
+1. **Ingen bygger lige nu.** Gennem bakken er færdig og merget (PR #1160), kun med `?bakke=blender`.
 2. **Skiltene i Batteriet** (session_01VDmQuBoasJ4yUmbs5A5ff4, `claude/batteri-skilte`): færdig og pushet uden PR, venter på brugerens svar nedenfor. Merger main ind og kører `--ændret` igen, når den får go.
 
 Færdigt hos (50): Låsen (PR #1156, brugeren sagde selv ja i dens chat) og Atomets toner (#1158, kun med `?toner=blender`).
@@ -17,7 +17,7 @@ Færdigt hos (50): Låsen (PR #1156, brugeren sagde selv ja i dens chat) og Atom
 ## Spørgsmål til brugeren, ét ad gangen
 1. **Stillet flere gange, ikke besvaret:** "Når du drejer batteriet lidt på pc'en: Mangler de samme stykker af bogstaverne hele tiden, eller flytter hullerne sig?" *Samme stykker:* lad sessionen merge, og bed brugeren se efter. *Hullerne flytter sig:* det er nok ikke skiltene. Bed brugeren skifte Grafik til Normal i hjælpen (?) og se, om det forsvinder.
 2. **Skal alle have Atomets toner fra Blender?** Billedet er sendt. Anbefaling: ja, hvis https://espenohalloran.github.io/atomlab/?maal&toner=blender&forloeb=toner#kvante kører glat på Tab A11. Hakker den, så behold kun den dæmpede trappe. Skiftet er en lille PR.
-3. Det samme for "Gennem bakken", når den er færdig (de to skift kan samles).
+3. **Skal alle have Gennem bakken fra Blender?** Billedet er sendt. Samme anbefaling og samme lille PR: https://espenohalloran.github.io/atomlab/?maal&bakke=blender&forloeb=bakken#kvante. Hakker den, så behold kun bakken af lys.
 4. **Millers drejebog** ([drejebog-miller.md](drejebog-miller.md), skrevet 24. december): valgene i afsnit 3, og adgang til `dosequis.colorado.edu`.
 5. Adgang til `www.nsa.gov` (`update_environment`) til én sætning i Låsens "Ærligt talt".
 6. Liv PR 3 ([review-liv.md](review-liv.md)).
@@ -33,7 +33,7 @@ Færdigt hos (50): Låsen (PR #1156, brugeren sagde selv ja i dens chat) og Atom
 3. Låsen L3 (eftersyn af begge ture), når sønnen har prøvet dem.
 
 ## Oversigterne
-- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): rettet kl. 06.30, 21 af 24 færdige. Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`. De færdige rækker skal stå først.
+- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): rettet kl. 06.30, 22 af 24 færdige. Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`. De færdige rækker skal stå først.
 - **Linksamlingen** ([AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Doc, rettes med Claude Docs-værktøjerne) mangler Curies bog, Låsen og Atomets toner.
 
 ## Version 1
