@@ -6,7 +6,7 @@
 #       python lav_olympus_film.py bjerg <mappe>                    hele bjerget i 100 m, kun frie data (olympus_film_bjerg.py)
 #       python lav_olympus_film.py aabning-billede <mappe> [0-1] [samples]    ét billede af åbningen (0 = mørkt, 1 = lyst)
 #       python lav_olympus_film.py aabning <mappe> [bredde] [samples] [fps] [sekunder]    solopgangen (olympus_film_aabning.py)
-#       python lav_olympus_film.py sten-billede <mappe> [no|n] [bredde] [samples]    sten tæt på ved calderaens kant (olympus_film_sten.py)
+#       python lav_olympus_film.py sten-billede <mappe> [n|no] [bredde] [samples]    sten tæt på ved calderaens kant (olympus_film_sten.py)
 #       python lav_olympus_film.py sten <mappe> [bredde] [samples] [fps] [sekunder]   klippet forbi stenene (i <mappe>/sten_klip)
 #       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip]     samler klippet (ffmpeg)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
@@ -209,7 +209,7 @@ def main():
         import olympus_film_aabning as å
         å.aabning(D, *map(int, arg)) if hvad == 'aabning' else å.aabning(D, 1920, int(arg[1]) if len(arg) > 1 else 48, kun=float(arg[0]) if arg else .85)
     elif hvad == 'sten-billede':
-        import olympus_film_sten as st; st.billede(D, arg[0] if arg else 'no', *map(int, arg[1:3]))
+        import olympus_film_sten as st; st.billede(D, arg[0] if arg else 'n', *map(int, arg[1:3]))
     elif hvad == 'sten':
         import olympus_film_sten as st; st.klip(D, *map(int, arg))
     elif hvad == 'film':

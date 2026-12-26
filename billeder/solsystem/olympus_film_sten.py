@@ -47,7 +47,7 @@ def _form(H, st, x0, y0, d, mindst):
                 w = min(1., (l / mindst - 1)); r = _støj(x / l + 7.1 * k, y / l - 3.7 * k, k)
                 a += w * (.0125 * l ** .78 * r * (1 + 2.2 * s) + (.05 * l ** .9 * s * (.5 - abs(r)) if l < 12 else 0.)); l *= .47; k += 1
             m = _støj(x / 1.3, y / .9, 31); a += .012 * max(0., m - .15) * (1 - s)  # små knolde af støv
-            z = H[i, j] + a
+            z = H[i, j] + a; u = min(max((_støj(x / 58, y / 58, 51) + .55 * _støj(x / 19, y / 19, 52) + .02) / .30, 0.), 1.); s *= .10 + .90 * u * u * (3 - 2 * u); st[i, j] = s  # klippen stikker kun frem i pletter, resten er støv
             if s > .02:  # klippelag: trin i kanten
                 q = z + 1.1 * _støj(x / 17, y / 17, 41) + .35 * _støj(x / 3.1, y / 3.1, 42); t = _trin(q, 1.7, .34) * .6 + _trin(q + .4, .46, .4) * .4; z += s * .85 * (t - q)
             H[i, j] = z
@@ -102,6 +102,15 @@ class Felt:  # et kvadrat med N × N punkter, x mod øst og y mod nord (m)
 # ---------- Stenene ----------
 def antal_over(D, k=DÆKKET):  # antal sten pr. m² med diameter over D (m), ud fra andelen k · e^(-qD) (Golombek og Rapp 1997)
     q = 1.79 + .152 / k; D = np.asarray(D, float); return 4 * k * q / math.pi * (np.exp(-q * D) / D - q * exp1(q * D))
+
+
+@njit(parallel=True, fastmath=True)
+def _kant(H, x0, y0, d, B, bx, by, bd, br):  # det fine felts yderste br meter går over i det næste felt, så der ikke er en streg mellem dem
+    n = H.shape[0]
+    for i in prange(n):
+        for j in range(n):
+            e = min(min(i, n - 1 - i), min(j, n - 1 - j)) * d
+            if e < br: w = e / br; w = w * w * (3 - 2 * w); H[i, j] = H[i, j] * w + _slå(B, bx, by, bd, x0 + j * d, y0 + i * d) * (1 - w)
 
 
 @njit
@@ -159,16 +168,16 @@ def materialer(farve, nav):
         q = n.new('ShaderNodeBump'); q.inputs['Distance'].default_value = dist; q.inputs['Strength'].default_value = styrke; L(h, q.inputs['Height'])
         if nor is not None: L(nor, q.inputs['Normal'])
         return q.outputs[0]
-    støv = tuple(np.array((.42, .232, .128)) * farve); mørk = tuple(np.array((.25, .132, .080)) * farve); basalt, lys = (.098, .080, .070), (.165, .128, .104)
+    støv = tuple(np.array((.42, .232, .128)) * farve); mørk = tuple(np.array((.25, .132, .080)) * farve); basalt, lys = (.082, .077, .076), (.150, .134, .124)
     m, n, L, d = ny('jord'); g = n.new('ShaderNodeNewGeometry'); P = g.outputs['Position']; a = n.new('ShaderNodeAttribute'); a.attribute_name = 'stejl'
     f = spænd(n, L, støj(n, L, P, .55, 6), .36, .66); c = bland(n, L, f, tuple(np.array(støv) * .80), tuple(np.array(støv) * 1.08)); korn = støj(n, L, P, 260, 3, .7); c = bland(n, L, spænd(n, L, korn, .60, .74, 0, .55), c, tuple(np.array(mørk) * .75))  # mørke korn i støvet
-    s = n.new('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'], s.inputs[0]); kl = mat(n, L, 'MULTIPLY', a.outputs['Fac'], spænd(n, L, s.outputs[2], .93, .70)); c = bland(n, L, kl, c, tuple(np.array(basalt) * 1.35))
+    s = n.new('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'], s.inputs[0]); kl = mat(n, L, 'MULTIPLY', a.outputs['Fac'], spænd(n, L, s.outputs[2], .93, .70)); kl = mat(n, L, 'MULTIPLY', kl, spænd(n, L, støj(n, L, P, .8, 6, .65), .30, .62, .25, .9)); c = bland(n, L, kl, c, tuple(np.array(basalt) * 1.1 + np.array(mørk) * .35))
     L(c, d.inputs['Color']); L(bump(n, L, korn, .0016, bump(n, L, støj(n, L, P, 48, 5, .62), .006)), d.inputs['Normal']); bl.afstand_ud(m); jord = m
     m, n, L, d = ny('sten'); g = n.new('ShaderNodeNewGeometry'); P = g.outputs['Position']; k = n.new('ShaderNodeAttribute'); k.attribute_name = 'krog'; o = n.new('ShaderNodeObjectInfo'); s = n.new('ShaderNodeSeparateXYZ'); os_ = n.new('ShaderNodeSeparateColor'); L(o.outputs['Color'], os_.inputs[0])
     c = bland(n, L, os_.outputs[0], basalt, lys); c = bland(n, L, spænd(n, L, støj(n, L, P, 22, 6, .65), .35, .7, 0, .5), c, tuple(np.array(basalt) * .62)); c = bland(n, L, spænd(n, L, k.outputs['Fac'], .15, .9, 0, .35), c, tuple(np.array(lys) * 1.35))  # lysere, slidte kanter
     fin = bump(n, L, støj(n, L, P, 420, 4, .65), .0011, bump(n, L, støj(n, L, P, 90, 5, .6), .0030)); L(fin, s.inputs[0])
     op = mat(n, L, 'ADD', s.outputs[2], mat(n, L, 'MULTIPLY', mat(n, L, 'SUBTRACT', støj(n, L, P, 14, 5, .6), .5), .9)); op = mat(n, L, 'ADD', op, mat(n, L, 'MULTIPLY', os_.outputs[1], .45)); op = mat(n, L, 'ADD', op, mat(n, L, 'MULTIPLY', k.outputs['Fac'], -.35))
-    c = bland(n, L, spænd(n, L, op, .72, 1.18, .10, .93), c, tuple(np.array(støv) * .97)); L(c, d.inputs['Color']); L(fin, d.inputs['Normal']); bl.afstand_ud(m); return jord, m
+    c = bland(n, L, spænd(n, L, op, .80, 1.24, .06, .92), c, tuple(np.array(støv) * .97)); L(c, d.inputs['Color']); L(fin, d.inputs['Normal']); bl.afstand_ud(m); return jord, m
 
 
 class Nær:
@@ -224,7 +233,7 @@ class Nær:
         for i, (me, p, r, d, c) in enumerate(ob):
             o = bpy.data.objects.new(f's{i:06d}', me); o.location, o.rotation_euler, o.scale, o.color = p, r, (d, d, d), c; bpy.context.collection.objects.link(o)
         if drift: _driver(s.A.H, s.A.x0, s.A.y0, s.A.d, np.array(drift), math.sin(VIND), math.cos(VIND))
-        s.sten = len(ob); s.ur(f'{len(ob)} sten, heraf {len(drift)} over 5 cm i det nære felt')
+        _kant(s.A.H, s.A.x0, s.A.y0, s.A.d, s.F.H, s.F.x0, s.F.y0, s.F.d, 2.5); s.sten = len(ob); s.ur(f'{len(ob)} sten, heraf {len(drift)} over 5 cm i det nære felt')
 
     def fjernt(s, lf, da, y, f, S, navn, sted, alle, pix, lag):  # calderaen og resten af Mars, som i prøve 1, men i meter og med former fra fotoet
         bl, ra = s.bl, s.ramme; n = lf.G + 1; fil = lambda x: os.path.join(s.D, x); farve, *F = lf.farvekort(s.D); foto = da.fotoform(s.D, navn); åb = math.cos(math.radians(s.kam[0][2]) * .62); km = [(s.km(p), fr) for p, fr in (alle[0], alle[-1])]
@@ -250,26 +259,26 @@ from olympus_film_scene import R as R_
 STED = (17.7236, -133.3840)  # calderaens sydlige kant, lige over væggen på HiRISE-billedet PSP_007959_1980. Her ser man 20 grader ned
 RETNING = {'no': 45, 'n': 8}  # mod nordøst (Solen skråt forfra) eller mod nord (Solen fra højre)
 # Sten lagt med hånden, så forgrunden er god: frem og til højre for kameraet (m), bredde (m), form, drejning
-HÅND = [(2.9, -.95, .52, 0, .6), (3.7, 1.35, .34, 3, 2.1), (2.35, .55, .16, 10, 4.0), (5.6, -.1, .40, 1, 1.2), (6.8, 2.6, .62, 2, 5.1), (8.5, -3.4, .70, 13, .3), (2.2, -.25, .09, 12, 2.7), (3.2, -1.75, .20, 6, 3.3)]
+HÅND = [(3.45, -1.05, .52, 0, .6), (3.7, 1.35, .34, 3, 2.1), (2.35, .55, .16, 10, 4.0), (5.6, -.1, .40, 1, 1.2), (6.8, 2.6, .62, 2, 5.1), (8.5, -3.4, .70, 13, .3), (2.2, -.25, .09, 12, 2.7), (4.3, -2.1, .20, 6, 3.3)]
 
 
 def læg(hånd, k):  # fra kameraets retning til øst og nord
     c, s = math.cos(math.radians(k)), math.sin(math.radians(k)); return [(f * s + h * c, f * c - h * s, d, n, r) for f, h, d, n, r in hånd]
 
 
-def billede(D, hvor='no', B=1920, samples=64, navn=None, **ekstra):
+def billede(D, hvor='n', B=1920, samples=64, navn=None, **ekstra):
     from PIL import Image
-    k = RETNING[hvor]; s = Nær(D, STED, [(0, 0, ekstra.pop('højde', 1.45), k, ekstra.pop('vinkel', -9), ekstra.pop('fov', 66), 0)], B, B * 9 // 16, samples, hånd=læg(HÅND, k), **ekstra); c, land, a, b = s.tegn(0, 'b'); navn = navn or f'sten-{hvor}'
+    k = RETNING[hvor]; s = Nær(D, STED, [(0, 0, ekstra.pop('højde', 1.45), k, ekstra.pop('vinkel', -11), ekstra.pop('fov', 66), 0)], B, B * 9 // 16, samples, hånd=læg(HÅND, k), **ekstra); c, land, a, b = s.tegn(0, 'b'); navn = navn or f'sten-{hvor}'
     np.savez(f'{D}/{navn}_lys.npz', c=c.astype(np.float16), land=land, dist=s.dist.astype(np.float32)); Image.fromarray(færdig(c, land)).save(f'{D}/{navn}.png'); s.ur(f'{navn}: {B} × {B * 9 // 16}, {samples} samples, Cycles {a:.1f} s, luften {b:.1f} s'); return s
 
 
-def klip(D, B=1920, samples=16, fps=24, sek=2, hvor='no', fart=1.9):
+def klip(D, B=1920, samples=16, fps=24, sek=2, hvor='n', fart=1.9):
     """Lavt forbi stenene, fart m i sekundet, med kameraet let krænget. Færdige billeder springes over, så kørslen kan fortsætte."""
     import json
     from PIL import Image
     k = RETNING[hvor]; n = fps * sek; ud = f'{D}/sten_klip'; os.makedirs(ud, exist_ok=True); r = math.radians(k); K_ = []
     for i in range(n):
-        t = (i / (n - 1) - .5) * sek * fart; x, y = t * math.sin(r + .9), t * math.cos(r + .9); K_.append((x, y, 1.25 + .06 * t, k - 1.2 * t, -9, 66, 2.5 - .5 * t))  # mest sidelæns, så stenene glider forbi hinanden
+        t = (i / (n - 1) - .5) * sek * fart; x, y = t * math.sin(r + .9), t * math.cos(r + .9); K_.append((x, y, 1.25 + .06 * t, k - 1.2 * t, -11, 66, 2.5 - .5 * t))  # mest sidelæns, så stenene glider forbi hinanden
     s = Nær(D, STED, K_, B, B * 9 // 16, samples, hånd=læg(HÅND, k)); e = None; tid = []
     for i in range(n):
         f = f'{ud}/{i:04d}.png'
