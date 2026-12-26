@@ -27,9 +27,9 @@ async function åbn(valg, { blender = true, bryd = null, langsom = null } = {}) 
   if (langsom) {
     const kom = new Promise((f) => { giv = f; });
     await side.route(langsom, async (r) => { await kom; await r.continue(); });
-    // Det, der sker, mens filen er undervejs, skal kunne nås, også når maskinen har travlt: Reservens ur (6 s, js/blender/hent.js) får 60 s
-    await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   }
+  // Reservens ur (6 s, js/blender/hent.js) får 60 s: Har maskinen travlt, når fire sider ellers ikke at hente modellen, og så står det enkle bord der
+  await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   await side.goto(`${ADRESSE}/?test${blender ? '&miller=blender' : ''}#begyndelsen`);
   await vent(side, () => window.atomlabTest?.aktiv?.() === 'begyndelsen' && atomlabTest.begyndelsen?.vist() === 'opstilling');
   if (!langsom) await vent(side, () => atomlabTest.begyndelsen.opstilling().synlig);
