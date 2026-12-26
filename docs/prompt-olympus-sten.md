@@ -10,7 +10,8 @@
 1. **Ét stillbillede i 1920 × 1080 lavt over jorden (1-2 m) ved calderaens sydlige kant i morgenlys.** Forgrunden skal være skarp og troværdig, og man skal kunne se ned i calderaen bagved. Prøv to retninger i 640 × 360: mod nordøst (Solen skråt forfra, lange skygger) og mod nord (Solen fra højre).
 2. **Et klip på ca. 2 sekunder forbi stenene**, hvis tiden rækker: Flimrer de?
 3. **Klippevæggen:** lidt mere variation i farver og lag, men kun hvis det kan ses.
-4. **Målinger og dom** i planen: sekunder pr. billede med sten og ny tid for 45 sekunder.
+4. **Trappetrin, hvor land står foran land:** Luften regnes efter én afstand pr. pixel (`læg_sammen`), så kanten bliver takket på én pixel. En løsning kan være at tegne afstanden i dobbelt opløsning og regne luften på den. Tæt på stenene er luften næsten uden betydning, men calderaens kant foran den fjerne væg skal ses efter.
+5. **Målinger og dom** i planen: sekunder pr. billede med sten og ny tid for 45 sekunder.
 
 **Stedet:** Ved 17,752° N, 133,393° V viser HiRISE calderaens væg med hundredvis af tynde lavalag, hvor støvet ikke dækker ([PSP_007959_1980](https://www.uahirise.org/PSP_007959_1980), hele siden er læst). Klippet i prøve 1 fløj ind ved 17,70° N, 133,55° V. Find kanten i kortet: Gå mod nord, til hældningen går fra under 6 til over 25 grader, og stil kameraet 30-60 m før.
 

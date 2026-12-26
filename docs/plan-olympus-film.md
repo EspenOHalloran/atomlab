@@ -61,7 +61,7 @@ Klippet fylder **1,3 MB**. Åbningen er over dobbelt så hurtig at regne som fly
 **Kan en lang kørsel stoppes og fortsætte? Ja, prøvet.** Kørslen blev slået ihjel efter tre billeder og startet igen med den samme kommando. Den sprang de færdige billeder over. Ét billede blev slettet og regnet om efter stoppet: Den største forskel var 1 ud af 255 og kan ikke ses. Hvert billede gemmes nu først under et midlertidigt navn, så der aldrig ligger et halvt. **Husk i skyen:** Lukker containeren, er billederne væk, så de skal skubbes til en gren undervejs (ca. 1,3 MB pr. billede).
 
 ### Rettet undervejs
-- **Kanten mod himlen er glat:** En pixel i kanten er nu både land og himmel (`læg_sammen`). Det gælder også prøve 1's scener, når de regnes om.
+- **Kanten mod himlen er glat:** En pixel i kanten er nu både land og himmel (`læg_sammen`). Det gælder også prøve 1's scener, når de regnes om (prøvet med Calderaen i 640 × 360). **Ikke løst:** Hvor land står foran land (skrænten foran sletten bagved), er der stadig trappetrin på én pixel, for luften regnes efter én afstand pr. pixel.
 - **Fejl fundet i prøve 1:** De små kratere fra fotoet er belyst fra den forkerte side i klippet, for fotoet er taget om eftermiddagen (Solen i sydvest, målt), og klippet er om morgenen. Skal rettes i del B.
 - Luftmassen sprang med en faktor 2, når Solen gik under horisonten, og gav en hård streg.
 
