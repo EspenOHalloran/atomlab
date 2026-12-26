@@ -125,11 +125,11 @@ class Skygge:
 @njit(fastmath=True)
 def _masse(mu):  # luftmassen for solens vej ind (Chapman, 1 = lodret)
     X = R / SKALA
-    y = math.sqrt(X / 2) * mu
-    if y >= 0:
-        e = (1.0606963 + 0.55643831 * y) / (1.0619896 + 1.7245609 * y + y * y) if y < 8 else 0.56498823 / (0.06651874 + y)
-        return math.sqrt(math.pi * X / 2) * e
-    return 22 * 2 * math.exp(min(y * y, 6))
+    y = math.sqrt(X / 2) * mu; v = abs(y)
+    e = (1.0606963 + 0.55643831 * v) / (1.0619896 + 1.7245609 * v + v * v) if v < 8 else 0.56498823 / (0.06651874 + v)
+    if y < 0:  # Solen er under horisonten: strålen er først nede i den tætte luft
+        e = 2 * math.exp(min(y * y, 6)) - e
+    return math.sqrt(math.pi * X / 2) * e
 
 
 @njit(fastmath=True)
