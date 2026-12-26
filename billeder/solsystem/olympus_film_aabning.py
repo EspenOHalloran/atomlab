@@ -9,10 +9,11 @@ import json, math, os, time
 import numpy as np
 from numba import njit, prange
 from scipy import ndimage as nd
-from olympus_film_scene import K, R, SKALA, Kort, Luft, Ramme, Skygge, _masse, _p, færdig, stråler
+from olympus_film_scene import K, R, SKALA, Kort, Luft, Ramme, Skygge, _hg, _masse, _p, færdig, læg_sammen, stråler
 
 MIDT = (18.4, -133.6)  # nulpunktet: midt på bjerget
 TOP = 95.0             # km, så højt regnes luften
+IS_H, IS_B = 44.0, 5.0  # km: en tynd dis af vandis, som THEMIS så over Olympus Mons 11. marts 2024 (op til ca. 50 km, PIA26305)
 
 
 def sol_retning(time_, dekl, b=MIDT[0]):
@@ -28,7 +29,7 @@ def se_mod(p, mål, kræng=0.0):  # kameraets akser (højre, op, frem), med op v
 
 
 @njit(parallel=True, fastmath=True)
-def _luft_ude(cam, D, dist, sol, S, halv, d, shx, shy, tau, omega, g1, amb, E, n, bred):
+def _luft_ude(cam, D, dist, sol, S, halv, d, shx, shy, tau, omega, g1, amb, E, n, bred, is_):
     """Som _luft, men også for et kamera uden for luften: Der regnes kun dér, hvor strålen er i luften, og kloden skygger."""
     H, W = dist.shape; m = S.shape[0]
     T = np.empty((H, W, 3), np.float32); L = np.empty((H, W, 3), np.float32); Ts = np.empty((H, W, 3), np.float32)
@@ -62,6 +63,10 @@ def _luft_ude(cam, D, dist, sol, S, halv, d, shx, shy, tau, omega, g1, amb, E, n
                 l1 += math.exp(-tau[1] * o2) * tau[1] * ro * ds * omega[1] * (_p(c, g1[1]) * lys * E * math.exp(-tau[1] * a) + dag * amb[1] * math.exp(-tau[1] * min(a, 40.) * .15))
                 l2 += math.exp(-tau[2] * o2) * tau[2] * ro * ds * omega[2] * (_p(c, g1[2]) * lys * E * math.exp(-tau[2] * a) + dag * amb[2] * math.exp(-tau[2] * min(a, 40.) * .15))
                 od += ro * ds
+                q = (r - R - IS_H) / IS_B  # den tynde isdis højt oppe
+                if is_ > 0 and abs(q) < 3 and lys > 0:
+                    e = is_ * math.exp(-q * q) / (IS_B * 1.7725) * ds * (.6 * _hg(c, .6) + .4 * _hg(c, 0.)) * lys * E
+                    l0 += .60 * e * math.exp(-tau[0] * (a + od)); l1 += .92 * e * math.exp(-tau[1] * (a + od)); l2 += 1.15 * e * math.exp(-tau[2] * (a + od))
             if rum and c > .99998:  # solskiven, 0,35 grader bred
                 w = min(max((.0034 - math.sqrt(max(2 * (1 - c), 0.0))) / .0008, 0.0), 1.0) * E * 30
                 l0 += w * math.exp(-tau[0] * od); l1 += .97 * w * math.exp(-tau[1] * od); l2 += .93 * w * math.exp(-tau[2] * od)
@@ -86,7 +91,7 @@ class Himmellys:
         S = np.full((2, 2), -1e4, np.float32); w = (np.cos(th) * np.sin(th))[:, None, None]
         for v in s.v:
             sol = np.array([math.cos(v), 0, math.sin(v)])
-            L = _luft_ude(np.array([0, 0, h]), d.astype(np.float32), np.zeros((n, m), np.float32), sol, S, 1., 1., 1., 0., luft.tau, luft.omega, luft.g, luft.amb, luft.E, 48, 1.)[1]
+            L = _luft_ude(np.array([0, 0, h]), d.astype(np.float32), np.zeros((n, m), np.float32), sol, S, 1., 1., 1., 0., luft.tau, luft.omega, luft.g, luft.amb, luft.E, 48, 1., 0.)[1]
             ud.append((np.minimum(L, luft.E) * w).sum((0, 1)) / w.sum() / m)
         s.E = np.array(ud)
 
@@ -107,10 +112,10 @@ def udsnit(D, navn, n, px, glat=0.0):
 
 class Aabning:
     """kameraer: [(plads, akser, synsfelt)]. hele: kortet over hele bjerget (Kort). tau: støvets dybde."""
-    def __init__(s, D, hele, kameraer, B, H, samples, grænse=.5, tau=.22, foto=None, mat=None, halv=1300.0, d=.8):
+    def __init__(s, D, hele, kameraer, B, H, samples, grænse=.5, tau=.22, mat=None, isdis=.008, halv=1300.0, d=.8):
         import bpy
         import olympus_film_blender as bl
-        s.bpy, s.bl, s.D, s.B, s.H, s.t0 = bpy, bl, D, B, H, time.time(); s.halv, s.dd = halv, d
+        s.bpy, s.bl, s.D, s.B, s.H, s.t0 = bpy, bl, D, B, H, time.time(); s.halv, s.dd, s.isdis = halv, d, isdis
         s.ramme = ra = Ramme(*MIDT); s.luft = Luft(tau=tau); s.him = Himmellys(s.luft); s.y = y = udsnit(D, 'mola_vid', 4097, 1.0); s.hele = hele
         s.sc = sc = bl.ryd(); pix = min(math.radians(c[2]) for c in kameraer) / B
         alle = [(c[0], c[1][2]) for c in kameraer]; åb = min(math.cos(math.radians(c[2]) * .62) for c in kameraer)
@@ -121,8 +126,6 @@ class Aabning:
             bl.gem_exr(fil(f), bl.normalkort(ko, ra, 0, 0, n)); P, t, b, l = bl.trekanter(ko, ra, 0, 0, n - 1, 1, alle, pix, grænse, åb, hul)
             m = bl.materiale(hvad, fil(f), None, farve, 0, **(mat or {})); o = bl.læg_net(hvad, P, t, np.stack([(l * K - ko.x0) / N, 1 - (ko.y0 - b * K) / N], 1), m); s.antal += len(t)
             bl.ekstra_uv(o, 'farve', np.stack([(l - F[0]) / F[1], 1 - (F[2] - b) / F[3]], 1), t)
-            if foto and hvad == 'bjerg':
-                foto(s, o, m, b, l, t)
         s.ur(f'net med {s.antal / 1e6:.2f} mio. trekanter'); s.lys_klar = False
         sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = B, H, 100
         sc.render.compositor_device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = False
@@ -150,14 +153,17 @@ class Aabning:
 
     def regn(s, cam, d, dist, n=64):
         l, k = s.luft, s.skygge
-        return _luft_ude(np.asarray(cam, float), d.astype(np.float32), dist.astype(np.float32), s.sol, k.S, k.halv, k.d, k.sh[0], k.sh[1], l.tau, l.omega, l.g, l.amb, l.E, n, .8)
+        return _luft_ude(np.asarray(cam, float), d.astype(np.float32), dist.astype(np.float32), s.sol, k.S, k.halv, k.d, k.sh[0], k.sh[1], l.tau, l.omega, l.g, l.amb, l.E, n, .8, s.isdis)
 
     def tegn(s, kamera, navn='a'):
         p, akser, fov = kamera; s.bl.sæt_kamera(s.sc, p, akser, fov); s.fil.file_name = navn; t = time.time(); s.bpy.ops.render.render(); a = time.time() - t; t = time.time()
         f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith(navn)), key=os.path.getmtime)
-        sol, him, dy = s.bl.læs_pas(f); os.remove(f); d, l = stråler(akser, fov, s.B, s.H); dist = np.where(dy > 4900, 0, dy * l); s.d, s.dist = d, dist
-        T, L, Ts = s.regn(p, d, dist, 96); q = np.asarray(p) + d * dist[..., None] + np.array([0, 0, R]); mu = (q @ s.sol) / np.linalg.norm(q, axis=-1)
-        return T * (sol * s.luft.E * Ts + him * s.him(mu)) + L, dist > 0, a, time.time() - t
+        sol, him, dy, alfa = s.bl.læs_pas(f); os.remove(f); d, l = stråler(akser, fov, s.B, s.H); s.d = d
+
+        def lys(T, Ts, dist):
+            q = np.asarray(p) + d * dist[..., None] + np.array([0, 0, R]); return T * (sol * s.luft.E * Ts + him * s.him((q @ s.sol) / np.linalg.norm(q, axis=-1)))
+        c, s.dist = læg_sammen(lambda d, q: s.regn(p, d, q, 96), d, np.where(dy > 4900, 0, dy * l), alfa, lys)
+        return c, s.dist > 0, a, time.time() - t
 
 
 def farvekort_vid(D):  # som farvekort i lav_olympus_film.py, men for det store område
@@ -168,3 +174,39 @@ def farvekort_vid(D):  # som farvekort i lav_olympus_film.py, men for det store 
         m = q[int(.42 * h):int(.62 * h), int(.38 * w):int(.62 * w)].mean((0, 1))
         Image.fromarray((np.clip((q / m) ** .75 * .5, .15, .95) * 255).astype(np.uint8)).save(f)
     return f, t[0], a.shape[2] * t[1], t[2], -a.shape[1] * t[3]
+
+
+# ---------- Åbningen: fra nord, 120 km oppe, kl. ca. 5.14 til 5.52 (Mars-timer), 38 minutter på 4 sekunder ----------
+DEKL = 10          # Solens bredde: forår på den nordlige halvkugle
+TID = (5.23, 5.87)  # klokkeslæt ved nulpunktet i timer
+EKSP = 1.5         # samme eksponering i hele klippet, så lyset vokser, som det gør i virkeligheden
+
+
+def sted(ra, afstand, kompas, h):  # et punkt afstand km langs kloden fra nulpunktet, h km oppe
+    c, k, f = afstand / R, math.radians(kompas), math.radians(MIDT[0]); b = math.asin(math.sin(f) * math.cos(c) + math.cos(f) * math.sin(c) * math.cos(k))
+    l = math.atan2(math.sin(k) * math.sin(c) * math.cos(f), math.cos(c) - math.sin(f) * math.sin(b)); return np.array(ra.p(math.degrees(b), MIDT[1] + math.degrees(l), h))
+
+
+def kamera(u):  # u fra 0 til 1: kameraet glider langsomt 34 km nærmere, mens Solen står op
+    ra = Ramme(*MIDT); u = u * u * (3 - 2 * u) * .5 + u * .5; p = sted(ra, 582 - 34 * u, 6.5 - 1.5 * u, 118 + 5 * u); return p, se_mod(p, sted(ra, 72, 182, 0)), 52
+
+
+def gem(c, land, fil, **k):  # først et midlertidigt navn: Stoppes kørslen midt i det, ligger der aldrig et halvt billede
+    from PIL import Image
+    Image.fromarray(færdig(c, land, **k)).save(fil + '.tmp', 'PNG', compress_level=2); os.replace(fil + '.tmp', fil)
+
+
+def aabning(D, B=1920, spp=16, fps=24, sek=4, kun=None):
+    """Alle billeder til klippet i <mappe>/aabning. Findes billedet, springes det over. kun: et enkelt billede (0-1) med flere samples."""
+    import olympus_film_bjerg as bj
+    n = fps * sek; kam = [kamera(i / (n - 1)) for i in range(n)]; H = B * 9 // 16; ud = f'{D}/aabning'; os.makedirs(ud, exist_ok=True)
+    if not os.path.exists(D + '/bjerg_100.npy'): bj.lav(D)
+    s = Aabning(D, bj.kort(D), kam[::12] + kam[-1:], B, H, spp, .4, tau=.10); tid = []
+    for i in ([round(kun * (n - 1))] if kun is not None else range(n)):
+        f = f'{ud}/{i:04d}.png' if kun is None else f'{D}/aabningen.png'
+        if kun is None and os.path.exists(f): continue
+        t = time.time(); s.sæt_sol(sol_retning(TID[0] + (TID[1] - TID[0]) * i / (n - 1), DEKL)); c, land, a, b = s.tegn(kam[i]); gem(c, land, f, e=EKSP, kontrast=1.9)
+        tid.append((time.time() - t, a, b))
+        if len(tid) % 8 == 1: s.ur(f'billede {i}: {tid[-1][0]:.1f} s (Cycles {a:.1f}, luften {b:.1f}), Solen {math.degrees(math.asin(s.sol[2])):.1f} grader ved bjerget')
+        with open(f'{D}/aabning_tid.jsonl', 'a') as g: g.write(json.dumps([i, B, spp, *map(lambda q: round(q, 2), tid[-1])]) + '\n')
+    s.ur(f'færdig: {len(tid)} billeder')

@@ -165,7 +165,9 @@ def pas(scene, mappe):
         d = n.new('CompositorNodeDenoise')
         L(ud[f'Combined_{g}'], d.inputs['Image']); L(ud['Denoising Normal'], d.inputs['Normal']); L(ud['Denoising Albedo'], d.inputs['Albedo'])
         f.file_output_items.new('RGBA', g); L(d.outputs[0], f.inputs[g])
-    f.file_output_items.new('FLOAT', 'dybde'); L(ud['Depth'], f.inputs['dybde'])
+    scene.render.film_transparent = True  # hvor meget af hver pixel er land: en blød kant mod himlen (kant() i olympus_film_scene.py)
+    for g, u in (('dybde', 'Depth'), ('alfa', 'Alpha')):
+        f.file_output_items.new('FLOAT', g); L(ud[u], f.inputs[g])
     return f
 
 
@@ -184,7 +186,5 @@ def læs_pas(sti):
     with OpenEXR.File(sti, separate_channels=True) as x:
         c = x.parts[0].channels if len(x.parts) == 1 else {k: v for p in x.parts for k, v in p.channels.items()}
         g = lambda *navne: np.stack([next(np.array(v.pixels) for k, v in c.items() if k.replace('/', '.').endswith(n)) for n in navne], -1).astype(np.float32)
-        d = next(np.array(v.pixels) for k, v in c.items() if 'dybde' in k)
-        if d.ndim == 3:
-            d = d[..., 0]
-        return g('sol.R', 'sol.G', 'sol.B'), g('himmel.R', 'himmel.G', 'himmel.B'), d.astype(np.float32)
+        en = lambda q: (lambda a: a[..., 0] if a.ndim == 3 else a)(next(np.array(v.pixels) for k, v in c.items() if q in k)).astype(np.float32)
+        return g('sol.R', 'sol.G', 'sol.B'), g('himmel.R', 'himmel.G', 'himmel.B'), en('dybde'), en('alfa')
