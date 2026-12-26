@@ -98,4 +98,4 @@ Kørslen kan stoppes og fortsætte, hvor den slap. Det er ikke prøvet, om en se
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
-`billeder/solsystem/lav_olympus_film.py` (kommandoerne står øverst), `olympus_film_data.py` (henter og samler), `olympus_film_scene.py` (nettet, luften, farverne) og `olympus_film_blender.py` (Blender). Data fylder ca. 6 GB, tager ca. en halv time at lave og ligger ikke i repoet.
+`billeder/solsystem/lav_olympus_film.py` (kommandoerne står øverst), `olympus_film_data.py` (henter og samler), `olympus_film_scene.py` (nettet, luften, farverne) og `olympus_film_blender.py` (Blender). Data fylder ca. 6 GB, tager ca. en halv time at lave og ligger ikke i repoet. Dataskriptet er prøvet fra bunden for ét område, Siden: 8,6 minutter og næsten det samme kort (32 % dækning mod 35 % i prøven). Skrænten og calderaen er lavet med de kladder, skriptet er samlet af, så der kan være små forskelle.
