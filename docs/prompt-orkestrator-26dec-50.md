@@ -18,7 +18,7 @@ Merget af (49): Låsen L2a, trin 4 og 5 (PR #1152), væsken og cellekernen i Liv
 1. **Nyheden om NSA i Låsen:** udeladt nu. Anmodningen om `www.nsa.gov` (`update_environment`) er **ikke sendt**, fordi den venter på brugeren og ville standse orkestratoren om natten. Send den, når brugeren skriver. Bliver den godkendt: én sætning i "Ærligt talt", kun hvis NSA's egen side og en uafhængig kilde støtter den (brugerens svar nr. 5 i [drejebogen](drejebog-kvantecomputer.md)).
 2. **Låsen L3** (drejebogen, tabellen over byggetrin), når L2b er merget.
 3. **Blender, én ad gangen:** "Atomets toner", så "Gennem bakken" ([review-visuelt.md](review-visuelt.md) nr. 4) og til sidst Millers glasopstilling med en drejebog, brugeren ser først ([køen](plan-grafisk-loeft.md)). De to første ikke samtidig med Låsen (samme spor).
-   **Forslag til i nat:** Millers drejebog er kun et dokument og rammer ingen af de to grene. "Atomets toner" og "Gennem bakken" retter i kvante-filerne og venter, til Låsen er merget.
+   **Rettet af (50):** Millers drejebog er allerede skrevet 24. december 2026 ([drejebog-miller.md](drejebog-miller.md)) og skal ikke skrives igen. Den venter på, at brugeren ser den, og på svar på valgene i afsnit 3. "Atomets toner" og "Gennem bakken" retter i kvante-filerne og venter, til Låsen er merget.
 4. **Liv PR 3** (proteinet og ribosomet) venter på brugerens ja ([review-liv.md](review-liv.md)).
 
 ## Spørgsmål til brugeren, ét ad gangen
@@ -44,3 +44,10 @@ Merget af (49): Låsen L2a, trin 4 og 5 (PR #1152), væsken og cellekernen i Liv
 Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([køreplanen](koereplan.md)). Når køen er tom, kommer prøverne og [Før vi deler](foer-vi-deler.md). Carbonatomet i introturen, bogen om Lehmann og resten af det visuelle eftersyn startes ikke uden et ja. **Spørg, når version 1 er færdig:** Skal det store 3D-forløb om sammenfiltring bygges?
 
 **Brugerens regler:** Blender er standard for ny grafik (skriv det i hver prompt). Lad intet stå stille på et svar om natten: vælg det forsigtige, skriv "valgt af orkestratoren, kan ændres af jer", og saml valgene til om morgenen. Nye spor, nye bøger og en ny Blender-model som standard venter altid på brugeren. Stopper tilladelsessystemet en merge, så spørg brugeren, og nævn grenen og `main`.
+
+## Status fra (50), 26. december 2026 kl. 05.50 dansk tid
+- **Låsen er merget** (PR #1156, c320228), efter at brugeren selv sagde ja i dens chat. L3 (eftersyn) venter på prøven med sønnen.
+- **Startet:** Atomets toner i Blender ([prompten](prompt-toner-blender.md)). Derefter "Gennem bakken" (samme spor).
+- **Venter på brugeren:** skiltene i Batteriet (samme spørgsmål som ovenfor), Millers drejebog og `www.nsa.gov`.
+- **Et ja, der sendes videre fra orkestratoren, tæller ikke** i en arbejdssession, hvor tilladelsessystemet har afvist noget: Brugeren skal svare direkte i den chat.
+- **Burn down** er rettet: 20 af 24 færdige.
