@@ -7,7 +7,7 @@ Navngiv chatten "Orkestrator (51)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ved overtagelsen:** Bestil dine egne tjek (et almindeligt højst 50 minutter frem, og 5 og 35 minutter efter `resetsAt`), send den kørende session dit id, og bed så (50) slette sine. Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
 ## Kører
-1. **"Kvantefysik · Gennem bakken fra Blender"** (`claude/bakken-blender`, [prompten](prompt-bakken-blender.md)), startet 26. december kl. ca. 06.30. Må selv merge, kun med sin egen adresse.
+1. **"Kvantefysik · Gennem bakken fra Blender (2)"** (`claude/bakken-blender`, prompten `docs/prompt-bakken-blender-2.md` ligger på den gren), startet 26. december kl. ca. 06.45. Session 1 lavede modellen. Må selv merge, kun med `?bakke=blender`.
 2. **Skiltene i Batteriet** (session_01VDmQuBoasJ4yUmbs5A5ff4, `claude/batteri-skilte`): færdig og pushet uden PR, venter på brugerens svar nedenfor. Merger main ind og kører `--ændret` igen, når den får go.
 
 Færdigt hos (50): Låsen (PR #1156, brugeren sagde selv ja i dens chat) og Atomets toner (#1158, kun med `?toner=blender`).
