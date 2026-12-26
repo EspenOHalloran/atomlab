@@ -387,7 +387,7 @@ await page.context().close();
     await p.click('#batteri [data-batteri-tilstand="aflad"]');
     await p.evaluate(() => atomlabTest.batteri.kør(3));
     await p.waitForTimeout(500);
-    const aflad = await p.evaluate(() => ({ ...atomlabTest.batteri.plads(), graf: atomlabTest.batteri.info().grafVist, visMig: !document.getElementById('batteriVisMig').hidden && document.getElementById('batteriVisMig').offsetParent !== null }));
+    const aflad = await p.evaluate(() => ({ ...atomlabTest.batteri.plads(), graf: atomlabTest.batteri.info().grafVist, visMig: !document.getElementById('batteriVisMig').hidden && document.getElementById('batteriVisMig').offsetParent !== null, farver: document.querySelector('.batteri-farver').getBoundingClientRect().top }));
     const inde = (m) => m.kasse[0] >= m.hul[0] - 1 && m.kasse[2] <= m.hul[2] + 1 && m.ledningTop >= m.hul[1] - 1 && m.kasse[3] <= m.hul[3] + 1;
     mål[navn] = { hvile, aflad, inde: inde(hvile) && inde(aflad) };
     if (navn === 'tablet-langs') {
@@ -410,6 +410,7 @@ await page.context().close();
   tjek('plads: hele batteriet med ledningen står inden for scenen i alle størrelser', alle.every(([, m]) => m.inde), alle.filter(([, m]) => !m.inde).map(([n, m]) => `${n} ${JSON.stringify(m.hvile)}`).join(' '));
   tjek('plads: "Næste skridt" med grafen dækker ikke batteriets kasse i nogen størrelse', alle.every(([, m]) => m.aflad.graf && m.aflad.missionDækker === 0), alle.map(([n, m]) => `${n} ${m.aflad.graf} ${m.aflad.missionDækker} ${m.aflad.mission} ${m.aflad.kasse}`).join(', '));
   tjek('plads: telefon på højkant (390×844): "Næste skridt" dækker hverken ledningen eller pæren', mål['tlf-hoejkant'].aflad.graf && mål['tlf-hoejkant'].aflad.missionDækkerAlt === 0, JSON.stringify(mål['tlf-hoejkant'].aflad));
+  tjek('plads: telefon på højkant (390×844): farvernes linje står under scenen og ikke oven i skiltene', mål['tlf-hoejkant'].aflad.farver >= mål['tlf-hoejkant'].aflad.hul[3] - 5, JSON.stringify([mål['tlf-hoejkant'].aflad.farver, mål['tlf-hoejkant'].aflad.hul]));
   // Turen på pc: Boksen vokser op over scenen, når Så kommer. Kameraet følger med, så "Metaloxid +" under batteriet ikke bliver dækket
   {
     const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();

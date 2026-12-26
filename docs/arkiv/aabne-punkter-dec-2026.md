@@ -7,6 +7,7 @@
 - **"Næste skridt" dækkede pæren på telefon på højkant.** Kortet er nu bredt og lavt, og hele batteriet står under det.
 - **Turens boks dækkede "Metaloxid +" i Batteriets trin 1 og 2 på pc.** Boksen vokser op over scenen, når Så kommer, og kameraet fulgte ikke med. Nu ser det på trinets fokus igen.
 - **Batteriet i Ørsteds tur, trin 1, var skåret af på 640 × 360.** Margenen var for bred til en side på 222 px.
+- **Linjen "Li⁺ lithium-ion, e⁻ elektron" lå oven i skiltene under batteriet på telefon på højkant.** Den står nu lige under scenen, over greb-stregen.
 
 ## Flyttet ordret
 - **Man ser ikke, at man kan lande (jeres fund 15. december 2026, Europa i Solsystemet):** "🧍 Stå på Europa" står kun under "Videre" i infopanelet til højre, og er panelet foldet sammen, tilbydes landingen ingen steder. **Rettet 16. december 2026** (Småting · Landeknap og stien på månerne): "🧍 Stå på Europa" (og Enceladus, Titan) står som den vigtige knap ved "▶ Start flyby", også med panelet foldet; Mars havde den i forvejen. Venter på jeres prøve (Ikke afprøvet).
