@@ -200,7 +200,7 @@ class Luft:
     """tau: støvets dybde lodret ned til nulpunktet (0,3 = klar dag på Mars, 1 = støvet)"""
     def __init__(s, tau=.35, E=10.0, amb=(.46, .35, .27)):
         s.tau = np.array([1.0, 1.03, 1.10]) * tau
-        s.omega = np.array([.97, .80, .71])
+        s.omega = np.array([.97, .83, .71])
         s.g = np.array([.68, .69, .77])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars
         s.E, s.amb = E, np.array(amb)
 

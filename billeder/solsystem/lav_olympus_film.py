@@ -25,6 +25,7 @@ HJØRNE = {'skraent': (23.55, -139.0), 'caldera': (19.45, -134.55), 'flanke': (1
 SCENER = {
     'skraent': dict(midt=(21.75, -137.75), foto=(21.75, -137.85), sol=(240, 11), tau=.16),
     'caldera': dict(midt=(18.3, -133.25), foto=(18.25, -133.3), sol=(282, 8), tau=.30),
+    'caldera_morgen': dict(kort='caldera', midt=(18.3, -133.25), foto=(18.25, -133.3), sol=(72, 8), tau=.30),
     'flanke': dict(midt=(18.1, -137.9), foto=(18.2, -137.9), sol=(250, 9), tau=.18),
 }
 BILLEDER = {
@@ -32,12 +33,14 @@ BILLEDER = {
     'calderaen': ('caldera', (17.70, -133.62, 4.5, 33, -13, 72, 0)),
     'siden': ('flanke', (17.77, -138.43, 2.8, 212, -9, 70, 0)),
 }
-# Klippet: punkter på ruten (sekund, bredde, længde, km over nulpunktet, kompas, vinkel, krængning)
-RUTE = ('skraent', 70, [
-    (0.0, 21.925, -137.800, -0.10, 148, 3, -4),
-    (1.7, 21.900, -137.785, -0.25, 160, 4, 5),
-    (3.4, 21.872, -137.785, -0.20, 183, 4, 13),
-    (5.0, 21.842, -137.800, 0.05, 209, 3, 15),
+# Klippet: ind over calderaens sydlige kant, ned langs den 3 km høje væg og mod morgensolen.
+# Punkter på ruten (sekund, bredde, længde, km over nulpunktet, kompas, vinkel, krængning)
+RUTE = ('caldera_morgen', 72, [
+    (0, 17.6911, -133.5582, 21.6, 46, -5, -4),
+    (1.5, 17.7235, -133.5319, 21.42, 50, -10, -1),
+    (3.1, 17.7539, -133.4955, 20.8, 64, -13, 9),
+    (4.6, 17.7741, -133.455, 20.05, 83, -9, 14),
+    (6.0, 17.7863, -133.4105, 19.5, 97, -3, 11),
 ])
 
 
@@ -93,7 +96,7 @@ class Scene:
     def __init__(s, D, navn, kameraer, B, H, samples, grænse=.4):
         import bpy
         import olympus_film_blender as bl
-        s.bpy, s.bl, s.D, s.B, s.H, S = bpy, bl, D, B, H, SCENER[navn]
+        s.bpy, s.bl, s.D, s.B, s.H, S = bpy, bl, D, B, H, SCENER[navn]; navn = S.get('kort', navn)
         s.t0 = time.time(); s.ur('begynder')
         y, f = ydre(D), fint(D, navn, *S['midt']); s.fin = f; s.ramme = ra = Ramme(*S['midt'])
         k, v = map(math.radians, S['sol']); s.sol = np.array([math.sin(k) * math.cos(v), math.cos(k) * math.cos(v), math.sin(v)])
@@ -177,7 +180,7 @@ def main():
             c, land, a, b = s.tegn(s.kameraer[0], n); np.savez(f'{D}/{n}_lys.npz', c=c.astype(np.float16), land=land)
             Image.fromarray(færdig(c, land)).save(f'{D}/{n}.png'); s.ur(f'{n}: {B} × {B * 9 // 16}, {spp} samples, Cycles {a:.1f} s, luften {b:.1f} s')
     elif hvad == 'klip':
-        B, spp, fps, sek = (int(arg[i]) if len(arg) > i else x for i, x in enumerate((1920, 12, 24, 5)))
+        B, spp, fps, sek = (int(arg[i]) if len(arg) > i else x for i, x in enumerate((1920, 12, 24, 6)))
         H = B * 10 // 16; ud = f'{D}/klip'; os.makedirs(ud, exist_ok=True)
         navn, k = rute(fps * sek, fps); s = Scene(D, navn, k, B, H, spp, .5); e = None; tid = []
         for i, kam in enumerate(s.kameraer):
@@ -186,7 +189,7 @@ def main():
                 continue
             c, land, a, b = s.tegn(kam, 'k'); tid.append((a, b))
             if e is None:  # den samme eksponering i hele klippet
-                m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .42 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
+                m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .38 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
                 json.dump(e, open(f'{ud}/e.json', 'w'))
             Image.fromarray(færdig(c, land, e=e)).save(f, compress_level=2)
             if i % 6 == 0:
