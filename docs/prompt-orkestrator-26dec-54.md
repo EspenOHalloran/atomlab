@@ -1,6 +1,6 @@
 # Prompt: Orkestrator (54)
 
-*Forberedt af orkestrator (53), session_01VDmQu9Gw5hzWeahusAwxm6, 26. december 2026 kl. ca. 22.25 dansk tid. **Model: Opus. Effort: medium.** (53) er led 6 af 8, så (54) bliver led 7. Led 8 kan ikke bestille tjek, så (54) skal beholde sine tjek, til brugeren selv starter en ny orkestrator.*
+*Forberedt af orkestrator (53), session_01VDmQu9Gw5hzWeahusAwxm6, 26. december 2026 kl. ca. 22.25 dansk tid. **Model: Opus. Effort: medium.** (53) er led 6 af 8, så (54) bliver led 7. Led 8 kan ikke bestille tjek, så (54) skal beholde sine tjek, til brugeren selv starter en ny orkestrator.* **Afløst: Den næste prompt er [prompt-orkestrator-27dec-55.md](prompt-orkestrator-27dec-55.md), og status rettes dér.**
 
 Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events` (altid `limit` 10 eller mindre), `get_environment` og `update_environment` (svaret viser hele listen over domæner tre gange), `get_session` og `lige-nu.md` fylder mest.
 
