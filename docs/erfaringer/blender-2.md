@@ -53,3 +53,14 @@
 - **Kanten mod himlen:** Regn luften to gange i de pixel, der er både land og himmel, og bland efter alfa. Dybden alene giver takker.
 - **Lange kørsler:** Gem hvert billede under et midlertidigt navn og omdøb det. Så kan kørslen dræbes når som helst (prøvet).
 - **En stor, ukomprimeret fil hos USGS** hentes i 12 dele med `Range`: 9 sekunder i stedet for flere minutter.
+
+## Sten og jord tæt på (Olympus Mons, prøve 2 del B, 26. december 2026, `olympus_film_sten.py`)
+- **Læg nulpunktet ved kameraet, og regn i meter.** Så kan en sten på 1 cm og en calderavæg 60 km væk stå i den samme scene uden at ryste.
+- **Jorden i tre lag:** 5 mm mellem punkterne (41 m), 30 cm (2,5 km) og kortets 20 m. Trekanterne deles efter, hvad en pixel kan se. Det blev kun 2,3 mio. Regn normalerne fra den fulde højde, **før** et felt sænkes under et andet, ellers får det mørke kanter.
+- **143.000 sten kan sagtens være med** (33 s pr. billede i 16 samples) som kopier af 14 former (hver ca. 100.000-300.000 trekanter). Lav dem som almindelige objekter, der deler net.
+- **Stenene ser først rigtige ud, når jorden retter sig efter dem:** 16-44 % begravet, støv op ad siden og en lille hale i læ for vinden.
+- **Solen fra siden** gør sten til former. Med Solen forfra blev de mørke pletter.
+- **Find en fejl ved at slå stedet op, ikke ved at gætte.** En tynd, mørk streg blev rettet tre gange som en samling mellem to felter. Afstanden i de mørke pixel viste, at den lå 9 m væk, midt i et felt: Det var et klippetrin på få millimeter.
+- **Støj, der skal rulles (`np.roll`), skal gå rundt i ring.** Ellers kommer der lige streger på stenene.
+- **Kanter mellem land og land:** Skriv afstanden ud som en AOV (så blandes den over pixlen ligesom farven), og bland luften for den nærmeste og den fjerneste nabo efter den. Det er gratis i forhold til dobbelt opløsning.
+- **Ændres en fælles funktion (`læs_pas`, `læg_sammen`, `materiale`), så regn ét billede af hver scene, der bruger den.** Åbningen var gået i stykker, og det ses ikke i de automatiske tests.

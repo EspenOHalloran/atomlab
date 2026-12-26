@@ -210,12 +210,20 @@ class Luft:
 
 
 # ---------- Landet, lyset og luften lagt sammen ----------
-def læg_sammen(regn, d, dist, alfa, lys):
-    """regn(d, dist) giver luften, lys(T, Ts) landets lys (allerede ganget med alfa). I kanten mod himlen er en pixel både land og himmel:
-    Landets del får luften foran landet og himlens del luften hele vejen ud, så kanten bliver blød. Returnerer billedet og afstanden."""
+def læg_sammen(regn, d, dist, alfa, lys, middel=None):
+    """regn(d, dist) giver luften, lys(T, Ts, dist) landets lys (allerede ganget med alfa). I kanten mod himlen er en pixel både land og himmel:
+    Landets del får luften foran landet og himlens del luften hele vejen ud, så kanten bliver blød. middel: afstanden blandet over hele pixlen
+    (AOV'en 'afst'). Hvor land står foran land, regnes luften for den nærmeste og den fjerneste nabo og blandes efter, hvor meget af pixlen hver
+    fylder (det siger middel), så der ikke kommer trappetrin. Returnerer billedet og afstanden."""
     from scipy import ndimage as nd
-    alfa = np.clip(alfa, 0, 1); n = nd.minimum_filter(np.where(dist > 0, dist, 1e9), 3); dist = np.where(alfa < .004, 0, np.where(n < 1e8, np.where(alfa < .996, n, dist), 0))
+    alfa = np.clip(alfa, 0, 1); rå = dist; n = nd.minimum_filter(np.where(dist > 0, dist, 1e9), 3); dist = np.where(alfa < .004, 0, np.where(n < 1e8, np.where(alfa < .996, n, dist), 0))
     T, L, Ts = regn(d, dist); k = (dist > 0) & (alfa < .996); ud = lys(T, Ts, dist) + L
+    if middel is not None:
+        m = middel / np.maximum(alfa, 1e-3); x = nd.maximum_filter(rå, 3); g = (dist > 0) & (x > n * 1.03)
+        if g.any():
+            def ved(q):  # luften og landets lys, hvis hele pixlen lå q km væk (kun regnet i kanterne)
+                A, B, C = T.copy(), L.copy(), Ts.copy(); a, b, c = regn(d[g][None], q[g][None]); A[g], B[g], C[g] = a[0], b[0], c[0]; return lys(A, C, np.where(g, q, dist))[g] + B[g], B[g]
+            f = np.clip((x - m)[g] / np.maximum((x - n)[g], 1e-9), 0, 1)[:, None]; (la, La), (lb, Lb) = ved(n), ved(x); ud[g] = f * la + (1 - f) * lb; L[g] = f * La + (1 - f) * Lb
     if k.any():
         H = regn(d[k][None], np.zeros((1, int(k.sum()))))[1][0]; a = alfa[k][:, None]; ud[k] = ud[k] - L[k] * (1 - a) + H * (1 - a)
     return ud, dist

@@ -6,7 +6,9 @@
 #       python lav_olympus_film.py bjerg <mappe>                    hele bjerget i 100 m, kun frie data (olympus_film_bjerg.py)
 #       python lav_olympus_film.py aabning-billede <mappe> [0-1] [samples]    ét billede af åbningen (0 = mørkt, 1 = lyst)
 #       python lav_olympus_film.py aabning <mappe> [bredde] [samples] [fps] [sekunder]    solopgangen (olympus_film_aabning.py)
-#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten]     samler klippet (ffmpeg)
+#       python lav_olympus_film.py sten-billede <mappe> [n|no] [bredde] [samples]    sten tæt på ved calderaens kant (olympus_film_sten.py)
+#       python lav_olympus_film.py sten <mappe> [bredde] [samples] [fps] [sekunder]   klippet forbi stenene (i <mappe>/sten_klip)
+#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip]     samler klippet (ffmpeg)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
 #
 # Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers HRSC+MOLA (200 m, CC BY-SA 3.0 IGO), og MOLA (463 m, CC0) længst væk.
@@ -142,9 +144,9 @@ class Scene:
         p, akser, fov = kamera; s.bl.sæt_kamera(s.sc, p, akser, fov); s.fil.file_name = navn
         t = time.time(); s.bpy.ops.render.render(); a = time.time() - t; t = time.time()
         f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith(navn)), key=os.path.getmtime)
-        sol, him, dy, alfa = s.bl.læs_pas(f); os.remove(f)
+        sol, him, dy, alfa, af = s.bl.læs_pas(f); os.remove(f)
         d, l = stråler(akser, fov, s.B, s.H); s.d = d
-        c, s.dist = læg_sammen(lambda d, q: s.luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * s.luft.E * Ts + him))
+        c, s.dist = læg_sammen(lambda d, q: s.luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * s.luft.E * Ts + him), af)
         return c, s.dist > 0, a, time.time() - t
 
 
@@ -206,8 +208,12 @@ def main():
     elif hvad in ('aabning', 'aabning-billede'):
         import olympus_film_aabning as å
         å.aabning(D, *map(int, arg)) if hvad == 'aabning' else å.aabning(D, 1920, int(arg[1]) if len(arg) > 1 else 48, kun=float(arg[0]) if arg else .85)
+    elif hvad == 'sten-billede':
+        import olympus_film_sten as st; st.billede(D, arg[0] if arg else 'n', *map(int, arg[1:3]))
+    elif hvad == 'sten':
+        import olympus_film_sten as st; st.klip(D, *map(int, arg))
     elif hvad == 'film':
-        fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning eller sten
+        fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning eller sten_klip
         for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')) if mappe == 'klip' else (('1920x1080', 'scale=1920:1080:flags=lanczos'),):
             u = f'{D}/olympus-{mappe}-{navn}.mp4'
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/{mappe}/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)

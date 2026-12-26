@@ -1,8 +1,68 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: prøve 2 er i gang** (26. december 2026, sporet Solsystemet). Åbningen (del A) er lavet, og sten og grus tæt på (del B) er næste ([prompten](prompt-olympus-sten.md)). Der er kun ja til prøverne, ikke til hele filmen eller til noget i programmet.
+**Status: prøve 2 er lavet** (26. december 2026, sporet Solsystemet): åbningen (del A) og sten og grus tæt på (del B). Næste er jeres svar på spørgsmålene nederst. Der er kun ja til prøverne, ikke til hele filmen eller til noget i programmet.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
+
+## Prøve 2, del B: sten og grus tæt på (26. december 2026)
+
+![Stenene](blender-proeve/olympus-stenene.jpg)
+
+**Klippet** (2 sekunder lavt forbi stenene): [1920 × 1080 (2,35 MB)](blender-proeve/olympus-sten-klip-1920x1080.mp4)
+
+Kameraet står 1,45 m over jorden ved calderaens sydlige kant (17,7236° N, 133,384° V) og ser mod nord. Klokken er tidlig morgen, og Solen står 9° oppe til højre. Bunden af calderaen, som man ser ned på, er 5-13 km væk.
+
+### Dommen
+**Ja, stenene er gode nok til filmen, og det er det mest virkelige billede til nu.** Man står ved kanten og ser ned i calderaen, og i almindelig størrelse kan det ligne et foto fra en rover. Stenene ligger rigtigt i støvet, og basalten ligner den på Spirits foto. I klippet er der næsten intet flimmer.
+
+**Det, der ikke er godt nok endnu:**
+- **Calderaens bund er blød i højre side.** Højdekortet har 20 m mellem punkterne og dækker kun halvdelen her, og man ser det tydeligt ved siden af de skarpe sten.
+- **Sandet er lidt ens** og ligner filt, når man ser helt tæt på. Der mangler små forskelle, fx skorper og felter med groft sand.
+- **Stenene er lidt for jævnt fordelt.** På rigtige fotos ligger de mere i klynger, og der er flere store imellem.
+- **I klippet er stenene lige foran kameraet udviskede.** Bevægelsen lægges på bagefter, og kanten af en nær sten bliver grødet. Flyver kameraet hurtigere, skal Blender selv regne den.
+- **Klippet flyver ikke ud over kanten.** Det finere felt af jord er kun 41 m bredt, så en længere tur kræver, at det følger med kameraet. Det er ikke prøvet.
+
+### Hvad der blev prøvet
+| Retning | Dom |
+|---|---|
+| **Mod nord, Solen fra højre** (valgt) | Stenene får form, skyggerne er lange, og basalten er grå som på fotoet fra Spirit |
+| Mod nordøst, Solen skråt forfra | Calderaens væg til højre er meget flot, men stenene er næsten kun mørke pletter. God til klippet, hvor man flyver ind over kanten |
+
+### Målt og tilføjet
+**Målt:** landet i stort (CTX, 20 m mellem punkterne), calderaen, væggen og skyggerne på bunden. Højderne er ikke gjort større.
+
+**Tilføjet af os, altså opdigtet:**
+- **Alle sten og alt grus.** Ingen har stået her. **Tharsis er støvet, så der er nok færre sten i virkeligheden.** Helt grebet ud af luften er de ikke: På HiRISE-billedet af væggen lige under stedet er der mange små, mørke prikker, der ligner store sten (vores egen læsning af billedet), og USGS' kort beskriver blokke i revnerne på calderaens bund, som støv og slid langsomt skjuler.
+- **Formerne:** 14 sten med brud, slidte kanter og huller efter gasbobler, drejet og gjort større eller mindre. Otte er lagt med hånden, resten er tilfældige. Forbilledet er Spirits foto fra Gusev-krateret (PIA04995), et andet sted på Mars.
+- **Størrelserne** følger formlen fra Golombek og Rapp med 8,5 % af jorden dækket: ca. 1,6 sten over 10 cm og 15 over 2 cm pr. m². Gruset under 2 cm er 2,6 gange tættere end formlen, valgt efter fotoet.
+- **Jorden under ca. 20 m:** små bakker, sandkorn, klippetrin og støvet, der er blæst op om stenene. Vindens retning er valgt.
+- **Lagene i calderaens væg** (lyse og mørke bånd) er støj, der følger højden, ikke målt.
+
+### Rettet
+- **Kraterne fra fotoet er nu belyst fra den rigtige side.** Fotoet er regnet om til hældninger (`fotoform`), og Blender lyser dem op. Solen i fotoet blev fundet til kompas 240, som passer med de 226-246, der blev målt før (r = 0,44 mod CTX-højderne). Kun denne scene bruger det. **Prøve 1's klip er ikke regnet om.**
+- **Trappetrin, hvor land står foran land, er glattet ud.** Hver pixel får nu også den afstand, der er blandet over hele pixlen, og luften regnes for både det nære og det fjerne og blandes efter det. Det tager ingen ekstra tid i Blender. Forskellen er størst 30 af 255 og ses i ca. 640 pixel i 1280 × 720, så det er en lille forbedring.
+- **Lagene i væggen** kan kun lige anes på den fjerne væg i dette billede. De skal ses efter igen i klippet ned langs væggen.
+
+### Målingerne (skyen, 4 kerner, intet grafikkort)
+| | Størrelse | Samples | Blender (Cycles) | Luften | I alt pr. billede |
+|---|---|---|---|---|---|
+| Stenene, stillbillede | 1920 × 1080 | 64 | 150,2 s | 7,5 s | 231 s med opstart |
+| Klippet (48 billeder, 24 i sekundet) | 1920 × 1080 | 16 | 33,2 s | 8,3 s | **42,8 s** |
+
+Luften i de to rækker er målt, før kantberegningen blev gjort hurtigere: I åbningen faldt den bagefter fra 12,0 til 4,3 s med det samme billede (størst forskel 1 af 255). Klippet er ikke målt igen, men bør være ca. 4 s hurtigere pr. billede. Åbningen og Calderaen fra prøve 1 er regnet om med den nye kode og ser ud som før.
+
+Scenen har ca. 143.000 (167.000 i klippet) sten og 2,3 mio. trekanter på jorden (stenene er kopier af de samme 14 former).
+
+**Flimmer** (målt i klippet, 0-255): Når naboerne lægges oven på et billede, er der i snit 1,8 til forskel tæt på og 0,6 i calderaen. Kun 0,04 % af det nære er over 20. Tallene er lidt for høje, for at flytte billederne giver også små forskelle. Målt i 11 billeder.
+
+**Ny tid for 45 sekunder:** 8 sekunder åbning (192 billeder á 17,2 s), 10 sekunder tæt på stenene (240 á 42,8 s) og 27 sekunder flyvetur (648 á 40,8 s) er **ca. 11 timer og ca. 28 MB** i 1920 × 1080. Stenene gør altså næsten ingen forskel for tiden, men de fylder mere (ca. 1,2 MB pr. sekund mod 0,5). Fordelingen af sekunderne er et gæt. Selve klippet tog 36 minutter med opstart.
+
+### Faktatjek af det nye
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Formlen for stenenes størrelser: k · e^(−q·D), q = 1,79 + 0,152/k | OK, formlen er nu læst i en artikel (ligning 1). Den kalder den "Golombek-Huertas". Golombek og Rapps egen artikel fra 1997 er ikke læst | [arXiv 2609.34702](https://arxiv.org/pdf/2609.34702) |
+| Der er blokke i calderaen, og støv dækker dem med tiden | OK for revnerne (graben) på bunden, ikke for kanten. Afsnittet er læst | [USGS, kort 3470](https://pubs.usgs.gov/sim/3470/sim3470_pamphlet.pdf) (pubs.usgs.gov er åben, www.usgs.gov er lukket) |
+| Væggen har mange tynde lag, og calderaens bund kan bestå af lavastrømme på ca. 10-15 m | OK, læst (det sidste gælder Hera Patera, én af de seks) | Samme og [HiRISE](https://www.uahirise.org/PSP_007959_1980) |
 
 ## Prøve 2, del A: åbningen (26. december 2026)
 *Jeres svar på "Skal jeg få lavet én prøve til af Olympus Mons, med åbningen med hele bjerget og sten tæt på?": "Ja".*
@@ -56,13 +116,13 @@
 
 Klippet fylder **1,3 MB**. Åbningen er over dobbelt så hurtig at regne som flyveturen i prøve 1 (40,8 s), for der er færre trekanter i billedet. Data til hele bjerget tager ca. 4 minutter at hente og samle.
 
-**Regnet for 45 sekunder, uden sten:** 8 sekunder åbning (192 billeder á 17,2 s) er ca. 55 minutter, og 37 sekunder flyvetur (888 billeder á 40,8 s som i prøve 1) er ca. 10 timer. **I alt ca. 11 timer og ca. 22 MB** i 1920 × 1080. Tallet med sten kommer i del B.
+**Regnet for 45 sekunder, uden sten:** 8 sekunder åbning (192 billeder á 17,2 s) er ca. 55 minutter, og 37 sekunder flyvetur (888 billeder á 40,8 s som i prøve 1) er ca. 10 timer. **I alt ca. 11 timer og ca. 22 MB** i 1920 × 1080. Tallet med sten står i del B ovenfor.
 
 **Kan en lang kørsel stoppes og fortsætte? Ja, prøvet.** Kørslen blev slået ihjel efter tre billeder og startet igen med den samme kommando. Den sprang de færdige billeder over. Ét billede blev slettet og regnet om efter stoppet: Den største forskel var 1 ud af 255 og kan ikke ses. Hvert billede gemmes nu først under et midlertidigt navn, så der aldrig ligger et halvt. **Husk i skyen:** Lukker containeren, er billederne væk, så de skal skubbes til en gren undervejs (ca. 1,3 MB pr. billede).
 
 ### Rettet undervejs
-- **Kanten mod himlen er glat:** En pixel i kanten er nu både land og himmel (`læg_sammen`). Det gælder også prøve 1's scener, når de regnes om (prøvet med Calderaen i 640 × 360). **Ikke løst:** Hvor land står foran land (skrænten foran sletten bagved), er der stadig trappetrin på én pixel, for luften regnes efter én afstand pr. pixel.
-- **Fejl fundet i prøve 1:** De små kratere fra fotoet er belyst fra den forkerte side i klippet, for fotoet er taget om eftermiddagen (Solen i sydvest, målt), og klippet er om morgenen. Skal rettes i del B.
+- **Kanten mod himlen er glat:** En pixel i kanten er nu både land og himmel (`læg_sammen`). Det gælder også prøve 1's scener, når de regnes om (prøvet med Calderaen i 640 × 360). **Løst i del B:** Hvor land står foran land (skrænten foran sletten bagved), var der trappetrin på én pixel, for luften blev regnet efter én afstand pr. pixel.
+- **Fejl fundet i prøve 1:** De små kratere fra fotoet er belyst fra den forkerte side i klippet, for fotoet er taget om eftermiddagen (Solen i sydvest, målt), og klippet er om morgenen. Rettet i del B, men kun i scenen med stenene (klippet i prøve 1 er ikke regnet om).
 - Luftmassen sprang med en faktor 2, når Solen gik under horisonten, og gav en hård streg.
 
 ### Faktatjek af det nye
@@ -164,13 +224,15 @@ Kørslen kan stoppes og fortsætte, hvor den slap. Det er ikke prøvet, om en se
 - **Anbefaling til hele filmen:** Skift HRSC ud med MOLA (`grund()` i dataskriptet). Så er alt frit, og filmen kan få den licens, I vil. Prisen er lidt blødere landskab i baggrunden, hvor CTX mangler.
 
 ## Spørgsmål til jer
-1. Er åbningen (prøve 2) flot nok? Skal det blå bånd være svagere?
-1. Skal hele filmen laves? (Min anbefaling: vent med svaret, til I også har set stenene i del B. Åbningen holder.)
+1. Er åbningen og stenene (prøve 2) flotte nok? Skal det blå bånd i åbningen være svagere?
+1. Skal hele filmen laves? (Min anbefaling: ja, for både åbningen og stenene holder. Men lav først ét klip til i lille størrelse, hvor man flyver lavt hen over stenene og ud over kanten. Det er filmens bedste øjeblik, og det er ikke prøvet.)
 2. Hvor skal den bo: som en knap ved stoppet Olympus Mons, eller som en lille film for sig?
 3. 30, 45 eller 60 sekunder? (Min anbefaling: 45.)
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
 **Åbningen (prøve 2):** `lav_olympus_film.py bjerg`, `aabning-billede`, `aabning` og `film <mappe> 24 aabning`. Koden er i `olympus_film_aabning.py` (Solen, luften set udefra, kameraet) og `olympus_film_bjerg.py` (hele bjerget i 100 m).
+
+**Stenene (prøve 2, del B):** `lav_olympus_film.py data <mappe>` (kun calderaen: `olympus_film_data.alt(<mappe>, 'caldera')`, ca. 9 minutter), så `sten-billede`, `sten` og `film <mappe> 24 sten_klip`. Koden er i `olympus_film_sten.py` (jorden, fordelingen, materialerne, billedet, klippet og `flimmer`) og `olympus_film_stenform.py` (de 14 former). Kræver også `scikit-image`.
 
 **Prøve 1:** `billeder/solsystem/lav_olympus_film.py` (kommandoerne står øverst), `olympus_film_data.py` (henter og samler), `olympus_film_scene.py` (nettet, luften, farverne) og `olympus_film_blender.py` (Blender). Data fylder ca. 6 GB, tager ca. en halv time at lave og ligger ikke i repoet. Dataskriptet er prøvet fra bunden for ét område, Siden: 8,6 minutter og næsten det samme kort (32 % dækning mod 35 % i prøven). Skrænten og calderaen er lavet med de kladder, skriptet er samlet af, så der kan være små forskelle.
