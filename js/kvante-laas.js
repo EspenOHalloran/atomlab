@@ -1,7 +1,8 @@
 // Kvantefysik, scenen "Låsen" (forløb 5 "Låsen, alle kan smække", L1 i docs/drejebog-kvantecomputer.md): Man smækker en lås, som kun vennen
 // kan åbne, ganger to primtal til låsens tal og prøver at finde to primtal igen. Tegningen står i js/kvante/laas.js, regnestykkerne og
-// teksterne i js/data/laas.js. js/kvante.js henter filen med import(), når scenen skal bruges, og viser den kun med ?laas, til L2 er lavet.
-// Scenen har fem måder (MÅDER): kassen, blokkene, hjulet, rytmen og skiftet. Turens trin 1-5 vælger selv måden.
+// teksterne i js/data/laas.js. js/kvante.js henter filen med import(), når scenen skal bruges.
+// Scenen har seks måder (MÅDER): kassen, blokkene, hjulet, rytmen og skiftet, som er turens trin 1-5, og laboratoriets "Din egen lås" (egen,
+// js/kvante/laas-egen.js og js/data/laas-egen.js). Beskeden, man skriver, bliver kun på skærmen: Den gemmes ikke og sendes ingen steder.
 import * as THREE from 'three';
 import { verden, centrerVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
@@ -10,13 +11,16 @@ import { lavLås } from './kvante/laas.js';
 import { startForløb, forløbVenter, forløbRørt, kørerForløb, tegnForløb } from './forloeb.js';
 import { LÅSEN } from './data/forloeb/kvante-laasen.js';
 import { GANGE, LÅS_3, HJUL, MÅDER, MÆRKER, KASSEN, SKIFTET, SKILT, PANEL, LÅS_4, RYTME, NØGLE_4, rytmeSkilt, forsøg, forsøgTekst, forsøgTal } from './data/laas.js';
+import { rens, skiftPrimtal, KNAP, FASE_SKILT, PANEL as PANEL_EGEN, rytmeSkilt as egenSkilt } from './data/laas-egen.js';
+import { HVORFOR } from './data/hvorfor.js';
 
 const $ = (id) => document.getElementById(id);
 const TRÆK_PX = 34; // så langt trækkes hjulet for én flade
+const KORT = ['laasHvem', 'laasIkke', 'laasNye', 'laasLangt']; // spørgsmålene i højre panel (js/data/hvorfor.js)
 const TRIN_MÅDE = { smaek: 'kasse', gange: 'gange', tilbage: 'hjul', rytme: 'rytme', skift: 'skift' };
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. efterTur: kaldes, når turen slutter.
-export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
+export function lavLåsDel({ vindue, skilt, efterTur = () => {}, startStriber, startKuglen }) {
   let aktiv = false;
   let måde = 'kasse';
   let turTrin = null;
@@ -49,6 +53,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     scene.sætMåde(ny);
     if (ny === 'hjul') prøv(); // 2 er prøvet fra starten, så man ser, hvad et forsøg er
     visTal();
+    for (const el of document.querySelectorAll('[data-kvl-kun]')) el.hidden = (el.dataset.kvlKun === 'egen') !== (måde === 'egen');
     for (const b of document.querySelectorAll('[data-kvl-maade]')) {
       b.classList.toggle('valgt', b.dataset.kvlMaade === måde);
       b.setAttribute('aria-pressed', String(b.dataset.kvlMaade === måde));
@@ -57,6 +62,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   }
   const forfra = () => { sætMåde(måde); kamera({ blødt: true }); };
   function visTal() {
+    if (måde === 'egen') { const e = scene.egen.nu(); return scene.skriv(String(e.n), e.vis ? String(e.p) : '?', e.vis ? String(e.q) : '?'); }
     if (måde === 'kasse' || måde === 'skift') scene.skriv('', '', '');
     else if (måde === 'gange') scene.skriv(scene.ganget() ? String(GANGE[0] * GANGE[1]) : '?', String(GANGE[0]), String(GANGE[1]));
     else if (måde === 'rytme') scene.skriv(String(LÅS_4), scene.erÅben() ? String(NØGLE_4.p) : '?', scene.erÅben() ? String(NØGLE_4.q) : '?');
@@ -85,6 +91,11 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   function handling() {
     if (!scene.klar()) return null; // (låsen hentes endnu)
     if (måde === 'kasse' || måde === 'skift') { const t = (måde === 'skift' ? SKIFTET : KASSEN)[scene.fase()].knap; return t ? { tekst: t, gør: () => scene.skridt() } : null; }
+    if (måde === 'egen') {
+      const { fase, besked } = scene.egen.nu();
+      const gør = { åben: besked && (() => scene.egen.lås()), låst: () => scene.egen.åbn(), åbnet: () => scene.egen.forfra() }[fase];
+      return gør ? { tekst: KNAP[fase], gør } : null;
+    }
     if (måde === 'gange') return scene.kører() || scene.ganget() ? null : { tekst: 'Gang dem', gør: () => scene.saml() };
     if (måde === 'rytme') return scene.tal() > RYTME.length ? null : { tekst: 'Næste tal', gør: () => scene.næste() };
     return fundet ? null : { tekst: 'Næste primtal', gør: () => drej(1) };
@@ -102,8 +113,40 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     const b = $('kvlGør');
     b.disabled = !h;
     if (h) b.textContent = h.tekst;
+    else if (måde === 'egen' && scene.klar() && scene.egen.nu().fase === 'åben') b.textContent = KNAP.åben; // (ingen besked at låse)
+    tegnEgen();
     if (turTrin) tegnForløb();
   }
+  // Laboratoriets egen lås: de to primtal, beskeden og "Find rytmen". Mens låsen er lukket, er primtallene og beskeden gemt væk
+  function tegnEgen() {
+    if (måde !== 'egen') return;
+    const e = scene.egen.nu();
+    $('kvlP').textContent = e.vis ? e.p : '?';
+    $('kvlQ').textContent = e.vis ? e.q : '?';
+    const felt = $('kvlBesked');
+    if (felt.value !== e.besked) felt.value = e.besked;
+    felt.classList.toggle('gemt', e.fase !== 'åben' && e.fase !== 'åbnet'); // (til brikkerne er vendt tilbage)
+    $('kvlFind').disabled = !scene.klar() || e.fase !== 'låst';
+  }
+  function nyEgen(ny) {
+    if (!aktiv || måde !== 'egen') return;
+    scene.egen.sæt(ny);
+    visTal();
+    nyKnap();
+    panel();
+  }
+  for (const b of document.querySelectorAll('[data-kvl-skift]')) {
+    b.addEventListener('click', () => {
+      lyd.tik();
+      const { p, q } = scene.egen.nu();
+      const n = Number(b.dataset.kvlSkift);
+      nyEgen(b.dataset.kvlTal === 'p' ? { p: skiftPrimtal(p, n, q) } : { q: skiftPrimtal(q, n, p) });
+    });
+  }
+  $('kvlBesked').addEventListener('input', (h) => { if (!h.isComposing) nyEgen({ besked: rens(h.target.value) }); });
+  $('kvlBesked').addEventListener('compositionend', (h) => nyEgen({ besked: rens(h.target.value) }));
+  $('kvlBesked').addEventListener('keydown', (h) => { if (h.key === 'Enter') h.target.blur(); });
+  $('kvlFind').addEventListener('click', () => { if (!aktiv || måde !== 'egen' || !scene.klar()) return; lyd.klik(); scene.egen.find(); nyKnap(); });
   $('kvlGør').addEventListener('click', tryk);
   $('kvlForfra').addEventListener('click', () => { lyd.klik(); forfra(); });
   for (const b of document.querySelectorAll('[data-kvl-maade]')) {
@@ -113,11 +156,11 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   function start() {
     aktiv = true;
     panelTegnet = '';
-    $('kvHvorfor').innerHTML = '';
+    $('kvHvorfor').innerHTML = KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join('');
     verden.styring.autoRotate = false;
     begrænsDrejning({ vandret: 0.7, lodret: 0.5 });
     verden.styring.maxPolarAngle = Math.PI / 2 - 0.06; // ikke under bordet
-    sætMåde('kasse');
+    sætMåde('egen');
     scene.start();
     kamera({ straks: true });
   }
@@ -138,7 +181,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     const { hul } = verden;
     const før = scene.testAdgang().smal;
     const smal = hul.width < hul.height * 1.55;
-    if (smal !== før) { scene.sætSmal(smal); if (måde === 'hjul' || måde === 'rytme' || måde === 'skift') kamera({ blødt: true }); }
+    if (smal !== før) { scene.sætSmal(smal); if (måde === 'hjul' || ['rytme', 'skift', 'egen'].includes(måde)) kamera({ blødt: true }); }
     // Et langt billede deles, så ingen fase bliver sprunget over
     for (let rest = dt; rest > 1e-6; rest -= 0.05) scene.opdater(Math.min(0.05, rest));
     if (selv > 0 && scene.klar()) {
@@ -146,6 +189,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
       if (selv <= 0 && !scene.kører()) { const h = handling(); if (h) { h.gør(); nyKnap(); } selv = handling() || scene.kører() ? 0.45 : 0; } else if (selv <= 0) selv = 0.2;
     }
     if (måde === 'rytme' && scene.erÅben()) visTal(); // (skriver kun, når tallene er nye)
+    if (måde === 'egen') { visTal(); if ($('kvlP').textContent === '?' ? scene.egen.nu().vis : !scene.egen.nu().vis) tegnEgen(); }
     øvelse('kvante', scene.kører());
     panelTid += dt;
     if (panelTid > 0.25) { panelTid = 0; panel(); }
@@ -158,6 +202,11 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     if (!aktiv) return;
     if (måde === 'kasse') return skilt.sæt({ titel: KASSEN[scene.fase()].skilt, stille: true });
     if (måde === 'skift') return skilt.sæt({ titel: SKIFTET[scene.fase()].skilt, stille: true });
+    if (måde === 'egen') {
+      const e = scene.egen.nu();
+      const hvad = e.fase === 'åbnet' && e.måde === 'rytme' ? 'fundet' : e.fase;
+      return skilt.sæt({ ...(FASE_SKILT[hvad] ? { titel: FASE_SKILT[hvad] } : egenSkilt(e.n, e.forsøg, e.næste, e.talt, hvad)), stille: true });
+    }
     if (måde === 'gange') return skilt.sæt({ titel: scene.ganget() ? SKILT.ganget : SKILT.gange, stille: true });
     if (måde === 'rytme') return skilt.sæt({ ...rytmeSkilt(scene.tal(), scene.lukket(), scene.erÅben()), stille: true });
     skilt.sæt({ titel: SKILT.hjul(LÅS_3), ekstra: sidste ? forsøgTekst(LÅS_3, sidste) : '', tal: forsøgTal(antal), stille: true });
@@ -177,6 +226,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     if (måde === 'rytme') return scene.erÅben() ? [['rekord', 'krans', 'under']] : [];
     if (måde === 'hjul') return antal < 2 ? [['hjul', 'hjul', 'over']] : [];
     const f = scene.fase();
+    if (måde === 'egen') return f === 'nøgle' ? [['nøgle', 'nøgle', 'under']] : [];
     if (måde === 'skift') return f === 'gammel' ? [['gammel', 'gammel', 'under'], ['ny', 'ny', 'under']] : f === 'år' ? [['kopi', 'kopi', 'under']] : [];
     if (f === 'hent') return [['tegning', 'tegning', 'over'], ['lås', 'lås', 'under']];
     if (f === 'fast' || f === 'trækker') return [['fast', 'lås', 'under']];
@@ -215,7 +265,7 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   const op = new THREE.Vector3(0, Math.cos(VINKEL), -Math.sin(VINKEL));
   function udsnit() {
     const { mål, kasse: [b, h] } = scene.udsnit();
-    const luft = måde === 'hjul' ? 0.32 : måde === 'rytme' ? 0.24 : måde === 'skift' ? 0.18 : 0.14; // plads øverst til skiltet
+    const luft = måde === 'hjul' ? 0.32 : måde === 'rytme' ? 0.24 : måde === 'egen' ? 0.26 : måde === 'skift' ? 0.18 : 0.14; // plads øverst til skiltet
     return { mål: new THREE.Vector3(...mål).addScaledVector(op, h * luft), kasse: [b, h * (1 + luft)] };
   }
   function kamera({ straks = false, blødt = false } = {}) {
@@ -316,11 +366,15 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
     },
     fokus: () => udsnit(), // (så stiller klodsen kameraet igen, når Så gør linjen højere)
     layout: () => kamera({ blødt: true }),
-    veje: [{ tekst: 'Leg frit med låsen', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) }],
+    veje: [
+      { tekst: 'Byg din egen lås', primær: true, her: true, gør: () => requestAnimationFrame(() => kamera({ blødt: true })) },
+      { tur: 'kuglen', tekst: 'Pilen på kuglen', gør: startKuglen },
+      { tur: 'striber', gør: startStriber },
+    ],
     slut: () => {
       turTrin = null;
       selv = 0;
-      if (aktiv) sætMåde('kasse');
+      if (aktiv) sætMåde('egen');
       efterTur();
     },
   };
@@ -328,12 +382,20 @@ export function lavLåsDel({ vindue, skilt, efterTur = () => {} }) {
   // ---------- Højre panel ----------
   function panel() {
     if (!aktiv) return;
-    const { titel, tekst } = PANEL[måde === 'gange' && scene.ganget() ? 'ganget' : måde === 'hjul' && fundet ? 'åbnet' : måde === 'rytme' && scene.erÅben() ? 'rytmeÅben' : måde === 'skift' && scene.fase() === 'åbne' ? 'skiftÅben' : måde];
-    if (panelTegnet === titel + tekst) return;
-    panelTegnet = titel + tekst;
+    const e = måde === 'egen' ? scene.egen.nu() : null;
+    const { titel, tekst } = e ? PANEL_EGEN[e.fase === 'åbnet' ? e.måde : e.fase === 'åben' || e.fase === 'låser' ? 'åben' : 'låst'] : PANEL[måde === 'gange' && scene.ganget() ? 'ganget' : måde === 'hjul' && fundet ? 'åbnet' : måde === 'rytme' && scene.erÅben() ? 'rytmeÅben' : måde === 'skift' && scene.fase() === 'åbne' ? 'skiftÅben' : måde];
+    // Låsens tal og rytmens længde (først, når den er talt)
+    const tal = e ? [['Tallet på låsen', String(e.n)], ['Rytmens længde', e.måde === 'rytme' ? String(e.forsøg.rytme) : '?']] : [];
+    const tegn = JSON.stringify([titel, tekst, tal]);
+    if (panelTegnet === tegn) return;
+    panelTegnet = tegn;
     $('kvTitel').textContent = titel;
     $('kvTekst').textContent = tekst;
-    $('kvTal').hidden = true;
+    const dl = $('kvTal');
+    dl.hidden = !tal.length;
+    dl.innerHTML = tal.map(() => '<div><dt></dt><dd></dd></div>').join('');
+    dl.querySelectorAll('dt').forEach((dt, i) => { dt.textContent = tal[i][0]; });
+    dl.querySelectorAll('dd').forEach((dd, i) => { dd.textContent = tal[i][1]; });
   }
 
   return {

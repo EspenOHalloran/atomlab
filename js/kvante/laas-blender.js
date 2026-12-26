@@ -32,7 +32,7 @@ export async function hentPynt() {
   return {
     lys(k) { rumlys.value = k; },
     sæt(navn, forælder) {
-      const slags = navn === 'bord' ? 'bord' : navn === 'hjul_lak' ? 'hjul' : navn === 'hjul_fod_lak' || navn === 'hylde_lak' ? 'fod' : navn.endsWith('lak') ? 'lak' : 'metal';
+      const slags = navn === 'bord' ? 'bord' : navn === 'hjul_lak' ? 'hjul' : navn === 'hjul_fod_lak' || navn === 'hylde_lak' || navn === 'stativ_lak' ? 'fod' : navn.endsWith('lak') ? 'lak' : 'metal';
       return sætForm(form, navn, M[slags], forælder, slags !== 'bord');
     },
   };
