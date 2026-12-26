@@ -8,7 +8,7 @@
 // stille i pause, buerne kredser mod uret på ca. 10,5 timer, "Voyagers farver" og "Vindene". UN4 (Uranus' måner):
 // tallene (NSSDC), omløbstiderne og retningen målt i 3D-billedet, den rigtige størrelse ved en måne, Cressida indhenter
 // Desdemona hver ca. 22. døgn, kortene hentes, skyggerne er sat, en måne i Uranus' skygge spoles ud, og tryk på en måne.
-// UN5: træet med stederne, flybyerne (Uranus 5 stop, hvor skyderen "År" kører tilbage til 1986, Neptun 4 stop),
+// UN5: træet med stederne, flybyerne (Uranus 7 stop, hvor nordpolen og kappen ses i dag, skyderen "År" kører tilbage til 1986, og Ariel ses i sollys, Neptun 4 stop),
 // underteksterne under 160 tegn, Solen skjult i skyggen og ved ringbuerne, pletten i sollys, og "Infrarødt" ved Neptun.
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { PLANETER, solBredde, pol, baneNormal } from '../js/data/isgiganter.js';
@@ -87,10 +87,11 @@ const vinkel = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] *
   tjek('29 kendte måner med dato, og ved månerne er underteksterne under 160 tegn, og hver måne har en side', MU.ANTAL === 29 && MU.ANTAL_DATO && [...Object.values(MÅNE_STOP), SMÅ_STOP.tekst].every((t) => t.length < 160 && t.endsWith('.')) && [...MU.MÅNER.map((m) => m.id), 'maaner', 'smaa'].every((id) => URANUS_SIDER[id]?.kort && URANUS_SIDER[id].ærligt));
   // UN5: flybyerne og stederne
   const tekster = [...URANUS_TUR, ...NEPTUN_TUR, ...Object.values(URANUS_STED), ...Object.values(NEPTUN_STED)];
-  tjek('flybyerne har 5 og 4 stop, og alle undertekster ved stop og steder er under 160 tegn og slutter med et punktum', URANUS_TUR.length === 5 && NEPTUN_TUR.length === 4 && tekster.every((t) => t.tekst.length < 160 && t.tekst.endsWith('.') && t.nu.startsWith('<p><b>Lige nu:</b>')), JSON.stringify(tekster.map((t) => t.tekst.length)));
+  tjek('flybyerne har 7 og 4 stop, og alle undertekster ved stop og steder er under 160 tegn og slutter med et punktum', URANUS_TUR.length === 7 && NEPTUN_TUR.length === 4 && tekster.every((t) => t.tekst.length < 160 && t.tekst.endsWith('.') && t.nu.startsWith('<p><b>Lige nu:</b>')), JSON.stringify(tekster.map((t) => t.tekst.length)));
   const harSide = (sider, rod) => (t) => ['skygge', rod].includes(t.visning ?? t.id) || sider[t.visning ?? t.id]; // Uranus' skygge viser planetens side
   tjek('hvert stop og sted har sin egen side (eller planetens), og "Hvorfor?"-kortene findes', URANUS_TUR.every(harSide(URANUS_SIDER, 'uranus')) && NEPTUN_TUR.every(harSide(NEPTUN_SIDER, 'neptun')) && Object.keys(URANUS_STED).every((id) => URANUS_SIDER[id]) && Object.keys(NEPTUN_STED).every((id) => NEPTUN_SIDER[id]) && [URANUS_SIDE, NEPTUN_SIDE].flatMap((x) => x.emner).flatMap((e) => e.hvorfor ?? []).every((id) => HVORFOR[id]));
-  tjek('Uranus\' flyby: i dag, så tilbage til 1986, og resten i 1986 (Voyager 2)', URANUS_TUR.map((t) => t.år).join() === 'nu,tilbage,voyager,voyager,voyager');
+  tjek('Uranus\' flyby: månerne og nordpolen i dag, så tilbage til 1986, og Miranda, Ariel, ringene og skyggen i 1986 (Voyager 2)', URANUS_TUR.map((t) => `${t.id}:${t.år}`).join() === 'maaner:nu,nordpol:nu,uranus:tilbage,miranda:voyager,ariel:voyager,ringe:voyager,skygge:voyager');
+  tjek('nordpolens "Lige nu" på flybyen beder ikke om at trække i skyderen (det næste stop kører selv året), men stedets gør', !URANUS_TUR[1].nu.includes('Træk') && URANUS_STED.nordpol.nu.includes('Træk'));
   tjek('vindene dæmpes til 0 ved polerne (ikke målt), men ikke før 75°', vindVed('uranus', 90) === 0 && vindVed('neptun', -90) === 0 && vindVed('uranus', 75) === uranusRå(75) && vindVed('neptun', 75) === neptunRå(75));
 }
 
@@ -268,7 +269,7 @@ async function flybyUN5(id) {
   const navn = id === 'uranus' ? 'Uranus' : 'Neptun';
   const træ = await J(() => atomlabTest.solsystem.træ());
   const ventet = id === 'uranus' ? 'tur,uranus,nordpol,ringe,maaner' : 'tur,neptun,plet,buer';
-  tjek(`${navn}: træet har "▶ Flyby · ${id === 'uranus' ? 5 : 4} stop" øverst og Steder`, træ.map((p) => p.id).join().startsWith(ventet) && træ[0].navn.includes(`Flyby · ${id === 'uranus' ? 5 : 4} stop`), JSON.stringify(træ.map((p) => p.id)));
+  tjek(`${navn}: træet har "▶ Flyby · ${id === 'uranus' ? 7 : 4} stop" øverst og Steder`, træ.map((p) => p.id).join().startsWith(ventet) && træ[0].navn.includes(`Flyby · ${id === 'uranus' ? 7 : 4} stop`), JSON.stringify(træ.map((p) => p.id)));
   const klar = await s.waitForFunction(() => atomlabTest.solsystem.fænomen().tur().klar, null, { timeout: 30000, polling: 200 }).then(() => true, () => false);
   tjek(`${navn}: "Start flyby" bliver aktiv, når kortene er hentet`, klar);
   const stop = await J(() => atomlabTest.solsystem.fænomen().flybyStop());
@@ -277,14 +278,14 @@ async function flybyUN5(id) {
   for (let i = 0; i < stop.length; i++) {
     await J(() => atomlabTest.solsystem.fænomen().hop());
     await efterFlyvning();
-    // Uranus' stop 2: skyderen kører af sig selv tilbage til 1986
-    if (id === 'uranus' && i === 1) {
+    // "Et år er 84 år": skyderen kører af sig selv tilbage til 1986
+    if (id === 'uranus' && stop[i].id === 'uranus') {
       const kører = await J(() => atomlabTest.solsystem.fænomen().tur().årTur);
       // Turen tager 8 s spiltid (ÅR_TID) i højst 0,05 s pr. billede. Under belastning tegner testbrowseren så få billeder,
       // at 30 s rigtig tid ikke var nok (skyderen stod ved 1986,5-1989,4). Spol derfor frem i stedet for at vente.
       await J(() => atomlabTest.solsystem.spol(9));
       await s.waitForFunction(() => !atomlabTest.solsystem.fænomen().tur().årTur, null, { timeout: 10000, polling: 200 }).catch(() => {});
-      tjek('Uranus\' stop 2: skyderen "År" kører af sig selv fra i dag til januar 1986 og viser 1986', kører && Math.abs((await F('år')) - 1986.07) < 0.01 && (await J(() => [...document.querySelectorAll('#solsystem .skyder-boks')].find((b) => b.textContent.includes('År'))?.querySelector('strong').textContent)) === '1986');
+      tjek('Uranus\' stop "Et år er 84 år": skyderen "År" kører af sig selv fra i dag til januar 1986 og viser 1986', kører && Math.abs((await F('år')) - 1986.07) < 0.01 && (await J(() => [...document.querySelectorAll('#solsystem .skyder-boks')].find((b) => b.textContent.includes('År'))?.querySelector('strong').textContent)) === '1986');
     }
     await s.waitForTimeout(400); // panelet opdateres fire gange i sekundet
     // Neptuns plet: døgnet står stille ved stoppet
@@ -295,6 +296,8 @@ async function flybyUN5(id) {
       lige: document.querySelector('#solsystemForklaring')?.textContent ?? '', knapper: [...document.querySelectorAll('#solsystemForklaring .side-knap')].map((k) => k.dataset.kontakt ?? k.dataset.tid),
       afstand: atomlabTest.solsystem.fænomen().tur().afstand, år: atomlabTest.solsystem.fænomen().år(), skjult: atomlabTest.solsystem.fænomen().solSkjult().skjult,
       plet: atomlabTest.solsystem.fænomen().pletSol(), vejr: atomlabTest.solsystem.fænomen().vejr()?.år1989,
+      kapper: atomlabTest.solsystem.fænomen().kapper(), kam: atomlabTest.solsystem.fænomen().kameraVed(),
+      måne: atomlabTest.solsystem.fænomen().måner().find((m) => m.id === atomlabTest.solsystem.fænomen().visning()),
     })));
     set.at(-1).stille = stille;
     await s.screenshot({ path: `${UD}/${id}-flyby-${i + 1}.png` });
@@ -303,8 +306,11 @@ async function flybyUN5(id) {
   tjek(`${navn}: flybyen går gennem alle stop i rækkefølge med ${stop.length} prikker, og panelet viser stedets side`, set.every((x, i) => x.fase.includes(stop[i].titel) && x.prikker === stop.length && x.visning === stop[i].visning && x.side === (stop[i].egenSide ? `${id}:${stop[i].visning}` : id)) && set.slice(0, -1).every((x, i) => x.trin === i) && set.at(-1).trin === null && /Turen er slut/.test(set.at(-1).lige), JSON.stringify(set.map((x) => [x.fase.slice(0, 20), x.prikker, x.visning, x.side, x.trin])));
   tjek(`${navn}: i det sidste stop står Solen bag planeten`, set.at(-1).skjult, JSON.stringify(set.map((x) => x.skjult)));
   if (id === 'uranus') {
-    tjek('Uranus\' flyby: oversigten i dag, Miranda, ringene og skyggen i 1986, og kontakten "Infrarødt" ved ringene', Math.abs(set[0].år - 2026.85) < 0.3 && set.slice(2).every((x) => Math.abs(x.år - 1986.07) < 0.01) && set[3].knapper.includes('Infrarødt (som JWST)'), JSON.stringify(set.map((x) => [x.år, x.knapper])));
-    tjek('Uranus\' flyby: oversigten langt ude, Miranda tæt på', set[0].afstand > 50 && set[2].afstand < 1, JSON.stringify(set.map((x) => x.afstand)));
+    tjek('Uranus\' flyby: oversigten og nordpolen i dag, Miranda, Ariel, ringene og skyggen i 1986, og kontakten "Infrarødt" ved ringene', Math.abs(set[0].år - 2026.85) < 0.3 && Math.abs(set[1].år - set[0].år) < 0.01 && set.slice(2).every((x) => Math.abs(x.år - 1986.07) < 0.01) && set[5].knapper.includes('Infrarødt (som JWST)'), JSON.stringify(set.map((x) => [x.år, x.knapper])));
+    tjek('Uranus\' flyby: oversigten langt ude, Miranda tæt på', set[0].afstand > 50 && set[3].afstand < 1, JSON.stringify(set.map((x) => x.afstand)));
+    // kam: vinklerne (grader) fra det, kameraet ser på, mod kameraet: til nordpolens retning og til Solen
+    tjek('Uranus\' flyby: ved nordpolen er kappen fuld, og kameraet ser ned på polen fra Solens side', set[1].kapper[0] > 0.95 && set[1].kam.pol < 35 && set[1].kam.sol < 60, JSON.stringify([set[1].kapper, set[1].kam]));
+    tjek('Uranus\' flyby: Ariel fylder billedet med sit kort, set fra syd (den halvdel, Voyager 2 fotograferede) med sol på', set[4].måne?.kort && set[4].måne.rigtig > 5 && set[4].kam.pol > 120 && set[4].kam.sol < 60, JSON.stringify([set[4].måne, set[4].kam]));
   } else {
     tjek('Neptuns flyby: "Lige nu" ved vindene har Vindene og ⏩, og ved pletten er "Neptun i 1989" slået til', set[1].knapper.join() === 'Vindene,hurtig' && set[2].vejr > 0 && set[2].knapper.includes('Neptun i 1989'), JSON.stringify(set.map((x) => [x.knapper, x.vejr])));
     tjek('Neptuns flyby: pletten står i formiddagssol (ca. 45° over horisonten), og døgnet står stille dér', Math.abs(set[2].plet.højde - 45) < 6 && set[2].stille, JSON.stringify([set[2].plet, set[2].stille]));

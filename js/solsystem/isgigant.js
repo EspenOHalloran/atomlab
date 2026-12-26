@@ -69,11 +69,11 @@ const MÅNE_SEG = TEST_HURTIG || LAV_KVALITET ? 64 : 96;
 const LILLE_LYS = 5;
 const BANE_FRA = 30, BANE_TIL = 60; // banerne toner frem, når kameraet er så langt ude (enheder af 10.000 km)
 // Flybyen (UN5): "Start flyby" venter højst FORHÅND_TID på kortene (som ved Jupiter). ÅR_TID: så mange sekunder tager
-// det, når skyderen "År" kører af sig selv (Uranus' stop 2). VOYAGER_DATO: Voyager 2 ved Uranus.
+// det, når skyderen "År" kører af sig selv (Uranus' stop "Et år er 84 år"). VOYAGER_DATO: Voyager 2 ved Uranus.
 const FORHÅND_TID = 8000;
 const ÅR_TID = 8;
 const VOYAGER_DATO = { uranus: new Date(Date.UTC(1986, 0, 24)) };
-const JÆVNDØGN = { uranus: new Date(Date.UTC(2007, 11, 8)) }; // Uranus' stop 2 ses fra Solens retning ved jævndøgn
+const JÆVNDØGN = { uranus: new Date(Date.UTC(2007, 11, 8)) }; // "Et år er 84 år" ses fra Solens retning ved jævndøgn
 
 // Årstal (med decimaler) og dato
 export const årTilDato = (år) => new Date(Date.UTC(2000, 0, 1, 12) + (år - 2000) * 365.25 * 864e5);
@@ -478,7 +478,7 @@ export function lavIsgigant(cfg) {
         const retning = ud.multiplyScalar(Math.cos(e)).addScaledVector(ringOp, Math.sin(e)).normalize();
         rejse.flyv({ fokus: () => ringPunkt, op: () => ringOp, afstand: passer(3.6), retning, min: 0.2, max: 450 });
       }
-      // I skyggen (Uranus' stop 5 og Neptuns ringbuer): kameraet bag planeten, så Solen er skjult, og ringene ses i
+      // I skyggen (Uranus' sidste stop og Neptuns ringbuer): kameraet bag planeten, så Solen er skjult, og ringene ses i
       // modlys. Vinklen mellem planetens midte og Solen set fra kameraet er mindre end planetens vinkelradius.
       function flyvSkygge(id) {
         visning = id;
@@ -561,7 +561,7 @@ export function lavIsgigant(cfg) {
       }
 
       // ---------- UN5: flybyen (cfg.tur, js/solsystem/flyby.js) ----------
-      // Skyderen "År" kan køre af sig selv (Uranus' stop 2: fra i dag tilbage til 1986). Den stopper, når man selv
+      // Skyderen "År" kan køre af sig selv (Uranus' stop "Et år er 84 år": fra i dag tilbage til 1986). Den stopper, når man selv
       // trækker i skyderen eller går et andet sted hen.
       let årTur = null; // { fra, til, t } (t fra 0 til 1)
       const voyagerÅr = VOYAGER_DATO[cfg.id] ? datoTilÅr(VOYAGER_DATO[cfg.id]) : årNu;
@@ -850,6 +850,11 @@ export function lavIsgigant(cfg) {
           },
           tur: () => ({ trin: flyby?.trin ?? null, flyver: rejse.flyver, skala: rejse.skala, afstand: rejse.afstand, årTur: !!årTur, klar: flybyKlar }),
           flybyStop: () => TUR.map((t) => ({ id: t.id, visning: t.visning ?? t.id, titel: t.titel, tekst: t.tekst, egenSide: !!cfg.sider?.[t.visning ?? t.id] })),
+          // Kameraet set fra det, det ser på: vinklen til IAU's nordpol og til Solen (grader)
+          kameraVed: () => {
+            const ret = kamera.position.clone().sub(orbit.target).normalize().applyQuaternion(rejse.drejning.clone().invert());
+            return { pol: ret.angleTo(akse) / GRAD, sol: ret.angleTo(sol) / GRAD };
+          },
           // Er Solen skjult bag planeten set fra kameraet (I skyggen og ved ringbuerne)?
           solSkjult: () => {
             planet.mesh.getWorldPosition(midt);
