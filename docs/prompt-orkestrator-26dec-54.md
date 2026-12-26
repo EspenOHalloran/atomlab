@@ -31,6 +31,7 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 2. Liv PR 4 ([prompt](prompt-liv-4.md)), når Miller er færdig (samme spor).
 3. Rettelser fra prøverne og målingerne. De går forud for Liv. **Fundet indtil nu på Tab A11** (tallene står i `docs/maalinger/version-1-2026-12.md`, måske stadig på grenen `claude/maalinger-2026-12-26`):
    - **Først: Stå på månerne** (kl. 22.50 dansk tid): 70 billeder/s i snit, men 53 ryk på 235 s. 377, 334 og 230 ms, når Europa, Enceladus og Titan hentes (nye shadere), og ca. 30 ryk på 50-124 ms på Europa efter "Næste >" (årsagen er ikke undersøgt). Målesessionen melder, at brugeren mærkede hakkene, så de vejer tungere end Kvantefysik.
+   - **Derefter: Stå på Mars (Naukluft):** 53 billeder/s, 48 ryk på 68 s, de største 325 ms (ny shader), 201 ms (når skarpheden skifter) og 184 ms (filer hentes). Målesessionen melder, at brugeren også mærkede hakkene her.
    - Kvantefysik "Pilen på kuglen": 75 billeder/s, men ryk på 220 ms, når kassen kommer frem, og 107 ms ved turens start. Låsen: ryk på 78-154 ms. Nye shadere laves først, når de skal vises, og kan måske forvarmes. Brugeren: "det hakkede kun lidt der hvor kassen flytter sig til et nyt sted. tastaturet var ok." Haster ikke. Brugeren er lovet én samlet rettelse, når resten af målingerne er kommet.
    - Liv: 76-90 billeder/s, fint.
    - Batteriet: turens boks dækker skiltet "Metaloxid +" i trin 1 og 2 på pc (1440 × 900).
