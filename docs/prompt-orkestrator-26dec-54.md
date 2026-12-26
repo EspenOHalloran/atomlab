@@ -9,9 +9,9 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen:** 75 % var brugt 26. december kl. ca. 17.40 dansk tid. Den nulstilles 31. december kl. 22.
 
 ## Kører (kl. 22.55 dansk tid)
-1. **Miller PR 2** (session_01VDmQu9iS1N5uAYsRhV1XAX, `claude/miller-2`, spor Molekyler, xhigh, [prompt](prompt-miller-2.md)): bord og apparater fra Blender. Den må ikke gøre den nye model til standard: den vises med `?miller=blender`, til brugeren har set den. **Når den er færdig:** vis brugeren før og efter, og spørg, om alle skal have den. PR 3 (indgangen i turen) tager den med, hvis der er plads.
+1. **Miller PR 3** (session_01VDmQu8CfaUf24K36n88SuZ, spor Molekyler, høj, [prompt](prompt-miller-3.md)), startet kl. ca. 23.10 dansk tid. **Miller PR 2 er merget (#1183)**, og bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren får før og efter i (54)'s chat og spørges, om alle skal have det (anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`, først når PR 3 er merget.
 2. **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet, [prompt](prompt-maalinger.md)) og **prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus, [prompt](prompt-proeven-soen.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De tæller ikke som arbejdssessioner.
-3. **Batteriets skilte** (session_01VDmQuBoasJ4yUmbs5A5ff4) er merget (PR #1175). Den kørte tests igen efter mergen og skriver kun, hvis noget fejler. Arkivér den, når den er stille. Målesessionen spørger brugeren, om bogstaverne er hele på pc'en. **Rettelsen er et forsøg.** Hjælper den ikke, er skrifttypen (Segoe UI) den næste mistanke, ikke undersøgt.
+3. **Batteriets skilte** er merget (PR #1175), og sessionen er arkiveret. Målesessionen spørger brugeren, om bogstaverne er hele på pc'en. **Rettelsen er et forsøg.** Hjælper den ikke, er skrifttypen (Segoe UI) den næste mistanke, ikke undersøgt.
 
 **Færdigt hos (53), vist til brugeren og arkiveret:** "Se introen" (#1173), ordbogens tre opslag (#1177) og Miller PR 1 (#1178, scenen "Forsøget"). Efter #1177 er hele testsamlingen ikke kørt (kun de 22 berørte): kør den som afslutning, når Miller er færdig.
 
@@ -27,7 +27,7 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Valgene, der skal fortælles brugeren,** står i [prompten til (50)](prompt-orkestrator-26dec-50.md) under "Valgt af sessionerne eller orkestratoren".
 
 ## Køen
-1. Miller PR 3 (indgangen i turen), hvis PR 2 ikke fik den med.
+1. Miller PR 3 (kører, se ovenfor).
 2. Liv PR 4 ([prompt](prompt-liv-4.md)), når Miller er færdig (samme spor).
 3. Rettelser fra prøverne og målingerne. De går forud for Liv. **Fundet indtil nu på Tab A11** (tallene står i `docs/maalinger/version-1-2026-12.md`, måske stadig på grenen `claude/maalinger-2026-12-26`):
    - **Først: Stå på månerne** (kl. 22.50 dansk tid): 70 billeder/s i snit, men 53 ryk på 235 s. 377, 334 og 230 ms, når Europa, Enceladus og Titan hentes (nye shadere), og ca. 30 ryk på 50-124 ms på Europa efter "Næste >" (årsagen er ikke undersøgt). Målesessionen melder, at brugeren mærkede hakkene, så de vejer tungere end Kvantefysik.
