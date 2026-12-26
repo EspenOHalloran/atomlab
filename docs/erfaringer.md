@@ -54,7 +54,7 @@ Når noget går galt eller virker særlig godt, skrives det ind med det samme: k
 | [Jorden tæt på (månerne)](erfaringer/maaner-jorden.md) | Stedet i solen før detaljerne, sorte revner i lav sol, en sampler2DShadow uden dybdetekstur, mål med kontakter før der spares (anisotropi i løkker), og lagskiftet ved Enceladus (kredsløbet under grænsen). |
 | [Lyd og musik](erfaringer/lyd.md) | Introturens lytteprøve: lyde målt i stedet for hørt, hvorfor de gamle var fesne, musik lagt på billederne, klip og en afspiller, der kan spole. |
 | [Blender: modeller og bagt lys](erfaringer/blender.md) | Prøven med Ørsteds bord: Blender i skyen, rummet, messingen spejler, lyset delt i tre, lettere model til tabletten, alfa i WebP, og lys, der er bagt som nul. |
-| [Blender, del 2](erfaringer/blender-2.md) | Hele scener og borde: Stå i Danmark (datoen i koden), Batteriet og Atomets toner (behold nettene, og skift kun formen). |
+| [Blender, del 2](erfaringer/blender-2.md) | Hele scener og borde: Stå i Danmark (datoen i koden), Batteriet, Atomets toner (behold nettene, og skift kun formen) og Gennem bakken (energi er lys og ikke en ting). |
 | [Gas og tåger i en shader](erfaringer/gas-i-shader.md) | Supernovaens sky: tråde i et kort, der tegnes én gang, skaller, huller, dybde og loft over lyset. |
 | [Shadere og lysbøjningen](erfaringer/shadere.md) | Det sorte hul: fysikken i Node først, lysets bane i shaderen, tynde ting under en pixel, `dFdx`, dybden, langsom testbrowser. |
 - [Det sorte hul i 4K](erfaringer/sorthul-4k.md): dynamisk opløsning på et fjernsyn, fine tråde uden flimmer og et kunstigt ur til målinger.
