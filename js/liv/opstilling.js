@@ -13,12 +13,12 @@ import { VAND_FARVER, UGE_DAGE, ugeFarve } from '../data/liv/begyndelsen.js';
 
 const R = 10.6; // den store kolbe: 5 liter er 21,2 cm bred
 const r = 4.92; // den lille: 500 ml er 9,8 cm bred
-const S = 3 / R; // enheder pr. cm (den store kolbe får radius 3 som i scenen Kolben)
-const LILLE = [-18, -32.5];
+export const S = 3 / R; // enheder pr. cm (den store kolbe får radius 3 som i scenen Kolben)
+export const LILLE = [-18, -32.5];
 const VAND_Y = -0.25; // 200 ml vand (Miller 1953) i en kugle med indre radius 4,7 cm: 4,45 cm højt
 const RØR = 0.8; // rørenes ydre radius
-const BUND = -43; // bordpladens overside
-const GNIST = [0, 2.5]; // midt mellem spidserne
+export const BUND = -43; // bordpladens overside
+export const GNIST = [0, 2.5]; // midt mellem spidserne
 const GAB = 0.9; // halv afstand mellem spidserne (tegnet lidt større end i virkeligheden)
 const MIDTE = [-7, -13.6]; // midt i opstillingen: den står midt i billedet
 
@@ -88,9 +88,10 @@ function lavTabel(vej) {
 
 // ---------- Glasset ----------
 // Mørkt og klart i midten, lyst i kanten, og et vindue spejler sig. Gnisten og varmen lyser glasset op, der hvor de er
-function lavGlasMateriale(uniforms) {
-  return new THREE.ShaderMaterial({
-    uniforms,
+// rum: rummet, metallet også spejler (rummet() i js/blender/bagt.js), når bordet er fra Blender. Uden det er glasset som før
+export function lavGlasMateriale(uniforms, rum = null) {
+  const m = new THREE.ShaderMaterial({
+    uniforms: rum ? { ...uniforms, envMap: { value: rum } } : uniforms,
     transparent: true,
     depthWrite: false,
     blending: THREE.CustomBlending,
@@ -113,6 +114,7 @@ function lavGlasMateriale(uniforms) {
       varying vec3 vN;
       varying vec3 vV;
       varying vec3 vP;
+      ${rum ? 'uniform sampler2D envMap;\n#include <common>\n#include <cube_uv_reflection_fragment>' : ''}
       void main() {
         vec3 n = normalize( vN );
         vec3 v = normalize( vV );
@@ -127,11 +129,15 @@ function lavGlasMateriale(uniforms) {
         float varm = uVarme * smoothstep( - 31.0, - 37.4, vP.y ) * smoothstep( - 11.0, - 14.0, vP.x );
         vec3 farve = vec3( 0.52, 0.66, 0.92 ) * ( 0.02 + 0.78 * skarp ) + vec3( 0.34, 0.4, 0.5 ) * rude;
         farve += vec3( 0.45, 0.6, 1.0 ) * naer * ( 0.05 + 0.55 * skarp ) + vec3( 1.0, 0.38, 0.1 ) * varm * ( 0.05 + 0.5 * kant );
+        ${rum ? /* glsl */ `
+        vec3 spejl = textureCubeUV( envMap, inverseTransformDirection( s, viewMatrix ), 0.06 ).rgb;
+        farve += min( spejl, vec3( 1.2 ) ) * vec3( 0.80, 0.92, 1.10 ) * ( 0.035 + 0.30 * kant * kant );` : ''}
         gl_FragColor = vec4( farve, 0.03 + 0.4 * skarp + 0.12 * rude );
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }`,
-  });
+  });  if (rum) m.envMap = rum; // (så shaderen får målene på rummets billede)
+  return m;
 }
 
 // Omridset af en kolbe med hals foroven og forneden, drejet rundt (kun de halse, der har en radius)
@@ -177,9 +183,10 @@ function lavGlas(uniforms) {
 }
 
 // ---------- Det, der bæres: pladen, varmen, stangen og elektroderne ----------
-// Enkelt med vilje: Bordet, stativet og apparaterne kommer fra Blender i PR 2 (de sættes i holder, så de kan byttes)
+// Enkelt med vilje: Det er reserven for bordet, stativet og apparaterne fra Blender (js/liv/opstilling-blender.js, vises med ?miller=blender)
 function lavHolder() {
   const holder = new THREE.Group();
+  holder.name = 'holder';
   const net = (geo, mat, x, y, z = 0) => {
     const m = new THREE.Mesh(geo, mat);
     m.position.set(x, y, z);
@@ -220,7 +227,8 @@ export function lavOpstilling() {
   const tilf = lavTilfældig(1953);
   const uniforms = { uGnist: { value: 0 }, uVarme: { value: 0 } };
   const { holder, glødeMat } = lavHolder();
-  cm.add(holder, lavGlas(uniforms));
+  const glas = lavGlas(uniforms);
+  cm.add(holder, glas);
 
   // Elektroderne af wolfram: skråt ned gennem skuldrene
   const metal = new THREE.MeshStandardMaterial({ color: '#8e97ad', metalness: 0.35, roughness: 0.55 });
@@ -519,6 +527,11 @@ export function lavOpstilling() {
   return {
     gruppe,
     opdater,
+    // Til js/liv/opstilling-blender.js, som bytter holder ud med bordet, stativet og apparaterne fra Blender
+    dele: { gruppe, cm, holder, glas, varmLys, uniforms },
+    // Mens modellen hentes, står der ingenting
+    vis(til) { cm.visible = til; },
+    synlig: () => gruppe.visible && cm.visible,
     kasse: [6.4, 8.3],
     // Lave skærme: glasset fylder højden, og pladen må gå lidt ud over kanten
     kasseLav: [6.2, 7.8],
@@ -544,6 +557,7 @@ export function lavOpstilling() {
     skilte: Object.keys(SKILTE),
     side: (id) => SKILTE[id][2],
     punkt: (id, ud) => cm.localToWorld(ud.set(SKILTE[id][0], SKILTE[id][1], 0)),
+    sted: (x, y, z) => cm.localToWorld(tV.set(x, y, z)).toArray(),
     // Den glasdel, strålen rammer: 'hav', 'luft', 'lyn', 'regn' eller null. Alt glas står i planen z = 0
     delVed(stråle) {
       const k = -stråle.origin.z / stråle.direction.z;

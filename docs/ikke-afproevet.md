@@ -59,5 +59,6 @@
   - *Hvor:* Solsystemet › Uranus › "▶ Start flyby", hele turen på Tab A11. Nyt er Nordpolen (nr. 2) og Ariel (nr. 5).
   - *Hold øje med / spørg:* Bliver turen for lang? Hvorfor er toppen af Uranus lysere? Hvordan kan man se, at Ariels overflade er ung?
 - **P. Millers forsøg** (ny, 26. december 2026)
-  - *Hvor:* Liv › Begyndelsen › Forsøget. Først uden hjælp: Tænder han varmen og gnisten og spoler ugen af sig selv? Så `?maal#begyndelsen` på Tab A11, mens ugen spoles.
+  - *Hvor:* Liv › Begyndelsen › Forsøget. Først uden hjælp: Tænder han varmen og gnisten og spoler ugen af sig selv? Så `?maal#begyndelsen` på Tab A11, mens ugen spoles, og det samme med det nye bord: `?maal&miller=blender#begyndelsen`.
+  - *Vælg:* Skal alle have det nye bord (`?miller=blender#begyndelsen`)? Kører det lige så glat som det enkle?
   - *Hold øje med / spørg:* Kan han følge dampen hele vejen rundt? Prøver han en uge uden gnist? Spørg bagefter: Hvad er havet, luften, lynet og regnen? Er skiltene lette at ramme med en finger?

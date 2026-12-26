@@ -36,6 +36,14 @@
 - **Billeder i flere størrelser kan køre samtidig** (4 kerner: tre til fire af gangen), men tiden pr. billede måles alene.
 - **Et før og efter-billede kan vise den gamle to gange.** Med `SKARP=2` er testmaskinen så langsom, at modellen ikke når frem på 6 sekunder, og så kommer nødløsningen uden en fejl. Værktøjet tjekker nu `blender().på` og stopper, hvis den nye ikke er på. Gør det samme i det næste værktøj, og se altid billedet, før det sendes.
 
+## Millers opstilling (26. december 2026, `billeder/miller/lav_opstilling.py` og `js/liv/opstilling-blender.js`)
+- **Står alt stille, så bag også lampen.** Skyggerne kom med i ét billede på 4 KB, og der skulle hverken lampe eller skyggekort til i browseren. Det, der tændes og slukkes (gnisten og varmen), regnes i shaderen af de tal, glasset allerede bruger.
+- **Se på omridset, før detaljerne laves.** Gnistens apparat i brun bakelit med runde skuldre lignede en ildslukker. Et sort rør med riller og en hvid isolator med skørter ligner højspænding, også på telefonen.
+- **Ting ved siden af hovedpersonen skal være mørkere, end man tror.** Første udgave med lys lak og gule slanger tog blikket fra glasset. Farverne blev halveret to gange.
+- **Skriv formerne i de mål, koden bruger (cm),** og gang med scenens størrelse ét sted (`class Cm`). Så passede alt på glasset i første forsøg.
+- **Et rør, der går lodret,** gav "nan" i `sweep`, når bredden også pegede op. `roer` i `lav_opstilling.py` lader i stedet ringen følge banen.
+- **Slanger tæt på kameraet må ikke have under syv kanter,** heller ikke på tabletten.
+
 ## Filmen over Olympus Mons, prøven (26. december 2026, `billeder/solsystem/lav_olympus_film.py` og `olympus_film_*.py`)
 - **Der findes et højdekort over Mars i 20 m** (USGS, CTX Analysis Ready Data på AWS, `astrogeo-ard`, CC0). Programmets kort har 220-520 m. Striberne passer ikke sammen af sig selv: En lå ca. 500 m forkert. Ret dem ind mod hinanden med krydskorrelation i felter, der er **normeret**. Uden det blev svaret altid 0.
 - **Knæk, ringe og sømme kommer ved kanten af det udfyldte.** Glat et bælte på ca. 14 punkter langs kanten. Gør det ikke, hvor der er skarpe kløfter: Ved skrænten blev de bløde.
