@@ -501,13 +501,13 @@ for (const [w, h, antal] of [[1920, 1080, 5], [1536, 730, 3], [1280, 700, 3], [8
       const rammer = (a, b) => a.right > b.left + 1 && a.left < b.right - 1 && a.bottom > b.top + 1 && a.top < b.bottom - 1;
       const synlig = (e) => getComputedStyle(e).visibility === 'visible' && e.getClientRects().length;
       const rund = r('.verden.midt .verden-rund'), dok = r('.menu-ikoner'), navn = tekst('.verden.midt .vi-navn'), linje = tekst('.verden.midt .vi-linje');
-      const knapper = [...document.querySelectorAll('.verden.midt .verden-knap, .turlinje button, .menu-ikon, .menu-hjørne button')].filter(synlig);
+      const knapper = [...document.querySelectorAll('.verden.midt .verden-knap, .turlinje button, .menu-ikon, .menu-hjørne :is(button, a)')].filter(synlig);
       // Trykfladen kan gå ud over den synlige kant (hjørnets knapper). På telefoner er docken lidt smallere (42 px på 360 px)
       for (const k of knapper) {
         const [x, y] = [r(k).left + r(k).width / 2, r(k).top + r(k).height / 2], bred = k.matches('.menu-ikon') && innerWidth < 400 ? 19.5 : 21;
         if (![[-bred, 0], [bred, 0], [0, -21], [0, 21]].every(([dx, dy]) => document.elementFromPoint(x + dx, y + dy)?.closest('button, a') === k)) f.push(`${v}: ${k.getAttribute('aria-label') ?? k.textContent.trim()} har en for lille trykflade`);
       }
-      const ting = { logoet: tekst('.logo'), vinduet: rund, navnet: navn, linjen: linje, docken: dok, turen: r('.tur-start'), ...Object.fromEntries([...document.querySelectorAll('.verden.midt .verden-knap')].map((k) => [k.textContent.trim(), r(k)])), hjørnet: r('.menu-hjørne') };
+      const ting = { logoet: tekst('.logo'), vinduet: rund, navnet: navn, linjen: linje, docken: dok, turen: r('.tur-start'), ...Object.fromEntries([...document.querySelectorAll('.verden.midt .verden-knap')].map((k) => [k.textContent.trim(), r(k)])), hjælpen: r('#menuHjælpKnap'), introen: r('.se-intro') };
       const navne = Object.keys(ting);
       navne.forEach((a, i) => {
         const t = ting[a];

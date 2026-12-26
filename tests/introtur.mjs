@@ -314,8 +314,46 @@ async function shadere() {
   await luk();
 }
 
+// 8: "Se introen" på forsiden og i hjælpen: Intet hentes eller starter, før man trykker, lyden må spille, og man kommer altid tilbage til forsiden,
+// også med browserens tilbage-knap, uden at havne i turen igen
+async function fraForsiden() {
+  const { side, luk } = await åbn('menu');
+  const filer = () => side.evaluate(() => performance.getEntriesByType('resource').map((r) => r.name).filter((n) => /\/(introtur|introlyd)\.|lyd\/introtur|atomlab-film/.test(n)));
+  const forsiden = () => vent(side, () => !atomlabTest.introtur && atomlabTest.aktiv() === 'menu');
+  const startkort = () => vent(side, () => atomlabTest.introtur?.tilstand().fase === 'start');
+  await forsiden();
+  const før = await filer();
+  tjek('forsiden henter intet af introen og starter den ikke selv, heller ikke første gang', !før.length && !await tilstand(side), før.join());
+
+  await side.focus('.se-intro');
+  await side.keyboard.press('Enter');
+  const inde = await startkort();
+  const hel = await side.evaluate(async () => atomlabTest.introtur.ider().length === (await import('/js/data/introtur.js')).LISTER.hel.length);
+  await side.goBack({ waitUntil: 'commit' });
+  tjek('"Se introen" åbner hele turen med tastaturet, og tilbage-knappen fører til forsiden', inde && hel && await forsiden() && almindelig(await verdenNu(side)), JSON.stringify([inde, hel, await tilstand(side)]));
+
+  await side.click('.se-intro');
+  const igen = await startkort();
+  await side.click('.intro-stor');
+  const spiller = await scene(side, 'flammen') && await vent(side, () => atomlabTest.introtur.lyd().ctx === 'running');
+  await side.keyboard.press('Escape');
+  const ude = await forsiden();
+  await side.goBack({ waitUntil: 'commit' });
+  await side.waitForTimeout(300);
+  tjek('den kan startes igen med lyd, Esc fører til forsiden, og tilbage-knappen åbner den ikke igen', igen && spiller && ude && await forsiden(), JSON.stringify([igen, spiller, ude, await tilstand(side)]));
+
+  await side.click('#menuHjælpKnap');
+  await side.click('#menuHjælp a[href="#introtur"]');
+  const fraHjælp = await startkort();
+  await side.evaluate(() => document.querySelector('.intro-slut [data-gaa="ild"]').click()); // (en af vejene på slutkortet)
+  const iIld = await vent(side, () => !atomlabTest.introtur && atomlabTest.aktiv() === 'ild');
+  await side.goBack({ waitUntil: 'commit' });
+  tjek('linket i hjælpen åbner den, og fra en vej på slutkortet går tilbage-knappen til forsiden', fraHjælp && iIld && await forsiden() && await side.evaluate(() => document.getElementById('menuHjælp').classList.contains('skjult')), JSON.stringify([fraHjælp, iIld, await tilstand(side)]));
+  await luk();
+}
+
 // Én del ad gangen: Kørte de samtidig, var der ni sider med 3D på én gang, og så blev scener forsinket og sprunget over
-for (const del of [heleTuren, udAfTuren, hel, lyden, skilte, skjultFane, shadere]) if (!process.argv[2] || process.argv.slice(2).includes(del.name)) await del();
+for (const del of [heleTuren, udAfTuren, hel, lyden, skilte, skjultFane, shadere, fraForsiden]) if (!process.argv[2] || process.argv.slice(2).includes(del.name)) await del();
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
