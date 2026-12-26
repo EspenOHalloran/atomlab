@@ -9,7 +9,7 @@
 **Sådan:** Åbn https://espenohalloran.github.io/atomlab/ på Tab A11. Lad jeres søn gøre det selv, og hjælp ikke. Send svarene i en ny session, gerne med et billede af det, der driller.
 
 - **A. Introturen, med lyd** (nr. 82)
-  - *Hvor:* https://espenohalloran.github.io/atomlab/#introtur på tabletten. Se den til ende uden at røre skærmen.
+  - *Hvor:* Tryk "▶ Se introen" øverst på forsiden på tabletten (nyt 26. december 2026). Se den til ende uden at røre skærmen.
   - *Hold øje med:* Hakker den, eller venter I længe? Når I at læse ordene? Passer musikken og braget?
   - *Spørg:* Hvad er du lavet af, og hvor blev det til?
 - **B. Forsiden og ringen** (nr. 12, 18, 71)
