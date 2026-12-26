@@ -83,34 +83,51 @@ def gem_exr(sti, a):
     OpenEXR.File({'compression': OpenEXR.NO_COMPRESSION, 'type': OpenEXR.scanlineimage}, {'RGBA': np.ascontiguousarray(a)}).write(sti)
 
 
-def materiale(navn, normal_exr, foto=None, farve=(.42, .255, .145), foto_uv=None, farvekort=None, ujævn=0.0):
+def materiale(navn, normal_exr, foto=None, farvekort=None, ujævn=0.0, støv=(.42, .232, .128), sten=(.25, .132, .080), styrke=4.5):
+    """Normalen og farven fra billeder. Støv i de flade områder og mørkere sten på de stejle (farverne er valgt af os,
+    farvekortet fra Viking giver de store forskelle). ujævn: små bump under 20 m, tilføjet med støj, ikke målt."""
     m = bpy.data.materials.new(navn); m.use_nodes = True
     N = m.node_tree; n = N.nodes; n.clear(); L = N.links.new
-    ud = n.new('ShaderNodeOutputMaterial'); d = n.new('ShaderNodeBsdfDiffuse'); d.inputs['Roughness'].default_value = .4
-    uv = n.new('ShaderNodeUVMap'); uv.uv_map = 'uv'
-    t = n.new('ShaderNodeTexImage'); im = bpy.data.images.load(normal_exr); im.colorspace_settings.name = 'Non-Color'; im.alpha_mode = 'CHANNEL_PACKED'
-    t.image = im; t.interpolation = 'Cubic'; t.extension = 'EXTEND'; L(uv.outputs[0], t.inputs[0])
-    # normalen: 2c - 1
-    v1 = n.new('ShaderNodeVectorMath'); v1.operation = 'MULTIPLY_ADD'; v1.inputs[1].default_value = (2, 2, 2); v1.inputs[2].default_value = (-1, -1, -1)
-    L(t.outputs[0], v1.inputs[0]); v2 = n.new('ShaderNodeVectorMath'); v2.operation = 'NORMALIZE'; L(v1.outputs[0], v2.inputs[0])
-    nor = v2.outputs[0]
-    if ujævn:  # små ujævnheder under 20 m: tilføjet af os (støj), ikke målt
-        g = n.new('ShaderNodeNewGeometry'); s = n.new('ShaderNodeTexNoise'); s.inputs['Scale'].default_value = 90; s.inputs['Detail'].default_value = 5; s.inputs['Roughness'].default_value = .62
-        L(g.outputs['Position'], s.inputs['Vector'])
-        bu = n.new('ShaderNodeBump'); bu.inputs['Strength'].default_value = 1; bu.inputs['Distance'].default_value = ujævn
-        L(s.outputs[0], bu.inputs['Height']); L(nor, bu.inputs['Normal']); nor = bu.outputs[0]
+
+    def billede(fil, uvnavn, kubisk=True):
+        t = n.new('ShaderNodeTexImage'); i = bpy.data.images.load(os.path.abspath(fil)); i.colorspace_settings.name = 'Non-Color'
+        i.alpha_mode = 'CHANNEL_PACKED'; t.image = i; t.extension = 'EXTEND'; t.interpolation = 'Cubic' if kubisk else 'Linear'
+        u = n.new('ShaderNodeUVMap'); u.uv_map = uvnavn; L(u.outputs[0], t.inputs[0]); return t.outputs[0]
+
+    def vek(op, a, b, c=None):
+        x = n.new('ShaderNodeVectorMath'); x.operation = op; L(a, x.inputs[0])
+        for i, q in ((1, b), (2, c)):
+            if q is None: continue
+            if isinstance(q, tuple): x.inputs[i].default_value = q
+            else: L(q, x.inputs[i])
+        return x.outputs[0]
+    ud = n.new('ShaderNodeOutputMaterial'); d = n.new('ShaderNodeBsdfDiffuse'); d.inputs['Roughness'].default_value = .45
+    nor = vek('NORMALIZE', vek('MULTIPLY_ADD', billede(normal_exr, 'uv'), (2, 2, 2), (-1, -1, -1)), None)
+    sep = n.new('ShaderNodeSeparateXYZ'); L(nor, sep.inputs[0])
+    ramp = n.new('ShaderNodeMapRange'); ramp.interpolation_type = 'SMOOTHSTEP'; L(sep.outputs[2], ramp.inputs[0])
+    ramp.inputs[1].default_value = .985; ramp.inputs[2].default_value = .86  # 10 til 31 grader
+    if ujævn:
+        g = n.new('ShaderNodeNewGeometry')
+        def støj(skala, detalje, ru, slags, h, kun_stejlt):
+            nonlocal nor
+            q = n.new('ShaderNodeTexNoise'); q.noise_type = slags; q.normalize = slags == 'FBM'
+            q.inputs['Scale'].default_value = skala; q.inputs['Detail'].default_value = detalje; q.inputs['Roughness'].default_value = ru
+            L(g.outputs['Position'], q.inputs['Vector']); højde = q.outputs[0]
+            bu = n.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = ujævn * h; bu.inputs['Strength'].default_value = 1
+            if kun_stejlt: L(ramp.outputs[0], bu.inputs['Strength'])
+            L(højde, bu.inputs['Height']); L(nor, bu.inputs['Normal']); nor = bu.outputs[0]
+        støj(30, 9, .66, 'FBM', 1.3, False)               # små knolde fra ca. 30 m og ned
+        støj(7, 9, .55, 'RIDGED_MULTIFRACTAL', 14.0, True)  # kanter og kløfter i klippen, kun på de stejle steder
     L(nor, d.inputs['Normal'])
-    # farven: grundfarve × farvekort × foto
-    c = n.new('ShaderNodeRGB'); c.outputs[0].default_value = (*farve, 1); col = c.outputs[0]
-    def gang(a, b):
-        x = n.new('ShaderNodeVectorMath'); x.operation = 'MULTIPLY'; L(a, x.inputs[0]); L(b, x.inputs[1]); return x.outputs[0]
+    mix = n.new('ShaderNodeMix'); mix.data_type = 'RGBA'; L(ramp.outputs[0], mix.inputs[0])
+    mix.inputs[6].default_value = (*støv, 1); mix.inputs[7].default_value = (*sten, 1); col = mix.outputs[2]
     if farvekort:
-        tf = n.new('ShaderNodeTexImage'); tf.image = bpy.data.images.load(farvekort); tf.image.colorspace_settings.name = 'Non-Color'; tf.extension = 'EXTEND'; tf.interpolation = 'Cubic'
-        uf = n.new('ShaderNodeUVMap'); uf.uv_map = 'farve'; L(uf.outputs[0], tf.inputs[0]); col = gang(col, tf.outputs[0])
-    if foto:  # gråt foto: 0,5 = uændret (0-2)
-        tp = n.new('ShaderNodeTexImage'); tp.image = bpy.data.images.load(foto); tp.image.colorspace_settings.name = 'Non-Color'; tp.extension = 'EXTEND'
-        up = n.new('ShaderNodeUVMap'); up.uv_map = 'foto'; L(up.outputs[0], tp.inputs[0])
-        k = n.new('ShaderNodeVectorMath'); k.operation = 'SCALE'; k.inputs[3].default_value = 2; L(tp.outputs[0], k.inputs[0]); col = gang(col, k.outputs[0])
+        col = vek('MULTIPLY', col, vek('SCALE', billede(farvekort, 'farve'), None)); col.node.inputs[1].links[0].from_node.inputs[3].default_value = 2
+    if foto:  # fotoet delt med sit eget middel (0,5 = uændret). Solen står lavere hos os
+        # end i fotoet, så den samme lille skråning giver tan(45°)/tan(13°) = ca. 4,5 gange så stor forskel i lys
+        p = n.new('ShaderNodeMath'); p.operation = 'MULTIPLY'; p.inputs[1].default_value = 2; L(billede(foto, 'foto', False), p.inputs[0])
+        k = n.new('ShaderNodeMath'); k.operation = 'POWER'; k.inputs[1].default_value = styrke; L(p.outputs[0], k.inputs[0])
+        x = n.new('ShaderNodeVectorMath'); x.operation = 'SCALE'; L(col, x.inputs[0]); L(k.outputs[0], x.inputs[3]); col = x.outputs[0]
     L(col, d.inputs['Color']); L(d.outputs[0], ud.inputs[0])
     return m
 

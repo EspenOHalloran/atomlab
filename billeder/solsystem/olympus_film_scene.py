@@ -190,15 +190,15 @@ def _luft(cam, D, dist, sol, S, halv, d, shx, shy, tau, omega, g1, amb, E, n):
 
 @njit(fastmath=True)
 def _p(c, g):  # støvets spredning: mest fremad, lidt til alle sider
-    return .72 * _hg(c, g) + .28 * _hg(c, -0.05)
+    return .42 * _hg(c, g) + .58 * _hg(c, .12)
 
 
 class Luft:
     """tau: støvets dybde lodret ned til nulpunktet (0,3 = klar dag på Mars, 1 = støvet)"""
-    def __init__(s, tau=.35, E=10.0, amb=(.75, .47, .27)):
+    def __init__(s, tau=.35, E=10.0, amb=(.46, .35, .27)):
         s.tau = np.array([1.0, 1.03, 1.10]) * tau
-        s.omega = np.array([.97, .84, .66])
-        s.g = np.array([.62, .68, .78])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars
+        s.omega = np.array([.97, .80, .71])
+        s.g = np.array([.62, .63, .72])  # blåt lys spredes mest lige frem: skæret om solen er blåligt på Mars
         s.E, s.amb = E, np.array(amb)
 
     def regn(s, cam, D, dist, sol, sk, n=48):
@@ -227,7 +227,7 @@ def stråler(akser, fov, B, H):  # fov: vandret i grader
 
 
 def tone(c, lys=1.0, kontrast=1.0):
-    """Filmkurve: det lyseste bliver aldrig helt hvidt, og farven holdes for det meste (3/4 lysstyrke, 1/4 pr. farve)."""
+    """Filmkurve: det lyseste bliver aldrig helt hvidt, og farven holdes for det meste (60 % lysstyrke, 40 % pr. farve)."""
     c = np.maximum(c * lys, 0)
     k = lambda x: (x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14)
     Y = (c @ np.array([.2126, .7152, .0722], np.float32))[..., None]
@@ -235,5 +235,27 @@ def tone(c, lys=1.0, kontrast=1.0):
     r = np.clip(.6 * a + .4 * b, 0, 1)
     s = np.where(r <= .0031308, 12.92 * r, 1.055 * np.power(r, 1 / 2.4) - .055)
     if kontrast != 1:
-        s = np.clip(.42 + (s - .42) * kontrast, 0, 1)
+        s = np.clip(.40 + (s - .40) * kontrast, 0, 1)
     return s
+
+
+def færdig(c, land, lys=1.0, e=None, kontrast=1.22, glød=.06, mørkning=.28, mæt=1.08):
+    """Fra lys til billede: eksponering efter landet, en smule glød, filmkurve og mørkere hjørner. Returnerer uint8."""
+    Y = c @ np.array([.2126, .7152, .0722], np.float32)
+    if e is None:
+        e = .22 / max(float(np.percentile(Y[land], 75)), 1e-6)
+    H, W = Y.shape
+    if glød:
+        from scipy import ndimage as nd
+        n = max(1, W // 480); q = c[:H // n * n, :W // n * n].reshape(H // n, n, W // n, n, 3).mean((1, 3))
+        g = nd.gaussian_filter(np.minimum(q * e, 6), (6, 6, 0)) * .6 + nd.gaussian_filter(np.minimum(q * e, 6), (22, 22, 0)) * .4
+        i = np.clip((np.arange(H) + .5) / n - .5, 0, g.shape[0] - 1); j = np.clip((np.arange(W) + .5) / n - .5, 0, g.shape[1] - 1)
+        g = np.stack([nd.map_coordinates(g[..., k], np.meshgrid(i, j, indexing='ij'), order=1) for k in range(3)], -1)
+        c = c * (1 - glød) + g / e * glød
+    s = tone(c, lys * e, kontrast)
+    g = (s @ np.array([.3, .59, .11], np.float32))[..., None]
+    s = g + (s - g) * mæt
+    s = s + (1 - np.clip(g * 2.6, 0, 1)) * np.array([-.010, .0, .014], np.float32)  # skyggerne en anelse køligere
+    y, x = np.ogrid[-1:1:H * 1j, -1:1:W * 1j]
+    s = s * (1 - mørkning * np.clip((x * x + y * y * .8) / 1.8, 0, 1) ** 1.3)[..., None]
+    return (np.clip(s, 0, 1) * 255 + np.random.default_rng(1).random(s.shape[:2])[..., None] * .9).clip(0, 255).astype(np.uint8)
