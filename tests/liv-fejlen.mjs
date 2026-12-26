@@ -203,6 +203,26 @@ for (let i = 0; i < 4; i++) {
 tjek('"Næste ›" før handlingen fører hvert af de fire trin helt til Så', vist.every((x) => x === 'så'), JSON.stringify(vist));
 await page.click('#liv .fl-spring');
 
+// Skiltene over pladen ("Ingen medicin", "×3") og pladens bund er fri af "Næste skridt" og farverne (Liv PR 4)
+const fri = [];
+for (const [w, h] of [[1440, 810], [800, 1340], [390, 844]]) {
+  await page.setViewportSize({ width: w, height: h });
+  await page.waitForTimeout(300);
+  await T(() => atomlabTest.liv.pladeLab());
+  await page.waitForTimeout(400);
+  await page.waitForFunction(async () => { const { verden } = await import('/js/scene3d.js'); return verden.målAfstand == null; }, null, { timeout: 20000, polling: 300 });
+  await page.waitForTimeout(300);
+  fri.push(await T(() => {
+    const L = atomlabTest.liv, n = L.fejlenKol();
+    const top = L.pladePunkt(0, -0.11 * n), bund = L.pladePunkt(0, n - 0.5), højre = L.pladePunkt(n, n / 2); // (skiltets tekst begynder 0,11 plader over den)
+    const m = document.querySelector('#livMission').getBoundingClientRect(), f = document.querySelector('#livFarver').getBoundingClientRect(), v = document.querySelector('#livVindue').getBoundingClientRect();
+    return { top: top.y, bund: bund.y, m: m.bottom, f: f.top, bredde: (højre.x - top.x) / v.width, dækker: m.right > top.x };
+  }));
+}
+tjek('"Næste skridt" og farverne dækker ikke pladens skilte eller bund (pc, tablet på højkant og telefon)', fri.every((x) => (!x.dækker || x.top >= x.m - 1) && x.bund <= x.f + 1 && x.bredde > 0.45), JSON.stringify(fri));
+await T(() => document.querySelector('#livPladeStop').click());
+await page.setViewportSize({ width: 1024, height: 768 });
+
 // Et skærmskift midt i turen rydder op
 await page.click('#livForløbFejlen');
 await page.waitForFunction(() => atomlabTest.liv.forløb.kører() === 'fejlen', null, { timeout: 20000 });

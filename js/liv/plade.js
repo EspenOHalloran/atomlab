@@ -15,6 +15,7 @@ const STRIBE = 2.4; // skiltets højde over pladen
 const MELLEM = 0.35;
 const HØJDE = SIDE + MELLEM + STRIBE;
 const PLADE_Y = -HØJDE / 2 + SIDE / 2; // pladens midte, så det hele står midt i billedet
+const HALV = [SIDE / 2 + 0.5, HØJDE / 2 + 0.4]; // kassen, kameraet skal se
 const SKILT_Y = HØJDE / 2 - STRIBE / 2;
 const VOKS_TID = ROLIG ? 0.01 : 0.35; // sekunder om at vokse frem
 // Bakteriernes farver efter antal fejl (0-4), lysere uden at blive hvide af gløden
@@ -39,6 +40,8 @@ const tal = (x) => x.toLocaleString('da-DK');
 
 export function lavPladeTegning() {
   const gruppe = new THREE.Group();
+  const indhold = new THREE.Group(); // flyttes op og ned af sætLuft
+  gruppe.add(indhold);
   const kol = PLADE_KOL;
   const n = kol * kol;
   const c = SIDE / kol; // et felts side
@@ -98,7 +101,7 @@ export function lavPladeTegning() {
   streg.position.set(-SIDE / 2 + SIDE / OMRÅDER + 0.28, PLADE_Y, 0.05);
   streg.visible = false;
 
-  gruppe.add(plade, kant, prikker, ringGruppe, skiltFlade, streg);
+  indhold.add(plade, kant, prikker, ringGruppe, skiltFlade, streg);
   const mats = [pladeMat, kantMat, prikMat, ringMat, skiltMat];
 
   let model = null;
@@ -289,7 +292,10 @@ export function lavPladeTegning() {
     gruppe,
     radius: HØJDE / 2,
     kol,
-    halvMål: () => [SIDE / 2 + 0.5, HØJDE / 2 + 0.4],
+    halvMål: () => HALV,
+    // Så stor en del af vinduets højde er dækket øverst ("Næste skridt") og nederst (farverne). Pladen står
+    // imellem. synlig: vinduets halve højde i enheder
+    sætLuft(op, ned, synlig) { indhold.position.y = (ned - op) * synlig; },
     sætSynlighed,
     opdater,
     vis,

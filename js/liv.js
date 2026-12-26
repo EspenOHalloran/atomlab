@@ -101,8 +101,23 @@ function afstand(id) {
   if (id === 'atomer') return afstandTilBoks(11 * S, 3 * SKRIDT * S);
   if (id === 'stige') return afstandTilBoks(14 * S, stige.halvHøjde() * 1.05);
   if (id === 'protein') return afstandTilBoks(...protein.halvMål());
-  if (id === 'plade') return afstandTilBoks(...plade.halvMål());
+  if (id === 'plade') return afstandTilPlade();
   return afstandTilKugle(tegninger[id].radius);
+}
+// Pladen fylder hele vinduet, så "Næste skridt" og farverne kan dække dens skilte. Så gøres den mindre og flyttes ned eller op mellem dem.
+let pladeAfstand = 0; // den sidste, så den kun ændres, når der er grund til det
+function afstandTilPlade() {
+  centrerVindue(); // (panelernes tekst kan lige have ændret vinduets højde)
+  const { hul } = verden;
+  const [b, h] = plade.halvMål();
+  const venstre = hul.left + hul.width / 2 - ((b / Math.max(h, (b * hul.height) / hul.width)) * hul.height) / 2; // pladens kant uden luft
+  const [m, f] = ['livMission', 'livFarver'].map((id) => $(id).getBoundingClientRect());
+  const dækker = (r) => r.width > 0 && r.right > venstre;
+  const op = dækker(m) ? (m.bottom - hul.top) / hul.height : 0; // så stor en del af højden er dækket øverst og nederst
+  const ned = dækker(f) ? (hul.bottom - f.top) / hul.height : 0;
+  const fri = Math.max(0.5, 1 - op - ned);
+  plade.sætLuft(op, ned, Math.max(h / fri, (b * hul.height) / hul.width));
+  return (pladeAfstand = afstandTilBoks(b, h / fri));
 }
 // Hvor atomerne begynder at tone over i stigen, og hvor kun stigen er tilbage
 function blandGrænser() {
@@ -298,6 +313,12 @@ export function lavLiv() {
     sætGrænser('plade');
     verden.målAfstand = afstand('plade');
   };
+  // En anden tekst i "Næste skridt" og panelet kan give pladen mindre eller mere plads
+  const tilpasPlade = () => {
+    if (niveau !== 'plade') return;
+    const før = pladeAfstand;
+    if (Math.abs(afstandTilPlade() / før - 1) > 0.03) verden.målAfstand = pladeAfstand;
+  };
   o4 = lavFejlenDel({
     tegning: plade,
     vis: () => {
@@ -314,8 +335,8 @@ export function lavLiv() {
     },
     kamera: kameraTilPlade,
     løs,
-    panel: () => { panelNøgle = ''; opdaterPanel(); opdaterByg(); },
-    mission: () => opdaterMission(),
+    panel: () => { panelNøgle = ''; opdaterPanel(); opdaterByg(); tilpasPlade(); },
+    mission: () => { opdaterMission(); tilpasPlade(); },
     stoppet: (tilbage) => {
       verden.styring.autoRotate = !ROLIG;
       panelNøgle = '';
