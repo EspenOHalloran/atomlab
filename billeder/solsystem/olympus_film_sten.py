@@ -48,8 +48,9 @@ def _form(H, st, x0, y0, d, mindst):
                 a += w * (.0125 * l ** .78 * r * (1 + 2.2 * s) + (.05 * l ** .9 * s * (.5 - abs(r)) if l < 12 else 0.)); l *= .47; k += 1
             m = _støj(x / 1.3, y / .9, 31); a += .012 * max(0., m - .15) * (1 - s)  # små knolde af støv
             z = H[i, j] + a; u = min(max((_støj(x / 58, y / 58, 51) + .55 * _støj(x / 19, y / 19, 52) + .02) / .30, 0.), 1.); s *= .10 + .90 * u * u * (3 - 2 * u); st[i, j] = s  # klippen stikker kun frem i pletter, resten er støv
-            if s > .02:  # klippelag: trin i kanten
-                q = z + 1.1 * _støj(x / 17, y / 17, 41) + .35 * _støj(x / 3.1, y / 3.1, 42); t = _trin(q, 1.7, .34) * .6 + _trin(q + .4, .46, .4) * .4; z += s * .85 * (t - q)
+            if s > .2:  # klippelag: trin i kanten. Kun hvor det er rigtig stejlt, for lave trin ligner tynde, mørke ridser i støvet
+                g = min((s - .2) / .35, 1.); g = g * g * (3 - 2 * g)
+                q = z + 1.1 * _støj(x / 17, y / 17, 41) + .35 * _støj(x / 3.1, y / 3.1, 42); t = _trin(q, 1.7, .34) * .6 + _trin(q + .4, .46, .4) * .4; z += g * s * .85 * (t - q)
             H[i, j] = z
 
 
@@ -95,8 +96,8 @@ class Felt:  # et kvadrat med N × N punkter, x mod øst og y mod nord (m)
         t = rtin(s.H, v, grænse); del v; ids, t = np.unique(t, return_inverse=True); t = t.reshape(-1, 3); r, c = ids // N, ids % N; X, Y = x[c], y[r]
         if hul is not None:  # det finere felt dækker her
             t = t[~hul.inde(X, Y, .4)[t].all(1)]; b, t = np.unique(t, return_inverse=True); t = t.reshape(-1, 3); r, c, X, Y = r[b], c[b], X[b], Y[b]
-        P = np.stack([X, Y, s.H[r, c]], 1).astype(np.float32); q = lambda a, b: s.H[np.clip(a, 0, N - 1), np.clip(b, 0, N - 1)]; n = np.stack([q(r, c - 1) - q(r, c + 1), q(r - 1, c) - q(r + 1, c), np.full(len(r), 2 * s.d, np.float32)], 1); n /= np.linalg.norm(n, axis=1, keepdims=True)
-        if hul is None: P[(r == 0) | (r == N - 1) | (c == 0) | (c == N - 1), 2] -= .05  # et skørt i kanten, så der ikke er en sprække
+        P = np.stack([X, Y, s.H[r, c]], 1).astype(np.float32); H0 = getattr(s, 'H0', s.H); q = lambda a, b: H0[np.clip(a, 0, N - 1), np.clip(b, 0, N - 1)]; n = np.stack([q(r, c - 1) - q(r, c + 1), q(r - 1, c) - q(r + 1, c), np.full(len(r), 2 * s.d, np.float32)], 1); n /= np.linalg.norm(n, axis=1, keepdims=True)
+        if hul is None: P[:, 2] -= .035 * np.clip(1 - np.minimum(np.minimum(r, N - 1 - r), np.minimum(c, N - 1 - c)) * s.d / .5, 0, 1)  # kanten glider blødt ned under det næste felt (en lodret kant blev til en mørk streg)
         o = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]])[:, 2] < 0; t[o] = t[o][:, [0, 2, 1]]; return P, t, n, s.st[r, c]
 
 
@@ -206,10 +207,10 @@ class Nær:
         s.antal = 0; s.sten = 0
         if sten: s.læg_sten(np.random.default_rng(frø), alle, r, fov, pix, hånd, stenmat, sf)
         A, F = s.A, s.F; _kant(A.H, A.x0, A.y0, A.d, F.H, F.x0, F.y0, F.d, 2.5); g = np.arange(N) * F.d; ind = lambda o, q: (o + g > q + .6) & (o + g < q + (N - 1) * A.d - .6)
-        F.H[np.ix_(ind(F.y0, A.y0), ind(F.x0, A.x0))] -= .3  # det grove felt ligger lidt nede under det fine, ellers skærer de hinanden i en mørk streg
+        F.H0 = F.H.copy(); F.H[np.ix_(ind(F.y0, A.y0), ind(F.x0, A.x0))] -= .3  # det grove felt ligger lidt nede under det fine, ellers skærer de hinanden i en mørk streg. H0: lyset regnes ud fra den flade, der ikke er sænket
         for navn2, fe, hul in (('naer', s.A, None), ('midt', s.F, s.A)):
             P, t, n, st = fe.net(alle, pix, grænse, åb, hul); m = bl.læg_net(navn2, P, t, np.zeros((len(P), 2)), jord); m.data.normals_split_custom_set_from_vertices(n); e = m.data.attributes.new('stejl', 'FLOAT', 'POINT'); e.data.foreach_set('value', st.astype(np.float32)); s.antal += len(t)
-        del s.F.st, s.A.st; s.ur(f'jorden: {s.antal / 1e6:.2f} mio. trekanter')
+        del s.F.st, s.A.st, s.F.H0; s.ur(f'jorden: {s.antal / 1e6:.2f} mio. trekanter')
         s.fjernt(lf, da, y, f, S, navn, sted, alle, pix, lag)
         h = s.himmel(); fil = lambda x: os.path.join(D, x); bl.gem_exr(fil('himmel_s.exr'), np.concatenate([h, np.ones_like(h[..., :1])], -1).astype(np.float32)); bl.lys(sc, s.sol, fil('himmel_s.exr'))
         sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = B, H, 100; sc.render.compositor_device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = False; sc.cycles.max_bounces = sc.cycles.diffuse_bounces = 2; sc.render.use_persistent_data = True
