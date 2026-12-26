@@ -1,6 +1,6 @@
 # Prompt: Gennem bakken i Blender
 
-*Skrevet 26. december 2026 af orkestrator (50). Brugerens go: listen "Frem mod version 1" ([koereplan.md](koereplan.md), 25. december 2026). **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Én PR, kun med en adresse, som Atomets toner (PR #1158).*
+*Skrevet 26. december 2026 af orkestrator (50). Brugerens go: listen "Frem mod version 1" ([koereplan.md](../koereplan.md), 25. december 2026). **Model: Opus. Effort: xhigh.** Spor: Kvantefysik. Én PR, kun med en adresse, som Atomets toner (PR #1158).*
 
 ## Prompt (kopiér)
 > Navngiv chatten "Kvantefysik · Gennem bakken fra Blender". Gren: `claude/bakken-blender`, fra `origin/main`. Tjek først, at det ikke er lavet (`git log origin/main --oneline -30`, `git branch -r`). Læs `docs/lige-nu/kvantefysik.md`, nr. 4 i `docs/review-visuelt.md`, `docs/erfaringer/blender.md` og `blender-2.md`, "Atomets toner: dommen" i `docs/plan-grafisk-loeft.md`, afsnittene om bakken i `docs/kode/kvante*.md` og tjekliste E og F. Læs store filer med grep. Se selv hele turen og laboratoriet igennem, før du tegner noget.

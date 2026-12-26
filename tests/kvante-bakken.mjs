@@ -86,7 +86,8 @@ const skyd = await page.$('#kvante .forløb-linje [data-knap="skyd"]');
 const kb = await skyd.boundingBox();
 await page.mouse.move(kb.x + kb.width / 2, kb.y + kb.height / 2);
 await page.mouse.down();
-await page.waitForTimeout(1500);
+// (ventes på den anden kugle og ikke på et ur: på en travl maskine nåede kun én ud på 1,5 s. Kommer den ikke, bliver tjekket rødt)
+await page.waitForFunction(() => { const t = atomlabTest.kvante.bakke.tal(); return t.iLuften + t.tilbage >= 2; }, null, { timeout: 30000, polling: 100 }).catch(() => {});
 const holdt = await F();
 await page.mouse.up();
 await page.waitForTimeout(200);

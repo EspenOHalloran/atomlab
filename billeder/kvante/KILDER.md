@@ -44,3 +44,12 @@ Lavet af `lav_toner.py` på samme måde (26. december 2026). Stolperne, motoren,
 | `toner-lys.webp` | Rummets bløde lys på det tomme bord |
 | `toner-kontakt.webp` | Mørket under fødderne: rød fra lampen og skærmen, grøn fra stolperne |
 | `toner-lille.glb`, `toner-lys-lille.webp`, `toner-kontakt-lille.webp` | Mindre udgaver til tablet og telefon (294 KB) |
+
+## Apparaterne i Gennem bakken
+Lavet af `lav_bakke.py` på samme måde (26. december 2026). Skinnen og de to fangere er vores egne former og ligner med vilje ikke bestemte instrumenter. Træet og rummet er Ørsteds bords. Bakken selv er af lys og tegnes i browseren.
+
+| Fil | Hvad |
+|---|---|
+| `bakke.glb` | Formerne (222 KB) |
+| `bakke-lys.webp` | Rummets bløde lys på bordet med mørket under apparaterne |
+| `bakke-lille.glb`, `bakke-lys-lille.webp` | Mindre udgaver til tablet og telefon (146 KB) |
