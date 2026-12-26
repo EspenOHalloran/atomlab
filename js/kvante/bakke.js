@@ -418,7 +418,7 @@ export function lavBakke() {
     t,
     opdater,
     ryd,
-    // Apparaterne fra Blender (js/kvante/bakke-blender.js): De faste ting skiftes ud, bakken bliver af lys, og kuglerne får stål og skygge. Resten er det samme
+    // Apparaterne fra Blender (js/kvante/bakke-blender.js): De faste ting skiftes ud, bakken bliver af lys, og kuglerne får lak og skygge. Resten er det samme
     klædOm(pynt) {
       for (const m of gamle) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
       pynt.sæt(gruppe);

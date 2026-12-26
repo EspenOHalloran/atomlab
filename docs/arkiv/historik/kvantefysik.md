@@ -1,5 +1,11 @@
 # Historik: Kvantefysik
 
+Flyttet 26. december 2026 (efter Gennem bakken fra Blender):
+
+**Atomets toner med apparater fra Blender, kun med `?toner=blender` (26. december 2026):** Bordet, stolperne, motoren, lampen og skærmen er rigtige apparater, og trappens lys er dæmpet, så trinene kan ses hver for sig ([billedet](../../blender-proeve/toner.jpg), [dommen](../../plan-grafisk-loeft.md#atomets-toner-dommen-26-december-2026), [koden](../../kode/kvante-3.md)). Turen viser det samme som før, og ingen tekster er ændret.
+- **Valgt af Claude, kan ændres af jer:** Lampen står forrest til venstre (som ved Låsen), så motorens skygge ikke falder under atomet, og den er skruet ned i turen.
+- **Ikke prøvet:** Farten på Tab A11.
+
 Flyttet 26. december 2026 (efter Atomets toner fra Blender):
 
 **Låsen L2b, turen "Låsen, alle kan smække" er fremme for alle (25. december 2026, status prøve):** Fem trin, opsamlingen, tre nye ord (kryptering, primtal og kvantesikker kryptering) og laboratoriet "Byg din egen lås" ([arket](../../blender-proeve/laasen-frem.jpg), [laboratoriet](../../blender-proeve/laasen-egen.jpg), [koden](../../kode/kvante-5.md)).

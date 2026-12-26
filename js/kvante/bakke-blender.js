@@ -10,6 +10,7 @@ const MAPPE = lavMappe('kvante');
 const TRÆ = lavMappe('strom');
 const TRAE_V = 0.3291; // så meget af træets billede bruges på tværs (TRAE_V i lav_bakke.py)
 const DÆKKER = 14; // scenens enheder: så bredt er lampens skyggekort nede ved bordet
+const KUGLE = [0.36, 0.39, 0.45]; // kuglernes farve (lysere gør dem til pærer i gløden)
 const LYS = { rumlys: [7.6, 6.6, 5.4], bund: [0.20, 0.18, 0.17], loft: 1.0 };
 const BORD = {
   felter: 'uniform sampler2D tFlade, tLys;',
@@ -20,7 +21,7 @@ const BORD = {
         seGlans = taet;`,
 };
 
-// Giver { sæt(gruppe), kugle, lysbakke(dybde), lys(k), lysNu, teksturer }: sæt sætter apparaterne ind i scenens gruppe, og kugle er stålet til kuglerne
+// Giver { sæt(gruppe), kugle, lysbakke(dybde), lys(k), lysNu, teksturer }: sæt sætter apparaterne ind i scenens gruppe, og kugle er kuglernes materiale
 export async function hentPynt() {
   const [glb, trae, flade, lys, rum] = await Promise.all([
     former(MAPPE, 'bakke'), tekstur(TRÆ, 'trae', true), tekstur(TRÆ, 'trae-flade'), tekstur(MAPPE, 'bakke-lys', true), rummet(),
@@ -35,11 +36,12 @@ export async function hentPynt() {
       sætForm(glb, 'apparat_lak', lav({ roughness: 0.32 }, 'lak', u(0.05, 1.2, 0.85)), gruppe, true);
       sætForm(glb, 'apparat_metal', lav({ metalness: 1, roughness: 0.25 }, 'metal', u(0.05, 1, 0.9)), gruppe, true);
     },
-    // Kuglerne er kodens egne (InstancedMesh): kun stålet er nyt. Tonen og udsynet i hvert punkt er ens overalt
+    // Kuglerne er kodens egne (InstancedMesh). De er lyse og blanke som billardkugler: Rent stål spejlede kun det mørke rum og var svære at se på en
+    // telefon. Tonen og udsynet i hvert punkt er ens overalt
     kugle(geometri) {
       const n = geometri.attributes.position.count;
-      geometri.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n * 4 }, (_, i) => [0.86, 0.90, 0.98, 1][i % 4]), 4));
-      return lav({ metalness: 1, roughness: 0.16 }, 'metal', u(0.05, 1, 1.15));
+      geometri.setAttribute('color', new THREE.Float32BufferAttribute(Array.from({ length: n * 4 }, (_, i) => [...KUGLE, 1][i % 4]), 4));
+      return lav({ roughness: 0.25 }, 'lak', { ...u(0.05, 1.6, 0.8), uSelv: { value: 0.12 } });
     },
     lysbakke: lavLysbakke,
     lys(k) { uLampe.value = k; },

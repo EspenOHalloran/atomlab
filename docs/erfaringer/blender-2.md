@@ -26,3 +26,12 @@
 - **Lyset i trinene løb sammen på grund af gløden, ikke formen.** Farver under 1 og kanter på det halve gjorde trinene tydelige uden at flytte noget. Trin 5 og 6 står så tæt i virkeligheden, at de kun kan ses hver for sig tæt på.
 - **To flader i præcis samme højde flimrer** (glassets bund og bordets overside, også i den gamle). 0,006 op er nok.
 - **Messing, der mest spejler vægge, blev orange igen.** Tonen `GULD` (0,82, 0,77, 0,35) passede på kraver, klemmer og ringe.
+
+## Gennem bakken (26. december 2026, `billeder/kvante/lav_bakke.py`, `js/kvante/bakke-blender.js` og `bakke-lys.js`)
+- **Et billede på noget usynligt (energi) skal ikke ligne en ting.** Det lyser selv, kaster ingen skygge og toner ud, før det når bordet. Så ligner det ikke længere noget, der er skruet fast. Det laves i koden, fordi formen skifter med skyderne.
+- **Mål det svage ved siden af det lyse.** Den første bakke af lys var flot, men bølgen inde i den var sværere at se end før. Lysstyrken på bølgen og lige ved siden af viste det med det samme (`bakke-billeder.mjs`). Den svagere bakke gav en større forskel end i dag (1,7 gange på pc, dobbelt på tablet).
+- **Rent stål er mørkt i et mørkt rum.** Shaderen `metal` spejler kun rummet og får intet lys fra lampen, så kuglerne næsten forsvandt på en telefon. Små ting, der skal følges med øjet, får `lak` i en lys farve. Pas på gløden: Med farven 0,8 lyste kuglen som en pære, 0,4 var rigtigt.
+- **En toning i faste højder skjuler de lave udgaver.** Fladen tonede ind over 0,55, og så var en bakke på 0,6 næsten væk. Lad toningen følge højden, og prøv skydernes yderpunkter, ikke kun standarden.
+- **`F.skrue` er 0,07 høj** og bliver til pigge på små apparater. `hoved` i `lav_bakke.py` er et fladt skruehoved i alle størrelser.
+- **Billeder i flere størrelser kan køre samtidig** (4 kerner: tre til fire af gangen), men tiden pr. billede måles alene.
+- **Et før og efter-billede kan vise den gamle to gange.** Med `SKARP=2` er testmaskinen så langsom, at modellen ikke når frem på 6 sekunder, og så kommer nødløsningen uden en fejl. Værktøjet tjekker nu `blender().på` og stopper, hvis den nye ikke er på. Gør det samme i det næste værktøj, og se altid billedet, før det sendes.

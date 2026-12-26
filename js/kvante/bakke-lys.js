@@ -20,13 +20,14 @@ export function lavLysbakke(dybde) {
   const flade = new THREE.Mesh(new THREE.BufferGeometry(), materiale(
     `attribute vec2 aS; varying vec2 vS; varying float vY;
     void main() { vS = aS; vY = position.y; gl_Position = projectionMatrix * modelViewMatrix * vec4( position, 1.0 ); }`,
-    `varying vec2 vS; varying float vY;
+    `uniform float uTop; varying vec2 vS; varying float vY;
     void main() {
-      float k = vS.y * mix( 0.3, 1.0, vS.x * vS.x ) * smoothstep( 0.03, 0.55, vY );
+      float k = vS.y * mix( 0.3, 1.0, vS.x * vS.x ) * smoothstep( 0.03, uTop, vY );
       gl_FragColor = vec4( vec3( ${FARVE.flade.join(', ')} ) * k, 1.0 );
       #include <colorspace_fragment>
     }`,
   ));
+  flade.material.uniforms.uTop = { value: 0.55 }; // fra den højde er fladen helt tændt
   // Stregerne langs kanten: et tyndt, lyst bånd med et blødt skær, der bliver svagere nedad og er væk ved skinnen
   const streg = new THREE.Mesh(new THREE.BufferGeometry(), materiale(
     `attribute vec2 aS; varying vec2 vS;
@@ -84,6 +85,7 @@ export function lavLysbakke(dybde) {
       }
       bånd(idx, start);
       net(flade, pos, s, idx);
+      flade.material.uniforms.uTop.value = Math.min(0.55, valg.højde * 0.6); // (en lav bakke skal også kunne ses)
 
       pos = []; s = []; idx = [];
       for (const [zNr, styrke, halv] of STREGER) {

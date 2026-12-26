@@ -1,5 +1,5 @@
 // Gennem bakken i dag og med apparaterne fra Blender (?bakke=blender) ved siden af hinanden fra præcis samme vinkel: laboratoriet og turens fire
-// trin. Måler også, hvor tydelige bølgen, bakken og prikkerne er (lysstyrken 0-255 på dem og lige ved siden af), og med TAL=1 og TID=1 hvad det
+// trin. Måler også, hvor tydelige bølgen, bakken og kuglen er (lysstyrken 0-255 på dem og lige ved siden af), og med TAL=1 og TID=1 hvad det
 // koster (hentning, tegnekald, trekanter og tid pr. billede).
 // SCENE=1: kun 3D-billedet uden panelerne. KUN=1: kun Blender (mens der bygges). IDAG=1: kun i dag. SKARP=2: dobbelt så skarpt.
 // Brug: node tests/vaerktoejer/bakke-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/bakke)
@@ -32,6 +32,8 @@ const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 async function tag(ekstra, kameraer = {}) {
   const ctx = await b.newContext({ viewport: { width: MÅL[0], height: MÅL[1] }, hasTouch: touch, isMobile: touch, deviceScaleFactor: Number(process.env.SKARP ?? 1) });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { bakken: { taget: 1 } } })));
+  // Modellen får et minut i stedet for 6 sekunder (js/blender/hent.js): Med SKARP=2 er maskinen for langsom, og så blev begge billeder den gamle
+  await ctx.addInitScript(() => { const ur = window.setTimeout; window.setTimeout = (f, ms, ...r) => ur(f, ms === 6000 ? 60000 : ms, ...r); });
   const p = await ctx.newPage();
   p.setDefaultTimeout(120000);
   p.on('pageerror', (e) => console.log('pageerror', e.message));
@@ -45,6 +47,7 @@ async function tag(ekstra, kameraer = {}) {
     await p.waitForFunction(() => atomlabTest.kvante?.bakke, null, { polling: 200 });
     if (!s.trin) await p.evaluate(() => { atomlabTest.kvante.forløb.kører() && document.querySelector('#kvante .fl-luk')?.click(); atomlabTest.kvante.vælgScene('bakke'); });
     await p.waitForFunction((t) => atomlabTest.kvante.bakke.synlig() && (!t || atomlabTest.kvante.forløb.kører() === 'bakken'), Boolean(s.trin), { polling: 200 });
+    if (ekstra && !await p.evaluate(() => atomlabTest.kvante.bakke.blender().på)) throw new Error(`${navn}: modellen fra Blender kom ikke frem`);
     if (s.trin > 1) await p.evaluate((n) => document.querySelectorAll('#kvante .fl-prik')[n - 1].click(), s.trin);
     await p.waitForTimeout(2400);
     await p.waitForFunction(async () => !(await import('/js/scene3d.js')).fokusKører(), null, { polling: 200, timeout: 20000 }).catch(() => {});
@@ -99,6 +102,16 @@ async function tag(ekstra, kameraer = {}) {
       // Bordet foran bakken og fangernes skærme (midterste værdi af et gitter)
       const bord = mid([-2.5, -1.5, 1.5, 2.5].map((x) => lys(...px(x, -0.14, 0.95))));
       const skærm = [-1, 1].map((s) => mid(Array.from({ length: 49 }, (_, i) => lys(...px(s * 4 + ((i % 7) - 3) * 0.09, 0.47 + (Math.floor(i / 7) - 3) * 0.09, 0.76)))));
+      // Kuglen: midterste værdi inde på den, og bakken eller baggrunden lige ved siden af (over den)
+      let kugle;
+      verden.scene.traverseVisible((o) => {
+        if (!o.isInstancedMesh || !o.count || o.geometry.parameters?.radius !== 0.15) return;
+        const m = new THREE.Matrix4();
+        o.getMatrixAt(0, m);
+        const c0 = new THREE.Vector3().setFromMatrixPosition(m);
+        const kreds = (r) => Array.from({ length: 12 }, (_, i) => lys(...px(c0.x + r * Math.cos(i / 1.9), c0.y + r * Math.sin(i / 1.9), c0.z)));
+        kugle = { på: mid([...kreds(0.04), ...kreds(0.1)]), ved: mid(kreds(0.24)) };
+      });
       let ms = 0;
       if (tid) {
         const gl = verden.renderer.getContext();
@@ -107,7 +120,7 @@ async function tag(ekstra, kameraer = {}) {
         for (let i = 0; i < 14; i++) { const t0 = performance.now(); verden.komponist.render(0.016); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pix); tider.push(performance.now() - t0); }
         ms = mid(tider);
       }
-      return { kamera, bølge, kant: Math.round(kant), flade, bag, bord, skærm, calls, triangles, ms };
+      return { kamera, bølge, kugle, kant: Math.round(kant), flade, bag, bord, skærm, calls, triangles, ms };
     }, { sted: kameraer[navn], tæt: s.kamera, sek: s.s, tid: Boolean(process.env.TID), gør: s.gør.toString() });
     await p.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); globalThis.tegner = setInterval(() => verden.komponist.render(0), 300); });
     await p.waitForTimeout(700);
