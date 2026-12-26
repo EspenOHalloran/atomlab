@@ -73,8 +73,9 @@ export const OPSTILLING_PANEL = {
   uden: { titel: 'En uge uden gnist', tekst: 'Vandet kogte i en uge, men det er stadig klart. Der skal en gnist til. Tænd den, og spol igen.' },
 };
 export const OPSTILLING_ÅR = '1952-1953';
-// Linjen under dagene i scenen, når ugen er gået
-export const UGE_SLUT = { efter: '5 slags aminosyrer', uden: 'Vandet er stadig klart' };
+// Når ugen er gået: mærket midt i scenen (kun med gnist) og linjen under dagene, der siger, hvad man ser i den lille kolbe
+export const UGE_MÆRKE = '5 slags aminosyrer';
+export const UGE_SLUT = { efter: 'Vandet er mørkerødt', uden: 'Vandet er stadig klart' };
 
 // ---------- RNA'et ----------
 // En kort RNA-kæde på 12 bogstaver. QT45 har 45, men 12 kan ses på tablet på højkant (som Kopien i Liv). Bogstaverne er

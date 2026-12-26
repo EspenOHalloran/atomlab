@@ -17,7 +17,7 @@ import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap, tegnForløb, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { BEGYNDELSEN } from './data/forloeb/begyndelsen.js';
-import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT, OPSTILLING_NAVN, OPSTILLING_PANEL, OPSTILLING_ÅR, UGE_DAGE, UGE_SLUT } from './data/liv/begyndelsen.js';
+import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT, OPSTILLING_NAVN, OPSTILLING_PANEL, OPSTILLING_ÅR, UGE_DAGE, UGE_MÆRKE, UGE_SLUT } from './data/liv/begyndelsen.js';
 import { lavBegyndelsenTegning } from './liv/begyndelsen.js';
 import { visSti } from './sti.js';
 
@@ -106,7 +106,7 @@ export function start() {
   tegning.gruppe.visible = true;
   nyKolbe('miller', false, true);
   tegning.opstilling.nulstil();
-  del = null;
+  vælgDel(null);
   tegning.hinde.nulstil();
   tegning.rna.nulstil();
   tegning.trappe.nulstil();
@@ -235,7 +235,7 @@ function ugeSlut() {
   const gnist = tegning.opstilling.tilstand().gnistDage > 0;
   if (gnist) {
     lyd.proton();
-    visFærdig($('begyndelsen'), { titel: UGE_SLUT.efter });
+    visFærdig($('begyndelsen'), { titel: UGE_MÆRKE });
   }
   vælgDel(gnist ? 'efter' : 'uden');
   visStyring();
