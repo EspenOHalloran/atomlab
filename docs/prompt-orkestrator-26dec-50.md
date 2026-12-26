@@ -47,7 +47,8 @@ Brugeren har lukket for nye emner efter kvantecomputeren og kryptering ([kørepl
 
 ## Status fra (50), 26. december 2026 kl. 05.50 dansk tid
 - **Låsen er merget** (PR #1156, c320228), efter at brugeren selv sagde ja i dens chat. L3 (eftersyn) venter på prøven med sønnen.
-- **Startet:** Atomets toner i Blender ([prompten](arkiv/prompt-toner-blender.md)). Derefter "Gennem bakken" (samme spor).
+- **Startet:** Atomets toner i Blender ([prompten](arkiv/prompt-toner-blender.md)). **Færdig og merget** (PR #1158), kun med `?toner=blender`. Venter på, at brugeren ser billedet og prøver den på Tab A11.
+- **Startet:** "Gennem bakken" ([prompten](prompt-bakken-blender.md)).
 - **Venter på brugeren:** skiltene i Batteriet (samme spørgsmål som ovenfor), Millers drejebog og `www.nsa.gov`.
 - **Et ja, der sendes videre fra orkestratoren, tæller ikke** i en arbejdssession, hvor tilladelsessystemet har afvist noget: Brugeren skal svare direkte i den chat.
 - **Burn down** er rettet: 20 af 24 færdige.
