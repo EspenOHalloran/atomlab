@@ -258,6 +258,27 @@ def foto(D, M, navn, antal=6, n=16384, px=6.0):
     Image.MAX_IMAGE_PIXELS = None; Image.fromarray(u).save(f'{D}/foto_{navn}.png', compress_level=1)
 
 
+def fotoform(D, navn, n=16384, px=6.0):
+    """Fotoet lavet om til hældninger ("skygge til form", som form() i olympus_film_bjerg.py): foto_form_<navn>.png, r = hældning mod øst, g = mod nord
+    (0-255 er -0,6 til 0,6). Kun former under ca. 120 m, for de større er i højdekortet. Solens retning i fotoet findes ud fra CTX-højderne."""
+    from PIL import Image
+    import scipy.fft as sf
+    f = f'{D}/foto_form_{navn}.png'
+    if os.path.exists(f): return f
+    Image.MAX_IMAGE_PIXELS = None; I = np.asarray(Image.open(f'{D}/foto_{navn}.png')).astype(np.float32) / 127.5 - 1; np.clip(I, -.3, .3, I); I -= I.mean()
+    H = np.load(f'{D}/{navn}_g.npy', mmap_mode='r'); (N, S, V, O), _, _, (b0, l0) = OMR[navn]; g = 4096; r0, c0 = round(((N - b0) * K) / PX) - g // 2, round((l0 - V) * K / PX) - g // 2
+    h = np.asarray(H[r0:r0 + g, c0:c0 + g]); u = ((np.arange(g) + .5 - g / 2) * PX + n * px / 2) / px - .5; J = nd.map_coordinates(G(I, 1.6), np.meshgrid(u, u, indexing='ij'), order=1)  # det samme udsnit i 20 m
+    bånd = lambda q: G(q, 1.5) - G(q, 7); gy, gx = np.gradient(bånd(h), PX); gy = -gy; J = bånd(J); k = np.zeros((g, g), bool); k[60:-60, 60:-60] = True; k &= (np.abs(J) < .15) & (np.hypot(gx, gy) < .25) & (np.hypot(gx, gy) > .004)
+    A = np.stack([gx[k], gy[k]], 1); q = np.linalg.lstsq(A, J[k], rcond=None)[0]; r = float(np.corrcoef(A @ q, J[k])[0, 1]); ret = math.atan2(-q[0], -q[1]); styrke = max(float(np.hypot(*q)) / max(r, .3), 1.0)
+    print(f'{navn}: Solen i fotoet stod i kompas {math.degrees(ret) % 360:.0f}, styrke {styrke:.2f}, r = {r:.2f}', flush=True); del h, gx, gy, A, J, k
+    w = sf.rfft2(I, workers=4); del I; ky, kx = np.fft.fftfreq(n, px)[:, None].astype(np.float32) * 2 * np.pi, np.fft.rfftfreq(n, px)[None].astype(np.float32) * 2 * np.pi; k2 = kx * kx + ky * ky
+    q = kx * math.sin(ret) - ky * math.cos(ret); w *= (1j * q / (styrke * (q * q + .15 * k2 + 1e-12))).astype(np.complex64); w *= 1 - np.exp(-k2 / (2 * np.pi / 120) ** 2); ud = np.full((n, n, 3), 128, np.uint8); rng = np.random.default_rng(1)
+    for i, a in enumerate((kx, -ky)):
+        z = sf.irfft2(w * (1j * a), (n, n), workers=4); print(f'  hældning {"øst nord".split()[i]}: spredning {np.degrees(np.arctan(z[::9, ::9].std())):.1f} grader')
+        for j in range(0, n, 1024): ud[j:j + 1024, :, i] = np.clip((z[j:j + 1024] / 1.2 + .5) * 255 + rng.random((min(1024, n - j), n), np.float32), 0, 255)
+    Image.fromarray(ud).save(f, compress_level=1); return f
+
+
 def alt(D, kun=None):
     os.makedirs(D, exist_ok=True); t = time.time()
     for n in GRUND:
@@ -270,4 +291,5 @@ def alt(D, kun=None):
             Mosaik(D, navn).saml(vælg_og_hent(D, M, navn))
         if not os.path.exists(f'{D}/foto_{navn}.png'):
             foto(D, M, navn)
+        fotoform(D, navn)
         print(f'{navn} færdig efter {time.time() - t:.0f} s', flush=True)

@@ -83,9 +83,10 @@ def gem_exr(sti, a):
     OpenEXR.File({'compression': OpenEXR.NO_COMPRESSION, 'type': OpenEXR.scanlineimage}, {'RGBA': np.ascontiguousarray(a)}).write(sti)
 
 
-def materiale(navn, normal_exr, foto=None, farvekort=None, ujævn=0.0, støv=(.42, .232, .128), sten=(.25, .132, .080), styrke=4.5):
+def materiale(navn, normal_exr, foto=None, farvekort=None, ujævn=0.0, støv=(.42, .232, .128), sten=(.25, .132, .080), styrke=4.5, enhed=1.0, form=False, lag=0.0):
     """Normalen og farven fra billeder. Støv i de flade områder og mørkere sten på de stejle (farverne er valgt af os,
-    farvekortet fra Viking giver de store forskelle). ujævn: små bump under 20 m, tilføjet med støj, ikke målt."""
+    farvekortet fra Viking giver de store forskelle). ujævn: små bump under 20 m, tilføjet med støj, ikke målt. enhed: hvor meget en km er
+    i scenen (1000 = meter). form: fotoet er lavet om til hældninger (fotoform i dataskriptet). lag: lyse og mørke lavalag på de stejle steder (valgt af os)."""
     m = bpy.data.materials.new(navn); m.use_nodes = True
     N = m.node_tree; n = N.nodes; n.clear(); L = N.links.new
 
@@ -103,6 +104,9 @@ def materiale(navn, normal_exr, foto=None, farvekort=None, ujævn=0.0, støv=(.4
         return x.outputs[0]
     ud = n.new('ShaderNodeOutputMaterial'); d = n.new('ShaderNodeBsdfDiffuse'); d.inputs['Roughness'].default_value = .45
     nor = vek('NORMALIZE', vek('MULTIPLY_ADD', billede(normal_exr, 'uv'), (2, 2, 2), (-1, -1, -1)), None)
+    if foto and form:  # hældningerne (øst, nord) lægges til fladens retning, så lyset falder rigtigt på dem
+        fb = billede(foto, 'foto', False); fs = n.new('ShaderNodeSeparateColor'); L(fb, fs.inputs[0]); fc = n.new('ShaderNodeCombineXYZ'); L(fs.outputs[0], fc.inputs[0]); L(fs.outputs[1], fc.inputs[1]); fc.inputs[2].default_value = .5
+        nor = vek('NORMALIZE', vek('MULTIPLY_ADD', fc.outputs[0], (-1.2, -1.2, 0), vek('ADD', nor, (.6, .6, 0))), None)  # 0-1 er en hældning på -0,6 til 0,6
     sep = n.new('ShaderNodeSeparateXYZ'); L(nor, sep.inputs[0])
     ramp = n.new('ShaderNodeMapRange'); ramp.interpolation_type = 'SMOOTHSTEP'; L(sep.outputs[2], ramp.inputs[0])
     ramp.inputs[1].default_value = .985; ramp.inputs[2].default_value = .86  # 10 til 31 grader
@@ -111,9 +115,9 @@ def materiale(navn, normal_exr, foto=None, farvekort=None, ujævn=0.0, støv=(.4
         def støj(skala, detalje, ru, slags, h, kun_stejlt):
             nonlocal nor
             q = n.new('ShaderNodeTexNoise'); q.noise_type = slags; q.normalize = slags == 'FBM'
-            q.inputs['Scale'].default_value = skala; q.inputs['Detail'].default_value = detalje; q.inputs['Roughness'].default_value = ru
+            q.inputs['Scale'].default_value = skala / enhed; q.inputs['Detail'].default_value = detalje; q.inputs['Roughness'].default_value = ru
             L(g.outputs['Position'], q.inputs['Vector']); højde = q.outputs[0]
-            bu = n.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = ujævn * h; bu.inputs['Strength'].default_value = 1
+            bu = n.new('ShaderNodeBump'); bu.inputs['Distance'].default_value = ujævn * h * enhed; bu.inputs['Strength'].default_value = 1
             if kun_stejlt: L(ramp.outputs[0], bu.inputs['Strength'])
             L(højde, bu.inputs['Height']); L(nor, bu.inputs['Normal']); nor = bu.outputs[0]
         støj(30, 9, .66, 'FBM', 1.3, False)               # små knolde fra ca. 30 m og ned
@@ -123,13 +127,21 @@ def materiale(navn, normal_exr, foto=None, farvekort=None, ujævn=0.0, støv=(.4
     mix.inputs[6].default_value = (*støv, 1); mix.inputs[7].default_value = (*sten, 1); col = mix.outputs[2]
     if farvekort:
         col = vek('MULTIPLY', col, vek('SCALE', billede(farvekort, 'farve'), None)); col.node.inputs[1].links[0].from_node.inputs[3].default_value = 2
-    if foto:  # fotoet delt med sit eget middel (0,5 = uændret). Solen står lavere hos os
+    if lag:  # lag, der følger højden: støj, der er trukket ud vandret (ca. 40-200 m tykke), kun hvor det er stejlt
+        g2 = n.new('ShaderNodeNewGeometry'); q = n.new('ShaderNodeTexNoise'); q.noise_dimensions = '3D'; q.inputs['Scale'].default_value = 1; q.inputs['Detail'].default_value = 4; q.inputs['Roughness'].default_value = .7
+        L(vek('MULTIPLY', g2.outputs['Position'], (.12 / enhed, .12 / enhed, 6 / enhed)), q.inputs['Vector']); r2 = n.new('ShaderNodeMapRange'); L(q.outputs[0], r2.inputs[0]); r2.inputs[1].default_value, r2.inputs[2].default_value, r2.inputs[3].default_value, r2.inputs[4].default_value = .35, .65, 1 - lag, 1 + lag * .8
+        m2 = n.new('ShaderNodeMix'); m2.data_type = 'FLOAT'; L(ramp.outputs[0], m2.inputs[0]); m2.inputs[2].default_value = 1; L(r2.outputs[0], m2.inputs[3]); col = vek('SCALE', col, None); L(m2.outputs[0], col.node.inputs[3])
+    if foto and not form:  # fotoet delt med sit eget middel (0,5 = uændret). Solen står lavere hos os
         # end i fotoet, så den samme lille skråning giver tan(45°)/tan(13°) = ca. 4,5 gange så stor forskel i lys
         p = n.new('ShaderNodeMath'); p.operation = 'MULTIPLY'; p.inputs[1].default_value = 2; L(billede(foto, 'foto', False), p.inputs[0])
         k = n.new('ShaderNodeMath'); k.operation = 'POWER'; k.inputs[1].default_value = styrke; L(p.outputs[0], k.inputs[0])
         x = n.new('ShaderNodeVectorMath'); x.operation = 'SCALE'; L(col, x.inputs[0]); L(k.outputs[0], x.inputs[3]); col = x.outputs[0]
-    L(col, d.inputs['Color']); L(d.outputs[0], ud.inputs[0])
+    L(col, d.inputs['Color']); L(d.outputs[0], ud.inputs[0]); afstand_ud(m)
     return m
+
+
+def afstand_ud(m):  # afstanden til kameraet, blandet i kanterne ligesom farverne (AOV'en 'afst'), til luften i læg_sammen
+    n = m.node_tree.nodes; c = n.new('ShaderNodeCameraData'); a = n.new('ShaderNodeOutputAOV'); a.aov_name = 'afst'; m.node_tree.links.new(c.outputs['View Distance'], a.inputs['Value'])
 
 
 def ekstra_uv(o, navn, uv, tri):
@@ -154,7 +166,7 @@ def lys(scene, sol, himmel_exr):
 def pas(scene, mappe):
     """To lysgrupper (solen og himlen), hver renset for korn (OIDN), og afstanden, i én EXR."""
     vl = scene.view_layers[0]; vl.use_pass_z = True; vl.cycles.denoising_store_passes = True
-    scene.cycles.use_denoising = False
+    scene.cycles.use_denoising = False; a = vl.aovs.add(); a.name = 'afst'; a.type = 'VALUE'
     t = bpy.data.node_groups.new('pas', 'CompositorNodeTree'); scene.compositing_node_group = t
     n = t.nodes; L = t.links.new
     rl = n.new('CompositorNodeRLayers'); f = n.new('CompositorNodeOutputFile'); f.directory = mappe
@@ -166,17 +178,17 @@ def pas(scene, mappe):
         L(ud[f'Combined_{g}'], d.inputs['Image']); L(ud['Denoising Normal'], d.inputs['Normal']); L(ud['Denoising Albedo'], d.inputs['Albedo'])
         f.file_output_items.new('RGBA', g); L(d.outputs[0], f.inputs[g])
     scene.render.film_transparent = True  # hvor meget af hver pixel er land: en blød kant mod himlen (kant() i olympus_film_scene.py)
-    for g, u in (('dybde', 'Depth'), ('alfa', 'Alpha')):
+    for g, u in (('dybde', 'Depth'), ('alfa', 'Alpha'), ('afst', 'afst')):
         f.file_output_items.new('FLOAT', g); L(ud[u], f.inputs[g])
     return f
 
 
-def sæt_kamera(scene, plads, akser, fov):
+def sæt_kamera(scene, plads, akser, fov, nær=.01, fjern=5000):
     from mathutils import Matrix
     c = scene.camera
     if c is None:
         d = bpy.data.cameras.new('k'); c = bpy.data.objects.new('k', d); bpy.context.collection.objects.link(c); scene.camera = c
-        d.clip_start = .01; d.clip_end = 5000; d.sensor_fit = 'HORIZONTAL'
+        d.clip_start = nær; d.clip_end = fjern; d.sensor_fit = 'HORIZONTAL'
     c.data.angle = np.radians(fov)
     h, o, f = akser
     c.matrix_world = Matrix(((h[0], o[0], -f[0], plads[0]), (h[1], o[1], -f[1], plads[1]), (h[2], o[2], -f[2], plads[2]), (0, 0, 0, 1)))
@@ -187,4 +199,4 @@ def læs_pas(sti):
         c = x.parts[0].channels if len(x.parts) == 1 else {k: v for p in x.parts for k, v in p.channels.items()}
         g = lambda *navne: np.stack([next(np.array(v.pixels) for k, v in c.items() if k.replace('/', '.').endswith(n)) for n in navne], -1).astype(np.float32)
         en = lambda q: (lambda a: a[..., 0] if a.ndim == 3 else a)(next(np.array(v.pixels) for k, v in c.items() if q in k)).astype(np.float32)
-        return g('sol.R', 'sol.G', 'sol.B'), g('himmel.R', 'himmel.G', 'himmel.B'), en('dybde'), en('alfa')
+        return g('sol.R', 'sol.G', 'sol.B'), g('himmel.R', 'himmel.G', 'himmel.B'), en('dybde'), en('alfa'), en('afst')
