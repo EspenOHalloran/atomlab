@@ -3,7 +3,7 @@
 #
 # Forskellen fra resten af filmen: Kameraet er uden for luften, landskabet er 4.100 km bredt, og Solen flytter sig.
 #   Solen står, hvor den ville stå på den dag og det klokkeslæt ved 18,4° N (ingen snyd med retningen).
-#   Toppen får lys før sletten, fordi den er over 20 km højere. Kuglens egen skygge i luften er regnet med.
+#   Toppen får lys ca. et kvarter før sletten på samme længdegrad, fordi den er over 20 km højere. Kuglens egen skygge i luften er regnet med.
 #   Himlens lys på jorden (skumringen) skifter fra sted til sted efter, hvor højt Solen står netop dér.
 import json, math, os, time
 import numpy as np
@@ -200,7 +200,7 @@ def aabning(D, B=1920, spp=16, fps=24, sek=4, kun=None):
     """Alle billeder til klippet i <mappe>/aabning. Findes billedet, springes det over. kun: et enkelt billede (0-1) med flere samples."""
     import olympus_film_bjerg as bj
     n = fps * sek; kam = [kamera(i / (n - 1)) for i in range(n)]; H = B * 9 // 16; ud = f'{D}/aabning'; os.makedirs(ud, exist_ok=True)
-    if not os.path.exists(D + '/bjerg_100.npy'): bj.lav(D)
+    assert os.path.exists(D + '/bjerg_form.npy'), 'kør først: lav_olympus_film.py bjerg <mappe>'
     s = Aabning(D, bj.kort(D), kam[::12] + kam[-1:], B, H, spp, .4, tau=.10); tid = []
     for i in ([round(kun * (n - 1))] if kun is not None else range(n)):
         f = f'{ud}/{i:04d}.png' if kun is None else f'{D}/aabningen.png'

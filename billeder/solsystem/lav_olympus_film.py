@@ -177,7 +177,7 @@ def main():
     if hvad == 'data':
         import olympus_film_data; olympus_film_data.alt(D)
     elif hvad == 'bjerg':
-        import olympus_film_bjerg; olympus_film_bjerg.lav(D)
+        import olympus_film_bjerg as bj, olympus_film_data as da; os.makedirs(D, exist_ok=True); da.grundkort(D, 'mola'); da.bredt(D); bj.lav(D); bj.form(D)
     elif hvad == 'billede':
         B = int(arg[1]) if len(arg) > 1 else 1920; spp = int(arg[2]) if len(arg) > 2 else 64
         for n in arg[0].split(','):
