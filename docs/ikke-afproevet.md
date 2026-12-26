@@ -64,3 +64,6 @@
 - **N. Gennem bakken med nye apparater** (ny, 26. december 2026, dig alene)
   - *Hvor:* `?maal&bakke=blender&forloeb=bakken#kvante` på Tab A11, hele turen og så "Udforsk selv" med tyk, tynd, høj og lav bakke. Så det samme uden `bakke=blender&`.
   - *Hold øje med:* Er de lige glatte (de to tal), også mens kuglerne ruller? Ligner bakken lys og ikke en ting? Ses bølgen inde i den bedre? Skal alle have den nye?
+- **O. Uranus' flyby med syv stop** (ny, 26. december 2026)
+  - *Hvor:* Solsystemet › Uranus › "▶ Start flyby", hele turen på Tab A11. Nyt er Nordpolen (nr. 2) og Ariel (nr. 5).
+  - *Hold øje med / spørg:* Bliver turen for lang? Hvorfor er toppen af Uranus lysere? Hvordan kan man se, at Ariels overflade er ung?
