@@ -170,6 +170,7 @@ function lavLag() {
     const b = h.target.closest('button');
     rørt();
     if (!b) { if (fase === 'kører' || fase === 'skifter') pause(!verden.stille); return; } // et tryk i billedet er pause
+    if (b.dataset.hash || b.dataset.gaa) history.replaceState(null, '', '#menu'); // (så browserens tilbage-knap fører til forsiden og ikke ind i turen igen)
     if (b.dataset.hash) { lyd.klik(); location.hash = b.dataset.hash; return; } // (data-gaa klarer js/gaa.js selv)
     const gør = {
       fuld: () => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => {}),
@@ -195,8 +196,8 @@ function længde() {
   return halve % 2 ? `Ca. ${min}½ minut` : `Ca. ${min} minutter`;
 }
 
-// Ud af turen: til forsiden (main.js stopper turen, når adressen skifter)
-function ud() { location.hash = '#menu'; }
+// Ud af turen: til forsiden (main.js stopper turen, når adressen skifter). Turens adresse erstattes, så tilbage-knappen ikke åbner den igen
+function ud() { location.replace('#menu'); }
 
 function rørt() {
   sidstRørt = performance.now();

@@ -145,6 +145,8 @@ Fagord: aminosyre (findes i Ordbogen). "Elektrode", "kondensator" og "U-rør" br
 **Ikke med nu:** vulkan-udgaven med dysen (22 aminosyrer), forsøget fra 1958 og en ny tur. Dysen er en god idé til senere, fordi kun ét stykke glas skal skiftes.
 
 ## 3. Valg (anbefalingen først)
+**Jeres svar 26. december 2026: "gå med din anbefaling".** Det betyder (a) i alle fem valg herunder, og drejebogen er godkendt.
+
 1. **Hvor skal den bo?** (a) **Ny scene i laboratoriet og en kort indgang i turens trin 1.** (b) Kun i laboratoriet. (c) En ny tur for sig selv. *Jeg vil have (a): Turen får det store billede, uden at den bliver længere at læse.*
 2. **De to kolber, der er tegnet som én i "Kolben":** (a) **Behold det, og sig det i "Ærligt talt".** (b) Byg nærbilledet om, så det nye stof følger dråberne ned. *(b) er mere rigtigt, men laver en tur om, som ikke er prøvet endnu.*
 3. **Blender:** (a) **Bord, stativ og apparater fra Blender, glasset i koden.** (b) Kun kode. (c) Alt fra Blender. *Byg PR 1 først. Ser den allerede godt ud, så er det ærlige svar måske (b).*

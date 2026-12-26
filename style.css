@@ -94,7 +94,8 @@ button { font: inherit; color: inherit; }
 .knap-fuldskaerm svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .menu-hjørne { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 2; display: flex; gap: 8px; } /* "?" (menuens hjælp, E20) og fuld skærm */
 .menu-hjørne .knap.ikon { position: relative; width: 36px; height: 36px; padding: 0; } .menu-hjørne .knap::after { content: ""; position: absolute; inset: -5px; } /* Knapperne er 36 px, men trykfladen er 44 px (de 8 px imellem dem deles) */
-#menuHjælp h4 { margin: 14px 0 4px; }
+.menu-hjørne .se-intro { position: relative; box-sizing: border-box; height: 36px; padding: 0 12px 0 10px; background: rgba(10, 16, 36, 0.5); border-color: rgba(130, 170, 255, 0.2); color: #d0daf4; font-weight: 500; white-space: nowrap; } .menu-hjørne .se-intro:hover { color: #fff; border-color: rgba(130, 200, 255, 0.6); } .se-intro > span:first-child { font-size: 11px; } /* "Se introen": stille, så den ikke konkurrerer med ringen og turlinjen */
+#menuHjælp h4 { margin: 14px 0 4px; } #menuHjælp a.knap { min-height: 44px; box-sizing: border-box; margin-right: 6px; }
 
 /* ---------- Menu ---------- */
 #menu { justify-items: center; }
@@ -3667,6 +3668,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   .verden-dele { flex-direction: column; align-self: stretch; justify-content: flex-start; gap: 6px; margin: 8px 0 4px; }
   .verden-knap { min-height: 44px; padding: 3px 12px 3px 6px; }
   .menu-top .logo { font-size: min(44px, calc((50vw - 97px) / 2.12)); } /* så bredt, at det går fri af "?" i hjørnet */
+  .menu-hjørne { left: max(12px, env(safe-area-inset-left)); pointer-events: none; } .menu-hjørne > * { pointer-events: auto; } .menu-hjørne .se-intro { width: 78px; margin-right: auto; padding: 0 6px; font-size: 13px; line-height: 1.15; white-space: normal; } /* logoet står i midten, så "Se introen" er i det andet hjørne på to linjer */
   .menu-dok { margin: 0 -8px; }
   .menu-ikoner { gap: 0; }
   .menu-ikon { width: min(44px, calc((100vw - 24px) / 8)); } /* 42 px på 360 px */
@@ -3689,6 +3691,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @media (max-height: 500px) and (orientation: landscape) {
   #menu.karrusel-tilstand { gap: 4px; --skygge: 70px; }
   #menu .menu-top .logo { font-size: 26px; }
+  @media (max-width: 640px) { .menu-hjørne .se-intro { width: 78px; padding: 0 6px; font-size: 13px; line-height: 1.15; white-space: normal; } }
   .verden-navn { font-size: 14px; }
   .vi { left: 53%; right: max(24px, env(safe-area-inset-right)); top: 34px; bottom: 0; justify-content: center; align-items: flex-start; text-align: left; }
   .vi-navn { font-size: 24px; }

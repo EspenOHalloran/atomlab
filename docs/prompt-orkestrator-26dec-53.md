@@ -1,6 +1,6 @@
 # Prompt: Orkestrator (53)
 
-*Forberedt af orkestrator (52), session_01VDmQuAN3hFuuyRk6JL9vAM, 26. december 2026 kl. ca. 21.20 dansk tid. **Model: Opus. Effort: medium.** (52) er led 5 af 8, så (53) bliver led 6.*
+*Forberedt af orkestrator (52), session_01VDmQuAN3hFuuyRk6JL9vAM, 26. december 2026 kl. ca. 21.20 dansk tid og rettet ved skiftet kl. ca. 22.20. **Model: Opus. Effort: medium.** (52) er led 5 af 8, så (53) bliver led 6.*
 
 Navngiv chatten "Orkestrator (53)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `get_session`, `list_events`, `archive_session`, `list_triggers` og `lige-nu.md` fylder mest.
 
@@ -10,7 +10,8 @@ Navngiv chatten "Orkestrator (53)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Kører
 1. **Knappen "Se introen" på forsiden** (session_01VDmQu8TGQnztN6A1aheMng, `claude/intro-knap`, high, spor Småting, startet 26. december kl. 21.15 dansk tid). Brugeren spurgte: "Skal der egentlig være et link til Introen fra forsiden?" og svarede "Ja lav den" på: en lille, rolig knap, der starter hele turen, ingen selvstart, og et link i hjælpen under "Om AtomLab". Den merger selv. Når den er færdig: vis et skærmbillede, og ret burn down.
-2. **Skiltene i Batteriet** (session_01VDmQuBoasJ4yUmbs5A5ff4, `claude/batteri-skilte`): færdig og pushet uden PR, venter på brugerens svar nedenfor. Merger main ind og kører `--ændret` igen, når den får go.
+   *Kl. 21.24 dansk tid:* bygget og pushet. Hele testsamlingen kører (ca. 30 min), derefter PR og merge. Der var ingen PR kl. 22.15, så spørg den, hvis den stadig er stille.
+2. **Skiltene i Batteriet** (session_01VDmQuBoasJ4yUmbs5A5ff4, `claude/batteri-skilte`): Brugeren svarede selv i den chat kl. ca. 22.14 med tre billeder og ordene "nu ser der anderledes ud, men stadig forkert". (52) har set billederne: Det samme stykke af "i" i "Skillevæg" mangler i alle tre. (52) har givet go til at merge, når testene er grønne. Rettelsen er et forsøg, til brugeren har set den på sin pc. Hjælper den ikke, er skrifttypen (Segoe UI på Windows) den næste mistanke, ikke undersøgt.
 
 **Færdigt hos (52):** Olympus Mons, prøve 2: åbningen (PR #1167) og stenene (PR #1168). Begge er vist til brugeren.
 
@@ -24,7 +25,7 @@ Navngiv chatten "Orkestrator (53)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Spørgsmål til brugeren, ét ad gangen
 1. **Stillet 26. december kl. ca. 20.10, ikke besvaret:** "Skal filmen vente, til version 1 er prøvet, eller vil du have prøveklippet nu?" (anbefaling: vent). Siger brugeren ja til filmen: hvor den skal bo, længden, lyden og det blå bånd (planens "Spørgsmål til jer").
-2. **Batteriet, stillet mange gange:** "Når du drejer batteriet lidt på pc'en: Mangler de samme stykker af bogstaverne hele tiden, eller flytter hullerne sig?" Brugeren har fået at vide, at det kan vente, til de sidder ved pc'en, så stil det ikke i hver besked. *Samme stykker:* lad sessionen merge, og bed brugeren se efter. *Hullerne flytter sig:* det er nok ikke skiltene. Bed brugeren skifte Grafik til Normal i hjælpen (?) og se, om det forsvinder.
+2. **Batteriet, når rettelsen er merget:** "Mangler der stadig et stykke af 'i' i Skillevæg på pc'en?" (Ctrl+F5 først). Spørg ikke mere, om hullerne flytter sig: det er besvaret med billeder.
 3. **Millers drejebog** ([drejebog-miller.md](drejebog-miller.md)): valgene i afsnit 3, og adgang til `dosequis.colorado.edu`.
 4. Adgang til `www.nsa.gov` (`update_environment`) til én sætning i Låsens "Ærligt talt".
 5. Liv PR 3 ([review-liv.md](review-liv.md)).
@@ -34,7 +35,7 @@ Navngiv chatten "Orkestrator (53)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Valgene, der skal fortælles brugeren,** står samlet i [prompten til (50)](prompt-orkestrator-26dec-50.md) under "Valgt af sessionerne eller orkestratoren".
 
 ## Køen
-1. **Betahenfald, alfahenfald og den svage kernekraft i ordbogen** ([prompten](prompt-ordbog-betahenfald.md), Opus, high). Brugeren sagde "Ja" 26. december kl. ca. 22.07. Start den, når `claude/intro-knap` er merget, hvis (52) ikke har gjort det.
+1. **Betahenfald, alfahenfald og den svage kernekraft i ordbogen** ([prompten](prompt-ordbog-betahenfald.md), Opus, high). Brugeren sagde "Ja" 26. december kl. ca. 22.07. Bagefter bad brugeren om, at det også forklares, hvorfor det hedder alfa og beta (står i prompten). **Ikke startet.** Start den, når `claude/intro-knap` er merget (samme spor), og vis brugeren de færdige tekster.
 2. Millers glasopstilling, når drejebogen er godkendt (2-3 PR'er).
 3. Låsen L3 (eftersyn af begge ture), når sønnen har prøvet dem.
 4. Filmen over Olympus Mons, kun hvis brugeren siger ja.
