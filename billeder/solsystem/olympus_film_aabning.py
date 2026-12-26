@@ -121,7 +121,7 @@ class Aabning:
         alle = [(c[0], c[1][2]) for c in kameraer]; åb = min(math.cos(math.radians(c[2]) * .62) for c in kameraer)
         fil = lambda x: os.path.join(D, x); farve, *F = farvekort_vid(D); s.antal = 0
         for hvad, ko in (('bjerg', hele), ('vid', y)):
-            n = ko.h.shape[0]; e = .03; N = n * ko.px; f = f'n_{hvad}_{id(ko) if hvad == "bjerg" else 0}.exr'
+            n = ko.h.shape[0]; e = .03; N = n * ko.px; f = f'n_{hvad}_ude.exr'
             hul = None if hvad == 'bjerg' else (hele.y0 / K - e, (hele.y0 - hele.h.shape[0] * hele.px) / K + e, hele.x0 / K + e, (hele.x0 + hele.h.shape[1] * hele.px) / K - e)
             bl.gem_exr(fil(f), bl.normalkort(ko, ra, 0, 0, n)); P, t, b, l = bl.trekanter(ko, ra, 0, 0, n - 1, 1, alle, pix, grænse, åb, hul)
             m = bl.materiale(hvad, fil(f), None, farve, 0, **(mat or {})); o = bl.læg_net(hvad, P, t, np.stack([(l * K - ko.x0) / N, 1 - (ko.y0 - b * K) / N], 1), m); s.antal += len(t)
