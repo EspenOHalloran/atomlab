@@ -1096,10 +1096,17 @@
     <aside class="panel side-panel venstre-panel">
       <h4 class="panel-overskrift">Leg frit</h4>
       <div class="beg-scener" role="group" aria-label="Scenen">
+        <button class="knap lille svag" data-beg-scene="opstilling">Forsøget</button>
         <button class="knap lille svag" data-beg-scene="kolbe">Kolben</button>
         <button class="knap lille svag" data-beg-scene="hinde">Boblerne</button>
         <button class="knap lille svag" data-beg-scene="rna">RNA'et</button>
         <button class="knap lille svag" data-beg-scene="trappe">Trappen</button>
+      </div>
+      <div class="beg-styr" id="beg-opstilling" hidden>
+        <button id="begVarme">Varme</button>
+        <button id="begGnist">Gnist</button>
+        <button class="knap primær" id="begUge">Spol en uge</button>
+        <button class="knap lille svag" id="begUgeForfra" hidden>↻ Forfra</button>
       </div>
       <div class="beg-styr" id="beg-kolbe">
         <button class="knap primær" id="begLyn"><span class="kugle beg-lyn" aria-hidden="true"></span>Lyn</button>
@@ -1124,22 +1131,28 @@
       </div>
     </aside>
     <div class="vindue" id="begyndelsenVindue" data-log>
+      <div class="beg-dag tom" id="begDag" hidden><strong id="begDagNr">Dag 0 af 7</strong><span class="beg-dag-prikker" id="begDagPrikker" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="beg-dag-slut" id="begDagSlut" role="status"></span></div>
+      <div class="beg-skilte" id="begSkilte" hidden></div>
       <p class="beg-nøgle" id="begNøgle"></p>
     </div>
     <aside class="panel side-panel højre-panel">
       <h3 class="liv-titel" id="begTitel"></h3>
       <p class="liv-tekst" id="begTekst"></p>
+      <button class="knap lille beg-kig" id="begKig" hidden>Kig ind i kolben ›</button>
       <dl class="liv-tal" id="begTal"></dl>
       <div class="liv-hvorfor" id="begHvorfor"></div>
       <details class="forklaring-boks lag-boks lag-mere" data-lag="beg-nørd" name="beg-lag">
         <summary><strong>Vil du vide mere?</strong></summary>
-        <p><strong>Millers kolbe</strong> (Science, 15. maj 1953) var på 5 liter med gasserne og en lille kolbe med vand, der kogte. Gnisterne kørte i en uge. Miller fandt selv fem aminosyrer. Da hans gamle prøver blev målt igen med nye instrumenter, var der ca. 14, og i en udgave med damp som ved en vulkan 22.</p>
+        <p><strong>Millers forsøg</strong> (Science, 15. maj 1953): Miller fandt selv fem aminosyrer. Da hans gamle prøver blev målt igen med nye instrumenter, var der ca. 14, og i en udgave med damp som ved en vulkan 22.</p>
+        <p><strong>Glasset hjalp til:</strong> I 2021 lavede forskere et lignende forsøg i en kolbe af glas og i en af plasten teflon. I glas kom der 48 forskellige stoffer, i teflon kun 31. Glas ligner sten, så måske har stenene på den unge Jord hjulpet på samme måde.</p>
         <p><strong>Den nye luft:</strong> I 2008 viste Jim Cleaves og kolleger, at gnisterne i kuldioxid og nitrogen også laver stoffer, der ødelægger aminosyrerne. Med kalk og lidt C-vitamin i vandet blev der mange flere.</p>
         <p><strong>QT45</strong> (Science, februar 2026) er et RNA på 45 bogstaver. Det byggede først den modsatte streng og så en kopi af sig selv, i is ved −7 °C. Kun ca. 0,2 % af RNA'et blev til kopier på 72 dage, og 94,1 % af bogstaverne var rigtige.</p>
         <p><strong>Kæder på ler</strong> (James Ferris, Leslie Orgel og kolleger 1996): I vand blev kæderne højst ca. 10 led lange. På leret montmorillonit blev de op til 55, når forskerne fodrede med nye byggesten igen og igen.</p>
       </details>
       <details class="forklaring-boks lag-boks" data-lag="beg-ærligt" name="beg-lag">
         <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
+        <p>Glasset i Forsøget er tegnet efter Millers egen tegning fra 1954, men målene er ikke helt præcise, og stativet og varmen har vi selv fundet på. I hans første artikel fra 1953 er gnisten tegnet i et lille kammer under den store kolbe. En uge tager her ti sekunder, og dampen, dråberne og gnisten er tydeligere, end de var. Farven beskrives forskelligt: som mørkerød eller som gulbrun.</p>
+        <p>I Kolben er Millers to kolber tegnet som én, så du kan se gasserne og vandet på samme tid. Prøv det aldrig selv: Gasserne kan eksplodere, og der dannes giftig blåsyre.</p>
         <p>Hvert lyn er her som et døgn eller to i forsøget, så en uge er blevet til sekunder. Her rammer lynet ét molekyle metan og ét ammoniak og laver ét nyt (tegnet som blåsyre, HCN). I forsøget ramte gnisterne et utal af molekyler, og stofferne blev til gennem mange små skridt, som ikke er tegnet. Aminosyrerne er tegnet som prikker. Vandets farve i den nye luft er kun tegnet anderledes: Forsøget beskriver ikke en farve.</p>
         <p>Boblerne er tegnet langt større og med færre fedtstoffer, end de har. Enkle bobler som disse går let i stykker i saltvand.</p>
         <p>RNA'et her har 12 bogstaver, som vi har valgt, ikke QT45's 45. Det var 72 dage om at lave kopierne, forskerne gav det byggestykker af tre bogstaver, og de to skridt (den modsatte streng og kopien) blev lavet i hvert sit forsøg.</p>
@@ -1153,6 +1166,7 @@
       <header><h3>Begyndelsen</h3><button class="knap lille luk" data-luk>Luk</button></header>
       <div class="hjælp-indhold">
         <p><strong>Turen "Begyndelsen"</strong> viser i fem korte trin, hvordan livets byggesten kan blive til af sig selv, og hvor langt forskerne er nået mod noget levende. <button class="knap lille" id="begHjælpTur">Tag turen ›</button></p>
+        <p><strong>Forsøget:</strong> Tænd <em>Varme</em> og <em>Gnist</em>, og tryk <em>Spol en uge</em>. Prøv også en uge uden gnist. Tryk på et skilt eller på glasset for at høre mere om den del.</p>
         <p><strong>Kolben:</strong> Tryk <em>Lyn</em> (eller på kolben), og se vandet skifte farve. Skift luften, og prøv med og uden kalk i vandet.</p>
         <p><strong>Boblerne:</strong> Tryk <em>Dryp fedtstof</em>, og se fedtstofferne samle sig til små bobler med en hinde om.</p>
         <p><strong>RNA'et:</strong> Tryk <em>Kopiér</em>. Fejlene kommer tilfældigt, lige så tit som ved det rigtige RNA, så nogle kopier har ingen.</p>

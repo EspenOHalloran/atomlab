@@ -25,7 +25,7 @@ const MIDTE = [-7, -13.6]; // midt i opstillingen: den står midt i billedet
 export const UGE_TID = 10; // sekunder for en hel uge
 const RUNDE = 9; // sekunder for dampen fra vandet til køleren
 const HURTIG = 3; // så meget hurtigere løber det hele, mens ugen spoles
-const DAMP = LAV_KVALITET ? 60 : 110;
+const DAMP = LAV_KVALITET ? 80 : 150;
 const DRÅBER = LAV_KVALITET ? 14 : 20;
 const NYE = LAV_KVALITET ? 10 : 16; // nye stoffer på vej ned fra gnisten
 const PRIKKER = LAV_KVALITET ? 18 : 30; // aminosyrerne i den lille kolbe
@@ -187,12 +187,12 @@ function lavHolder() {
     return m;
   };
   const plade = new THREE.MeshStandardMaterial({ color: '#232c44', roughness: 0.55, metalness: 0.1 });
-  const stål = new THREE.MeshStandardMaterial({ color: '#6d7894', roughness: 0.35, metalness: 0.6 });
-  net(new THREE.BoxGeometry(62, 1.6, 26), plade, -7, BUND - 0.8);
-  const stang = net(new THREE.CylinderGeometry(0.45, 0.45, 58, 12), stål, -8.5, BUND + 29, -6);
-  net(new THREE.CylinderGeometry(3.4, 3.8, 1, 24), stål, -8.5, BUND + 0.5, -6);
+  const stål = new THREE.MeshStandardMaterial({ color: '#59637d', roughness: 0.6, metalness: 0.35 });
+  net(new THREE.BoxGeometry(50, 1.4, 20), plade, -7, BUND - 0.7);
+  const stang = net(new THREE.CylinderGeometry(0.45, 0.45, 58, 12), stål, -12.6, BUND + 29, -6);
+  net(new THREE.CylinderGeometry(3.4, 3.8, 1, 24), stål, -12.6, BUND + 0.5, -6);
   // To arme fra stangen med en ring om glasset
-  for (const [x, y, ring] of [[0, -12.2, 1.75], [LILLE[0], -3, 1.05]]) {
+  for (const [x, y, ring] of [[0, -12.2, 1.75], [LILLE[0], 5, 1.05]]) {
     const længde = Math.hypot(x - stang.position.x, 6) - ring;
     const arm = net(new THREE.CylinderGeometry(0.28, 0.28, længde, 8), stål, 0, 0);
     const retning = tV.set(x - stang.position.x, 0, 6).normalize();
@@ -223,7 +223,7 @@ export function lavOpstilling() {
   cm.add(holder, lavGlas(uniforms));
 
   // Elektroderne af wolfram: skråt ned gennem skuldrene
-  const metal = new THREE.MeshStandardMaterial({ color: '#c3cbe0', metalness: 0.7, roughness: 0.28 });
+  const metal = new THREE.MeshStandardMaterial({ color: '#8e97ad', metalness: 0.35, roughness: 0.55 });
   for (const s of [-1, 1]) {
     const a = new THREE.Vector3(s * 9.2, 12.4, 0);
     const b = new THREE.Vector3(s * GAB, GNIST[1], 0);
@@ -238,7 +238,7 @@ export function lavOpstilling() {
   // Vandet i den lille kolbe (en kalot og en flade), i bøjningen og det kolde vand i kølerens kappe
   const vr = r - 0.2;
   const θ0 = Math.acos(VAND_Y / vr);
-  const vandMat = new THREE.MeshStandardMaterial({ color: VAND_FARVER.miller[0], transparent: true, opacity: 0.72, roughness: 0.25, depthWrite: false });
+  const vandMat = new THREE.MeshStandardMaterial({ color: VAND_FARVER.miller[0], transparent: true, opacity: 0.72, roughness: 0.5, depthWrite: false });
   const vand = new THREE.Mesh(new THREE.SphereGeometry(vr, 36, 14, 0, Math.PI * 2, θ0, Math.PI - θ0), vandMat);
   const flade = new THREE.Mesh(new THREE.CircleGeometry(vr * Math.sin(θ0), 36), vandMat);
   flade.rotation.x = -Math.PI / 2;
@@ -256,7 +256,7 @@ export function lavOpstilling() {
   const bobleData = Array.from({ length: BOBLER }, () => ({ x: (tilf() - 0.5) * 5.6, z: (tilf() - 0.5) * 4.6, t: tilf(), fart: 0.8 + tilf() * 0.9 }));
   bobler.renderOrder = 2;
   // Aminosyrerne: små prikker i vandet, flere jo mere farvet det er (som i scenen Kolben)
-  const prikker = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: '#ffe7a8', transparent: true, depthWrite: false }), PRIKKER);
+  const prikker = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshBasicMaterial({ color: '#d8a95a', transparent: true, depthWrite: false }), PRIKKER);
   for (let i = 0; i < PRIKKER; i++) {
     do tV.set((tilf() - 0.5) * 2 * vr, -tilf() * vr, tilf() * vr);
     while (tV.length() > vr - 0.4 || tV.y > VAND_Y - 0.5);
@@ -277,7 +277,7 @@ export function lavOpstilling() {
   dampGeo.setAttribute('position', new THREE.BufferAttribute(dampSted, 3));
   dampGeo.setAttribute('color', new THREE.BufferAttribute(dampLys, 3));
   dampGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(-9, -9, 0), 60);
-  const damp = new THREE.Points(dampGeo, new THREE.PointsMaterial({ size: 0.62, map: lavPrikTekstur(true), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  const damp = new THREE.Points(dampGeo, new THREE.PointsMaterial({ size: 1.25, map: lavPrikTekstur(true), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   damp.renderOrder = 3;
   cm.add(damp);
   const dampData = Array.from({ length: DAMP }, (_, i) => ({ t: (i + tilf()) / DAMP, x: tilf() * 2 - 1, z: tilf() * 2 - 1, sving: tilf() * 6, dyb: tilf() }));
@@ -290,17 +290,17 @@ export function lavOpstilling() {
           op(d.t / A, tV);
           tV.x += d.x * 0.35;
           tV.y += d.z * 0.35;
-          lys = klem(d.t / 0.03) * 0.62;
+          lys = klem(d.t / 0.03) * 0.3;
         } else if (d.t < B) {
           // I kolben breder den sig ud og driver ned mod halsen
           const u = (d.t - A) / (B - A);
           const bred = Math.sin(Math.PI * Math.min(1, u * 1.02)) * 7.2;
           tV.set((d.x + 0.25 * Math.sin(tid * 0.8 + d.sving)) * bred * 0.8, 9.8 - 21 * blød(u), d.z * bred * 0.7);
-          lys = 0.4;
+          lys = 0.24;
         } else {
           const u = (d.t - B) / (1 - B);
           tV.set(d.x * 0.35, -11.2 - u * (5 + d.dyb * 6), 0);
-          lys = 0.62 * (1 - u);
+          lys = 0.4 * (1 - u);
         }
       }
       lys *= dampen;
@@ -382,7 +382,7 @@ export function lavOpstilling() {
     const [a, b, c] = VAND_FARVER.miller;
     if (farve < 0.5) tF.set(a).lerp(tF2.set(b), farve * 2);
     else tF.set(b).lerp(tF2.set(c), (farve - 0.5) * 2);
-    vandMat.color.copy(tF);
+    vandMat.color.copy(tF).multiplyScalar(1 - 0.5 * klem((farve - 0.5) * 2)); // (mørkere end i Kolben: her er vandet uklart)
     vandMat.opacity = 0.66 + farve * 0.26; // (uklart efter en uge: "deep red and turbid")
     prikker.count = Math.round(PRIKKER * klem((farve - 0.3) / 0.7));
   }
@@ -522,7 +522,6 @@ export function lavOpstilling() {
     kasse: [6.4, 8.3],
     // Lave skærme: glasset fylder højden, og pladen må gå lidt ud over kanten
     kasseLav: [6.2, 7.8],
-    kasseKolbe: { mål: [(LILLE[0] - MIDTE[0]) * S, (LILLE[1] - MIDTE[1]) * S, 0], kasse: [3.1, 2.6] },
     sætVarme(til) { varme = Boolean(til); },
     sætGnist(til) { gnist = Boolean(til); },
     // Spoler en uge frem. Er ugen gået, begynder den forfra med klart vand. Varmen tændes, hvis den er slukket

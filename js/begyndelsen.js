@@ -1,7 +1,7 @@
 // Begyndelsen (#begyndelsen, L5): en egen del i verdenen Liv. Turen "Begyndelsen" (forløb 5, drejebogen i
 // docs/drejebog-liv.md, afsnit 4) og laboratoriet "Leg frit: kolben og trappen". Teksterne står i
 // js/data/forloeb/begyndelsen.js og js/data/liv/begyndelsen.js, tegningerne i js/liv/begyndelsen.js.
-// Fire scener: Millers kolbe (lyn i tre gasser over vand, og den nye luft med kalk), boblerne af fedtstof (hinden), et RNA,
+// Fem scener: Forsøget (Millers hele opstilling, hvor man tænder varmen og gnisten og spoler en uge, kun i laboratoriet), Millers kolbe (lyn i tre gasser over vand, og den nye luft med kalk), boblerne af fedtstof (hinden), et RNA,
 // der næsten kopierer sig selv, og trappen med fem trin, hvor det øverste ikke kan nås.
 // Efter turen er laboratoriet altid fremme: Venstre panel vælger scenen og styrer den, højre panel viser forsøget bag.
 // Et kort tryk i scenen gør scenens handling (et lyn, et dryp, kopiér) eller vælger et trin på trappen.
@@ -12,21 +12,23 @@ import { lyd } from './lyd.js';
 import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor } from './lag.js';
 import { lavKontakt } from './kontakt.js';
+import { øvelse, skiftPanel } from './paneler.js';
 import { tagVentForløb } from './gaa.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap, tegnForløb } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbRørt, forløbVink, forløbTest, lavTurKnap, tegnForløb, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { BEGYNDELSEN } from './data/forloeb/begyndelsen.js';
-import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT } from './data/liv/begyndelsen.js';
+import { LYN_FULD, kolbeFarve, aminosyrer, RNA_START, RNA_FEJL_TUR, RNA_PAR, lavRnaKopi, TRAPPEN, KOLBE_PANEL, BOBLE_PANEL, RNA_PANEL, TRAPPE_PANEL, BEG_KORT, GAS_NAVN, LYN_SKILT, OPSTILLING_NAVN, OPSTILLING_PANEL, OPSTILLING_ÅR, UGE_DAGE, UGE_SLUT } from './data/liv/begyndelsen.js';
 import { lavBegyndelsenTegning } from './liv/begyndelsen.js';
 import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
-const SCENER = ['kolbe', 'hinde', 'rna', 'trappe'];
+const SCENER = ['opstilling', 'kolbe', 'hinde', 'rna', 'trappe'];
 const TONING = 260; // ms for hver halvdel af toningen mellem to scener (stilguiden A10)
 const VIS_LYN = ROLIG ? 120 : 380; // ms mellem lynene, når "Næste ›" viser handlingen
 // Nøglen midt under tegningen: hvad prikkerne og kuglerne er. I kolben står den kun i laboratoriet (i turen har gasserne
 // skilte, plan-begyndelsen-lyn.md afsnit 2)
 const NØGLE = {
+  opstilling: '',
   miller: 'Metan (CH₄) · ammoniak (NH₃) · hydrogen (H₂) · og damp fra vandet',
   co2: 'Kuldioxid (CO₂) · nitrogen (N₂) · og damp fra vandet',
   hinde: 'Blå hoveder kan lide vand · gule haler skyr det',
@@ -43,6 +45,12 @@ let toningTimer = null;
 let skiftNr = 0;
 const kolbe = { luft: 'miller', kalk: false, lyn: 0, skiftet: false };
 let kalkKontakt = null;
+let varmeKontakt = null;
+let gnistKontakt = null;
+let del = null; // den del af opstillingen, panelet fortæller om (hav, luft, lyn, regn, eller efter og uden, når ugen er gået)
+const skilte = new Map(); // id → skiltet (en knap) i scenen
+let skilteUr = 0;
+let vindueMål = null; // scenens plads på skærmen (måles fire gange i sekundet)
 const stråle = new THREE.Raycaster();
 
 const vent = (ms, f) => timere.push(setTimeout(f, ms));
@@ -68,6 +76,7 @@ export function lav() {
   for (const b of document.querySelectorAll('[data-beg-luft]')) {
     b.addEventListener('click', () => { lyd.klik(); nyKolbe(b.dataset.begLuft, kolbe.kalk); });
   }
+  lavOpstillingen();
   kalkKontakt = lavKontakt($('begKalk'));
   kalkKontakt.knap.addEventListener('click', () => {
     if (kolbe.luft !== 'co2') return;
@@ -96,12 +105,15 @@ export function start() {
   verden.opdateringer.add(opdater);
   tegning.gruppe.visible = true;
   nyKolbe('miller', false, true);
+  tegning.opstilling.nulstil();
+  del = null;
   tegning.hinde.nulstil();
   tegning.rna.nulstil();
   tegning.trappe.nulstil();
-  vælgScene('kolbe', { straks: true });
   // Turen starter af sig selv første gang, og når man kommer fra dens link, "Din fremgang" eller tur 4 i Liv
-  if (tagVentForløb([BEGYNDELSEN.id]) || starterSelv(BEGYNDELSEN)) startTur();
+  const tur = tagVentForløb([BEGYNDELSEN.id]) || starterSelv(BEGYNDELSEN);
+  vælgScene(tur ? 'kolbe' : 'opstilling', { straks: true });
+  if (tur) startTur();
 }
 
 export function stop() {
@@ -114,10 +126,19 @@ export function stop() {
   tegning.gruppe.visible = false;
   begrænsDrejning(null);
   $('hjælpBegyndelsen').classList.add('skjult');
+  øvelse('begyndelsen', false);
+  lukFærdig();
 }
 
 function opdater(dt, tid) {
+  const spolte = tegning.opstilling.spoler();
   tegning.opdater(dt, tid);
+  if (scene === 'opstilling') {
+    if (spolte && !tegning.opstilling.spoler()) ugeSlut();
+    tegnDag();
+    tegnSkilte(dt);
+  }
+  øvelse('begyndelsen', scene === 'opstilling' && tegning.opstilling.spoler());
   // Skiltet ved lynets stykker og det nye stof skifter: Klodsen tegner skiltene om
   const lynSkilt = tegning.kolbe.skilt()?.slags ?? '';
   if (lynSkilt !== sidsteLynSkilt) {
@@ -125,7 +146,7 @@ function opdater(dt, tid) {
     if (kørerForløb()) tegnForløb();
   }
   // Kopien er færdig, eller boblerne har samlet sig: knapperne til venstre skifter
-  const nu = `${scene}${tegning.hinde.fase()}${tegning.rna.kopierer()}${tegning.rna.færdig()}`;
+  const nu = `${scene}${tegning.hinde.fase()}${tegning.rna.kopierer()}${tegning.rna.færdig()}${tegning.opstilling.spoler()}`;
   if (nu !== styret) visStyring();
 }
 let styret = ''; // det, venstre panel sidst blev tegnet efter
@@ -142,6 +163,8 @@ function vælgScene(id, { straks = false, opsæt = null } = {}) {
     scene = id;
     tegning.vis(id);
     if (id === 'trappe' && !trin) tegning.trappe.vælg(-1);
+    lukFærdig();
+    visOpstillingen();
     opsæt?.();
     kamera();
     visStyring();
@@ -156,11 +179,129 @@ function vælgScene(id, { straks = false, opsæt = null } = {}) {
 // Kameraet står forfra og lidt over, og scenens kasse passer i billedet
 function kamera() {
   const { kamera: k, styring } = verden;
-  const [b, h] = tegning.kasse(scene);
+  const [b, h] = scene === 'opstilling' && verden.hul?.height < 430 ? tegning.opstilling.kasseLav : tegning.kasse(scene);
   const d = Math.max(k.position.distanceTo(styring.target), 10);
   styring.target.set(0, 0, 0);
   k.position.set(0, d * 0.16, d);
   passerTilBoks(b, h);
+}
+
+// ---------- Forsøget: Millers opstilling ----------
+function lavOpstillingen() {
+  varmeKontakt = lavKontakt($('begVarme'));
+  gnistKontakt = lavKontakt($('begGnist'));
+  varmeKontakt.knap.addEventListener('click', () => { lyd.klik(); tegning.opstilling.sætVarme(!varmeKontakt.til); visStyring(); });
+  gnistKontakt.knap.addEventListener('click', () => {
+    if (gnistKontakt.til) lyd.klik();
+    else lyd.elektron();
+    tegning.opstilling.sætGnist(!gnistKontakt.til);
+    visStyring();
+  });
+  $('begUge').addEventListener('click', () => spolUge());
+  $('begUgeForfra').addEventListener('click', () => {
+    lyd.klik();
+    lukFærdig();
+    tegning.opstilling.forfra();
+    vælgDel(null);
+    visStyring();
+  });
+  $('begKig').addEventListener('click', () => {
+    lyd.klik();
+    vælgScene('kolbe');
+  });
+  for (const id of tegning.opstilling.skilte) {
+    const b = document.createElement('button');
+    b.className = `beg-skilt${tegning.opstilling.side(id) < 0 ? ' til-venstre' : ''}`;
+    b.dataset.begDel = id;
+    b.textContent = OPSTILLING_NAVN[id];
+    b.addEventListener('click', () => { lyd.klik(); vælgDel(id, true); });
+    $('begSkilte').append(b);
+    skilte.set(id, b);
+  }
+}
+
+function spolUge() {
+  if (tegning.opstilling.spoler()) return;
+  lyd.klik();
+  lukFærdig();
+  tegning.opstilling.spolUge();
+  if (del === 'efter' || del === 'uden') del = null;
+  visStyring();
+  panel();
+}
+
+// Ugen er gået: Med gnist er der aminosyrer, uden er vandet klart (et kontrolforsøg, man selv har lavet)
+function ugeSlut() {
+  const gnist = tegning.opstilling.tilstand().gnistDage > 0;
+  if (gnist) {
+    lyd.proton();
+    visFærdig($('begyndelsen'), { titel: UGE_SLUT.efter });
+  }
+  vælgDel(gnist ? 'efter' : 'uden');
+  visStyring();
+}
+
+// Panelet fortæller om en del. Er panelet foldet, når man selv trykker på et skilt eller glasset, kommer det frem
+function vælgDel(id, trykket = false) {
+  del = id;
+  for (const [k, b] of skilte) {
+    b.classList.toggle('valgt', k === id);
+    b.setAttribute('aria-pressed', String(k === id));
+  }
+  panel();
+  const s = $('begyndelsen').classList;
+  if (trykket && s.contains('skjul-højre') && !s.contains('kun-grafik')) skiftPanel('begyndelsen', 'højre');
+}
+
+// Skiltene og dagene ses kun i Forsøget
+function visOpstillingen() {
+  const ses = scene === 'opstilling' && !trin;
+  $('begSkilte').hidden = $('begDag').hidden = !ses;
+  vindueMål = null;
+  if (ses) {
+    tegnDag();
+    tegnSkilte(0);
+  }
+}
+
+// Dagene øverst i scenen: står der fra ugen begynder, og bliver stående med det, der kom ud af den
+let vistDag = '';
+function tegnDag() {
+  const o = tegning.opstilling;
+  const dag = Math.min(UGE_DAGE, Math.floor(o.dag() + 1e-6));
+  const slut = !o.spoler() && dag === UGE_DAGE;
+  const nu = `${dag}${o.spoler()}${slut}`;
+  if (nu === vistDag) return;
+  vistDag = nu;
+  $('begDag').classList.toggle('tom', !o.spoler() && dag === 0);
+  $('begDagNr').textContent = `Dag ${dag} af ${UGE_DAGE}`;
+  $('begDagSlut').textContent = slut ? (o.tilstand().gnistDage > 0 ? UGE_SLUT.efter : UGE_SLUT.uden) : '';
+  [...$('begDagPrikker').children].forEach((p, i) => p.classList.toggle('til', i < dag));
+}
+
+const tS = new THREE.Vector3();
+function tegnSkilte(dt) {
+  if ($('begSkilte').hidden) return;
+  skilteUr -= dt;
+  if (!vindueMål || skilteUr <= 0) {
+    skilteUr = 0.25;
+    const v = $('begyndelsenVindue').getBoundingClientRect();
+    const l = verden.renderer.domElement.getBoundingClientRect();
+    vindueMål = { x: v.left - l.left, y: v.top - l.top, b: v.width, h: v.height, lb: l.width, lh: l.height };
+    for (const s of skilte.values()) s.mål = [s.offsetWidth, s.offsetHeight];
+  }
+  const m = vindueMål;
+  verden.kamera.updateMatrixWorld();
+  for (const [id, s] of skilte) {
+    tegning.opstilling.punkt(id, tS).project(verden.kamera);
+    const [b, h] = s.mål;
+    const px = ((tS.x + 1) / 2) * m.lb - m.x;
+    const py = ((1 - tS.y) / 2) * m.lh - m.y;
+    const x = Math.round(THREE.MathUtils.clamp(tegning.opstilling.side(id) > 0 ? px : px - b, 6, Math.max(6, m.b - b - 6)));
+    const y = Math.round(THREE.MathUtils.clamp(py - h / 2, 6, Math.max(6, m.h - h - 6)));
+    const til = `translate(${x}px, ${y}px)`;
+    if (s.style.transform !== til) s.style.transform = til;
+  }
 }
 
 // ---------- Kolben ----------
@@ -237,7 +378,10 @@ function tryk(x, y) {
   const r = verden.renderer.domElement.getBoundingClientRect();
   stråle.setFromCamera({ x: ((x - r.left) / r.width) * 2 - 1, y: -((y - r.top) / r.height) * 2 + 1 }, verden.kamera);
   if (kørerForløb()) forløbRørt(); // et tryk i scenen, mens man gætter, lader gættet tone væk
-  if (scene === 'trappe') vælgTrin(tegning.trappe.trinVed(stråle.ray));
+  if (scene === 'opstilling') {
+    const d = tegning.opstilling.delVed(stråle.ray);
+    if (d && !trin) { lyd.klik(); vælgDel(d, true); }
+  } else if (scene === 'trappe') vælgTrin(tegning.trappe.trinVed(stråle.ray));
   else if (scene === 'kolbe') {
     if (trin === 'luften' && !kolbe.skiftet) forløbVink('Skift først luften.');
     else if (!trin || kolbe.lyn < LYN_FULD) lyn(); // i turen er tre lyn nok (så de molekyler, der har skilte, bliver)
@@ -248,7 +392,7 @@ function tryk(x, y) {
 // ---------- Panelerne ----------
 // Venstre panel: scenens knapper (kun dem, der hører til scenen)
 function visStyring() {
-  styret = `${scene}${tegning.hinde.fase()}${tegning.rna.kopierer()}${tegning.rna.færdig()}`;
+  styret = `${scene}${tegning.hinde.fase()}${tegning.rna.kopierer()}${tegning.rna.færdig()}${tegning.opstilling.spoler()}`;
   for (const b of document.querySelectorAll('[data-beg-scene]')) {
     b.classList.toggle('valgt', b.dataset.begScene === scene);
     b.setAttribute('aria-pressed', String(b.dataset.begScene === scene));
@@ -262,6 +406,12 @@ function visStyring() {
   }
   kalkKontakt.sæt(kolbe.kalk);
   kalkKontakt.knap.disabled = kolbe.luft !== 'co2';
+  // Forsøget: Kontakterne er grå, mens ugen spoles, så den er enten med eller uden gnist
+  const o = tegning.opstilling.tilstand();
+  varmeKontakt.sæt(o.varme);
+  gnistKontakt.sæt(o.gnist);
+  varmeKontakt.knap.disabled = gnistKontakt.knap.disabled = $('begUge').disabled = o.spoler;
+  $('begUgeForfra').hidden = !(o.spoler || o.dag > 0);
   const h = tegning.hinde.fase();
   $('begDryp').disabled = h !== 'tom';
   $('begHindeForfra').hidden = h === 'tom';
@@ -291,7 +441,11 @@ function tegnTal(tal) {
 // Højre panel: titel, højst tre sætninger, højst to tal og de fire kort
 function panel() {
   let p;
-  if (scene === 'kolbe') {
+  $('begKig').hidden = !(scene === 'opstilling' && del === 'luft');
+  if (scene === 'opstilling') {
+    const o = tegning.opstilling.tilstand();
+    p = { ...OPSTILLING_PANEL[del ?? 'start'], tal: [{ navn: 'Forsøget', værdi: OPSTILLING_ÅR }, { navn: 'Aminosyrer', værdi: !o.spoler && o.gnistDage > 0 ? '5 slags' : !o.spoler && o.dag > 0 ? 'Ingen' : 'Ingen endnu' }] };
+  } else if (scene === 'kolbe') {
     const k = KOLBE_PANEL[kolbe.luft === 'co2' ? (kolbe.kalk ? 'kalk' : 'co2') : 'miller'];
     p = { titel: k.titel, tekst: k.tekst, tal: [{ navn: 'Forsøget', værdi: k.forsøg }, { navn: 'Aminosyrer', værdi: aminosyrer(kolbe.luft, kolbe.kalk, kolbe.lyn) }] };
   } else if (scene === 'hinde') p = BOBLE_PANEL;
@@ -438,6 +592,7 @@ const DEL = {
     rydTimere();
     kolbe.skiftet = false;
     visStyring();
+    visOpstillingen();
     panel();
   },
 };
@@ -464,6 +619,9 @@ export function testAdgang() {
       skilt: tegning.kolbe.skilt()?.slags ?? null, nøgle: $('begNøgle').textContent, nøgleVist: $('begNøgle').offsetParent !== null }),
     hinde: () => ({ fase: tegning.hinde.fase(), antal: tegning.hinde.antal }),
     rna: () => ({ bygget: tegning.rna.bygget(), fejl: tegning.rna.fejl(), færdig: tegning.rna.færdig(), kopierer: tegning.rna.kopierer() }),
+    opstilling: () => ({ ...tegning.opstilling.tilstand(), del, dagTekst: $('begDagNr').textContent, slut: $('begDagSlut').textContent, dagVist: !$('begDag').hidden && !$('begDag').classList.contains('tom'), færdig: færdigInfo()?.titel ?? null,
+      skilte: [...skilte].map(([id, s]) => { const r = s.getBoundingClientRect(); return { id, x: r.x, y: r.y, b: r.width, h: r.height }; }) }),
+    delVed: (x, y, z) => tegning.opstilling.delVed(new THREE.Ray(new THREE.Vector3(x, y, z ?? 20), new THREE.Vector3(0, 0, -1))),
     trappe: () => ({ valgt: tegning.trappe.valgt(), forsøg: tegning.trappe.forsøg(), prøver: tegning.trappe.prøver(), topNået: tegning.trappe.topNået() }),
     synlig: () => tegning.gruppe.visible,
     vist: () => tegning.vist(),
@@ -472,7 +630,7 @@ export function testAdgang() {
     opdateres: () => verden.opdateringer.has(opdater),
     // Spoler tiden frem i små skridt
     spol(sek) {
-      for (let t = 0; t < sek; t += 0.05) tegning.opdater(0.05, t);
+      for (let t = 0; t < sek; t += 0.05) opdater(0.05, t);
       visStyring();
     },
   };
