@@ -231,8 +231,8 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
   const klar = () => gruppe.visible; // falsk, mens modellen hentes
   function frem() {
     gruppe.visible = true;
+    if (bordlampe) bordlampe.lys.visible = Boolean(ny); // (de gamle former har ingen lampe, og næste gang kan den nye være klar)
     if (ny) bordlampe.tænd();
-    else if (bordlampe) bordlampe.lys.visible = false;
     skyggeNøgle = '';
     tegnLampe(0, true);
     if (aktiv) kamera({ straks: !turTrin, blødt: Boolean(turTrin) });

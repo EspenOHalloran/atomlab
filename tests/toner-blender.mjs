@@ -160,6 +160,18 @@ sen.giv();
 await sen.side.waitForTimeout(2000);
 const senBliver = await former(sen.side);
 tjek('er modulet for længe undervejs, kommer de gamle former frem og bliver stående', senKom && senBliver.navne.length === 0 && senBliver.antal === gl.antal, JSON.stringify([senKom, senBliver]));
+// Åbnes scenen igen, står den nye der, og lampen over bordet lyser (den var væk med de gamle former)
+await sen.side.evaluate(() => atomlabTest.kvante.vælgScene('baenk'));
+await vent(sen.side, () => !atomlabTest.kvante.toner.synlig());
+await sen.side.evaluate(() => atomlabTest.kvante.vælgScene('toner'));
+await vent(sen.side, () => atomlabTest.kvante.toner.synlig());
+const senNy = await former(sen.side);
+const lampe = await sen.side.evaluate(() => {
+  const l = [];
+  scene3d.verden.scene.traverseVisible((o) => { if (o.isSpotLight) l.push(o.intensity); });
+  return l;
+});
+tjek('åbnes scenen igen, står de nye apparater der, og lampen over bordet lyser', kun(senNy, DELE) && lampe.length === 1 && lampe[0] > 3, JSON.stringify([senNy.navne, lampe]));
 await sen.side.close();
 
 tjek('ingen fejl i konsollen', fejl.length === 0, fejl.slice(0, 3).join(' | '));
