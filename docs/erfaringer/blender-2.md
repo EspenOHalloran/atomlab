@@ -63,3 +63,4 @@
 - **Find en fejl ved at slå stedet op, ikke ved at gætte.** En tynd, mørk streg blev rettet tre gange som en samling mellem to felter. Afstanden i de mørke pixel viste, at den lå 9 m væk, midt i et felt: Det var et klippetrin på få millimeter.
 - **Støj, der skal rulles (`np.roll`), skal gå rundt i ring.** Ellers kommer der lige streger på stenene.
 - **Kanter mellem land og land:** Skriv afstanden ud som en AOV (så blandes den over pixlen ligesom farven), og bland luften for den nærmeste og den fjerneste nabo efter den. Det er gratis i forhold til dobbelt opløsning.
+- **Ændres en fælles funktion (`læs_pas`, `læg_sammen`, `materiale`), så regn ét billede af hver scene, der bruger den.** Åbningen var gået i stykker, og det ses ikke i de automatiske tests.

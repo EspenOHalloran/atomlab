@@ -221,8 +221,9 @@ def læg_sammen(regn, d, dist, alfa, lys, middel=None):
     if middel is not None:
         m = middel / np.maximum(alfa, 1e-3); x = nd.maximum_filter(rå, 3); g = (dist > 0) & (x > n * 1.03)
         if g.any():
-            f = np.where(g, np.clip((x - m) / np.maximum(x - n, 1e-9), 0, 1), 1)[..., None]; A, B = np.where(g, n, 0), np.where(g, x, 0); (Ta, La, Sa), (Tb, Lb, Sb) = regn(d, A), regn(d, B)
-            ny = f * (lys(Ta, Sa, A) + La) + (1 - f) * (lys(Tb, Sb, B) + Lb); ud = np.where(g[..., None], ny, ud); L = np.where(g[..., None], f * La + (1 - f) * Lb, L)
+            def ved(q):  # luften og landets lys, hvis hele pixlen lå q km væk (kun regnet i kanterne)
+                A, B, C = T.copy(), L.copy(), Ts.copy(); a, b, c = regn(d[g][None], q[g][None]); A[g], B[g], C[g] = a[0], b[0], c[0]; return lys(A, C, np.where(g, q, dist))[g] + B[g], B[g]
+            f = np.clip((x - m)[g] / np.maximum((x - n)[g], 1e-9), 0, 1)[:, None]; (la, La), (lb, Lb) = ved(n), ved(x); ud[g] = f * la + (1 - f) * lb; L[g] = f * La + (1 - f) * Lb
     if k.any():
         H = regn(d[k][None], np.zeros((1, int(k.sum()))))[1][0]; a = alfa[k][:, None]; ud[k] = ud[k] - L[k] * (1 - a) + H * (1 - a)
     return ud, dist

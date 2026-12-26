@@ -49,6 +49,8 @@ Kameraet står 1,45 m over jorden ved calderaens sydlige kant (17,7236° N, 133,
 | Stenene, stillbillede | 1920 × 1080 | 64 | 150,2 s | 7,5 s | 231 s med opstart |
 | Klippet (48 billeder, 24 i sekundet) | 1920 × 1080 | 16 | 33,2 s | 8,3 s | **42,8 s** |
 
+Luften i de to rækker er målt, før kantberegningen blev gjort hurtigere: I åbningen faldt den bagefter fra 12,0 til 4,3 s med det samme billede (størst forskel 1 af 255). Klippet er ikke målt igen, men bør være ca. 4 s hurtigere pr. billede. Åbningen og Calderaen fra prøve 1 er regnet om med den nye kode og ser ud som før.
+
 Scenen har ca. 143.000 (167.000 i klippet) sten og 2,3 mio. trekanter på jorden (stenene er kopier af de samme 14 former).
 
 **Flimmer** (målt i klippet, 0-255): Når naboerne lægges oven på et billede, er der i snit 1,8 til forskel tæt på og 0,6 i calderaen. Kun 0,04 % af det nære er over 20. Tallene er lidt for høje, for at flytte billederne giver også små forskelle. Målt i 11 billeder.
