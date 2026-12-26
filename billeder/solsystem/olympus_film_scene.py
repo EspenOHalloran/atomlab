@@ -229,6 +229,35 @@ def stråler(akser, fov, B, H):  # fov: vandret i grader
     return d / l[..., None], l
 
 
+@njit(parallel=True, fastmath=True)
+def _træk(c, V, n):
+    H, W = V.shape[:2]; ud = np.empty_like(c)
+    for i in prange(H):
+        for j in range(W):
+            a0 = a1 = a2 = 0.0
+            for k in range(n):
+                f = k / (n - 1) - .5
+                y = min(max(i + V[i, j, 1] * f, 0.0), H - 1.001); x = min(max(j + V[i, j, 0] * f, 0.0), W - 1.001)
+                y0, x0 = int(y), int(x); u, v = y - y0, x - x0
+                p, q, r, t = (1 - u) * (1 - v), u * (1 - v), (1 - u) * v, u * v
+                a0 += c[y0, x0, 0] * p + c[y0 + 1, x0, 0] * q + c[y0, x0 + 1, 0] * r + c[y0 + 1, x0 + 1, 0] * t
+                a1 += c[y0, x0, 1] * p + c[y0 + 1, x0, 1] * q + c[y0, x0 + 1, 1] * r + c[y0 + 1, x0 + 1, 1] * t
+                a2 += c[y0, x0, 2] * p + c[y0 + 1, x0, 2] * q + c[y0, x0 + 1, 2] * r + c[y0 + 1, x0 + 1, 2] * t
+            ud[i, j, 0] = a0 / n; ud[i, j, 1] = a1 / n; ud[i, j, 2] = a2 / n
+    return ud
+
+
+def bevægelse(c, d, dist, kam, næste, lukker):
+    """Bevægelsessløring: hvert punkt trækkes derhen, hvor det er i det næste billede (landskabet står stille)."""
+    H, W = dist.shape; (p, _, fov), (q, (h, o, f), _) = kam, næste
+    D = np.where(dist > 0, dist, 1e6)[..., None]
+    P = (np.asarray(p) - np.asarray(q))[None, None] + d * D
+    z = np.maximum(P @ f, 1e-3); s = W / 2 / math.tan(math.radians(fov) / 2)
+    x = P @ h / z * s + W / 2 - .5; y = -(P @ o) / z * s + H / 2 - .5
+    V = np.stack([x - np.arange(W)[None], y - np.arange(H)[:, None]], -1).astype(np.float32) * lukker
+    return _træk(np.ascontiguousarray(c.astype(np.float32)), np.clip(V, -60, 60), 11)
+
+
 def tone(c, lys=1.0, kontrast=1.0):
     """Filmkurve: det lyseste bliver aldrig helt hvidt, og farven holdes for det meste (60 % lysstyrke, 40 % pr. farve)."""
     c = np.maximum(c * lys, 0)

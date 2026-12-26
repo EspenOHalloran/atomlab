@@ -12,7 +12,7 @@ import json, math, os, subprocess, sys, time
 import numpy as np
 from scipy import ndimage as nd
 from scipy.interpolate import CubicSpline, RectBivariateSpline
-from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, færdig, kamera_akser, stråler
+from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, bevægelse, færdig, kamera_akser, stråler
 
 HER = os.path.dirname(os.path.abspath(__file__))
 G = 8192            # det fine kort: 8193 × 8193 punkter med 20 m (164 × 164 km)
@@ -36,11 +36,11 @@ BILLEDER = {
 # Klippet: ind over calderaens sydlige kant, ned langs den 3 km høje væg og mod morgensolen.
 # Punkter på ruten (sekund, bredde, længde, km over nulpunktet, kompas, vinkel, krængning)
 RUTE = ('caldera_morgen', 72, [
-    (0, 17.6911, -133.5582, 21.6, 46, -5, -4),
-    (1.5, 17.7235, -133.5319, 21.42, 50, -10, -1),
-    (3.1, 17.7539, -133.4955, 20.8, 64, -13, 9),
-    (4.6, 17.7741, -133.455, 20.05, 83, -9, 14),
-    (6.0, 17.7863, -133.4105, 19.5, 97, -3, 11),
+    (0, 17.6992, -133.5522, 21.55, 46, -5, -4),
+    (1.6, 17.7235, -133.5319, 21.4, 50, -10, -1),
+    (3.2, 17.7498, -133.5016, 20.85, 63, -13, 8),
+    (4.7, 17.7681, -133.4672, 20.2, 81, -9, 14),
+    (6.0, 17.7782, -133.4348, 19.7, 95, -4, 12),
 ])
 
 
@@ -103,7 +103,7 @@ class Scene:
         s.luft = Luft(tau=S['tau']); s.skygge = Skygge(ra, y.slå, s.sol)
         kameraer = [c if not callable(c) else c(s) for c in kameraer]; s.kameraer = kameraer
         s.sc = sc = bl.ryd(); pix = min(math.radians(c[2]) for c in kameraer) / B
-        alle = [(c[0], c[1][2]) for c in kameraer]; åb = min(math.cos(math.radians(c[2]) * .62) for c in kameraer)
+        alle = [(c[0], c[1][2]) for c in kameraer[::8] + kameraer[-1:]]; åb = min(math.cos(math.radians(c[2]) * .62) for c in kameraer)
         n = G + 1; fil = lambda x: os.path.join(D, x)
         bl.gem_exr(fil('n_fin.exr'), bl.normalkort(f, ra, 0, 0, n)); bl.gem_exr(fil('n_ydre.exr'), bl.normalkort(y, ra, 0, 0, 4097))
         farve, *F = farvekort(D); foto = fil(f'foto_{navn}.png')
@@ -141,6 +141,7 @@ class Scene:
         f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith(navn)), key=os.path.getmtime)
         sol, him, dy = s.bl.læs_pas(f); os.remove(f)
         d, l = stråler(akser, fov, s.B, s.H); dist = np.where(dy > 4000, 0, dy * l)
+        s.d, s.dist = d, dist
         T, L, Ts = s.luft.regn(p, d, dist, s.sol, s.skygge)
         return T * (sol * s.luft.E * Ts + him) + L, dist > 0, a, time.time() - t
 
@@ -188,6 +189,8 @@ def main():
             if os.path.exists(f):
                 continue
             c, land, a, b = s.tegn(kam, 'k'); tid.append((a, b))
+            nabo = s.kameraer[i + 1] if i + 1 < len(s.kameraer) else s.kameraer[i - 1]  # lukketiden er et halvt billede
+            c = bevægelse(c, s.d, s.dist, kam, nabo, .5 if i + 1 < len(s.kameraer) else -.5)
             if e is None:  # den samme eksponering i hele klippet
                 m = len(s.kameraer) // 2; e = json.load(open(f'{ud}/e.json')) if os.path.exists(f'{ud}/e.json') else .38 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75))
                 json.dump(e, open(f'{ud}/e.json', 'w'))
