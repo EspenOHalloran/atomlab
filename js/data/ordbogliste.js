@@ -30,6 +30,8 @@ export const LINKS = {
   sammenfiltret: { gaa: ['opdagelser:bohr:sedlerne', 'Bohrs bog: Svarsedlerne'] },
   foton: { gaa: ['kvante:lys', 'Kvantefysik: Skyd med lys'] },
   kernekraft: { hvorfor: 'kernen' },
+  alfahenfald: { skærm: ['vaerksted', 'Atomværkstedet'] },
+  betahenfald: { skærm: ['vaerksted', 'Atomværkstedet'], gaa: ['kosmos:kilonova', 'Kosmos: Kilonova'] },
   bindingsenergi: { hvorfor: 'binding' },
   'kovalent-binding': { hvorfor: 'bygBinder' },
   'frit-par': { hvorfor: 'bygForm' },
