@@ -1,5 +1,5 @@
 // Liv L5: tegningerne til delen "Begyndelsen" (js/begyndelsen.js styrer dem, data i js/data/liv/begyndelsen.js).
-// Fire scener i én gruppe, og kun én er synlig ad gangen:
+// Fem scener i én gruppe, og kun én er synlig ad gangen (opstilling, Millers hele forsøg, ligger i js/liv/opstilling.js):
 // - kolbe: Millers kolbe med vand, der koger, gasserne som små molekyler (kemikernes farver fra js/molekyle3d.js), to
 //   elektroder og et lyn. Lynet rammer et molekyle metan og et ammoniak: De brækker i stykker, stykkerne bliver til et
 //   nyt stof (HCN) og hydrogen, og det nye synker ned i vandet. Vandet skifter farve, og prikker (aminosyrerne) kommer frem.
@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG, lavPrikTekstur } from '../scene3d.js';
 import { KERNE_FARVE } from '../molekyle3d.js';
 import { TRAPPEN, VAND_FARVER, RNA_START } from '../data/liv/begyndelsen.js';
+import { lavOpstilling } from './opstilling.js';
 
 // Basernes farver som i resten af Liv (js/liv/stige.js og kodehjul.js), U lyserød
 const BASE = { A: '#3ddc84', G: '#ffc93c', C: '#4ea8ff', U: '#ff8fc8' };
@@ -928,7 +929,7 @@ function lavTrappe() {
 // ---------- Det hele ----------
 export function lavBegyndelsenTegning() {
   const gruppe = new THREE.Group();
-  const scener = { kolbe: lavKolbe(), hinde: lavHinde(), rna: lavRna(), trappe: lavTrappe() };
+  const scener = { opstilling: lavOpstilling(), kolbe: lavKolbe(), hinde: lavHinde(), rna: lavRna(), trappe: lavTrappe() };
   for (const s of Object.values(scener)) {
     s.gruppe.visible = false;
     gruppe.add(s.gruppe);

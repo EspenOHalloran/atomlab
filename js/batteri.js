@@ -232,7 +232,8 @@ export function lavBatteri() {
   for (const s of Object.values(skilte)) husk(s, 'op', 3.2);
 
   // Skilte. De nederste står foran og under kassens forkant, så kantlinjen ikke går gennem teksten.
-  for (const [tekst, x, y, z, farve] of [['− Grafit', -7.4, -6.3, 2.7, '#c5cad6'], ['Elektrolyt', 0, -6.3, 2.7, '#8fd3ff'], ['Metaloxid +', 7.4, -6.3, 2.7, '#ff9f8f'], ['Skillevæg', 0, 5.8, 0, '#e8eeff']]) {
+  // "Skillevæg" er lysegrå og ikke hvid, for hvid er over grænsen for gløden og fik et skær som lampen (ønsket 26. december 2026)
+  for (const [tekst, x, y, z, farve] of [['− Grafit', -7.4, -6.3, 2.7, '#c5cad6'], ['Elektrolyt', 0, -6.3, 2.7, '#8fd3ff'], ['Metaloxid +', 7.4, -6.3, 2.7, '#ff9f8f'], ['Skillevæg', 0, 5.8, 0, '#ccd4ea']]) {
     const s = lavSkilt(tekst, farve);
     s.position.set(x, y, z);
     s.material.depthTest = false; // skiltene tegnes altid oven på kassen
@@ -450,24 +451,29 @@ function skilteStørrelse() {
   }
 }
 
-// Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 punkter).
+// Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 enheder), og er 64 enheder højt. Hver enhed
+// er SKILT_SKARP punkter, så bogstaverne er lidt skarpere, når skiltet er stort på skærmen. willReadFrequently: Lærredet tegnes
+// på processoren. Brugeren så stykker af bogstaverne mangle på pc'en (25. december 2026), og det kunne ikke genskabes i
+// testbrowseren. Det er et forsøg, ikke bekræftet på brugerens pc (docs/lige-nu/aabne-punkter.md)
+const SKILT_SKARP = 3;
 function lavSkilt(tekst, farve, højde = 1.2) {
   const c = document.createElement('canvas');
   const font = '700 30px system-ui, sans-serif';
-  let g = c.getContext('2d');
+  const g = c.getContext('2d', { willReadFrequently: true });
   g.font = font;
-  c.width = Math.max(256, Math.ceil(g.measureText(tekst).width + 24));
-  c.height = 64;
-  g = c.getContext('2d');
+  const bredde = Math.max(256, Math.ceil(g.measureText(tekst).width + 24));
+  c.width = bredde * SKILT_SKARP;
+  c.height = 64 * SKILT_SKARP;
+  g.scale(SKILT_SKARP, SKILT_SKARP); // (et nyt mål nulstiller lærredet, også skriften)
   g.font = font;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.fillStyle = farve;
-  g.fillText(tekst, c.width / 2, 34);
+  g.fillText(tekst, bredde / 2, 34);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
-  s.scale.set((c.width / 64) * højde, højde, 1);
+  s.scale.set((bredde / 64) * højde, højde, 1);
   s.userData.tekstBredde = ((g.measureText(tekst).width + 8) / 64) * højde; // (pasBatteri regner med teksten, ikke lærredet)
   return s;
 }

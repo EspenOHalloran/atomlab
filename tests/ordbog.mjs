@@ -25,6 +25,8 @@ const s1 = navne(søgOrd('neutr'));
 tjek('søgning: ord, hvor navnet passer, kommer først', s1.slice(0, 4).join() === 'Antineutrino,Neutrino,Neutron,Neutronstjerne', s1.join());
 tjek('søgning: store og små bogstaver er lige gode', navne(søgOrd('KVARK'))[0] === 'Kvark');
 tjek('søgning: bøjninger findes ("fotonerne" → Foton)', navne(søgOrd('fotonerne'))[0] === 'Foton');
+tjek('søgning: "betastråling" og "beta-plus-henfald" → Betahenfald, "alfastråling" → Alfapartikel', navne(søgOrd('betastråling'))[0] === 'Betahenfald' && navne(søgOrd('beta-plus-henfald'))[0] === 'Betahenfald' && navne(søgOrd('alfastråling'))[0] === 'Alfapartikel');
+tjek('"Den svage kernekraft" står under S, lige efter den stærke', navne(ORDNE).indexOf('Den svage kernekraft') > navne(ORDNE).indexOf('Den stærke kernekraft') && ORDNE.find((o) => o.id === 'svagkernekraft').ord === 'Den svage kernekraft');
 tjek('søgning: et ord, der ikke findes, giver ingenting', søgOrd('zzqx').length === 0);
 tjek('tom søgning viser alle', søgOrd('  ').length === ORDBOG.length);
 // Hvert link peger på et sted, hvor ordet faktisk står

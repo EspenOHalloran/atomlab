@@ -1202,6 +1202,26 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .beg-nøgle { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); z-index: 1; width: max-content; max-width: min(90%, 560px); margin: 0; padding: 5px 9px; border-radius: 10px; background: rgba(8, 12, 28, 0.6); font-size: 13px; text-align: center; color: var(--svag); pointer-events: none; } /* midt under tegningen (plan-begyndelsen-lyn.md afsnit 2) */
 .beg-nøgle:empty { display: none; }
 #begyndelsenVindue:has(.undertekst) .beg-nøgle { display: none; }
+/* Forsøget (Millers opstilling): skiltene ved glasset, dagene øverst og knappen til kolben */
+.beg-scener .knap:first-child { grid-column: 1 / -1; }
+.beg-skilte { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.beg-skilt { position: absolute; left: 0; top: 0; min-height: 34px; padding: 4px 11px; border-radius: 10px; border: 1px solid rgba(169, 203, 255, 0.4); background: rgba(8, 12, 28, 0.72); color: #dce6fb; font: inherit; font-size: 14px; font-weight: 600; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+.beg-skilt::after { content: ""; position: absolute; inset: -6px -4px; } /* 46 px at ramme med en finger */
+.beg-skilt::before { content: ""; position: absolute; right: 100%; top: 50%; width: 9px; height: 1px; background: rgba(169, 203, 255, 0.7); }
+.beg-skilt.til-venstre::before { right: auto; left: 100%; }
+.beg-skilt:hover, .beg-skilt.valgt { border-color: var(--accent); color: #fff; background: rgba(20, 52, 74, 0.86); }
+/* Øverst til venstre: Dér er der tomt, for dampens rør går øverst i midten */
+.beg-dag { position: absolute; left: 10px; top: 10px; z-index: 1; display: grid; justify-items: center; gap: 5px; width: 158px; padding: 7px 8px 8px; border-radius: 13px; background: rgba(8, 12, 28, 0.74); color: var(--tekst); font-size: 17px; font-variant-numeric: tabular-nums; text-align: center; pointer-events: none; transition: opacity 0.25s; }
+.beg-dag.tom { opacity: 0; }
+.beg-dag-prikker { display: flex; gap: 6px; }
+.beg-dag-prikker i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.16); }
+.beg-dag-prikker i.til { background: #ffc861; }
+.beg-dag-slut { font-size: 14px; color: #ffd98a; }
+.beg-dag-slut:empty { display: none; }
+.beg-kig { align-self: flex-start; min-height: 44px; }
+#beg-opstilling .kontakt { min-height: 44px; }
+@media (max-width: 1150px), (max-height: 500px) { .beg-dag { left: 6px; top: 6px; width: 104px; font-size: 15px; } .beg-dag-prikker { gap: 4px; } .beg-dag-prikker i { width: 8px; height: 8px; } .beg-dag-slut { font-size: 13px; line-height: 1.25; } }
+@media (max-height: 500px) and (orientation: landscape) { #beg-opstilling:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 8px; } #beg-opstilling .knap { grid-column: 1 / -1; } }
 /* Ikonet i menuen: en rund kolbe med rødt vand og et lyn */
 .ikon-begyndelsen { background:
   linear-gradient(160deg, #fff3bf, #ffd43b) 30px 12px / 9px 13px no-repeat,
