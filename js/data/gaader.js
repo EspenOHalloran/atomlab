@@ -109,6 +109,7 @@ export const GÅDER = [
     // kæmpestore sorte huller, der smelter sammen. "20 picometres — less than the diameter of a helium atom".
     scene: {
       start: 'Lyset fra den glødende skive bøjes rundt om hullet. Træk for at flyve rundt om det.',
+      vent: 'Et øjeblik. Computeren gør billedet af det sorte hul klar.',
       efter: 'I 2015 målte LIGO en tyngdebølge fra to sorte huller, der smeltede sammen. Sådan lyder den, lavet om til en tone.',
       ind: 'Vi flyver hen mod horisonten, kanten af det sorte hul.',
       inde: 'Her er horisonten. Hvad tror du, der er inde i midten?',
