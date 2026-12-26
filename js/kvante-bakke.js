@@ -34,9 +34,10 @@ const KUGLER_PR_SEK = 4;
 // Turen: så mange skal være landet i trin 1, 2, 3 og 4 (i trin 4 også mindst én, der smeltede sammen)
 const TUR_MÅL = { kugle: 10, proton: 100, tyk: 100, solen: 40 };
 const GREB_PX = 46; // så tæt på ringen (i px på skærmen) kan man tage fat
-// Apparaterne fra Blender og bakken af lys (js/kvante/bakke-blender.js) vises kun med ?bakke=blender. Uden den er alt som før, og intet nyt hentes
-const VIL_HAVE = new URLSearchParams(location.search).get('bakke') === 'blender';
-// Lampen over bordet (kun med Blender), og hvor meget den er dæmpet (0-1), så bølgen, linjen og bakken er det lyseste. Kuglerne får mere lys: De er ting
+// Alle får apparaterne fra Blender og bakken af lys (js/kvante/bakke-blender.js). De gamle former (js/kvante/bakke.js) er nødløsningen, hvis de
+// ikke kan hentes, og ?bakke=gammel viser dem altid og henter intet (til at sammenligne, tests/vaerktoejer/bakke-billeder.mjs)
+const VIL_HAVE = new URLSearchParams(location.search).get('bakke') !== 'gammel';
+// Lampen over bordet (kun sammen med apparaterne fra Blender), og hvor meget den er dæmpet (0-1), så bølgen, linjen og bakken er det lyseste. Kuglerne får mere lys: De er ting
 const BORDLAMPE = { pos: [-5, 7.6, 4.4], mål: [-0.2, 0, 0], styrke: 7, vinkel: 0.62 };
 const DÆMPET = { kugle: 0.2, bølge: 0.5, sol: 0.65 };
 
@@ -65,7 +66,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
   let træk = null; // { id, hvor: 'kant' | 'linje' } mens man trækker
   let fingerHolder = false; // "Skyd" i turens linje holdes nede
 
-  // ---------- Apparaterne fra Blender (?bakke=blender) ----------
+  // ---------- Apparaterne fra Blender (ikke med ?bakke=gammel) ----------
   // De hentes, når scenen åbnes første gang. Imens er scenen skjult, opdater venter, og kommer de ikke i tide, vises de gamle former uden lampen
   let ny = null; // modellen, når den er på
   let henter = null;
@@ -687,7 +688,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
       chance: () => chance(v.slags, v),
       holder: () => holder,
       synlig: () => bakke.gruppe.visible,
-      // Apparaterne fra Blender (null uden ?bakke=blender): er de på, lampens lys lige nu (0-1), og modellens billeder
+      // Apparaterne fra Blender (null med ?bakke=gammel): er de på, lampens lys lige nu (0-1), og modellens billeder
       blender: () => (VIL_HAVE ? { på: Boolean(ny), lys: ny?.lysNu(), teksturer: ny?.teksturer() ?? [], lampe: bordlampe.tilstand() } : null),
       // Bølgen lige nu: kører den, hvor langt er den, hvor stor er den ved x, og hvor meget lyser fangernes skærme
       pakke: (x = null) => ({ kører: bakke.pakkeKører(), t: bakke.pakkeTid(), ved: x == null ? null : bakke.bølgeVed(x), skærme: bakke.skærmLys() }),

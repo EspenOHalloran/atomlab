@@ -44,9 +44,10 @@ const LAMPE = new THREE.Vector3(-3.1, ATOM_Y, 1.4);
 const SKÆRM_AFSTAND = 2.0; // fra atomets midte langs strålen
 const ABSORBER = 0.35; // s, strålen er inde i atomet, før elektronen løftes
 const FALD_MÆRKE = 1.8; // s, mærket "3 → 2: rødt lys" står ved atomet
-// Apparaterne fra Blender (js/kvante/toner-blender.js) vises kun med ?toner=blender. Uden den er alt som før, og intet nyt hentes
-const VIL_HAVE = new URLSearchParams(location.search).get('toner') === 'blender';
-// Lampen over bordet (kun med Blender), og hvor meget den er dæmpet (0-1), så strengen, skyen og trappen er det lyseste
+// Alle får apparaterne fra Blender (js/kvante/toner-blender.js). Formerne herunder er nødløsningen, hvis de ikke kan hentes, og ?toner=gammel
+// viser dem altid og henter intet (til at sammenligne, tests/vaerktoejer/toner-billeder.mjs)
+const VIL_HAVE = new URLSearchParams(location.search).get('toner') !== 'gammel';
+// Lampen over bordet (kun sammen med apparaterne fra Blender), og hvor meget den er dæmpet (0-1), så strengen, skyen og trappen er det lyseste
 const BORDLAMPE = { pos: [-4.8, 7.4, 3.6], mål: [-0.4, 0.6, -0.4], styrke: 7, vinkel: 0.62 };
 const DÆMPET = { lab: 0.25, dal: 0.7, knips: 0.3, toner: 0.3, trin: 0.6, farver: 0.6, bund: 0.8 };
 const TRYK_PX = 60; // et tryk så tæt på atomet får elektronen til at falde
@@ -200,7 +201,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
     trappe: lavToning([trappe.trappeDel]),
   };
   const styrke = { streng: 1, lys: 1, atom: 1, trappe: 1 };
-  // ---------- Apparaterne fra Blender (?toner=blender) ----------
+  // ---------- Apparaterne fra Blender (ikke med ?toner=gammel) ----------
   // De hentes, når scenen åbnes første gang. Imens er scenen skjult, og kommer de ikke i tide, vises de gamle former uden den nye lampe
   let ny = null; // modellen, når den er på
   let skyggeNøgle = '';
@@ -1487,7 +1488,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
     // Til tests (?test): atomlabTest.kvante.toner
     testAdgang: () => ({
       synlig: () => gruppe.visible,
-      // Apparaterne fra Blender (null uden ?toner=blender): er de på, lampens lys lige nu (0-1), og modellens billeder
+      // Apparaterne fra Blender (null med ?toner=gammel): er de på, lampens lys lige nu (0-1), og modellens billeder
       blender: () => (VIL_HAVE ? { på: Boolean(ny), lys: ny?.lysNu(), teksturer: ny?.teksturer() ?? [], lampe: bordlampe.tilstand() } : null),
       valg: () => ({ ...v, trin: trappe.trin(), sidst }),
       // Som skyderne (tonen fra 0-100 og farven fra 0-1000), og direkte med en tone eller en bølgelængde

@@ -296,7 +296,7 @@ export function lavTrappe({ prikker = PRIKKER } = {}) {
       skiftTil(m);
       return true;
     },
-    // Svagere lys i trinene (Atomets toner med ?toner=blender): Kanterne er tynde og under grænsen for gløden, så trin 4, 5 og 6 kan ses hver for sig
+    // Svagere lys i trinene (Atomets toner med apparaterne fra Blender): Kanterne er tynde og under grænsen for gløden, så trin 4, 5 og 6 kan ses hver for sig
     dæmp() {
       kantMat.color.setRGB(0.30, 0.40, 0.66);
       for (const k of kanter) k.scale.y = 0.55;
