@@ -16,6 +16,8 @@ import { lavKontakt } from './kontakt.js';
 import { HVORFOR } from './data/hvorfor.js';
 import { øvelse } from './paneler.js';
 import { lavBakke, DYBDE } from './kvante/bakke.js';
+import { lavLampe } from './kvante/lampe.js';
+import { lavHentModel } from './blender/hent.js';
 import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb } from './forloeb.js';
 import { BAKKEN } from './data/forloeb/kvante-bakken.js';
 import {
@@ -32,6 +34,11 @@ const KUGLER_PR_SEK = 4;
 // Turen: så mange skal være landet i trin 1, 2, 3 og 4 (i trin 4 også mindst én, der smeltede sammen)
 const TUR_MÅL = { kugle: 10, proton: 100, tyk: 100, solen: 40 };
 const GREB_PX = 46; // så tæt på ringen (i px på skærmen) kan man tage fat
+// Apparaterne fra Blender og bakken af lys (js/kvante/bakke-blender.js) vises kun med ?bakke=blender. Uden den er alt som før, og intet nyt hentes
+const VIL_HAVE = new URLSearchParams(location.search).get('bakke') === 'blender';
+// Lampen over bordet (kun med Blender), og hvor meget den er dæmpet (0-1), så bølgen, linjen og bakken er det lyseste. Kuglerne får mere lys: De er ting
+const BORDLAMPE = { pos: [-5, 7.6, 4.4], mål: [-0.2, 0, 0], styrke: 7, vinkel: 0.62 };
+const DÆMPET = { kugle: 0.2, bølge: 0.5, sol: 0.65 };
 
 // vindue: #kvanteVindue. skilt: skiltet øverst i midten. ikoner: bølge, prik og kugle (som bænkens mærker).
 // efterTur: kaldes, når turen slutter (listen får ✓). startStriber: starter bænkens tur ("Næste tur").
@@ -57,6 +64,36 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
   let turTrin = null; // trinet i turen, der kører (eller null)
   let træk = null; // { id, hvor: 'kant' | 'linje' } mens man trækker
   let fingerHolder = false; // "Skyd" i turens linje holdes nede
+
+  // ---------- Apparaterne fra Blender (?bakke=blender) ----------
+  // De hentes, når scenen åbnes første gang. Imens er scenen skjult, opdater venter, og kommer de ikke i tide, vises de gamle former uden lampen
+  let ny = null; // modellen, når den er på
+  let henter = null;
+  let rullede = false; // var der kugler på banen i sidste billede? (så regnes skyggen igen)
+  const bordlampe = VIL_HAVE ? lavLampe(bakke.gruppe, BORDLAMPE) : null;
+  const hentModel = () => lavHentModel({
+    navn: 'Bordet', tekst: 'Henter bordet …', hent: () => import('./kvante/bakke-blender.js').then((m) => m.hentPynt()),
+    gruppe: bakke.gruppe, aktiv: () => aktiv, vis: () => frem(),
+    klæd(p) { ny = p; bakke.klædOm(p); },
+  });
+  const klar = () => bakke.gruppe.visible; // falsk, mens modellen hentes
+  function frem() {
+    bakke.gruppe.visible = true;
+    if (bordlampe) bordlampe.lys.visible = Boolean(ny); // (de gamle former har ingen lampe, og næste gang kan den nye være klar)
+    if (ny) bordlampe.tænd();
+    tegnLampe(0, true);
+    if (!aktiv) return;
+    kamera({ straks: !turTrin, blødt: Boolean(turTrin) });
+    tegnMærker();
+  }
+  function tegnLampe(dt, straks = false) {
+    if (!ny) return;
+    bordlampe.opdater(straks ? 100 : dt, DÆMPET[v.sol ? 'sol' : v.slags === 'kugle' ? 'kugle' : 'bølge']);
+    ny.lys(bordlampe.lys.intensity / BORDLAMPE.styrke);
+    const ruller = bakke.iLuften() > 0;
+    if (straks || ruller || rullede) bordlampe.nytSkygge();
+    rullede = ruller;
+  }
 
   // ---------- Mærkerne i scenen: fangernes navne, linjen, bakken og det, der er på vej ----------
   const mærker = {};
@@ -92,17 +129,21 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
 
   function start() {
     aktiv = true;
-    bakke.gruppe.visible = true;
+    if (VIL_HAVE) henter ??= hentModel();
+    bakke.gruppe.visible = !henter || henter.åbn();
     verden.styring.autoRotate = false;
     begrænsDrejning({ vandret: 0.55, lodret: 0.7 });
     verden.styring.maxPolarAngle = Math.PI / 2 - 0.04; // ikke under bordet
     $('kvHvorfor').innerHTML = BAKKE_KORT.map((id) => `<button class="hvorfor" data-hvorfor="${id}">${HVORFOR[id].spørgsmål}</button>`).join('');
     ændret();
     kamera({ straks: true });
+    if (henter && klar()) frem();
   }
 
   function stop() {
     aktiv = false;
+    henter?.luk();
+    bordlampe?.sluk();
     holder = false;
     fingerHolder = false;
     selvMål = 0;
@@ -229,7 +270,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
 
   // ---------- Hvert billede (kaldes af js/kvante.js, når Bakken er fremme) ----------
   function opdater(dt, tid) {
-    if (!aktiv) return;
+    if (!aktiv || !klar()) return;
     const kugle = v.slags === 'kugle';
     if (holder) {
       holdTid += dt;
@@ -259,6 +300,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
       for (const p of nu) land(p);
     }
     bakke.opdater(dt, tid);
+    tegnLampe(dt);
     // Mens der skydes, og noget er på vej, står højre panel tonet ned, til man rører det (F4, js/paneler.js)
     øvelse('kvante', iGang());
     tegnSkilt();
@@ -278,6 +320,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
   const vejTegnet = { nøgle: '' };
   function tegnMærker() {
     if (!aktiv) return;
+    if (!klar()) { for (const el of Object.values(mærker)) el.hidden = true; return; }
     const vis = {
       tilbage: true, igennem: true, linje: true, vej: true,
       bakke: v.sol || (bølgeNu() && bakke.pakkeIBakken()),
@@ -394,7 +437,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
   function lavTræk() {
     const lærred = verden.renderer.domElement;
     lærred.addEventListener('pointerdown', (h) => {
-      if (!aktiv || træk || h.button > 0) return;
+      if (!aktiv || !klar() || træk || h.button > 0) return;
       const hvor = grebNu();
       if (!hvor || !nærGreb(h.clientX, h.clientY, hvor) || !iPlan(h.clientX, h.clientY, hvor, tS)) return;
       // Hvor langt fra grebet man tog fat (så bakken ikke hopper under fingeren)
@@ -411,7 +454,7 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
     lærred.addEventListener('pointermove', (h) => {
       if (træk && h.pointerId === træk.id) return flytTræk(h.clientX, h.clientY);
       // Musen over et greb: markøren viser, at man kan trække (kun på pc)
-      if (!aktiv || træk || h.pointerType !== 'mouse') return;
+      if (!aktiv || !klar() || træk || h.pointerType !== 'mouse') return;
       const hvor = grebNu();
       const nær = Boolean(hvor) && nærGreb(h.clientX, h.clientY, hvor);
       if (nær || markør) lærred.style.cursor = nær ? (hvor === 'kant' ? 'ew-resize' : 'ns-resize') : '';
@@ -644,6 +687,8 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
       chance: () => chance(v.slags, v),
       holder: () => holder,
       synlig: () => bakke.gruppe.visible,
+      // Apparaterne fra Blender (null uden ?bakke=blender): er de på, lampens lys lige nu (0-1), og modellens billeder
+      blender: () => (VIL_HAVE ? { på: Boolean(ny), lys: ny?.lysNu(), teksturer: ny?.teksturer() ?? [], lampe: bordlampe.tilstand() } : null),
       // Bølgen lige nu: kører den, hvor langt er den, hvor stor er den ved x, og hvor meget lyser fangernes skærme
       pakke: (x = null) => ({ kører: bakke.pakkeKører(), t: bakke.pakkeTid(), ved: x == null ? null : bakke.bølgeVed(x), skærme: bakke.skærmLys() }),
       kugleX: () => bakke.kugleX(),

@@ -13,6 +13,8 @@
 Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle anbefalingerne (svarene står under "Jeres svar" dér): forløb 2 bygges nu, og Kvantefysik bygger trappen (hydrogen), som Lys' kort genbruger, forløb 3 først, den korte kernesætning for forløb 2, ingen energistige i Værkstedet nu ([ideer.md](../ideer.md)), og farveskyderen går ud i ultraviolet (lilla, "kan ikke ses"). Effort xhigh er tilladt. Alle fem PR'er (B1, B2, T1-T3) er lavet 2.-4. december 2026, og turen "Atomets toner" er lavet om fra bunden 6. december 2026 efter prøven ([arkivet](../arkiv/historik/kvantefysik.md)).
 
 ## Senest lavet
+**I gang: Gennem bakken fra Blender, kun med `?bakke=blender` (26. december 2026, grenen `claude/bakken-blender`, ingen PR endnu):** Første udgave er lavet: bordet, skinnen og fangerne fra Blender og bakken som rent lys. Næste session gør den færdig med [prompten](../prompt-bakken-blender-2.md) (tablet og telefon, målinger, test, billedet og dommen).
+
 **Atomets toner med apparater fra Blender, kun med `?toner=blender` (26. december 2026):** Bordet, stolperne, motoren, lampen og skærmen er rigtige apparater, og trappens lys er dæmpet, så trinene kan ses hver for sig ([billedet](../blender-proeve/toner.jpg), [dommen](../plan-grafisk-loeft.md#atomets-toner-dommen-26-december-2026), [koden](../kode/kvante-3.md)). Turen viser det samme som før, og ingen tekster er ændret.
 - **Valgt af Claude, kan ændres af jer:** Lampen står forrest til venstre (som ved Låsen), så motorens skygge ikke falder under atomet, og den er skruet ned i turen.
 - **Ikke prøvet:** Farten på Tab A11.

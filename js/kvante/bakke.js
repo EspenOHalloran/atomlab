@@ -56,10 +56,12 @@ export function lavBakke() {
   const kanter = [-1, 1].map(() => new THREE.Line(new THREE.BufferGeometry(), kantMat));
   gruppe.add(bakke, ...kanter);
   let bygget = '';
+  let lysbakke = null; // bakken af lys (js/kvante/bakke-lys.js), når apparaterne er fra Blender
   function bygBakke() {
     const nøgle = `${valg.tykkelse}|${valg.højde}`;
     if (nøgle === bygget) return;
     bygget = nøgle;
+    if (lysbakke) return lysbakke.byg(valg);
     const xMaks = Math.min(KANT_X, BREDDE * valg.tykkelse);
     const M = 140;
     const pos = [];
@@ -125,6 +127,7 @@ export function lavBakke() {
   const mørk = new THREE.MeshBasicMaterial({ color: 0x04060d });
   const fangerX = (side) => side * (KANT_X + FANGER.bredde / 2);
   const skærmLys = [];
+  const gamle = [bord, bordKant, skinne, bakke, ...kanter]; // skiftes ud, når apparaterne kommer fra Blender
   for (const side of [-1, 1]) {
     const kasse = new THREE.Mesh(new THREE.BoxGeometry(FANGER.bredde, FANGER.højde, FANGER.dybde), metal);
     kasse.position.set(fangerX(side), BORD_TOP + FANGER.højde / 2, 0);
@@ -142,6 +145,7 @@ export function lavBakke() {
     hul.rotation.y = -side * Math.PI / 2;
     hul.position.set(side * (KANT_X - 0.004), 0.17, 0);
     gruppe.add(kasse, skærm, lys, hul);
+    gamle.push(kasse);
   }
   const blinkLys = glød(0x9fe8ff, 0.9, 0);
   blinkLys.position.set(-KANT_X + 0.05, 0.2, 0);
@@ -414,6 +418,18 @@ export function lavBakke() {
     t,
     opdater,
     ryd,
+    // Apparaterne fra Blender (js/kvante/bakke-blender.js): De faste ting skiftes ud, bakken bliver af lys, og kuglerne får stål og skygge. Resten er det samme
+    klædOm(pynt) {
+      for (const m of gamle) { m.removeFromParent(); m.geometry.dispose(); m.material.dispose(); }
+      pynt.sæt(gruppe);
+      kugleMesh.material.dispose();
+      kugleMesh.material = pynt.kugle(kugleMesh.geometry);
+      kugleMesh.castShadow = true;
+      lysbakke = pynt.lysbakke(DYBDE);
+      gruppe.add(lysbakke.gruppe);
+      bygget = '';
+      bygBakke();
+    },
     // Bakkens tykkelse og højde (fra delen)
     sæt(nyt) {
       valg = { tykkelse: nyt.tykkelse, højde: nyt.højde, energi: nyt.energi ?? ENERGI, sol: Boolean(nyt.sol) };
