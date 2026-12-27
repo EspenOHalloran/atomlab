@@ -44,6 +44,16 @@
 - **Et rør, der går lodret,** gav "nan" i `sweep`, når bredden også pegede op. `roer` i `lav_opstilling.py` lader i stedet ringen følge banen.
 - **Slanger tæt på kameraet må ikke have under syv kanter,** heller ikke på tabletten.
 
+## Pladen med bakterier (27. december 2026, `billeder/liv/lav_plade.py` og `js/liv/plade-blender.js`)
+- **Klar plast kan bages med rigtig lysbrydning:** `scene.render.bake.view_from = 'ACTIVE_CAMERA'` bager det, man ser gennem plasten fra kameraets plads. Kanten fylder 4 KB. Det passer, når kameraet næsten altid står det samme sted.
+- **Klar plast på et sort bord ligner en mørk ramme** (første udgave lignede en tabletcomputer). 2,5 % mat hvid i plasten og et bord, der er mørkegråt i stedet for sort, var nok. 10 % var for meget: Så lignede den porcelæn.
+- **Se det i Blender først:** Et billede på 900 × 560 med støjfjerner tager 18 sekunder og viste formen, før der var skrevet en linje shader.
+- **Bag forholdet mellem lyset med og uden tingen,** og lad shaderen regne lampens kegle. Så kan bordet være uendeligt stort, og billedet fylder 4 KB. Det er tal og ikke en farve, så `tekstur` skal ikke have `true` (sRGB). Med det blev alt halvt så lyst.
+- **Data på en flade:** Et billede med ét punkt pr. felt og en shader, der lægger de fire nærmeste sammen, giver en måtte af bløde buler. Prikkernes pladser skal rystes (± 0,3 felt), ellers ligner det vævet stof.
+- **Tegn det forreste først, og bordet til sidst,** og spring opslag over, hvor der ingen data er. Det og støj regnet med `sin` tog scenen fra 119 til 59 ms.
+- **En åben flade med en skrå kant kan vende nedad** efter `mesh(..., ret=False)`. Geleens kant var usynlig og lignede en skygge. Tjek, at normalerne peger op.
+- **`liv-ab.mjs` målte først, før modellen var hentet.** Vent på `klar`, ellers måles en tom scene.
+
 ## Filmen over Olympus Mons, prøven (26. december 2026, `billeder/solsystem/lav_olympus_film.py` og `olympus_film_*.py`)
 - **Der findes et højdekort over Mars i 20 m** (USGS, CTX Analysis Ready Data på AWS, `astrogeo-ard`, CC0). Programmets kort har 220-520 m. Striberne passer ikke sammen af sig selv: En lå ca. 500 m forkert. Ret dem ind mod hinanden med krydskorrelation i felter, der er **normeret**. Uden det blev svaret altid 0.
 - **Knæk, ringe og sømme kommer ved kanten af det udfyldte.** Glat et bælte på ca. 14 punkter langs kanten. Gør det ikke, hvor der er skarpe kløfter: Ved skrænten blev de bløde.

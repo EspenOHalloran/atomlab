@@ -1,10 +1,12 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Liv PR 4).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 27. december 2026 (Liv PR 4b).*
 
-**Senest lavet (26. december 2026): Skrift og småting i Liv (Liv PR 4, kode-delen)**, gælder for alle, status prøve. Bogstaverne ved Genet, Kopien, "Skift et bogstav" og Ribosomet har basernes farver og gløder ikke til tåge. Gasserne i Kolben kan kendes fra hinanden, og elektroderne ligner metal. RNA'et ligger i vand med løse byggesten i stedet for blandt stjernerne. "Næste skridt" og farverne dækker ikke mere pladens og Kopiens skilte. DNA'ets rygrad går nu gennem kuglerne (en gammel fejl). Kode: [liv-ture.md](../kode/liv-ture.md) og [begyndelsen.md](../kode/begyndelsen.md).
+**Senest lavet (27. december 2026): Pladen fra Blender (Liv PR 4b)**, vises kun med `?plade=blender#liv`, **til I har set den**. En skål af klar plast på et mørkt laboratoriebord, gelé med en blød kant, en podenål, og bakterierne som en våd måtte, hvor man stadig ser hver prik. Pladen er vippet lidt. Turen, teksterne, modellen og farverne er de samme. Uden adressen er alt som før, og den gamle er også reserven. Kode: [liv-ture.md](../kode/liv-ture.md).
 
-**Næste i Liv:** Pladen med gelé og bakterier i Blender ([prompten](../prompt-liv-plade.md), jeres go 26. december 2026 gælder den også), først kun med `?plade=blender`. PR 3 (proteinet og ribosomet) har ikke et go.
+**Til jer:** Skal alle have pladen fra Blender? Prøv `?plade=blender#liv` (Tur 4, eller "Pladen" under Leg frit). Anbefaling: ja, hvis den kører glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/liv/plade.js` bliver sand, medmindre adressen siger `?plade=gammel`, og testen `liv-plade` rettes. Så bør "Ærligt talt" i Livs hjælp også have en sætning, for det ser mere ægte ud nu. Forslag: "Den rigtige plade var sort af blæk, og bakterierne var hvide. Farverne her viser, hvor mange fejl de har." (Faktatjekkes først.)
+
+**Næste i Liv:** PR 3 (proteinet og ribosomet) har ikke et go.
 
 **Til jer:** Skal alle have bordet fra Blender (Miller PR 2, kun med `?miller=blender#begyndelsen` til da)? Anbefaling: ja, hvis det kører lige så glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/begyndelsen.js` bliver sand, medmindre adressen siger `?miller=gammel`, og testen `miller-blender` rettes. Indgangen virker med begge borde. Turen venter ikke på hentningen, så første gang viser den stadig det enkle.
 
