@@ -70,7 +70,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
 
   // ---------- Hvert billede ----------
   function opdater(dt) {
-    if (!s || (!trin && !lab)) return;
+    if (!s || (!trin && !lab) || !tegning.klar()) return; // (bakterierne venter, mens pladen hentes)
     s.m.kør(dt * TEMPO * s.fart);
     if (trin === 'voks') {
       if (s.m.frø) tegning.sætSkilt({ tekst: skiltTid() });
@@ -111,7 +111,7 @@ export function lavFejlenDel({ tegning, vis, kamera, løs, panel, mission, stopp
 
   // ---------- Tryk i 3D ----------
   function tryk(stråle) {
-    if (!s || (!trin && !lab)) return false;
+    if (!s || (!trin && !lab) || !tegning.klar()) return false;
     const f = tegning.feltVed(stråle);
     if (!f) return false;
     const m = s.m;

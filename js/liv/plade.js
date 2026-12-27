@@ -4,10 +4,19 @@
 // Bakterierne er prikker i én InstancedMesh, én pr. felt i gitteret (færre med LAV_KVALITET). Prikker med en fejl har en
 // anden farve, også i feltet uden medicin (på den rigtige plade kunne man ikke se dem, "Ærligt talt" siger det).
 // Over pladen står et skilt (et lærred): båndenes styrke eller tiden og antallet af bakterier.
+// Med ?plade=blender (til I har set den) er skålen, geleen, bordet og bakteriernes våde måtte fra js/liv/plade-blender.js. Så ligger pladen på et
+// bord og er vippet lidt. Resten her er det samme for begge: modellen, skiltet, ringene, stregen og trykket. Kommer filerne ikke, står den gamle.
 
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { lavHentModel } from '../blender/hent.js';
 import { BÅND, OMRÅDER, LAG } from '../data/liv/plade.js';
+
+const VIL_HAVE = new URLSearchParams(location.search).get('plade') === 'blender';
+const HÆLD = THREE.MathUtils.degToRad(26); // så meget er pladen fra Blender vippet (også i lav_plade.py)
+const TON_IND = 0.6; // sekunder om at tone frem, når den er hentet
+const SKÅL = [11.3, -11.3 - 1.375]; // skålens yderside: halv bredde og bunden (y)
+const SKILT = [9.9, 1.2]; // skiltets underkant på den vippede plade (y og z): lige bag skålens kant. Det står op og vender mod kameraet
 
 export const PLADE_KOL = LAV_KVALITET ? 70 : 100; // søjler og rækker i gitteret
 const SIDE = 20; // pladens side (enheder)
@@ -42,6 +51,8 @@ export function lavPladeTegning() {
   const gruppe = new THREE.Group();
   const indhold = new THREE.Group(); // flyttes op og ned af sætLuft
   gruppe.add(indhold);
+  const vippet = new THREE.Group(); // pladen og alt på den. Den fra Blender ligger på et bord, så den er vippet
+  indhold.add(vippet);
   const kol = PLADE_KOL;
   const n = kol * kol;
   const c = SIDE / kol; // et felts side
@@ -101,7 +112,7 @@ export function lavPladeTegning() {
   streg.position.set(-SIDE / 2 + SIDE / OMRÅDER + 0.28, PLADE_Y, 0.05);
   streg.visible = false;
 
-  indhold.add(plade, kant, prikker, ringGruppe, skiltFlade, streg);
+  vippet.add(plade, kant, prikker, ringGruppe, skiltFlade, streg);
   const mats = [pladeMat, kantMat, prikMat, ringMat, skiltMat];
 
   let model = null;
@@ -113,6 +124,12 @@ export function lavPladeTegning() {
   let puls = false; // trin 4: prikkerne med en fejl i feltet uden medicin pulserer
   let pulsere = []; // de felter, der pulserer
   let ringListe = []; // [{ k, j, r }]
+  let ny = null; // skålen, geleen og bakterierne fra Blender, når de er på
+  let henter = null;
+  let startet = false; // hentningen er i gang, eller pladen er fremme
+  let klar = !VIL_HAVE; // en af de to plader står der
+  let ind = 1; // 0-1: toner frem, når den er hentet
+  let nårFremme = () => {}; // kaldes, når pladen er hentet (den har en anden form end den gamle, så kameraet skal stilles)
 
   // Pladen: et felt uden medicin og bånd, der bliver mørkere, med en tynd streg mellem dem
   function tegnBånd(navn) {
@@ -128,6 +145,7 @@ export function lavPladeTegning() {
     g.fillStyle = 'rgba(255, 255, 255, 0.10)';
     for (let o = 1; o < OMRÅDER; o++) if (niv[o] !== niv[o - 1]) g.fillRect((o * W) / OMRÅDER - 1, 0, 2, W);
     båndTekstur.needsUpdate = true;
+    ny?.sætBånd(niv.map((x) => FELT_FARVE[x]));
   }
 
   // Skiltet: { bånd: true } giver båndenes styrke, { tekst } en linje midt over pladen
@@ -177,21 +195,32 @@ export function lavPladeTegning() {
 
   const farve = (i) => tF.set(PRIK_FARVE[Math.max(0, model.r[i])]);
 
+  // Prikken i felt i får en skala (0 er væk). fødes: den er ny, så farven skal også sættes
+  function sætPrik(i, skala, fødes = false) {
+    if (ny) ny.sæt(i, model ? Math.max(0, model.r[i]) : 0, skala, 0.5 + uro(i, 1) * 0.6, 0.5 + uro(i, 2) * 0.6, puls && model.niveau[i] === 0 && model.r[i] > 0);
+    else {
+      prikker.setMatrixAt(i, skala > 0 ? sted(i, skala) : tM.makeScale(0, 0, 0));
+      if (fødes) prikker.setColorAt(i, farve(i));
+    }
+  }
+  function sendPrikker(farver = false) {
+    if (ny) return ny.send();
+    prikker.instanceMatrix.needsUpdate = true;
+    if (farver) prikker.instanceColor.needsUpdate = true;
+  }
+
   // Viser en ny model (eller den samme igen, fx efter et spring i turen): alt, der allerede er vokset, står fremme
   function vis(m) {
     model = m;
     if (lag !== m.lag) tegnBånd(m.lag);
     for (let i = 0; i < n; i++) {
       const levende = m.r[i] >= 0;
-      prikker.setMatrixAt(i, sted(i, levende ? 1 : 0));
-      if (levende) prikker.setColorAt(i, farve(i));
+      sætPrik(i, levende ? 1 : 0, levende);
     }
     m.tag();
     vokser = [];
     pulsere = [];
-    prikker.instanceMatrix.needsUpdate = true;
-    prikker.instanceColor.needsUpdate = true;
-    prikker.visible = true;
+    sendPrikker(true);
   }
 
   function tøm() {
@@ -201,8 +230,8 @@ export function lavPladeTegning() {
     puls = false;
     streg.visible = false;
     sætRinge([]);
-    for (let i = 0; i < n; i++) prikker.setMatrixAt(i, tM.makeScale(0, 0, 0));
-    prikker.instanceMatrix.needsUpdate = true;
+    for (let i = 0; i < n; i++) sætPrik(i, 0);
+    sendPrikker();
     sætSkilt(null);
   }
 
@@ -223,52 +252,119 @@ export function lavPladeTegning() {
     pulsere = [];
     if (puls && model) for (let i = 0; i < n; i++) if (model.niveau[i] === 0 && model.r[i] > 0) pulsere.push(i);
     if (!puls && model) {
-      for (let i = 0; i < n; i++) if (model.niveau[i] === 0 && model.r[i] > 0) prikker.setMatrixAt(i, sted(i, 1));
-      prikker.instanceMatrix.needsUpdate = true;
+      for (let i = 0; i < n; i++) if (model.niveau[i] === 0 && model.r[i] > 0) sætPrik(i, 1);
+      sendPrikker();
     }
   }
 
   function opdater(dt) {
+    if (!klar) return;
     tid += dt;
-    if (streg.visible) stregMat.opacity = synlighed * (ROLIG ? 0.85 : 0.6 + 0.3 * Math.sin(tid * 4));
+    if (ind < 1) {
+      ind = Math.min(1, ind + dt / TON_IND);
+      ton();
+    }
+    if (streg.visible) stregMat.opacity = fremme() * (ROLIG ? 0.85 : 0.6 + 0.3 * Math.sin(tid * 4));
     if (!model) return;
     let ændret = false;
     // Nye bakterier vokser frem
     const nye = model.tag();
     if (nye.length) {
       for (const i of nye) {
-        prikker.setColorAt(i, farve(i));
+        sætPrik(i, 0, true);
         vokser.push([i, 0]);
       }
-      prikker.instanceColor.needsUpdate = true;
+      sendPrikker(true);
     }
     if (vokser.length) {
       for (const v of vokser) {
         v[1] = Math.min(VOKS_TID, v[1] + dt);
         const t = v[1] / VOKS_TID;
-        prikker.setMatrixAt(v[0], sted(v[0], t * (2 - t)));
+        sætPrik(v[0], t * (2 - t));
       }
       vokser = vokser.filter((v) => v[1] < VOKS_TID);
       ændret = true;
     }
     if (puls && pulsere.length) {
       const s = 1.15 + 0.3 * Math.sin(tid * 6);
-      for (const i of pulsere) prikker.setMatrixAt(i, sted(i, s));
+      for (const i of pulsere) sætPrik(i, s);
+      ny?.sætPuls(0.12 + 0.12 * Math.sin(tid * 6));
       ændret = true;
     }
-    if (ændret) prikker.instanceMatrix.needsUpdate = true;
+    if (ændret) sendPrikker();
     // Ringene blinker blødt
-    if (ringListe.length) ringMat.opacity = synlighed * (ROLIG ? 0.9 : 0.65 + 0.3 * Math.sin(tid * 4));
+    if (ringListe.length) ringMat.opacity = fremme() * (ROLIG ? 0.9 : 0.65 + 0.3 * Math.sin(tid * 4));
   }
 
+  // Så meget ses pladen: overgangen mellem trinene gange toningen, når den er hentet
+  const fremme = () => synlighed * ind * ind * (3 - 2 * ind);
+  function ton() {
+    for (const m of mats) m.opacity = fremme();
+    ny?.sætSynlighed(fremme());
+  }
   function sætSynlighed(a) {
     synlighed = a;
-    gruppe.visible = a > 0.005;
-    for (const m of mats) m.opacity = a;
+    const ses = a > 0.005;
+    gruppe.visible = ses;
+    if (VIL_HAVE && ses && !startet) start();
+    if (VIL_HAVE && !ses) {
+      henter?.luk();
+      startet = klar = false;
+    }
+    vippet.visible = klar;
+    ton();
+  }
+
+  // ---------- Pladen fra Blender ----------
+  // Den hentes, første gang pladen åbnes. Imens står der ingenting, og bakterierne venter (klar)
+  function start() {
+    startet = true;
+    henter ??= lavHentModel({
+      hent: () => import('./plade-blender.js').then((m) => m.hentPlade()), navn: 'Pladen', tekst: 'Henter pladen …',
+      gruppe, aktiv: () => synlighed > 0.005, vis: () => frem(true), klæd,
+    });
+    if (henter.åbn()) frem(false);
+  }
+  function frem(medTon) {
+    klar = vippet.visible = true;
+    ind = medTon && !ROLIG ? 0 : 1;
+    ton();
+    if (medTon) nårFremme();
+  }
+  function klæd(lavNy) {
+    ny = lavNy({ kol, prikFarve: PRIK_FARVE });
+    ny.gruppe.position.y = PLADE_Y;
+    vippet.add(ny.gruppe);
+    vippet.rotation.x = -HÆLD;
+    // Den gamle plade er kun et mål for strålen (feltVed), og dens tegning frigives
+    for (const x of [plade, kant, prikker]) {
+      x.visible = false;
+      x.geometry.dispose();
+      x.material.dispose();
+    }
+    prikker.dispose();
+    båndTekstur.dispose();
+    skiltFlade.rotation.x = HÆLD;
+    skiltFlade.position.set(0, SKILT[0] + (STRIBE / 2) * Math.cos(HÆLD), SKILT[1] + (STRIBE / 2) * Math.sin(HÆLD));
+    for (const x of [streg, skiltFlade, ...ringe]) x.renderOrder = 2; // efter pladen (den nye er også gennemsigtig, så den kan tone)
+    ny.sætBånd((LAG[lag] ?? LAG.normal).map((x) => FELT_FARVE[x]));
+    if (model) vis(model);
+    ton();
+  }
+  const skiltTop = [SKILT[0] + STRIBE * Math.cos(HÆLD), SKILT[1] + STRIBE * Math.sin(HÆLD)];
+  // Pladens halve bredde og højde, som kameraet ser den fra afstanden d, og hvor langt dens midte er fra billedets midte. Det nederste er
+  // tættest på kameraet og ser større ud
+  function halvMål(d) {
+    if (!ny) return [...HALV, 0];
+    const set = (y, z) => { const k = d / (d + y * Math.sin(HÆLD) - z * Math.cos(HÆLD)); return [k, (y * Math.cos(HÆLD) + z * Math.sin(HÆLD)) * k]; };
+    const [k, ned] = set(SKÅL[1], 0);
+    const op = set(...skiltTop)[1];
+    return [SKÅL[0] * k + 0.5, (op - ned) / 2 + 0.3, (op + ned) / 2];
   }
 
   // Det felt (k, j som kommatal), en stråle rammer på pladen, eller null udenfor
   function feltVed(stråle) {
+    if (!klar) return null;
     plade.updateWorldMatrix(true, false);
     plan.setFromNormalAndCoplanarPoint(tV.set(0, 0, 1).transformDirection(plade.matrixWorld), plade.getWorldPosition(new THREE.Vector3()));
     const p = stråle.intersectPlane(plan, new THREE.Vector3());
@@ -292,10 +388,14 @@ export function lavPladeTegning() {
     gruppe,
     radius: HØJDE / 2,
     kol,
-    halvMål: () => HALV,
+    halvMål,
     // Så stor en del af vinduets højde er dækket øverst ("Næste skridt") og nederst (farverne). Pladen står
-    // imellem. synlig: vinduets halve højde i enheder
-    sætLuft(op, ned, synlig) { indhold.position.y = (ned - op) * synlig; },
+    // imellem. synlig: vinduets halve højde i enheder. midt: pladens midte (halvMål)
+    sætLuft(op, ned, synlig, midt = 0) { indhold.position.y = (ned - op) * synlig - midt; },
+    nårFremme: (f) => { nårFremme = f; },
+    klar: () => klar, // falsk, mens den fra Blender hentes
+    dækker: () => klar && Boolean(ny) && synlighed === 1 && ind === 1, // bordet fylder billedet, så væsken kan tegnes til sidst
+    blender: () => (VIL_HAVE ? { på: klar && Boolean(ny), klar, prik: ny?.prik, model, hjørner: () => [[-SKÅL[0], SKÅL[1], 0], [SKÅL[0], SKÅL[1], 0], [-SIDE / 2, ...skiltTop], [SIDE / 2, ...skiltTop]].map((q) => vippet.localToWorld(new THREE.Vector3(...q))) } : null), // (til testen og billederne)
     sætSynlighed,
     opdater,
     vis,

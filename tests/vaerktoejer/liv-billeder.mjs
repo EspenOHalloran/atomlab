@@ -1,6 +1,7 @@
 // Billeder af alle skærme i Liv og Begyndelsen, sat sammen på ark af tests/vaerktoejer/ark.py eller set enkeltvis (docs/review-liv.md).
 // Brug: node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [celle kerne …]   (tests/billeder/liv, JPG)
-// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). EFTER=navn sætter et ord bag på filens navn.
+// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). PLADE=blender tager pladen fra Blender (?plade=blender).
+// plade-ny, plade-vokser og plade-kant: tom, mens den første koloni vokser, og grenene ved båndene. EFTER=navn sætter et ord bag på filens navn.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('liv');
 const STØRRELSER = {
@@ -26,6 +27,7 @@ const SCENER = {
   protein: L('T.liv.proteinStart("genet"); for (let i = 0; i < 200 && T.liv.tilstandProtein() !== "færdig"; i++) T.liv.proteinSpol(1)'),
   ret: L('T.liv.proteinStart("ret")'),
   kopien: L('T.liv.kopiLab(); T.liv.kopiSpol(4)', 3500),
+  ...Object.fromEntries([['ny', null], ['vokser', 2.6], ['kant', 7.5]].map(([n, sek]) => [`plade-${n}`, { ...L('T.liv.pladeLab()', 2500), ...(sek ? { tryk: 'const p = T.liv.pladePunkt(4, 38); return p', bagefter: `T.liv.fejlenSpol(${sek})` } : {}) }])),
   plade: { ...L('T.liv.pladeLab()', 2500), tryk: 'const p = T.liv.pladePunkt(4, 8); return p', bagefter: 'T.liv.fejlenSpol(40)' },
   kolbe: L('T.begyndelsen.vælgScene("kolbe"); T.begyndelsen.spol(3)', 3000, 'begyndelsen'),
   hinde: L('T.begyndelsen.vælgScene("hinde"); [...document.querySelectorAll("button")].find((k) => k.offsetParent && k.textContent.trim() === "Dryp fedtstof").click(); T.begyndelsen.spol(9)', 2500, 'begyndelsen'),
@@ -39,6 +41,8 @@ const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
 async function tag(navn) {
   const S = SCENER[navn];
   const ctx = await b.newContext(STØRRELSER[størrelse]);
+  // Reservens ur (6 s) får 60 s, så en travl maskine også når at hente pladen fra Blender
+  if (process.env.PLADE) await ctx.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   await ctx.addInitScript(() => {
     const taget = { taget: 1 };
     localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { opskriften: taget, ordene: taget, kopien: taget, fejlen: taget, begyndelsen: taget } }));
@@ -49,13 +53,15 @@ async function tag(navn) {
   p.setDefaultTimeout(90000);
   p.on('pageerror', (e) => console.log(navn, 'pageerror:', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !m.text().includes('willReadFrequently')) console.log(navn, m.type(), m.text().slice(0, 600)); });
-  await p.goto(`${ADRESSE}/?test${process.env.GAMMEL ? '&celle=gammel' : ''}#${S.del}`);
+  await p.goto(`${ADRESSE}/?test${process.env.GAMMEL ? '&celle=gammel' : ''}${process.env.PLADE ? `&plade=${process.env.PLADE}` : ''}#${S.del}`);
   await p.waitForFunction((d) => { const t = globalThis.atomlabTest?.[d]; return t && (d === 'liv' ? t.aktiv() : t.opdateres()); }, S.del, { polling: 200 });
   if (navn.startsWith('celle')) await p.waitForFunction(() => atomlabTest.liv.celleKlar(), null, { polling: 200 });
   if (process.env.UDEN_UI) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
   await p.waitForTimeout(1500);
   await p.evaluate((kode) => { const T = atomlabTest; return new Function('T', kode)(T); }, S.kode); // eslint-disable-line no-new-func
   await p.waitForTimeout(S.vent * 2);
+  // Er den nye plade ikke på (reserven efter 6 sekunder), så stop: Ellers viser "efter" den gamle
+  if (process.env.PLADE && navn.startsWith('plade')) await p.waitForFunction(() => atomlabTest.liv.plade()?.på, null, { polling: 200, timeout: 30000 });
   if (S.tryk) { // et tryk i 3D, og så spoles tiden frem
     const pt = await p.evaluate((kode) => new Function('T', kode)(atomlabTest), S.tryk);
     await p.mouse.click(pt.x, pt.y);
