@@ -66,3 +66,7 @@
 - **Q. Bogstaver og gasser i Liv** (ny, 26. december 2026)
   - *Hvor:* Liv › "Tur 3: Kopien" og Begyndelsen › "Kolben" og "RNA'et".
   - *Hold øje med:* Kan bogstaverne læses på tabletten? Kan han se, hvilke molekyler der er ens i kolben?
+- **R. Pladen med bakterier fra Blender** (ny, 27. december 2026)
+  - *Hvor:* `?plade=blender#liv`, "Tur 4: Fejlen, der hjalp" og bagefter Pladen under Leg frit. Så `?maal&plade=blender#liv` på Tab A11, mens bakterierne vokser.
+  - *Vælg:* Skal alle have den? Kører den lige så glat som den gamle?
+  - *Hold øje med:* Kan han se, at det er en skål med gelé og bakterier? Er prikkerne lette at ramme, og kan han finde den gule prik i trin 4?
