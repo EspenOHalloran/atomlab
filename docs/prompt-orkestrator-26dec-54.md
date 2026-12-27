@@ -1,6 +1,6 @@
 # Prompt: Orkestrator (54)
 
-*Forberedt af orkestrator (53), session_01VDmQu9Gw5hzWeahusAwxm6, 26. december 2026 kl. ca. 22.25 dansk tid. **Model: Opus. Effort: medium.** (53) er led 6 af 8, så (54) bliver led 7. Led 8 kan ikke bestille tjek, så (54) skal beholde sine tjek, til brugeren selv starter en ny orkestrator.*
+*Forberedt af orkestrator (53), session_01VDmQu9Gw5hzWeahusAwxm6, 26. december 2026 kl. ca. 22.25 dansk tid. **Model: Opus. Effort: medium.** (53) er led 6 af 8, så (54) bliver led 7. Led 8 kan ikke bestille tjek, så (54) skal beholde sine tjek, til brugeren selv starter en ny orkestrator.* **Afløst: Den næste prompt er [prompt-orkestrator-27dec-55.md](prompt-orkestrator-27dec-55.md), og status rettes dér.**
 
 Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events` (altid `limit` 10 eller mindre), `get_environment` og `update_environment` (svaret viser hele listen over domæner tre gange), `get_session` og `lige-nu.md` fylder mest.
 
@@ -9,11 +9,11 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen:** 75 % var brugt 26. december kl. ca. 17.40 dansk tid. Den nulstilles 31. december kl. 22.
 
 ## Kører (kl. 22.55 dansk tid)
-1. **Liv PR 4** (session_01VDmQuAQpsTUgj3rYh1t8vf, spor Molekyler, høj, [prompt](prompt-liv-4.md)), startet kl. ca. 23.30 dansk tid. Den kører også hele testsamlingen som afslutning (ikke kørt siden #1177). **Miller er færdig:** PR 2 (#1183) og PR 3 (#1186, indgangen i turen) er merget. Bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren har fået før og efter i (54)'s chat og er spurgt, om alle skal have det (ikke besvaret, anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`.
+1. **Liv: pladen i Blender** (session_01VDmQu9quDuBz5hd8LSs644, spor Molekyler, høj, [prompt](prompt-liv-plade.md)), startet kl. ca. 00.37 dansk tid. Vises kun med `?plade=blender`, til brugeren har set den. Liv PR 4 (#1188) er merget. Hele testsamlingen er kørt med den: 116 af 118 bestod, og `kvante-laas` og `kvante-trappe` fejlede sammen med andre og bestod alene (åbne punkter). **Miller er færdig:** PR 2 (#1183) og PR 3 (#1186, indgangen i turen) er merget. Bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren har fået før og efter i (54)'s chat og er spurgt, om alle skal have det (ikke besvaret, anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`.
 2. **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet, [prompt](prompt-maalinger.md)) og **prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus, [prompt](prompt-proeven-soen.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De tæller ikke som arbejdssessioner.
 3. **Batteriets skilte** er merget (PR #1175), og sessionen er arkiveret. Målesessionen spørger brugeren, om bogstaverne er hele på pc'en. **Rettelsen er et forsøg.** Hjælper den ikke, er skrifttypen (Segoe UI) den næste mistanke, ikke undersøgt.
 
-**Færdigt hos (53), vist til brugeren og arkiveret:** "Se introen" (#1173), ordbogens tre opslag (#1177) og Miller PR 1 (#1178, scenen "Forsøget"). Efter #1177 er hele testsamlingen ikke kørt (kun de 22 berørte): kør den som afslutning, når Miller er færdig.
+**Færdigt hos (53), vist til brugeren og arkiveret:** "Se introen" (#1173), ordbogens tre opslag (#1177) og Miller PR 1 (#1178, scenen "Forsøget").
 
 ## Brugerens svar 26. december kl. ca. 22.20
 "1) gå med din anbefaling 2) start en session med konkrete spørgsmål du gerne vil have svar på. 1 ad gangen. 3) Lav en konkret session (evt sonnet) til at instruere mig og modtage måling / feedback. 4) hvad er det med forbedringer af Liv? Det kan vi da evt tage med hvis det ikke er alt for stort."
@@ -28,7 +28,7 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Køen
 1. Miller er færdig, på nær svaret om bordet fra Blender.
-2. Liv PR 4 (kører, se ovenfor).
+2. Liv PR 4 er merget, på nær pladen i Blender (kører, se ovenfor).
 3. Rettelser fra prøverne og målingerne. De går forud for Liv. **Fundet indtil nu på Tab A11** (tallene står i `docs/maalinger/version-1-2026-12.md`, måske stadig på grenen `claude/maalinger-2026-12-26`):
    - **Først: Stå på månerne** (kl. 22.50 dansk tid): 70 billeder/s i snit, men 53 ryk på 235 s. 377, 334 og 230 ms, når Europa, Enceladus og Titan hentes (nye shadere), og ca. 30 ryk på 50-124 ms på Europa efter "Næste >" (årsagen er ikke undersøgt). Målesessionen melder, at brugeren mærkede hakkene, så de vejer tungere end Kvantefysik.
    - **Derefter: Stå på Mars (Naukluft):** 53 billeder/s, 48 ryk på 68 s, de største 325 ms (ny shader), 201 ms (når skarpheden skifter) og 184 ms (filer hentes). Målesessionen melder, at brugeren også mærkede hakkene her.
@@ -36,6 +36,7 @@ Navngiv chatten "Orkestrator (54)". Læs [prompt-orkestrator.md](prompt-orkestra
    - Liv: 76-90 billeder/s, fint.
    - Batteriet: turens boks dækker skiltet "Metaloxid +" i trin 1 og 2 på pc (1440 × 900).
 4. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem.
+   - Testen `kvante-trappe` (fejlet tre gange sammen med andre, venter fast 400 ms) rettes i Småting, fx sammen med hakkene.
 5. Liv PR 3, kun ved ja.
 
 **Et ja, der sendes videre, tæller ikke** i en session, hvor tilladelsessystemet har afvist noget. Brugeren skal svare direkte i den chat. Afvises en merge, så gå ikke uden om det.
