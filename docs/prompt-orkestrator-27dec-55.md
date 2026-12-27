@@ -8,8 +8,8 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ugegrænsen:** 75 % var brugt 26. december kl. ca. 17.40 dansk tid. Den nulstilles 31. december kl. 22.
 
-## Kører (27. december kl. 00.45 dansk tid)
-1. **Liv: pladen i Blender** (session_01VDmQu9quDuBz5hd8LSs644, spor Molekyler, høj, [prompt](prompt-liv-plade.md)), startet kl. ca. 00.37 dansk tid. Vises kun med `?plade=blender`, til brugeren har set den. Liv PR 4 (#1188) er merget. Hele testsamlingen er kørt med den: 116 af 118 bestod, og `kvante-laas` og `kvante-trappe` fejlede sammen med andre og bestod alene (åbne punkter). **Miller er færdig:** PR 2 (#1183) og PR 3 (#1186, indgangen i turen) er merget. Bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren har fået før og efter i (54)'s chat og er spurgt, om alle skal have det (ikke besvaret, anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`.
+## Kører (27. december kl. 01.20 dansk tid): ingen arbejdssessioner
+1. **Liv PR 4 er færdig:** #1188 (gælder for alle) og pladen i Blender (#1191, vises kun med `?plade=blender#liv`). Hele testsamlingen er kørt med #1188: 116 af 118 bestod, og `kvante-laas` og `kvante-trappe` fejlede sammen med andre og bestod alene (åbne punkter). Pladen kørte kun `--ændret` (9 af 9). **Miller er færdig:** PR 2 (#1183) og PR 3 (#1186, indgangen i turen) er merget. Bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren har fået før og efter i (54)'s chat og er spurgt, om alle skal have det (ikke besvaret, anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`.
 2. **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet, [prompt](prompt-maalinger.md)) og **prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus, [prompt](prompt-proeven-soen.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De tæller ikke som arbejdssessioner.
 3. **Batteriets skilte** er merget (PR #1175), og sessionen er arkiveret. Målesessionen spørger brugeren, om bogstaverne er hele på pc'en. **Rettelsen er et forsøg.** Hjælper den ikke, er skrifttypen (Segoe UI) den næste mistanke, ikke undersøgt.
 
@@ -21,6 +21,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Spørgsmål til brugeren, ét ad gangen
 0. **Stillet af (54) 26. december og ubesvaret:** "Skal alle have det nye bord i Millers forsøg, hvis det kører lige så glat på Tab A11?" (anbefaling: ja). Målesessionen er bedt om at måle det. Stil det først, og så nr. 1.
+0b. **Bakteriepladen fra Blender (ikke stillet endnu, kun nævnt):** Skal alle have den? (anbefaling: ja, hvis den kører glat på Tab A11, punkt R i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/liv/plade.js`, og en faktatjekket sætning i "Ærligt talt" (forslaget står i [lige-nu/molekyler.md](lige-nu/molekyler.md)). Millers bord og pladen kan skiftes i samme session.
 1. **Stillet 26. december kl. ca. 22.25:** "Skal proteinet og ribosomet (Liv PR 3) bygges efter 31. december, eller skal de vente til efter version 1?" (anbefaling: efter 31. december). Ved ja: skriv prompten efter [review-liv.md](review-liv.md) PR 3 (Opus xhigh).
 2. Filmen over Olympus Mons: stillet kl. 20.10, ikke besvaret. Anbefalingen er at vente, til version 1 er prøvet ([planen](plan-olympus-film.md)). Der er ikke ja til mere end prøve 1 og 2. Spørg først igen, når version 1 er prøvet.
 3. Adgang til `www.nsa.gov` til én sætning i Låsens "Ærligt talt".
@@ -29,7 +30,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Køen
 1. Miller er færdig, på nær svaret om bordet fra Blender.
-2. Liv PR 4 er merget, på nær pladen i Blender (kører, se ovenfor).
+2. Liv PR 4 er færdig, på nær svaret om pladen fra Blender.
 3. Rettelser fra prøverne og målingerne. De går forud for Liv. **Fundet indtil nu på Tab A11** (tallene står i `docs/maalinger/version-1-2026-12.md`, måske stadig på grenen `claude/maalinger-2026-12-26`):
    - **Først: Stå på månerne** (kl. 22.50 dansk tid): 70 billeder/s i snit, men 53 ryk på 235 s. 377, 334 og 230 ms, når Europa, Enceladus og Titan hentes (nye shadere), og ca. 30 ryk på 50-124 ms på Europa efter "Næste >" (årsagen er ikke undersøgt). Målesessionen melder, at brugeren mærkede hakkene, så de vejer tungere end Kvantefysik.
    - **Derefter: Stå på Mars (Naukluft):** 53 billeder/s, 48 ryk på 68 s, de største 325 ms (ny shader), 201 ms (når skarpheden skifter) og 184 ms (filer hentes). Målesessionen melder, at brugeren også mærkede hakkene her.
