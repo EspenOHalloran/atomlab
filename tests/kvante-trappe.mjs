@@ -65,7 +65,8 @@ await page.waitForFunction(() => atomlabTest.aktiv?.() === 'kvante' && atomlabTe
 // Et rigtigt tryk på "Atomets toner" i listen øverst i venstre panel (en tur, der kører, slutter)
 await page.click('#kvante [data-kv-scene="toner"]');
 await page.waitForFunction(() => atomlabTest.kvante.scene() === 'toner', null, { timeout: 10000, polling: 100 });
-await page.waitForTimeout(400);
+// (vent på scenen selv, ikke en fast tid: Sammen med andre tests var strengen ikke vist efter 400 ms)
+await page.waitForFunction(() => { const k = atomlabTest.kvante; return k.toner.synlig() && !k.synlig() && k.skilt().titel === 'Strengen rokker kun lidt'; }, null, { timeout: 20000, polling: 100 }).catch(() => {});
 const s1 = await T(() => {
   const k = atomlabTest.kvante;
   return {
@@ -152,7 +153,7 @@ tjek('faldet: fra trin 3 falder elektronen af sig selv til trin 2 (rødt lys, 65
 await T(() => { const t = atomlabTest.kvante.toner; t.forfra(); t.løft(5); t.spol(0.9); });
 const p = await T(() => atomlabTest.kvante.toner.atomPunkt());
 await page.mouse.click(p.x, p.y);
-await page.waitForTimeout(150);
+await page.waitForFunction(() => atomlabTest.kvante.toner.fald(), null, { timeout: 10000, polling: 50 }).catch(() => {});
 const s5 = await T(() => ({ fald: atomlabTest.kvante.toner.fald(), trin: atomlabTest.kvante.toner.trappe().trin }));
 tjek('et tryk på atomet: elektronen på trin 5 falder med det samme til trin 2 (434 nm, blåt)', s5.fald?.join() === '5,2,434' && s5.trin === 2, JSON.stringify(s5));
 

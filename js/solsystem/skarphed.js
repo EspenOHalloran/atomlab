@@ -96,6 +96,9 @@ export function lavSkarphedVagt({ auto = AUTO, navn = 'Stå på Mars' } = {}) {
     },
     // Lige før landskabet ses (fx når flyvningen ned starter): den lave skarphed med det samme, hvis den hjalp her før
     forud,
+    // Man bliver, men kameraet flytter sig (puslespillet på Europa, gåturen på Titan): Hjalp den lave skarphed, bliver den,
+    // uden at lærredet skifter størrelse frem og tilbage. Ellers fuld skarphed og en ny måling, som når man letter.
+    bliv() { if (!forud()) this.slip(); },
     // Måleruden (?maal): en fast skarphed (null = fuld skarphed og automatisk igen)
     manuel(x) {
       sætSkarpLoft(x);
