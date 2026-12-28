@@ -959,13 +959,14 @@ export default {
         }
       });
     }
-    // Landskabets shadere og dem, der regner skyggerne og AO: så snart kameraet står stille over stedet, mens billederne
+    // Landskabets net, dets shadere og dem, der regner skyggerne og AO: så snart kameraet står stille over stedet, mens billederne
     // stadig hentes. Før blev de startet, mens kameraet fløj ned, "i baggrunden", men på Tab A11 (Mali) stod billedet
     // stille i op til 325 ms midt i flyvningen (måling 26. december 2026, docs/maalinger/version-1-2026-12.md).
     function lavStåShadere(vent) {
       const land = landskaber.get(vent.krater)?.land;
-      if (!land || vent.regne) return;
+      if (!land || vent.regne || (vent.stille = (vent.stille ?? 0) + 1) < 4) return; // (flyvningens sidste billeder først)
       vent.regne = 'i gang';
+      land.lavNet();
       const nu = () => aktiv && vent === ståVent;
       let mangler = 1 + land.regneShadere.length;
       const én = () => { if (--mangler === 0) vent.regne = 'klar'; };

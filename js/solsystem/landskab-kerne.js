@@ -290,7 +290,7 @@ export function lavStykker(retninger, ringe, maks) {
 export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false, skygger = true, rød = false, strimmel = null, glid = false, regneSenere = false }) {
   glid = glid && kant && skygger;
   const [retninger, ringe] = net ?? (TEST_HURTIG ? [256, 300] : LAV_KVALITET ? [640, 640] : [1024, 900]);
-  const stykker = lavStykker(retninger, ringe, maks);
+  let stykker = []; // (nettet laves i lavNet: 26-44 ms i testbrowseren, så Stå på Mars venter med det, til kameraet står stille)
   const tom = new THREE.DataTexture(new Uint8Array([128, 0, 0, 255]), 1, 1);
   tom.needsUpdate = true;
   const hvid = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
@@ -368,6 +368,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   }
   // Nettets stykker med overfladens materiale (lagt i gruppe)
   function lavNet(mat, gruppe) {
+    if (!stykker.length) stykker = lavStykker(retninger, ringe, maks);
     stykker.forEach(({ geo, midt }) => {
       const m = new THREE.Mesh(geo, mat);
       m.frustumCulled = false;

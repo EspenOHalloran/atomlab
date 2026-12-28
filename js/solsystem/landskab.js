@@ -752,7 +752,9 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
   }
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: lavVertex(J), fragmentShader: lavFragment(J), defines: STEN_FULD ? { STEN_FULD: '' } : {} });
   mat.extensions = { derivatives: true };
-  kerne.lavNet(mat, gruppe);
+  // Nettet laves først, når kameraet står stille over stedet (lavNet, mars.js), ikke midt i flyvningen ned
+  let harNet = false;
+  const lavNet = () => { if (!harNet) { harNet = true; kerne.lavNet(mat, gruppe); } };
 
   // Himlen
   const hu = {
@@ -898,6 +900,7 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
     },
     // Før landskabet vises (G1 trin 3, del 3): regn ét helt skyggelag. Giver true, når alle lag er regnet.
     forbered: kerne.forbered,
+    lavNet,
     // Shaderne, der regner skyggerne, AO og blokkenes skyggekort (mars.js laver dem, når kameraet står stille)
     regneShadere: [kerne.lavRegneShadere, ...(blokke ? [blokke.lavRegneShadere] : [])],
     // Højden under stedet (m over nulpunktet)

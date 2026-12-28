@@ -56,6 +56,23 @@ await s.waitForTimeout(1500);
 let efter = await programmer(s);
 tjek('Europa: ingen nye shadere fra kloden er vist, til man står på isen', efter === vedVist, `${vedVist} → ${efter}`);
 
+// Puslespillet (28. december 2026, målingen 26. december: ca. 30 ryk på 50-124 ms efter "Næste >"): Hjalp den lave
+// skarphed på isen, bliver den i puslespillet og på vejen ned igen, og der laves ingen nye shadere
+await s.evaluate(() => { const v = atomlabTest.solsystem.fænomen().skarphed(); v.beslut(20, 60, 1.5); v.beslut(50, 60, 1.5); });
+const skarp = () => s.evaluate(() => atomlabTest.solsystem.fænomen().skarphed().test().tilstand);
+const skarpe3 = [await skarp()];
+await s.evaluate(() => atomlabTest.solsystem.fænomen().pusleOp());
+skarpe3.push(await skarp());
+await vent(s, () => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f.tilstand() === 'pusle'; });
+skarpe3.push(await skarp());
+await s.waitForTimeout(500);
+await s.evaluate(() => atomlabTest.solsystem.fænomen().pusleNed());
+await vent(s, () => { const f = atomlabTest.solsystem.fænomen(); f.hop(); return f.stillet(); });
+skarpe3.push(await skarp());
+efter = await programmer(s);
+tjek('puslespillet: den lave skarphed bliver hele vejen, og ingen nye shadere', skarpe3.join() === 'lav,lav,lav,lav' && efter === vedVist, `${skarpe3} ${vedVist} → ${efter}`);
+await s.evaluate(() => atomlabTest.solsystem.fænomen().skarphed().glemHusket());
+
 // Skyggerne: strimlen i trinnet Tablet, og de grove skygger, mens Solen flytter sig
 const strimmel = await s.evaluate(async () => {
   const m = await import('/js/maaner/isverden.js');
