@@ -1,7 +1,7 @@
 // Sammenligner farten i to udgaver af Liv uden grafikkort, skiftevis i samme kørsel, så en travl maskine rammer dem ens. Løkken er stoppet, så kun
 // den, der måles, tegner. Kun forholdet betyder noget.
 // Brug: FOER=http://localhost:8766 node tests/vaerktoejer/liv-ab.mjs [tablet|pc] [trin …]      (FOER: main i en anden mappe, git worktree)
-// plade-fuld er pladen fuld af bakterier. PLADE=blender måler pladen fra Blender (?plade=blender) mod den gamle.
+// plade-fuld er pladen fuld af bakterier. PLADE=gammel måler den gamle plade (?plade=gammel) mod den fra Blender.
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const [størrelse = 'tablet', ...valgt] = process.argv.slice(2);
 const TRIN = valgt.length ? valgt : ['celle', 'kerne', 'kromosom', 'stige', 'atomer', 'ret', 'kopien', 'plade'];
@@ -19,7 +19,7 @@ for (const adresse of [process.env.FOER ?? 'http://localhost:8766', ADRESSE]) {
   p.setDefaultTimeout(90000);
   p.on('pageerror', (e) => console.log('pageerror:', e.message));
   p.on('console', (m) => { if (m.type() === 'error') console.log('FEJL, tallene gælder ikke:', m.text().slice(0, 300)); }); // (en shader, der ikke kan oversættes, er hurtig: den tegner intet)
-  await p.goto(`${adresse}/?test${process.env.PLADE && adresse === ADRESSE ? `&plade=${process.env.PLADE}` : ""}#liv`);
+  await p.goto(`${adresse}/?test${process.env.PLADE && adresse !== ADRESSE ? `&plade=${process.env.PLADE}` : ""}#liv`);
   await p.waitForFunction(() => globalThis.atomlabTest?.liv?.aktiv() && atomlabTest.liv.celleKlar(), null, { polling: 200 });
   await p.evaluate(async () => {
     window.V = (await import('/js/scene3d.js')).verden;

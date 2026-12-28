@@ -1,6 +1,6 @@
 // Billeder af alle skærme i Liv og Begyndelsen, sat sammen på ark af tests/vaerktoejer/ark.py eller set enkeltvis (docs/review-liv.md).
 // Brug: node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [celle kerne …]   (tests/billeder/liv, JPG)
-// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). PLADE=blender tager pladen fra Blender (?plade=blender).
+// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). PLADE=gammel tager den gamle plade (?plade=gammel).
 // plade-ny, plade-vokser og plade-kant: tom, mens den første koloni vokser, og grenene ved båndene. EFTER=navn sætter et ord bag på filens navn.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('liv');

@@ -1,5 +1,5 @@
 // Bordet, stativet og apparaterne om Millers glas fra Blender (docs/kode/begyndelsen.md): bytter holder i js/liv/opstilling.js ud med formerne
-// fra billeder/miller/opstilling.glb (billeder/miller/lav_opstilling.py). Vises med ?miller=blender, til I har set det. Glasset, vandet,
+// fra billeder/miller/opstilling.glb (billeder/miller/lav_opstilling.py). Alle får det. ?miller=gammel viser det enkle bord. Glasset, vandet,
 // dampen og gnisten er kodens egne, og målene er de samme.
 //
 // Lyset: Intet på bordet flytter sig, så lampens lys på træet er bagt med skyggerne (lys.webp). På tingene regnes lampen her (en fast retning),

@@ -24,8 +24,8 @@ import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 const SCENER = ['opstilling', 'kolbe', 'hinde', 'rna', 'trappe'];
-// Bordet, stativet og apparaterne i Forsøget fra Blender (js/liv/opstilling-blender.js): kun med ?miller=blender, til I har set det
-const VIL_HAVE = new URLSearchParams(location.search).get('miller') === 'blender';
+// Bordet, stativet og apparaterne i Forsøget fra Blender (js/liv/opstilling-blender.js). ?miller=gammel viser det enkle bord
+const VIL_HAVE = new URLSearchParams(location.search).get('miller') !== 'gammel';
 const TONING = 260; // ms for hver halvdel af toningen mellem to scener (stilguiden A10)
 // Turens indgang (sekunder på scenens ur, dt): Hele opstillingen står stille til glid, så glider billedet ind i den store kolbe til fremme.
 // Fra mørk toner det ud, og ved skift er scenen Kolben (og toner ind igen). Næsten fire sekunder i alt

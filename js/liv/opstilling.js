@@ -184,7 +184,7 @@ function lavGlas(uniforms) {
 }
 
 // ---------- Det, der bæres: pladen, varmen, stangen og elektroderne ----------
-// Enkelt med vilje: Det er reserven for bordet, stativet og apparaterne fra Blender (js/liv/opstilling-blender.js, vises med ?miller=blender)
+// Enkelt med vilje: Det er reserven for bordet, stativet og apparaterne fra Blender (js/liv/opstilling-blender.js, ?miller=gammel)
 function lavHolder() {
   const holder = new THREE.Group();
   holder.name = 'holder';
