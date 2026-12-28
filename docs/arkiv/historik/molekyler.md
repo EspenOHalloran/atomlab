@@ -2,6 +2,8 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/molekyler.md](../../lige-nu/molekyler.md) flyttes hertil ordret, nyeste øverst (fra 7. november 2026). Det, der er ældre, står i den lukkede [historik.md](../historik.md).*
 
+**Senest lavet (27. december 2026): Pladen fra Blender (Liv PR 4b)**, vises kun med `?plade=blender#liv`, **til I har set den**. En skål af klar plast på et mørkt laboratoriebord, gelé med en blød kant, en podenål, og bakterierne som en våd måtte, hvor man stadig ser hver prik. Pladen er vippet lidt. Turen, teksterne, modellen og farverne er de samme. Uden adressen er alt som før, og den gamle er også reserven. Kode: [liv-ture.md](../kode/liv-ture.md).
+
 **Senest lavet (26. december 2026): Skrift og småting i Liv (Liv PR 4, kode-delen)**, gælder for alle, status prøve. Bogstaverne ved Genet, Kopien, "Skift et bogstav" og Ribosomet har basernes farver og gløder ikke til tåge. Gasserne i Kolben kan kendes fra hinanden, og elektroderne ligner metal. RNA'et ligger i vand med løse byggesten i stedet for blandt stjernerne. "Næste skridt" og farverne dækker ikke mere pladens og Kopiens skilte. DNA'ets rygrad går nu gennem kuglerne (en gammel fejl). Kode: [liv-ture.md](../../kode/liv-ture.md) og [begyndelsen.md](../../kode/begyndelsen.md).
 
 **Senest lavet (26. december 2026): Indgangen i turen "Begyndelsen" (Miller PR 3)**, status prøve. Trin 1 begynder med hele Millers opstilling: Varmen og gnisten er tændt, dampen og dråberne løber rundt, og efter knap fire sekunder er man gledet ind i den store kolbe, hvor turen er som før. "Næste ›" og et tryk i scenen springer over, og med "reducer bevægelse" begynder turen i Kolben. Kode: [begyndelsen.md](../kode/begyndelsen.md).
