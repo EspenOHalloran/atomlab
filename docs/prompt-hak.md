@@ -12,7 +12,7 @@
 3. **Kassen i Kvantecomputeren, Tab A11:** 220 ms ved "Næste". Brugeren: "det hakkede kun lidt". Haster ikke.
 4. **Ild og Supernova ved start, Tab A11:** 498 ms (435 ms shadere) og 487 ms (shaderen "kaempestjerne" 434 ms). Ikke bekræftet, at de kan mærkes.
 5. **Millers forsøg ved start, Tab A11:** 760-938 ms. Målesessionen melder, at brugeren ikke mærkede hak. Lad det være, medmindre rettelsen er gratis.
-6. **Introturen:** RTX 4060 (3440 × 1440, Høj): 94 billeder/s, 31 ryk, de største 591 ms. Iris Xe (Høj): 34 billeder/s, 487 ryk, og brugeren så "nogle enkelte forstyrrende hak". Det vides ikke hvor. **Ret ikke noget her, før brugeren har svaret:** Mange af dem kan ligge bag den sorte pause.
+6. **Introturen:** RTX 4060 (3440 × 1440, Høj): 94 billeder/s, 31 ryk, de største 591 ms. Brugeren mærkede ingen stop dér. Iris Xe (Høj): 34 billeder/s, 487 ryk, og brugeren så "nogle enkelte forstyrrende hak". Det vides ikke hvor. **Ret ikke noget her, før brugeren har svaret:** Mange af dem kan ligge bag den sorte pause.
 
 **Regler:**
 - Et stop bag et sløret eller sort billede er i orden. Et stop i en bevægelse er ikke. Flyt hellere arbejdet hen bag ventebilledet end at love, at det sker i baggrunden.

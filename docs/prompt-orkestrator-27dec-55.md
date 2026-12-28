@@ -11,7 +11,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Kører (28. december kl. 12.30 dansk tid): ingen arbejdssessioner
 1. **Liv PR 4 er færdig:** #1188 (gælder for alle) og pladen i Blender (#1191, vises kun med `?plade=blender#liv`). Hele testsamlingen er kørt med #1188: 116 af 118 bestod, og `kvante-laas` og `kvante-trappe` fejlede sammen med andre og bestod alene (åbne punkter). Pladen kørte kun `--ændret` (9 af 9). **Miller er færdig:** PR 2 (#1183) og PR 3 (#1186, indgangen i turen) er merget. Bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren har fået før og efter i (54)'s chat og er spurgt, om alle skal have det (ikke besvaret, anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`.
 2. **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet, [prompt](prompt-maalinger.md)) og **prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus, [prompt](prompt-proeven-soen.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De tæller ikke som arbejdssessioner.
-3. **Batteriets skilte** er merget (PR #1175), og sessionen er arkiveret. Målesessionen spørger brugeren, om bogstaverne er hele på pc'en. **Rettelsen er et forsøg.** Hjælper den ikke, er skrifttypen (Segoe UI) den næste mistanke, ikke undersøgt.
+3. **Batteriets skilte** (PR #1175) er løst: Målesessionen melder 28. december, at alle bogstaver er hele på pc'en ("batteriet ser fint ud"). Punktet "Skiltene i Batteriet mangler stykker af bogstaverne" i [åbne punkter](lige-nu/aabne-punkter.md) kan flyttes til arkivet.
 
 **Færdigt hos (53), vist til brugeren og arkiveret:** "Se introen" (#1173), ordbogens tre opslag (#1177) og Miller PR 1 (#1178, scenen "Forsøget").
 
@@ -21,7 +21,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Spørgsmål til brugeren, ét ad gangen
 0. **Millers bord (stillet af (54), venter på et direkte ja):** "Må jeg gøre bordet fra Blender til det, alle ser i Millers forsøg?" Målt på Tab A11: 79 billeder/s mod 74 med det enkle. Målesessionen melder, at brugeren sagde: "Blender er bedst. Bemærkede ingen hak". Anbefaling: ja.
-0a. **Introturen:** Hvor i turen var de forstyrrende hak på den bærbare (og var der nogen på pc'en)? Spurgt af (54), ikke besvaret.
+0a. **Introturen:** Hvor i turen var de forstyrrende hak på den bærbare (Iris Xe, Høj)? Spurgt af (54), ikke besvaret. På pc'en er der intet at rette ("jeg mærkede ikke stop. intet at bemærke", meldt af målesessionen).
 0b. **Bakteriepladen fra Blender (ikke stillet endnu, kun nævnt):** Skal alle have den? (anbefaling: ja, hvis den kører glat på Tab A11, punkt R i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/liv/plade.js`, og en faktatjekket sætning i "Ærligt talt" (forslaget står i [lige-nu/molekyler.md](lige-nu/molekyler.md)). Millers bord og pladen kan skiftes i samme session.
 1. **Stillet 26. december kl. ca. 22.25:** "Skal proteinet og ribosomet (Liv PR 3) bygges efter 31. december, eller skal de vente til efter version 1?" (anbefaling: efter 31. december). Ved ja: skriv prompten efter [review-liv.md](review-liv.md) PR 3 (Opus xhigh).
 2. Filmen over Olympus Mons: stillet kl. 20.10, ikke besvaret. Anbefalingen er at vente, til version 1 er prøvet ([planen](plan-olympus-film.md)). Der er ikke ja til mere end prøve 1 og 2. Spørg først igen, når version 1 er prøvet.
@@ -46,7 +46,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Et ja, der sendes videre, tæller ikke** i en session, hvor tilladelsessystemet har afvist noget. Brugeren skal svare direkte i den chat. Afvises en merge, så gå ikke uden om det.
 
-**Lovet brugeren:** Hakkene på månerne og Mars rettes samlet. Målingerne til det er nu kommet, og prompten er klar: **[prompt-hak.md](prompt-hak.md) (Opus xhigh, spor Småting). Start den som det første,** den kræver ikke et nyt svar. Målesessionen mangler kun bakteriepladen på Tab A11 og skiltene i Batteriet på pc.
+**Lovet brugeren:** Hakkene på månerne og Mars rettes samlet. Målingerne til det er nu kommet, og prompten er klar: **[prompt-hak.md](prompt-hak.md) (Opus xhigh, spor Småting). Start den som det første,** den kræver ikke et nyt svar. Målesessionen mangler kun bakteriepladen på Tab A11.
 
 ## Oversigterne
 - **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 24 af 26 færdige. Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`. De færdige rækker skal stå først.
