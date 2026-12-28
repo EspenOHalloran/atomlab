@@ -65,3 +65,6 @@
   - *Hvor:* `?plade=blender#liv`, "Tur 4: Fejlen, der hjalp" og bagefter Pladen under Leg frit. Så `?maal&plade=blender#liv` på Tab A11, mens bakterierne vokser.
   - *Vælg:* Skal alle have den? Kører den lige så glat som den gamle?
   - *Hold øje med:* Kan han se, at det er en skål med gelé og bakterier? Er prikkerne lette at ramme, og kan han finde den gule prik i trin 4?
+- **S. Hakkene på månerne og Mars** (ny måling, 28. december 2026, Tab A11, ca. 5 minutter)
+  - *Månerne:* Åbn `?maal#solsystem:staamaaner`, land på Europa, tryk "Nulstil" i måleren, tryk "Næste ›", læg de tre flager, og tryk "Kopiér". *Mars:* Åbn `?maal#solsystem:mars`, flyv til Gale, tryk "Nulstil", tryk "🧍 Stå på Mars" (Naukluft), kig rundt i 20 sekunder, og tryk "Kopiér".
+  - *Hold øje med:* Hakker puslespillet? Står billedet stille, mens I flyver ned mod Mars? Venter I længere over stedet end før (det må højst være et halvt sekund)?

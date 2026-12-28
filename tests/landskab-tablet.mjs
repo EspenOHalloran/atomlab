@@ -56,6 +56,20 @@ tjek('de skarpe skygger er regnet i strimler (flere billeder pr. lag)', !t.regne
 
 // Hakkene på Mars (28. december 2026, målingen 26. december på Tab A11): Der laves ingen nye shadere, mens kameraet
 // flyver ned, eller efter at tæppet er begyndt at tone ud, og hjalp den lave skarphed før, er den der fra tæppet og ned
+// (som i maaner-tablet.mjs: lad som om browseren kan oversætte shadere i baggrunden, som Chrome på Tab A11)
+await s.addInitScript(() => {
+  const org = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (t, ...a) {
+    const gl = org.call(this, t, ...a);
+    if (gl && t === 'webgl2' && !gl.prøveBaggrund) {
+      gl.prøveBaggrund = true;
+      const ext = gl.getExtension.bind(gl), param = gl.getProgramParameter.bind(gl);
+      gl.getExtension = (n) => (n === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 0x91b1 } : ext(n));
+      gl.getProgramParameter = (p, n) => (n === 0x91b1 ? true : param(p, n));
+    }
+    return gl;
+  };
+});
 await s.evaluate(() => localStorage.setItem('atomlabSkarphedLav', '["Stå på Mars"]'));
 await s.reload();
 await s.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'));
