@@ -329,8 +329,8 @@ export function lavPladeTegning() {
     });
     if (henter.åbn()) frem(false);
   }
-  // Pladens shadere blev før lavet i ét billede, mens stigen tonede ud, og det gav et stop midt i bevægelsen (218 ms på Tab A11). Nu venter de, til
-  // overgangen er slut og kun væsken ses, og så laves de én ad gangen
+  // Pladens shadere blev før lavet i ét billede, så snart filerne var hentet (et stop på 218 ms på Tab A11), og det kunne være midt i overgangen.
+  // Nu venter de, til den er slut og kun væsken ses, og så laves de én ad gangen
   const iRo = () => new Promise((f) => { if (synlighed === 1) f(); else nårRo = f; });
   async function forbered(lavNy) {
     const færdig = lavNy({ kol, prikFarve: PRIK_FARVE });

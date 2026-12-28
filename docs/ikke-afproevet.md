@@ -54,14 +54,12 @@
   - *Hvor:* Solsystemet › Uranus › "▶ Start flyby", hele turen på Tab A11. Nyt er Nordpolen (nr. 2) og Ariel (nr. 5).
   - *Hold øje med / spørg:* Bliver turen for lang? Hvorfor er toppen af Uranus lysere? Hvordan kan man se, at Ariels overflade er ung?
 - **P. Millers forsøg** (ny, 26. december 2026)
-  - *Hvor:* Liv › Begyndelsen › Forsøget. Først uden hjælp: Tænder han varmen og gnisten og spoler ugen af sig selv? Så `?maal#begyndelsen` på Tab A11, mens ugen spoles, og det samme med det nye bord: `?maal&miller=blender#begyndelsen`.
-  - *Vælg:* Skal alle have det nye bord (`?miller=blender#begyndelsen`)? Kører det lige så glat som det enkle?
+  - *Hvor:* Liv › Begyndelsen › Forsøget. Først uden hjælp: Tænder han varmen og gnisten og spoler ugen af sig selv?
   - *Indgangen i turen* (Miller PR 3): Tag turen med ▶ Tur. Er de knap fire sekunder for lange eller for korte, og kan man se, at man kommer ind i den store kolbe? Kører det glat på Tab A11?
   - *Hold øje med / spørg:* Kan han følge dampen hele vejen rundt? Prøver han en uge uden gnist? Spørg bagefter: Hvad er havet, luften, lynet og regnen? Er skiltene lette at ramme med en finger?
 - **Q. Bogstaver og gasser i Liv** (ny, 26. december 2026)
   - *Hvor:* Liv › "Tur 3: Kopien" og Begyndelsen › "Kolben" og "RNA'et".
   - *Hold øje med:* Kan bogstaverne læses på tabletten? Kan han se, hvilke molekyler der er ens i kolben?
-- **R. Pladen med bakterier fra Blender** (ny, 27. december 2026)
-  - *Hvor:* `?plade=blender#liv`, "Tur 4: Fejlen, der hjalp" og bagefter Pladen under Leg frit. Så `?maal&plade=blender#liv` på Tab A11, mens bakterierne vokser.
-  - *Vælg:* Skal alle have den? Kører den lige så glat som den gamle?
-  - *Hold øje med:* Kan han se, at det er en skål med gelé og bakterier? Er prikkerne lette at ramme, og kan han finde den gule prik i trin 4?
+- **R. Pladen med bakterier** (fra Blender, for alle fra 28. december 2026)
+  - *Måling på Tab A11 (dig alene, ca. 3 min.):* Åbn `?maal#liv`, vent 10 sekunder, og tryk "Nulstil" i måleren. Tryk "Stigen" og så "Sæt bakterier på pladen" (under Pladen i Leg frit). Se godt efter, mens stigen toner ud, og pladen kommer: Hakker det? Sæt en bakterie, lad pladen gro til, og tryk "Kopiér". Før var der et stop på 218 ms, da pladen blev hentet. Det gælder kun den første gang, pladen åbnes, så genindlæs siden, hvis du vil prøve igen.
+  - *Med din søn:* "Tur 4: Fejlen, der hjalp" og bagefter Pladen under Leg frit. Kan han se, at det er en skål med gelé og bakterier? Er prikkerne lette at ramme, og kan han finde den gule prik i trin 4?
