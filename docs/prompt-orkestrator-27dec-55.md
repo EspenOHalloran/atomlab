@@ -22,7 +22,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Spørgsmål til brugeren, ét ad gangen
 0. **Millers bord (stillet af (54), venter på et direkte ja):** "Må jeg gøre bordet fra Blender til det, alle ser i Millers forsøg?" Målt på Tab A11: 79 billeder/s mod 74 med det enkle. Målesessionen melder, at brugeren sagde: "Blender er bedst. Bemærkede ingen hak". Anbefaling: ja.
 0a. **Introturen:** Hvor i turen var de forstyrrende hak på den bærbare (Iris Xe, Høj)? Spurgt af (54), ikke besvaret. På pc'en er der intet at rette ("jeg mærkede ikke stop. intet at bemærke", meldt af målesessionen).
-0b. **Bakteriepladen fra Blender (ikke stillet endnu, kun nævnt):** Skal alle have den? (anbefaling: ja, hvis den kører glat på Tab A11, punkt R i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/liv/plade.js`, og en faktatjekket sætning i "Ærligt talt" (forslaget står i [lige-nu/molekyler.md](lige-nu/molekyler.md)). Millers bord og pladen kan skiftes i samme session.
+0b. **Bakteriepladen fra Blender (ikke stillet endnu, kun nævnt):** Skal alle have den? (anbefaling: ja, hvis den kører glat på Tab A11, punkt R i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/liv/plade.js`, og en faktatjekket sætning i "Ærligt talt" (forslaget står i [lige-nu/molekyler.md](lige-nu/molekyler.md)). Millers bord og pladen kan skiftes i samme session. **Målt på Tab A11 28. december:** Blender 67 billeder/s (95 % under 22 ms), den gamle 72 (95 % under 19 ms), et stop på 218 ms, når pladen hentes, og 1.754 billeder lagt i grafikkortet mod 75 (106 ms i alt, årsagen er ikke undersøgt: sandsynligvis det lille billede med bakterierne, der opdateres, mens de vokser). Skal ses efter i koden, før den bliver standard.
 1. **Stillet 26. december kl. ca. 22.25:** "Skal proteinet og ribosomet (Liv PR 3) bygges efter 31. december, eller skal de vente til efter version 1?" (anbefaling: efter 31. december). Ved ja: skriv prompten efter [review-liv.md](review-liv.md) PR 3 (Opus xhigh).
 2. Filmen over Olympus Mons: stillet kl. 20.10, ikke besvaret. Anbefalingen er at vente, til version 1 er prøvet ([planen](plan-olympus-film.md)). Der er ikke ja til mere end prøve 1 og 2. Spørg først igen, når version 1 er prøvet.
 3. Adgang til `www.nsa.gov` til én sætning i Låsens "Ærligt talt".
@@ -46,7 +46,7 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Et ja, der sendes videre, tæller ikke** i en session, hvor tilladelsessystemet har afvist noget. Brugeren skal svare direkte i den chat. Afvises en merge, så gå ikke uden om det.
 
-**Lovet brugeren:** Hakkene på månerne og Mars rettes samlet. Målingerne til det er nu kommet, og prompten er klar: **[prompt-hak.md](prompt-hak.md) (Opus xhigh, spor Småting). Start den som det første,** den kræver ikke et nyt svar. Målesessionen mangler kun bakteriepladen på Tab A11.
+**Lovet brugeren:** Hakkene på månerne og Mars rettes samlet. Målingerne til det er nu kommet, og prompten er klar: **[prompt-hak.md](prompt-hak.md) (Opus xhigh, spor Småting). Start den som det første,** den kræver ikke et nyt svar. Målelisten er færdig og merget (28. december). Målesessionen (session_01VDmQuADQ3f78FygnDtCue5) kan arkiveres, når brugeren har svaret på det sidste dér.
 
 ## Oversigterne
 - **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 24 af 26 færdige. Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`. De færdige rækker skal stå først.
