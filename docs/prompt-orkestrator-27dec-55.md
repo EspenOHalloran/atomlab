@@ -9,7 +9,9 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen:** 75 % var brugt 26. december kl. ca. 17.40 dansk tid. Den nulstilles 31. december kl. 22.
 
 ## Status hos (55), session_01VDmQu7YTfvpa7t68UPyDTT (28. december, går forud for resten af filen)
-- **Kører:** Hakkene på månerne og Mars (session_01VDmQu9cjx8zRhJcLdmJbU7, gren `claude/hak`, Småting) og Millers bord og pladen til alle (session_01VDmQu7KkSdzyVdZrTv4E92, gren `claude/miller-plade-alle`, Molekyler).
+- **Kører (28. december kl. 13.50): ingen arbejdssessioner,** og ingen tjek er bestilt. Merget: Millers bord og pladen til alle (#1205) og hakkene på månerne og Mars (#1206). Ingen af dem er målt på Tab A11 efter rettelsen.
+- **Venter på brugeren:** måling af punkt R og S i [ikke-afproevet.md](ikke-afproevet.md), prøven med sønnen, og svaret på, om proteinet og ribosomet (Liv PR 3) skal vente til efter version 1 (anbefaling: ja, ændret af (55), fordi de også skal prøves).
+- **Næste:** [prompt-hak-2.md](prompt-hak-2.md) (kassen, Ild og Supernova) efter målingen af S. Ventetiden på Mars kan være vokset 0,4-0,8 s (skøn): Er den for lang, kan shaderne laves ved Gale.
 - **Spørgsmål 0 og 0b er besvaret:** "Ja" til, at både Millers bord og bakteriepladen fra Blender bliver det, alle ser.
 - **Spørgsmål 0a er besvaret:** "Lad Introen være som den er". Der rettes ikke hak i introturen (punkt 6 i [prompt-hak.md](prompt-hak.md) udgår).
 
