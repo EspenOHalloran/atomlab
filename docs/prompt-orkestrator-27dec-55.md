@@ -8,6 +8,11 @@ Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ugegrænsen:** 75 % var brugt 26. december kl. ca. 17.40 dansk tid. Den nulstilles 31. december kl. 22.
 
+## Status hos (55), session_01VDmQu7YTfvpa7t68UPyDTT (28. december, går forud for resten af filen)
+- **Kører:** Hakkene på månerne og Mars (session_01VDmQu9cjx8zRhJcLdmJbU7, gren `claude/hak`, Småting) og Millers bord og pladen til alle (session_01VDmQu7KkSdzyVdZrTv4E92, gren `claude/miller-plade-alle`, Molekyler).
+- **Spørgsmål 0 og 0b er besvaret:** "Ja" til, at både Millers bord og bakteriepladen fra Blender bliver det, alle ser.
+- **Spørgsmål 0a er besvaret:** "Lad Introen være som den er". Der rettes ikke hak i introturen (punkt 6 i [prompt-hak.md](prompt-hak.md) udgår).
+
 ## Kører (28. december kl. 12.30 dansk tid): ingen arbejdssessioner
 1. **Liv PR 4 er færdig:** #1188 (gælder for alle) og pladen i Blender (#1191, vises kun med `?plade=blender#liv`). Hele testsamlingen er kørt med #1188: 116 af 118 bestod, og `kvante-laas` og `kvante-trappe` fejlede sammen med andre og bestod alene (åbne punkter). Pladen kørte kun `--ændret` (9 af 9). **Miller er færdig:** PR 2 (#1183) og PR 3 (#1186, indgangen i turen) er merget. Bordet fra Blender vises kun med `?miller=blender#begyndelsen`. Brugeren har fået før og efter i (54)'s chat og er spurgt, om alle skal have det (ikke besvaret, anbefaling: ja, hvis det kører lige så glat på Tab A11, punkt P i [ikke-afproevet.md](ikke-afproevet.md)). Ved ja: `VIL_HAVE` i `js/begyndelsen.js`.
 2. **Målingerne** (session_01VDmQuADQ3f78FygnDtCue5, Sonnet, [prompt](prompt-maalinger.md)) og **prøven med sønnen** (session_01VDmQuBSnjMeJMchBhnvze2, Opus, [prompt](prompt-proeven-soen.md)). Brugeren taler med dem direkte, så de skal **ikke** skubbes i gang, når de er stille. De tæller ikke som arbejdssessioner.
