@@ -287,10 +287,10 @@ export function lavStykker(retninger, ringe, maks) {
 // billede, når skyggerne regnes i strimler (standard som Mars). glid: skyggerne glider, mens Solen flytter sig (kræver
 // kant, se SKYGGE_GLID_GLSL; rød bruges så ikke). Mars bruger ingen af dem.
 // Giver uniforms (u) til overfladens materiale og det, der skal til for at lægge lag, regne skygger og tegne nettet.
-export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false, skygger = true, rød = false, strimmel = null, glid = false }) {
+export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, skyggeStr = null, kant = false, skygger = true, rød = false, strimmel = null, glid = false, regneSenere = false }) {
   glid = glid && kant && skygger;
   const [retninger, ringe] = net ?? (TEST_HURTIG ? [256, 300] : LAV_KVALITET ? [640, 640] : [1024, 900]);
-  const stykker = lavStykker(retninger, ringe, maks);
+  let stykker = []; // (nettet laves i lavNet: 26-44 ms i testbrowseren, så Stå på Mars venter med det, til kameraet står stille)
   const tom = new THREE.DataTexture(new Uint8Array([128, 0, 0, 255]), 1, 1);
   tom.needsUpdate = true;
   const hvid = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1);
@@ -368,6 +368,7 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
   }
   // Nettets stykker med overfladens materiale (lagt i gruppe)
   function lavNet(mat, gruppe) {
+    if (!stykker.length) stykker = lavStykker(retninger, ringe, maks);
     stykker.forEach(({ geo, midt }) => {
       const m = new THREE.Mesh(geo, mat);
       m.frustumCulled = false;
@@ -475,7 +476,9 @@ export function lavKerne({ renderer, R, bred, maks = 150000, hMaks, net = null, 
     if (skygger) lavShadereFørst(skyggeScene, aktiv, { hovedtråd, færdig: én, mål: mål[0][0], scene: skyggeScene, kamera: skyggeKamera });
     lavShadereFørst(aoScene, aktiv, { hovedtråd, færdig: én, mål: aoMål[0], scene: aoScene, kamera: skyggeKamera });
   }
-  lavRegneShadere();
+  // regneSenere: ikke med det samme (Stå på Mars bygges, mens kameraet flyver ned, og på Mali er baggrunden ikke gratis:
+  // mars.js laver dem, når kameraet står stille, Småting · Hakkene på månerne og Mars, 28. december 2026)
+  if (!regneSenere) lavRegneShadere();
   let aoKø = [];
   function regnAO() {
     const k = aoKø.pop();

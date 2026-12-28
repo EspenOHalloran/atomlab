@@ -2,13 +2,13 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Ordbogen).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 28. december 2026 (Hakkene).*
 
-**Senest lavet (26. december 2026): alfahenfald, betahenfald og den svage kernekraft i Ordbogen** (jeres "Ja"). Betahenfald fortæller også, hvorfor det hedder alfa, beta og gamma. Ordene kan trykkes på i Værkstedet, hjælpen, Reaktoren, Kilonovaen og på urans kort ([kilder](../fakta-ordbog.md)). "Betastråling" fører til betahenfald, og "alfastråling" til alfapartikel.
+**Senest lavet (28. december 2026): Hakkene på månerne og Mars** (punkt 1 og 2 i [prompt-hak.md](../prompt-hak.md)). *Ikke målt på Tab A11 endnu, så det er ikke løst, før I har målt (punkt S i [Ikke afprøvet](../ikke-afproevet.md)).* **Månerne:** De tre store hak (377, 334 og 230 ms) ligger bag det sorte tæppe. De ca. 30 ryk efter "Næste >" passer med puslespillet: Dér gik skarpheden op fra 1 til 1,5 igen. Nu bliver den lave skarphed, og puslespillets billede tegnes kun om, når det ændrer sig. **Mars:** Landskabets net og shadere blev lavet midt i flyvningen ned, og nu sker det, når kameraet står stille. Hjalp den lave skarphed før, sættes den bag tæppet før landingen. Første gang på en ny tablet ses skiftet stadig én gang. Resten (punkt 3-6) står i [prompt-hak-2.md](../prompt-hak-2.md).
 
 **Venter på jeres prøve:** "▶ Se introen" på forsiden (punkt A).
 
-**Venter på jeres måling:** hakkene ved boghylden i introturen (nr. 87 i arkivet).
+**Venter på jeres måling:** månerne og Mars (punkt S) og hakkene ved boghylden i introturen (nr. 87 i arkivet).
 
 **Forsiden B, næste:** begge PR'er er lavet, og jeres prøve mangler (punkt B). Reglerne for et nyt turbillede står i [KILDER.md](../../billeder/ture/KILDER.md).
 

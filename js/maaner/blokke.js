@@ -507,7 +507,7 @@ function stenFormer(data, antal) {
 // Giver gruppe (blokkene, læg den i landskabets gruppe), læg(højdeVed, steder) (læg blokkene om stederne: [øst, nord] m
 // fra lagenes midte, og højdeVed(øst, nord) fra kernen; fri: [øst, nord, m], ingen sten dér, fx roveren), uniforms (til landskabets shader: tBlokke, uBlokFelt, uBlokke,
 // uBlokO), opdater(sol, kamM) og frigiv/stop.
-export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '' }) {
+export function lavBlokke({ renderer, m, u, R, hoved, lys, slut = '', regneSenere = false }) {
   const B = BLOKKE[m];
   const T = BLOKKE_TRIN();
   const gruppe = new THREE.Group();
@@ -734,7 +734,7 @@ ${B.lag ? `        // De tynde lag på siderne (sandsten): riller mellem lagene,
     lavShadereFørst(skyggeScene, aktiv, { hovedtråd, færdig: én, mål, scene: skyggeScene, kamera: skyggeKamera });
     if (!titan) lavShadereFørst(stenScene, aktiv, { hovedtråd, færdig: én, mål: målSten, scene: stenScene, kamera: skyggeKamera });
   }
-  lavRegneShadere();
+  if (!regneSenere) lavRegneShadere(); // (regneSenere: Stå på Mars laver dem, når kameraet står stille, som kernens)
 
   // Læg blokkene om stederne ([øst, nord] m fra lagenes midte, det første er midten af nettet, uSted). img og L: lag 0's
   // højdekort og data (kernens hentet.h0 og lagData[0]), h0: højden under kameraet (uH0).

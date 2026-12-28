@@ -894,7 +894,8 @@ export default {
       setTimeout(() => {
         if (!aktiv) return;
         midt();
-        tæppeUd(0.35);
+        // (to billeder bag tæppet først: En ny skarphed og roverens shader koster et kort stop, som ellers ses i toningen)
+        requestAnimationFrame(() => requestAnimationFrame(() => { if (aktiv) tæppeUd(0.35); }));
       }, 360);
     }
     // Op fra landskabet (tabletrunden, fund 7: "fader lidt for meget til sidst, ikke helt flydende"). Før stod
@@ -920,8 +921,7 @@ export default {
           fri: Object.fromEntries(LANDSKAB[krater].filter((x) => x.rover).map((x) => [x.id, [x.rover.bredde, x.rover.længde, ROVER_FRI]])) });
         ny.himmel = stedHimmel('mars', dekl); // de rigtige stjerner på den årstid
         ny.land.gruppe.visible = false;
-        gruppe.add(ny.land.gruppe);
-        lavShadereFørst(ny.land.gruppe, () => aktiv, { hovedtråd: false }); // (kun i baggrunden, se shadere.js)
+        gruppe.add(ny.land.gruppe); // (shaderne laves, når kameraet står stille over stedet, se lavStåShadere)
         for (const f of ny.venter) f(ny);
         ny.venter.length = 0;
       }).catch(() => {});
@@ -959,6 +959,20 @@ export default {
         }
       });
     }
+    // Landskabets net, dets shadere og dem, der regner skyggerne og AO: så snart kameraet står stille over stedet, mens billederne
+    // stadig hentes. Før blev de startet, mens kameraet fløj ned, "i baggrunden", men på Tab A11 (Mali) stod billedet
+    // stille i op til 325 ms midt i flyvningen (måling 26. december 2026, docs/maalinger/version-1-2026-12.md).
+    function lavStåShadere(vent) {
+      const land = landskaber.get(vent.krater)?.land;
+      if (!land || vent.regne || (vent.stille = (vent.stille ?? 0) + 1) < 4) return; // (flyvningens sidste billeder først)
+      vent.regne = 'i gang';
+      land.lavNet();
+      const nu = () => aktiv && vent === ståVent;
+      let mangler = 1 + land.regneShadere.length;
+      const én = () => { if (--mangler === 0) vent.regne = 'klar'; };
+      lavShadereFørst(land.gruppe, nu, { alle: true, færdig: én });
+      for (const lav of land.regneShadere) lav({ hovedtråd: true, aktiv: nu, færdig: én });
+    }
     // Klokken, man lander på: med roverens foto den tid, fotoet blev taget
     const klokkenVed = (sd) => (sd.foto && fotoØnske ? sd.foto.tid : sd.tid);
     // Over stedet, før billedet toner over (G1 trin 3, del 3): Kameraet står stille, og kortene er lagt i grafikkortet
@@ -967,6 +981,7 @@ export default {
     function forbered(vent) {
       const l = landskaber.get(vent.krater)?.land;
       if (!l) return;
+      if (vent.regne !== 'klar') return;
       if (vent.rover === 'henter') return; // (roverens materialer skal være lavet, før shaderne laves)
       if (vent.foto.length) { verden.renderer.initTexture(vent.foto.shift()); return; }
       if (!vent.shadere) {
@@ -1005,6 +1020,9 @@ export default {
         if (verden.glød) verden.glød.enabled = false;
       }
       stående = { krater, sd, land: l.land, himmel: l.himmel };
+      // Hjalp den lave skarphed her før, bruges den fra tæppet og ned, ikke først, når man er landet: Skiftet kostede
+      // 201 ms på Tab A11, og landingen kørte med 29 billeder/s (målingen 26. december 2026)
+      skarpVagt.forud();
       if (sd.rover && rover?.hentet) rover.stil(sd.rover, l.data);
       else rover?.skjul();
       panorama.skjul(true); // et nyt sted: fotoet er fra det gamle
@@ -1454,6 +1472,7 @@ export default {
       // tablet og telefon (gløden er grovere dér). Under ankomsten dæmpes den, som når et kamera blænder ned
       if (LAV_KVALITET) luftStyrke.value = LUFT_STYRKE * (ankomst.kører ? THREE.MathUtils.lerp(0.13, 1, THREE.MathUtils.smoothstep(ankomst.fremme, 0.45, 0.65)) : 1);
       if (ståVent?.fløjet) {
+        lavStåShadere(ståVent);
         if (lægKø) lægÉt();
         else if (ståVent.hentet) forbered(ståVent);
       } else if (tilKortet.length && !rejse.flyver) verden.renderer.initTexture(tilKortet.shift());

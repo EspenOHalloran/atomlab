@@ -1,5 +1,7 @@
 # Prompt: Hakkene fra målingerne (samlet rettelse)
 
+**Punkt 1 og 2 og testen er lavet 28. december 2026** (ikke målt på Tab A11). Resten: [prompt-hak-2.md](prompt-hak-2.md). Punkt 6 (introturen) udgår: "Lad Introen være som den er" (28. december 2026).
+
 *Skrevet af orkestrator (54) 28. december 2026. **Model: Opus. Effort: xhigh** (svær at ramme første gang, og testmaskinen har intet grafikkort). Spor: Småting. Gren: `claude/hak`. Navngiv chatten "Småting · Hakkene på månerne og Mars".*
 
 **Baggrund:** Brugeren er lovet én samlet rettelse af de hak, der blev målt 26.-28. december 2026. Tallene står i [maalinger/version-1-2026-12.md](maalinger/version-1-2026-12.md) (se også grenen `claude/maalinger-2026-12-26`) og [maalinger/introtur-iris-2026-12-27.md](maalinger/introtur-iris-2026-12-27.md).

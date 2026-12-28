@@ -54,7 +54,11 @@ export function lavPuslespil({ forælder, mappe, rolig = false, vedLagt = () => 
   skilt.textContent = TEKST.billede;
   el.append(lærred, skilt);
   forælder.append(el);
-  const g = lærred.getContext('2d');
+  let g = lærred.getContext('2d');
+  // Det, der står stille (billedet, hullerne og de stiplede kanter), og målestokken for sig: tegnes kun, når det ændrer
+  // sig, og kopieres ind under og over flagerne. Før blev det hele med skygger tegnet i hvert billede, fordi ringene
+  // pulserer, mens grafikkortet også tegnede isen (Tab A11, 28. december 2026).
+  const lag = { bag: document.createElement('canvas'), skala: document.createElement('canvas'), nøgle: '', skalaNøgle: '' };
 
   const billede = new Image();
   let hentet = false;
@@ -220,14 +224,35 @@ export function lavPuslespil({ forælder, mappe, rolig = false, vedLagt = () => 
     g.fillText('5 km', x + l / 2, y - css(7));
     g.restore();
   }
-  function tegn() {
-    snavset = false;
+  // Tegn med hvad() i lærredet c (samme størrelse og skala som det, der ses)
+  function iLag(c, hvad) {
     const dpr = lærred.width / Math.max(1, rect.width);
+    const før = g;
+    if (c !== lærred && (c.width !== lærred.width || c.height !== lærred.height)) { c.width = lærred.width; c.height = lærred.height; }
+    g = c.getContext('2d');
     g.setTransform(sx() * dpr, 0, 0, sy() * dpr, 0, 0);
     g.clearRect(0, 0, B, H);
-    if (!hentet) return;
-    g.drawImage(billede, 0, 0, B, H);
+    hvad();
+    g = før;
+  }
+  function kopi(c) {
+    g.save();
+    g.setTransform(1, 0, 0, 1, 0, 0);
+    g.drawImage(c, 0, 0);
+    g.restore();
+  }
+  function tegn() {
+    snavset = false;
+    if (!hentet) { iLag(lærred, () => {}); return; }
     const ude = fase === 'ud' ? glat(klem(udT / (UD_TID * 0.35))) : 1;
+    const str = `${lærred.width}|${lærred.height}|${rect.width}|${rect.height}`;
+    const nøgle = `${str}|${fase}|${ude}|${flager.map((f) => (!f.lagt || f.anim ? 1 : 0)).join('')}`;
+    if (nøgle !== lag.nøgle) { lag.nøgle = nøgle; iLag(lag.bag, () => tegnBag(ude)); }
+    if (str !== lag.skalaNøgle) { lag.skalaNøgle = str; iLag(lag.skala, tegnSkala); }
+    iLag(lærred, tegnForan);
+  }
+  function tegnBag(ude) {
+    g.drawImage(billede, 0, 0, B, H);
     for (const f of flager) if (!f.lagt || f.anim) tegnHul(f, fase === 'ud' ? ude : 1);
     if (fase === 'spil') {
       g.save();
@@ -245,6 +270,9 @@ export function lavPuslespil({ forælder, mappe, rolig = false, vedLagt = () => 
       }
       g.restore();
     }
+  }
+  function tegnForan() {
+    kopi(lag.bag);
     for (const f of flager) if (!f.lagt || f.anim) tegnFlage(f, f.anim ? 1 - f.anim.t : fase === 'ud' ? glat(klem(udT / 0.4)) : 1);
     // Et glimt, når en flage falder på plads
     for (const f of flager) {
@@ -260,7 +288,7 @@ export function lavPuslespil({ forælder, mappe, rolig = false, vedLagt = () => 
     }
     if (fase === 'spil') for (const f of flager) if (!f.lagt && !f.anim) tegnRing(f);
     if (fase === 'lagt') tegnRygge(glat(klem(rygT / RYG_TID)));
-    tegnSkala();
+    kopi(lag.skala);
   }
 
   // ---------- Fingeren og musen ----------
@@ -447,6 +475,7 @@ export function lavPuslespil({ forælder, mappe, rolig = false, vedLagt = () => 
     stop() {
       el.remove();
       billede.onload = null;
+      for (const c of [lag.bag, lag.skala]) c.width = c.height = 0; // (hukommelsen med det samme)
     },
   };
 }

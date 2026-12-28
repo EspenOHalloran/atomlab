@@ -730,7 +730,7 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
   const fri = Object.fromEntries(Object.entries(friSteder).map(([id, [b, l, m]]) => [id, [data.R * Math.cos(THREE.MathUtils.degToRad(b0)) * THREE.MathUtils.degToRad(l - l0), data.R * THREE.MathUtils.degToRad(b - b0), m]]));
   const maks = renderer.capabilities.maxTextureSize;
   const anisotropi = Math.min(8, renderer.capabilities.getMaxAnisotropy());
-  const kerne = lavKerne({ renderer, R, bred: '0.0062', maks: MAKS, hMaks: () => data.hMaks });
+  const kerne = lavKerne({ renderer, R, bred: '0.0062', maks: MAKS, hMaks: () => data.hMaks, regneSenere: true });
   const { tom, hvid } = kerne;
   const u = {
     ...kerne.u,
@@ -744,7 +744,7 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
   let J = null, blokke = null;
   if (krater === 'jezero' || krater === 'gale') {
     Object.assign(u, { tDetalje: { value: tom }, uDetalje: { value: 0 } });
-    blokke = lavBlokke({ renderer, m: krater, u, R, hoved: BLOK_HOVED_MARS, lys: BLOK_LYS_MARS(krater === 'gale') });
+    blokke = lavBlokke({ renderer, m: krater, u, R, hoved: BLOK_HOVED_MARS, lys: BLOK_LYS_MARS(krater === 'gale'), regneSenere: true });
     Object.assign(u, blokke.uniforms);
     const trin = DETALJE_TRIN();
     J = { art: krater, trin: { ...trin, lod: trin.aniso < 4 }, sten3d: BLOKKE_TRIN().til, glsl: blokke.glsl };
@@ -752,7 +752,9 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
   }
   const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: lavVertex(J), fragmentShader: lavFragment(J), defines: STEN_FULD ? { STEN_FULD: '' } : {} });
   mat.extensions = { derivatives: true };
-  kerne.lavNet(mat, gruppe);
+  // Nettet laves først, når kameraet står stille over stedet (lavNet, mars.js), ikke midt i flyvningen ned
+  let harNet = false;
+  const lavNet = () => { if (!harNet) { harNet = true; kerne.lavNet(mat, gruppe); } };
 
   // Himlen
   const hu = {
@@ -898,6 +900,9 @@ export function lavLandskab({ renderer, data, hent, krater, deklination = 0, fri
     },
     // Før landskabet vises (G1 trin 3, del 3): regn ét helt skyggelag. Giver true, når alle lag er regnet.
     forbered: kerne.forbered,
+    lavNet,
+    // Shaderne, der regner skyggerne, AO og blokkenes skyggekort (mars.js laver dem, når kameraet står stille)
+    regneShadere: [kerne.lavRegneShadere, ...(blokke ? [blokke.lavRegneShadere] : [])],
     // Højden under stedet (m over nulpunktet)
     get højde() { return u.uH0.value; },
     højdeVed,

@@ -63,3 +63,6 @@
 - **R. Pladen med bakterier** (fra Blender, for alle fra 28. december 2026)
   - *Måling på Tab A11 (dig alene, ca. 3 min.):* Åbn `?maal#liv`, vent 10 sekunder, og tryk "Nulstil" i måleren. Tryk "Stigen" og så "Sæt bakterier på pladen" (under Pladen i Leg frit). Se godt efter, mens stigen toner ud, og pladen kommer: Hakker det? Sæt en bakterie, lad pladen gro til, og tryk "Kopiér". Før var der et stop på 218 ms, da pladen blev hentet. Det gælder kun den første gang, pladen åbnes, så genindlæs siden, hvis du vil prøve igen.
   - *Med din søn:* "Tur 4: Fejlen, der hjalp" og bagefter Pladen under Leg frit. Kan han se, at det er en skål med gelé og bakterier? Er prikkerne lette at ramme, og kan han finde den gule prik i trin 4?
+- **S. Hakkene på månerne og Mars** (ny måling, 28. december 2026, Tab A11, ca. 5 minutter)
+  - *Månerne:* Åbn `?maal#solsystem:staamaaner`, land på Europa, tryk "Nulstil" i måleren, tryk "Næste ›", læg de tre flager, og tryk "Kopiér". *Mars:* Åbn `?maal#solsystem:mars`, flyv til Gale, tryk "Nulstil", tryk "🧍 Stå på Mars" (Naukluft), kig rundt i 20 sekunder, og tryk "Kopiér".
+  - *Hold øje med:* Hakker puslespillet? Står billedet stille, mens I flyver ned mod Mars? Venter I længere over stedet end før (det må højst være et halvt sekund)?

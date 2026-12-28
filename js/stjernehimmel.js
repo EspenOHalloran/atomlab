@@ -48,7 +48,7 @@ export function lavStjernehimmel(scene) {
 let henter = null;
 export function hentMælkevej() {
   henter ??= (async () => {
-    const [{ hentBillede }, { iGrafikkort }] = await Promise.all([import('./hentning.js'), import('./solsystem/kortkoe.js')]);
+    const [{ hentBillede }, { iGrafikkort }, { lavShadereFørst }] = await Promise.all([import('./hentning.js'), import('./solsystem/kortkoe.js'), import('./solsystem/shadere.js')]);
     const navn = LAV_KVALITET || grafiktrin() === 'tablet' ? 'maelkevejen-2k.webp' : 'maelkevejen-4k.webp';
     const billede = await hentBillede(new URL(`../billeder/himmel/${navn}`, import.meta.url).href, { vendt: true });
     const t = new THREE.Texture(billede);
@@ -58,6 +58,8 @@ export function hentMælkevej() {
     t.needsUpdate = true;
     await new Promise((klar) => iGrafikkort(t, klar, { rolig: true }));
     kort.value = t;
+    // (shaderen først: Himlen kommer 1-3 s efter start, også midt i en flyvning, 28. december 2026)
+    await new Promise((færdig) => lavShadereFørst(kugle, () => true, { færdig }));
     kugle.visible = true;
   })().catch(() => {});
   return henter;

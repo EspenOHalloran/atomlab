@@ -54,6 +54,51 @@ await s.waitForFunction(() => !atomlabTest.solsystem.fænomen().stå().regner, n
 t = await stå();
 tjek('de skarpe skygger er regnet i strimler (flere billeder pr. lag)', !t.regner && t.strimler > 1, JSON.stringify({ regner: t.regner, strimler: t.strimler }));
 
+// Hakkene på Mars (28. december 2026, målingen 26. december på Tab A11): Der laves ingen nye shadere, mens kameraet
+// flyver ned, eller efter at tæppet er begyndt at tone ud, og hjalp den lave skarphed før, er den der fra tæppet og ned
+// (som i maaner-tablet.mjs: lad som om browseren kan oversætte shadere i baggrunden, som Chrome på Tab A11)
+await s.addInitScript(() => {
+  const org = HTMLCanvasElement.prototype.getContext;
+  HTMLCanvasElement.prototype.getContext = function (t, ...a) {
+    const gl = org.call(this, t, ...a);
+    if (gl && t === 'webgl2' && !gl.prøveBaggrund) {
+      gl.prøveBaggrund = true;
+      const ext = gl.getExtension.bind(gl), param = gl.getProgramParameter.bind(gl);
+      gl.getExtension = (n) => (n === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 0x91b1 } : ext(n));
+      gl.getProgramParameter = (p, n) => (n === 0x91b1 ? true : param(p, n));
+    }
+    return gl;
+  };
+});
+await s.evaluate(() => localStorage.setItem('atomlabSkarphedLav', '["Stå på Mars"]'));
+await s.reload();
+await s.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'));
+await s.evaluate(() => atomlabTest.solsystem.vælg('mars'));
+await s.waitForFunction(() => atomlabTest.solsystem.fænomen()?.stå, null, { timeout: 60000, polling: 100 });
+await s.waitForTimeout(1500); // (Mars' egne shadere er lavet)
+await s.evaluate(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  const f = atomlabTest.solsystem.fænomen(), l = globalThis.hakLog = { ned: 0, ventede: 0, lander: 0, skarp: null };
+  const antal = () => verden.renderer.info.programs.length;
+  let før = antal(), rum = null;
+  const kig = () => {
+    const nu = f.stå(), n = antal(), p = verden.kamera.position.clone().sub(verden.styring.target);
+    const flyver = rum && p.distanceTo(rum) > 1e-6 * p.length();
+    rum = p;
+    if (n > før) l[nu.står ? 'lander' : flyver ? 'ned' : 'ventede'] += n - før;
+    før = n;
+    if (nu.lander && l.skarp === null) l.skarp = f.skarphed().test().tilstand;
+    if (!l.slut) requestAnimationFrame(kig);
+  };
+  kig();
+  f.ståPå('naukluft');
+});
+await s.waitForFunction(() => { const x = atomlabTest.solsystem.fænomen().stå(); return x.står && !x.lander; }, null, { timeout: 60000, polling: 100 });
+await s.waitForTimeout(1500);
+const hak = await s.evaluate(() => { hakLog.slut = true; return hakLog; });
+tjek('Mars, Naukluft: ingen nye shadere, mens kameraet flyver ned, de laves, når det står stille, og ingen efter det første billede af landskabet', hak.ned === 0 && hak.ventede >= 3 && hak.lander === 0, JSON.stringify(hak));
+tjek('Mars: den lave skarphed, der hjalp før, er der fra landingens start', hak.skarp === 'lav', JSON.stringify(hak));
+
 tjek('ingen fejl i konsollen', fejl.length === 0, fejl.join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} FEJL`);

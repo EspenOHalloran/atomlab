@@ -740,8 +740,7 @@ export default {
     function tilStrand(færdig) {
       if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'kant' || !land || flyvning) return;
       tilstand = 'gåNed';
-      skarpVagt.slip();
-      skarpVagt.forud(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
+      skarpVagt.bliv(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.nedTil);
       kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
       flyv(vejStrand({ fra: kamM.clone(), til: strandPunkt(), b0: nuBlik(), b1: strandBlik() }), STRAND_TID, { færdig: () => { påStrand(); færdig?.(); } });
@@ -750,8 +749,7 @@ export default {
       if (id !== 'titan' || tilstand !== 'står' || stedNu !== 'strand' || flyvning) return;
       klumpen?.nulstil();
       tilstand = 'gåOp';
-      skarpVagt.slip();
-      skarpVagt.forud(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
+      skarpVagt.bliv(); // (gåturen på Titan: den lave skarphed bliver, hvis den hjalp)
       fase(TEKST_M.sted(ST.navn), TEKST_TITAN.opTil);
       kamera.zoom = 1; kikkert = 1; kamera.updateProjectionMatrix();
       flyv(vejStrand({ fra: kamM.clone(), til: new THREE.Vector3(0, ØJE_KM, 0), b0: nuBlik(), b1: startBlik() }), STRAND_TID, { færdig: () => { påIsen(); landetT = 3; færdig?.(); } });
@@ -993,7 +991,9 @@ export default {
       if (tilstand !== 'står' || id !== 'europa') return;
       pusleBlik = nuBlik();
       tilstand = 'pusleOp';
-      skarpVagt.slip();
+      // Den lave skarphed bliver, hvis den hjalp: Set lige ned fylder isen hele billedet, og med fuld skarphed (2,25 gange så
+      // mange pixel) hakkede puslespillet på Tab A11 (ca. 30 ryk på 50-124 ms, målingen 26. december 2026)
+      skarpVagt.bliv();
       pusle.nulstil();
       labFærdig = false;
       kamera.zoom = 1;
@@ -1685,6 +1685,7 @@ export default {
         },
         // Titan: kameraet, som kloden sidst tegnede disen med, og hvor kameraet står nu (km, stedets retninger). Lige
         // efter et billede skal de være ens (disen følger kloden, også mens man trækker).
+        skarphed: () => skarpVagt, // skarpheden efter behov (js/solsystem/skarphed.js)
         disKamera: () => {
           if (!klode?.luftKamera()) return null;
           kamera.updateMatrixWorld();
