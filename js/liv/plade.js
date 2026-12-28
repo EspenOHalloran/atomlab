@@ -4,15 +4,17 @@
 // Bakterierne er prikker i én InstancedMesh, én pr. felt i gitteret (færre med LAV_KVALITET). Prikker med en fejl har en
 // anden farve, også i feltet uden medicin (på den rigtige plade kunne man ikke se dem, "Ærligt talt" siger det).
 // Over pladen står et skilt (et lærred): båndenes styrke eller tiden og antallet af bakterier.
-// Med ?plade=blender (til I har set den) er skålen, geleen, bordet og bakteriernes våde måtte fra js/liv/plade-blender.js. Så ligger pladen på et
-// bord og er vippet lidt. Resten her er det samme for begge: modellen, skiltet, ringene, stregen og trykket. Kommer filerne ikke, står den gamle.
+// Skålen, geleen, bordet og bakteriernes våde måtte er fra Blender (js/liv/plade-blender.js). Så ligger pladen på et bord og er vippet lidt. Den
+// gamle, flade plade med cirkler tegnes her og er reserven, hvis filerne ikke kommer (og med ?plade=gammel). Resten er det samme for begge:
+// modellen, skiltet, ringene, stregen og trykket.
 
 import * as THREE from 'three';
-import { LAV_KVALITET, ROLIG } from '../scene3d.js';
+import { LAV_KVALITET, ROLIG, TEST_HURTIG } from '../scene3d.js';
 import { lavHentModel } from '../blender/hent.js';
+import { lavShadereFørst } from '../solsystem/shadere.js';
 import { BÅND, OMRÅDER, LAG } from '../data/liv/plade.js';
 
-const VIL_HAVE = new URLSearchParams(location.search).get('plade') === 'blender';
+const VIL_HAVE = new URLSearchParams(location.search).get('plade') !== 'gammel';
 const HÆLD = THREE.MathUtils.degToRad(26); // så meget er pladen fra Blender vippet (også i lav_plade.py)
 const TON_IND = 0.6; // sekunder om at tone frem, når den er hentet
 const SKÅL = [11.3, -11.3 - 1.375]; // skålens yderside: halv bredde og bunden (y)
@@ -129,6 +131,7 @@ export function lavPladeTegning() {
   let startet = false; // hentningen er i gang, eller pladen er fremme
   let klar = !VIL_HAVE; // en af de to plader står der
   let ind = 1; // 0-1: toner frem, når den er hentet
+  let nårRo = null; // kaldes, når overgangen til pladen er slut (iRo)
   let nårFremme = () => {}; // kaldes, når pladen er hentet (den har en anden form end den gamle, så kameraet skal stilles)
 
   // Pladen: et felt uden medicin og bånd, der bliver mørkere, med en tynd streg mellem dem
@@ -307,6 +310,7 @@ export function lavPladeTegning() {
     const ses = a > 0.005;
     gruppe.visible = ses;
     if (VIL_HAVE && ses && !startet) start();
+    if (a === 1) nårRo?.();
     if (VIL_HAVE && !ses) {
       henter?.luk();
       startet = klar = false;
@@ -320,10 +324,18 @@ export function lavPladeTegning() {
   function start() {
     startet = true;
     henter ??= lavHentModel({
-      hent: () => import('./plade-blender.js').then((m) => m.hentPlade()), navn: 'Pladen', tekst: 'Henter pladen …',
+      hent: () => Promise.all([import('./plade-blender.js').then((m) => m.hentPlade()), iRo()]).then(([lavNy]) => forbered(lavNy)), navn: 'Pladen', tekst: 'Henter pladen …',
       gruppe, aktiv: () => synlighed > 0.005, vis: () => frem(true), klæd,
     });
     if (henter.åbn()) frem(false);
+  }
+  // Pladens shadere blev før lavet i ét billede, så snart filerne var hentet (et stop på 218 ms på Tab A11), og det kunne være midt i overgangen.
+  // Nu venter de, til den er slut og kun væsken ses, og så laves de én ad gangen
+  const iRo = () => new Promise((f) => { if (synlighed === 1) f(); else nårRo = f; });
+  async function forbered(lavNy) {
+    const færdig = lavNy({ kol, prikFarve: PRIK_FARVE });
+    if (!TEST_HURTIG) for (const net of [...færdig.net, skiltFlade, streg]) await new Promise((f) => { lavShadereFørst(net, () => true, { alle: true, færdig: f }); });
+    return færdig;
   }
   function frem(medTon) {
     klar = vippet.visible = true;
@@ -331,8 +343,8 @@ export function lavPladeTegning() {
     ton();
     if (medTon) nårFremme();
   }
-  function klæd(lavNy) {
-    ny = lavNy({ kol, prikFarve: PRIK_FARVE });
+  function klæd(færdig) {
+    ny = færdig;
     ny.gruppe.position.y = PLADE_Y;
     vippet.add(ny.gruppe);
     vippet.rotation.x = -HÆLD;

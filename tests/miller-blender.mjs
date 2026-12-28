@@ -1,4 +1,4 @@
-// Bordet, stativet og apparaterne om Millers glas fra Blender (js/liv/opstilling-blender.js), kun med ?miller=blender: Uden det hentes intet,
+// Bordet, stativet og apparaterne om Millers glas fra Blender (js/liv/opstilling-blender.js), som alle får: Med ?miller=gammel hentes intet,
 // tabletten henter kun de små udgaver, budgettet holder, bordet dækker ikke bøjningen, gnisten og varmen lyser på tingene, skiltene står inden
 // for scenen, det enkle bord kommer frem, hvis filen eller modulet mangler, og på et langsomt net står der intet halvt, og ugen venter.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
@@ -12,7 +12,7 @@ const TELEFON = { viewport: { width: 892, height: 412 }, hasTouch: true, isMobil
 const DELE = ['bord', 'ting_lak', 'ting_metal', 'varme_vaev'];
 const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 40000, polling: 100 }).then(() => true, () => false);
 
-async function åbn(valg, { blender = true, bryd = null, langsom = null } = {}) {
+async function åbn(valg, { gammel = false, bryd = null, langsom = null } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { begyndelsen: { taget: 1 } } })));
   const side = await ctx.newPage();
@@ -30,7 +30,7 @@ async function åbn(valg, { blender = true, bryd = null, langsom = null } = {}) 
   }
   // Reservens ur (6 s, js/blender/hent.js) får 60 s: Har maskinen travlt, når fire sider ellers ikke at hente modellen, og så står det enkle bord der
   await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
-  await side.goto(`${ADRESSE}/?test${blender ? '&miller=blender' : ''}#begyndelsen`);
+  await side.goto(`${ADRESSE}/?test${gammel ? '&miller=gammel' : ''}#begyndelsen`);
   await vent(side, () => window.atomlabTest?.aktiv?.() === 'begyndelsen' && atomlabTest.begyndelsen?.vist() === 'opstilling');
   if (!langsom) await vent(side, () => atomlabTest.begyndelsen.opstilling().synlig);
   await side.evaluate(async () => { window.verden = (await import('/js/scene3d.js')).verden; window.THREE = await import('three'); });
@@ -40,11 +40,11 @@ const navne = (side) => side.evaluate(() => { const ud = []; window.verden.scene
 const har = (liste) => DELE.every((n) => liste.includes(n)) && !liste.includes('holder');
 const ingen = (liste) => !DELE.some((n) => liste.includes(n)) && liste.includes('holder');
 
-const [gammel, pc, tablet, telefon] = await Promise.all([åbn(PC, { blender: false }), åbn(PC), åbn(TABLET), åbn(TELEFON)]);
-tjek('uden ?miller=blender er bordet det enkle, og intet af det nye hentes', gammel.hentet.length === 0 && ingen(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.begyndelsen.opstilling().blender === null), JSON.stringify(gammel.hentet));
+const [gammel, pc, tablet, telefon] = await Promise.all([åbn(PC, { gammel: true }), åbn(PC), åbn(TABLET), åbn(TELEFON)]);
+tjek('med ?miller=gammel er bordet det enkle, og intet af det nye hentes', gammel.hentet.length === 0 && ingen(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.begyndelsen.opstilling().blender === null), JSON.stringify(gammel.hentet));
 await gammel.luk();
 const s = pc.side;
-tjek('med ?miller=blender står modellens dele der i stedet for det enkle bord, og de nye filer fylder højst 0,35 MB', har(await navne(s)) && pc.bytes() > 1e5 && pc.bytes() <= 3.5e5, JSON.stringify([await navne(s), pc.bytes()]));
+tjek('bordet fra Blender er standard: Modellens dele står der i stedet for det enkle bord, og de nye filer fylder højst 0,35 MB', har(await navne(s)) && pc.bytes() > 1e5 && pc.bytes() <= 3.5e5, JSON.stringify([await navne(s), pc.bytes()]));
 tjek('tabletten henter kun de små udgaver, og de nye filer fylder højst 0,25 MB', har(await navne(tablet.side)) && tablet.hentet.every((n) => n === 'opstilling-blender.js' || /-lille\./.test(n)) && tablet.bytes() > 1e5 && tablet.bytes() <= 2.5e5, JSON.stringify([tablet.hentet, tablet.bytes()]));
 
 // Fra kameraet er der frit til bøjningen, vandet i den lille kolbe og den store kolbe

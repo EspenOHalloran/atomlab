@@ -1004,7 +1004,7 @@ export function testAdgang() {
     celleKlar: () => tegninger.celle.klar(),
     celleÅbn: (t, hold) => tegninger.celle.blender()?.åbn(t, hold),
     celleNavn: () => navneskilt.id(),
-    plade: () => plade.blender(), // pladen fra Blender: { på, klar, prik(i) }, eller null uden ?plade=blender
+    plade: () => plade.blender(), // pladen fra Blender: { på, klar, prik(i) }, eller null med ?plade=gammel
     væske: () => væske.test(), // { til, sted, vægte, tegnes }
     // Hvor cellens og cellekernens kerne er (midten og radius), til skiftet mellem dem
     kerner: () => {

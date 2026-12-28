@@ -1,5 +1,5 @@
 // Millers opstilling (scenen "Forsøget" i Begyndelsen) med PR 1's enkle holder (det, alle får) og med bordet, stativet og apparaterne fra Blender
-// (?miller=blender), ved siden af hinanden fra præcis samme vinkel.
+// (det enkle er ?miller=gammel), ved siden af hinanden fra præcis samme vinkel.
 // Brug: node tests/vaerktoejer/miller-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/miller, JPG)
 // KUN=gammel eller KUN=blender tager kun den ene. SCENE=1: kun 3D-billedet uden panelerne. SKARP=2: dobbelt så skarpt.
 // TAL=1 skriver tegnekald, trekanter, det, der er hentet, og lysstyrken (0-255) i punkterne. TID=1 (sammen med TAL=1): også tiden pr. billede.
@@ -43,7 +43,7 @@ async function tag(blender) {
   p.on('response', (r) => { if (/billeder\/(strom|miller)\//.test(r.url())) bytes += Number(r.headers()['content-length'] ?? 0); });
   p.on('pageerror', (e) => console.log('pageerror', e.message));
   p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text().slice(0, 900)); });
-  await p.goto(`${ADRESSE}/?test${blender ? '&miller=blender' : ''}#begyndelsen`);
+  await p.goto(`${ADRESSE}/?test${blender ? '' : '&miller=gammel'}#begyndelsen`);
   await p.waitForFunction(() => window.atomlabTest?.begyndelsen?.vist?.() === 'opstilling', null, { polling: 100 });
   if (blender) await p.waitForFunction(() => atomlabTest.begyndelsen.opstilling().blender?.på, null, { polling: 200 });
   if (process.env.SCENE) await p.addStyleTag({ content: 'body > *:not(canvas), body > * > *:not(canvas) { visibility: hidden !important; } canvas { visibility: visible !important; }' });
