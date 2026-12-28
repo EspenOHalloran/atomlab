@@ -1,6 +1,6 @@
 // Billeder af alle skærme i Liv og Begyndelsen, sat sammen på ark af tests/vaerktoejer/ark.py eller set enkeltvis (docs/review-liv.md).
 // Brug: node tests/vaerktoejer/liv-billeder.mjs [pc|tablet|tablet-hoej|telefon|telefon-langs] [celle kerne …]   (tests/billeder/liv, JPG)
-// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). PLADE=blender tager pladen fra Blender (?plade=blender).
+// UDEN_UI=1 skjuler panelerne. GAMMEL=1 tager den gamle celle (?celle=gammel). PLADE=gammel tager den gamle plade (?plade=gammel).
 // plade-ny, plade-vokser og plade-kant: tom, mens den første koloni vokser, og grenene ved båndene. EFTER=navn sætter et ord bag på filens navn.
 import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
 const UD = billedmappe('liv');
@@ -42,7 +42,7 @@ async function tag(navn) {
   const S = SCENER[navn];
   const ctx = await b.newContext(STØRRELSER[størrelse]);
   // Reservens ur (6 s) får 60 s, så en travl maskine også når at hente pladen fra Blender
-  if (process.env.PLADE) await ctx.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
+  if (process.env.PLADE !== 'gammel') await ctx.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   await ctx.addInitScript(() => {
     const taget = { taget: 1 };
     localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { opskriften: taget, ordene: taget, kopien: taget, fejlen: taget, begyndelsen: taget } }));
@@ -61,7 +61,7 @@ async function tag(navn) {
   await p.evaluate((kode) => { const T = atomlabTest; return new Function('T', kode)(T); }, S.kode); // eslint-disable-line no-new-func
   await p.waitForTimeout(S.vent * 2);
   // Er den nye plade ikke på (reserven efter 6 sekunder), så stop: Ellers viser "efter" den gamle
-  if (process.env.PLADE && navn.startsWith('plade')) await p.waitForFunction(() => atomlabTest.liv.plade()?.på, null, { polling: 200, timeout: 30000 });
+  if (process.env.PLADE !== 'gammel' && navn.startsWith('plade')) await p.waitForFunction(() => atomlabTest.liv.plade()?.på, null, { polling: 200, timeout: 30000 });
   if (S.tryk) { // et tryk i 3D, og så spoles tiden frem
     const pt = await p.evaluate((kode) => new Function('T', kode)(atomlabTest), S.tryk);
     await p.mouse.click(pt.x, pt.y);

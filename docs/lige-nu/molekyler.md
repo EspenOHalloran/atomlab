@@ -1,16 +1,15 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 27. december 2026 (Liv PR 4b).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 28. december 2026.*
 
-**Senest lavet (27. december 2026): Pladen fra Blender (Liv PR 4b)**, vises kun med `?plade=blender#liv`, **til I har set den**. En skål af klar plast på et mørkt laboratoriebord, gelé med en blød kant, en podenål, og bakterierne som en våd måtte, hvor man stadig ser hver prik. Pladen er vippet lidt. Turen, teksterne, modellen og farverne er de samme. Uden adressen er alt som før, og den gamle er også reserven. Kode: [liv-ture.md](../kode/liv-ture.md).
-
-**Til jer:** Skal alle have pladen fra Blender? Prøv `?plade=blender#liv` (Tur 4, eller "Pladen" under Leg frit). Anbefaling: ja, hvis den kører glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/liv/plade.js` bliver sand, medmindre adressen siger `?plade=gammel`, og testen `liv-plade` rettes. Så bør "Ærligt talt" i Livs hjælp også have en sætning, for det ser mere ægte ud nu. Forslag: "Den rigtige plade var sort af blæk, og bakterierne var hvide. Farverne her viser, hvor mange fejl de har." (Faktatjekkes først.)
+**Senest lavet (28. december 2026): Millers bord og bakteriepladen fra Blender til alle.** Orkestratoren spurgte 28. december: "Må jeg gøre både Millers bord og bakteriepladen fra Blender til det, alle ser i AtomLab?" **Jeres svar: "Ja"**. De gamle ses med `?miller=gammel#begyndelsen` og `?plade=gammel#liv` og er stadig reserven, hvis filerne ikke kan hentes.
+- **De 1.754 billeder i grafikkortet er ikke et problem.** Det er bakteriernes lille billede (20 KB), der sendes, når nogen vokser. Det sendes aldrig uden en ændring, og den gamle plade sendte ca. 20 gange så meget, men måleren tæller den slags ikke. Intet er ændret dér.
+- **Stoppet på 218 ms** kom, fordi alle pladens shadere blev lavet i ét billede, sandsynligvis mens stigen tonede ud. Nu venter de, til overgangen er slut, og laves én ad gangen. **Ikke målt på Tab A11 endnu** (punkt R i [ikke-afproevet.md](../ikke-afproevet.md)), så farten er ikke løst, før den er målt.
+- "Ærligt talt" i Liv siger, at den rigtige plades gelé var sort, og at bakterierne så hvide ud. Blæk er ikke nævnt, for det står ikke i kilden (Baym m.fl. 2016).
 
 **Næste i Liv:** PR 3 (proteinet og ribosomet) har ikke et go.
 
-**Til jer:** Skal alle have bordet fra Blender (Miller PR 2, kun med `?miller=blender#begyndelsen` til da)? Anbefaling: ja, hvis det kører lige så glat på Tab A11. Skiftet er lille: `VIL_HAVE` i `js/begyndelsen.js` bliver sand, medmindre adressen siger `?miller=gammel`, og testen `miller-blender` rettes. Indgangen virker med begge borde. Turen venter ikke på hentningen, så første gang viser den stadig det enkle.
-
-**Næste i Miller:** Alle tre PR'er er lavet. Tilbage er jeres svar om bordet og prøven (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)).
+**Næste i Miller:** Prøven (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)). Turen venter ikke på hentningen, så første gang viser den stadig det enkle bord.
 
 **Valgt af Opus (kan ændres):** Under indgangen er de gyldne prikker fra gnisten skjult, for de er svaret på gættet, og "Udforsk selv ›" midt i den åbner Forsøget. Dagene står øverst til venstre i scenen (drejebogen sagde i midten, men dér går røret), og panelets andet tal er "Aminosyrer" i stedet for "Dag", så dagen ikke står to steder. Laboratoriet åbner nu med Forsøget i stedet for Kolben.
 

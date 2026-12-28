@@ -1,4 +1,4 @@
-// Pladen med gelé og bakterier fra Blender (js/liv/plade-blender.js), kun med ?plade=blender: Uden det hentes intet, tabletten henter kun de små
+// Pladen med gelé og bakterier fra Blender (js/liv/plade-blender.js), som alle får: Med ?plade=gammel hentes intet, tabletten henter kun de små
 // udgaver, budgettet holder, et tryk rammer det rigtige felt på den vippede plade, billedet med bakterierne følger modellen, pladen og skiltet
 // står inden for scenen og er ikke dækket, den gamle plade kommer frem, hvis filen eller modulet mangler, og på et langsomt net venter bakterierne.
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
@@ -12,7 +12,7 @@ const TELEFON = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobil
 const DELE = ['bord', 'gele', 'flade', 'skaal', 'naal'];
 const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 40000, polling: 100 }).then(() => true, () => false);
 
-async function åbn(valg, { blender = true, bryd = null, langsom = null, lab = true } = {}) {
+async function åbn(valg, { gammel = false, bryd = null, langsom = null, lab = true } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: Object.fromEntries(['opskriften', 'ordene', 'kopien', 'fejlen'].map((id) => [id, { taget: 1 }])) })));
   const side = await ctx.newPage();
@@ -30,7 +30,7 @@ async function åbn(valg, { blender = true, bryd = null, langsom = null, lab = t
   }
   // Reservens ur (6 s, js/blender/hent.js) får 60 s: Har maskinen travlt, når siderne ellers ikke at hente modellen
   await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
-  await side.goto(`${ADRESSE}/?test${blender ? '&plade=blender' : ''}#liv`);
+  await side.goto(`${ADRESSE}/?test${gammel ? '&plade=gammel' : ''}#liv`);
   await vent(side, () => window.atomlabTest?.liv?.aktiv() && atomlabTest.liv.celleKlar());
   const før = hentet.length;
   if (lab) await side.evaluate(() => atomlabTest.liv.pladeLab());
@@ -41,10 +41,10 @@ const navne = (side) => side.evaluate(async () => { const { verden } = await imp
 const har = (liste) => DELE.every((n) => liste.includes(n));
 const sted = (side, k, j) => side.evaluate(([x, y]) => atomlabTest.liv.pladePunkt(x, y), [k, j]);
 
-const [gammel, pc, høj, telefon] = await Promise.all([åbn(PC, { blender: false }), åbn(PC), åbn(HØJ), åbn(TELEFON)]);
-tjek('uden ?plade=blender er pladen den gamle, og intet af det nye hentes', !gammel.hentet.length && !har(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.liv.plade() === null && atomlabTest.liv.fejlen().lab), JSON.stringify(gammel.hentet));
+const [gammel, pc, høj, telefon] = await Promise.all([åbn(PC, { gammel: true }), åbn(PC), åbn(HØJ), åbn(TELEFON)]);
+tjek('med ?plade=gammel er pladen den gamle, og intet af det nye hentes', !gammel.hentet.length && !har(await navne(gammel.side)) && await gammel.side.evaluate(() => atomlabTest.liv.plade() === null && atomlabTest.liv.fejlen().lab), JSON.stringify(gammel.hentet));
 await gammel.luk();
-tjek('med ?plade=blender hentes modellen først, når pladen åbnes, og de nye filer fylder højst 0,25 MB', har(await navne(pc.side)) && pc.før === 0 && pc.bytes() > 5e4 && pc.bytes() <= 2.5e5, JSON.stringify([pc.før, pc.bytes()]));
+tjek('pladen fra Blender er standard: Modellen hentes først, når pladen åbnes, og de nye filer fylder højst 0,25 MB', har(await navne(pc.side)) && pc.før === 0 && pc.bytes() > 5e4 && pc.bytes() <= 2.5e5, JSON.stringify([pc.før, pc.bytes()]));
 tjek('tabletten henter kun de små udgaver, og de fylder højst 0,15 MB', har(await navne(høj.side)) && høj.hentet.every((n) => n === 'plade-blender.js' || /-lille\./.test(n)) && høj.bytes() > 2e4 && høj.bytes() <= 1.5e5, JSON.stringify([høj.hentet, høj.bytes()]));
 
 // Pladen og skiltet står inden for vinduet, og "Næste skridt" og farverne dækker dem ikke

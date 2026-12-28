@@ -1,5 +1,5 @@
 // Pladen fra Blender (docs/kode/liv-ture.md): skålen, geleen, podenålen og bordet til js/liv/plade.js. Formerne og det bagte lys kommer fra
-// billeder/liv/lav_plade.py. Vises kun med ?plade=blender, til I har set den.
+// billeder/liv/lav_plade.py. Alle får den. ?plade=gammel viser den gamle.
 //
 // Bakterierne er data og tegnes i geleens shader: et lille billede med ét punkt for hvert felt i gitteret (hvor mange fejl, hvor langt den er vokset, og hvor
 // i feltet den står). Shaderen lægger de fire nærmeste sammen til en våd måtte, hvor hver prik er en lille bule. Før var de op til 10.000
@@ -229,7 +229,7 @@ export async function hentPlade() {
     const fælles = { tLys: { value: lys }, uOpacitet: { value: 1 }, uOje: { value: new THREE.Vector3() }, uStoj: { value: hentStøj() } };
     const uPuls = { value: 0 };
     const uBaand = { value: Array.from({ length: OMRÅDER }, () => new THREE.Color()) };
-      const lav = (kode, uniforms = {}, defines = {}) => {
+    const lav = (kode, uniforms = {}, defines = {}) => {
       // Altid gennemsigtig, så den kan tone ind og ud uden en ny shader. Den skriver dybde, så væsken bagved ikke tegnes, hvor bordet dækker
       return new THREE.ShaderMaterial({ vertexShader: VERTEX, fragmentShader: kode, uniforms: { ...fælles, uModel: { value: new THREE.Matrix4() }, ...uniforms }, defines, transparent: true });
     };
@@ -259,6 +259,7 @@ export async function hentPlade() {
     let ændret = false;
     return {
       gruppe,
+      net, // (så deres shadere kan laves på forhånd, ét net ad gangen)
       // Prik i felt i: antal fejl, skala (0 er tom), hvor i feltet (0-1) og om den pulserer
       sæt(i, fejl, skala, x, y, puls = false) {
         const a = i * 4;
