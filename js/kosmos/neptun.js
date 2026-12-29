@@ -18,7 +18,7 @@ export default lavIsgigant({
   måner: 'neptun',
   måneTræ: { titel: 'Tritons bane', undertitel: 'Månen, der går baglæns' },
   måneTekster: { oversigt: BANE_STOP, stop: { triton: TRITON_STOP.tekst }, nu: TRITON_STOP.nu },
-  måneKamera: { vinkel: -20, højde: 30, nord: true, pile: true },
+  måneKamera: { vinkel: 45, højde: 30, nord: true, pile: true },
   // UN5: stederne, flybyen og "Infrarødt (som JWST)" (alle med ringe har den)
   steder: STEDER,
   stedTekster: STED_STOP,

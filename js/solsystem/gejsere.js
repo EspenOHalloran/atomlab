@@ -8,7 +8,7 @@ import { skilt } from '../kosmos/faelles.js';
 
 const GRAD = Math.PI / 180;
 const SØJLE = 1.1; // søjlens radius (km, tegnet)
-const SKY_BRED = [1.5, 8]; // skyens halve bredde ved søjlen og ved enden (km, tegnet)
+const SKY_BRED = [2.5, 6]; // skyens halve bredde ved søjlen og ved enden (km, tegnet)
 const SKY_TYK = [0.8, 1.8]; // skyens halve tykkelse (km, tegnet)
 
 const VERTEX = /* glsl */ `
@@ -33,9 +33,9 @@ const FRAGMENT = /* glsl */ `
   void main() {
     float x = vUv.x, y = abs(vUv.y - 0.5) * 2.0;
     float n = stoej(vec2(x * mix(5.0, 22.0, uSky) - uTid * mix(1.1, 0.5, uSky) + uFroe, vUv.y * 3.0 + uFroe));
-    float kant = 1.0 - smoothstep(mix(0.55, 0.25, uSky), 1.0, y + (n - 0.5) * 0.5);
-    float langs = uSky > 0.5 ? (1.0 - smoothstep(0.35, 1.0, x)) * mix(0.7, 1.0, n) : 1.0;
-    float a = kant * langs * mix(0.9, 0.8, uSky) * uStyrke;
+    float kant = 1.0 - smoothstep(mix(0.55, 0.45, uSky), 1.0, y + (n - 0.5) * 0.5);
+    float langs = uSky > 0.5 ? (1.0 - smoothstep(0.5, 1.0, x)) * mix(0.7, 1.0, n) : 1.0;
+    float a = kant * langs * mix(0.95, 0.9, uSky) * uStyrke;
     if (a < 0.004) discard;
     float dag = max(dot(normalize(vOp), uSol), 0.0);
     gl_FragColor = vec4(vec3(0.075, 0.062, 0.055) * (0.1 + dag), a);
@@ -93,6 +93,8 @@ export function lavGejsere({ gejsere, radius, km, højde, sky }) {
     for (const lodret of [false, true]) dele.push(new THREE.Mesh(bånd(række(lodret)), mSky));
     const etiket = skilt(`Gejser: ${q.navn}`, '#ffe2c0', 1);
     etiket.visible = false;
+    etiket.material.depthTest = false; // (ellers skærer månens runding skiltet over; bag horisonten gemmes det)
+    etiket.renderOrder = 5;
     gruppe.add(...dele, etiket);
     return { ...q, op, dele, mat: [mSøjle, mSky], etiket, forhold: etiket.scale.x / etiket.scale.y, foran: false, ned: nr % 2 ? -1 : 1 };
   });

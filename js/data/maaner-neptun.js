@@ -15,10 +15,10 @@ const RAD = Math.PI / 180;
 
 export const MÅNER = [
   {
-    id: 'triton', navn: 'Triton', afstand: 354760, r: 1353.4, døgn: 5.876854, retning: -1, albedo: 0.72, lys: (0.53 * 0.72) / 0.504, start: 310, opdaget: 1846,
+    id: 'triton', navn: 'Triton', afstand: 354760, r: 1353.4, døgn: 5.876854, retning: -1, albedo: 0.72, lys: (0.53 * 0.72) / 0.504, start: 190, opdaget: 1846,
     kort: { stor: 'triton-4k.jpg', lille: 'triton-2k.jpg' }, tone: 'triton-tone.png',
-    // Besøget: kameraet over længde 20° Ø og 25° S (Voyagers bedste billeder og gejserne), med Solen 38-50° længere mod øst
-    besøg: { længde: 20, bredde: -25, sol: [38, 50] },
+    // Besøget: kameraet over længde 20° Ø og 40° S (Voyagers bedste billeder og gejserne), med Solen 42° (30-60°) længere mod øst
+    besøg: { længde: 20, bredde: -40, sol: [30, 42, 60] },
     pol: (T) => {
       const N = (177.85 + 52.316 * T) * RAD;
       const ra = [32.35, 6.28, 2.08, 0.74, 0.28, 0.11, 0.07, 0.02, 0.01];

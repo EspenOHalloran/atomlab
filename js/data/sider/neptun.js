@@ -75,7 +75,7 @@ export const BANE_STOP = {
 export const TRITON_STOP = {
   titel: 'Triton',
   tekst: 'Triton var sandsynligvis en dværgplanet som Pluto, til Neptun fangede den. Kun Voyager 2 har været her, i 1989.',
-  nu: `<p><b>Lige nu:</b> ${kontakt('Neptun i 1989')} er slået til. De to mørke striber er gejsere, som Voyager 2 så. Ingen ved, om der er gejsere nu. Den grå del mod nord lå i mørke og er aldrig fotograferet.</p>`,
+  nu: `<p><b>Lige nu:</b> ${kontakt('Neptun i 1989')} er slået til. De to mørke striber er gejsere, som Voyager 2 så. Ingen ved, om der er gejsere nu. Den jævne, grå del mod nord lå i mørke og er aldrig fotograferet.</p>`,
 };
 // Flybyen (plan-uranus-neptun.md, afsnit 4, og jeres svar 5): 6 stop (Triton kom med i december 2026). id: stedet (dets side står i panelet), visning:
 // hvad kameraet viser, når det ikke er stedet selv. kamera: 'system' (med ringene) eller 'sol' (hele kloden i sollys).
@@ -133,7 +133,7 @@ export const SIDER = {
   },
   maaner: {
     tal: [['Triton', 'ca. 354.800 km ude'], ['En omgang', 'ca. 5,9 døgn'], ['Retning', 'baglæns'], ['Banens hældning', '157°']],
-    kort: 'Her er Tritons bane om Neptun i den rigtige størrelse. Næsten alle store måner kredser den samme vej, som deres planet drejer. Triton gør det modsatte.',
+    kort: 'Her er Tritons bane om Neptun i den rigtige størrelse. Alle andre store måner i solsystemet kredser den samme vej, som deres planet drejer. Triton gør det modsatte.',
     emner: [
       {
         titel: 'Hvorfor er det mærkeligt?',
@@ -161,7 +161,7 @@ export const SIDER = {
       },
       {
         titel: 'Gejsere på en iskold måne', kontakt: 'Neptun i 1989',
-        tekst: '<p>Voyager 2 så to mørke søjler, der steg ca. 8 km lige op. Deroppe førte vinden røgen mod vest i en lang stribe, over 100 km lang. De hedder Mahilani og Hili.</p>'
+        tekst: '<p>Voyager 2 så to mørke søjler, der steg ca. 8 km lige op. Deroppe førte vinden det mørke stof med mod vest i en stribe på over 100 km. De hedder Mahilani og Hili.</p>'
           + `<p>Hvad der driver dem, er forskerne ikke enige om. Måske varmer Solen mørkt stof under gennemsigtig is, til trykket får isen til at sprænge. Måske kommer varmen inde fra Triton selv. Slå ${kontakt('Neptun i 1989')} fra, så forsvinder de. Zoom helt ind for at se dem tæt på.</p>`,
       },
       {
@@ -171,7 +171,7 @@ export const SIDER = {
     ],
     videre: [sted('maaner', 'Tritons bane'), gå('solsystem:pluto', 'Pluto')],
     nørd: '<p><b>Årstider:</b> Solen stod 45° syd for Tritons ækvator i 1989 og står 29° syd i dag (JPL Horizons). Den halvdel, Voyager 2 fotograferede, har altså stadig sol. Nordpolen får først sol igen omkring 2046.</p>'
-      + '<p><b>Ung overflade:</b> Triton har få kratere, så noget har fornyet overfladen. Et område mod vest er fuldt af runde fordybninger og ligner skallen på en melon. Det kendes ikke fra andre kloder.</p>'
+      + '<p><b>Ung overflade:</b> Triton har få kratere, så noget har fornyet overfladen. Et område mod nordvest er fuldt af fordybninger og ligner skallen på en melon. Så vidt man ved, findes det kun på Triton.</p>'
       + '<p><b>Gejserne:</b> Der er også ca. 120 mørke striber på isen mod syd. De er sandsynligvis faldet ned fra gejsere.</p>',
     billeder: '<p>Kortet er lavet af Voyager 2\'s billeder fra august 1989 (NASA/JPL/USGS/LPI, Paul Schenk). Gejserne er tegnet efter Voyagers målinger.</p>',
     ærligt: '<p>Farverne på kortet var forstærkede, så vi har dæmpet dem og fjernet et grønligt skær. Den grå del er en jævn flade uden billeder.</p>'

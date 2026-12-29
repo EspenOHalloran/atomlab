@@ -441,8 +441,9 @@ export function lavIsgigant(cfg) {
       }
       function flyvMåner() {
         visning = 'maaner';
-        const afstand = passer((MD.MÅNER[MD.MÅNER.length - 1].afstand / S) * 1.06);
-        rejse.flyv({ fokus: () => midtNul, afstand, retning: retningVed(OVERSIGT.vinkel, OVERSIGT.højde, OVERSIGT.nord), min: R * 1.15, max: Math.max(450, afstand * 1.5) });
+        const afstand = passer((MD.MÅNER[MD.MÅNER.length - 1].afstand / S) * (OVERSIGT.pile ? 1.12 : 1.06));
+        // Neptun: dens akse peger op, så man ser, at Tritons bane hælder skævt for den
+        rejse.flyv({ fokus: () => midtNul, ...(OVERSIGT.pile ? { op: () => akse } : {}), afstand, retning: retningVed(OVERSIGT.vinkel, OVERSIGT.højde, OVERSIGT.nord), min: R * 1.15, max: Math.max(450, afstand * 1.5) });
       }
       // De små måner: banerne set næsten fra polen, og månerne kredser videre (med ⏩ ses Cressida indhente Desdemona)
       function tilSmå() {
@@ -467,17 +468,18 @@ export function lavIsgigant(cfg) {
         } else vandret.copy(sol).addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, 60 * GRAD);
         return vandret.multiplyScalar(Math.cos(b * 0.65)).addScaledVector(akse, Math.sin(b * 0.65)).normalize();
       }
-      // En måne med besøg: { længde, bredde, sol: [fra, til] } (Triton): Kameraet står over det sted på månen, og månernes ur
-      // spoles frem (aldrig tilbage, for så ville Triton kredse den rigtige vej), til Solen står fra til til grader øst for det.
+      // En måne med besøg: { længde, bredde, sol: [fra, mål, til] } (Triton): Kameraet står over det sted på månen, og månernes ur
+      // spoles frem (aldrig tilbage, for så ville Triton kredse den rigtige vej), til Solen står mål grader øst for det.
+      // Står Solen allerede mellem fra og til, bliver månen, hvor den er.
       let måneTur = null; // { fra, til }: månernes ur, mens kameraet flyver
       const længdeForSol = (m, t) => THREE.MathUtils.euclideanModulo(m.solV - vinkelVed(m, t), 360) - 180; // Solens østlige længde på månen
       function tidTilBesøg(m) {
-        const [a, b] = m.besøg.sol, skridt = (m.døgn * 86400) / SEK_PR_SEK / 720;
-        for (let i = 0; i < 720; i++) {
-          const forskel = THREE.MathUtils.euclideanModulo(længdeForSol(m, måneTid + i * skridt) - m.besøg.længde, 360);
-          if (forskel >= a && forskel <= b) return måneTid + i * skridt;
-        }
-        return måneTid;
+        const [fra, mål, til] = m.besøg.sol;
+        const forskel = THREE.MathUtils.euclideanModulo(længdeForSol(m, måneTid) - m.besøg.længde, 360);
+        if (forskel >= fra && forskel <= til) return måneTid;
+        // Solens længde på månen flytter sig jævnt: mod øst (+), når månen kredser baglæns
+        const frem = THREE.MathUtils.euclideanModulo((mål - forskel) * -(m.retning ?? P.retning), 360);
+        return måneTid + ((frem / 360) * m.døgn * 86400) / SEK_PR_SEK;
       }
       // Retningen fra månens midte mod et sted på den (grader), i systemets retninger, når månernes ur er t
       function stedPåMåne(m, længde, bredde, t = måneTid) {
@@ -487,7 +489,9 @@ export function lavIsgigant(cfg) {
       function flyvTilSted(m) {
         const til = tidTilBesøg(m);
         måneTur = { fra: måneTid, til };
-        rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: stedPåMåne(m, m.besøg.længde, m.besøg.bredde, til), min: m.r * 1.15, max: 450 });
+        // Jo længere månen spoles, jo længere tager flyvningen (4 til 8 s), så den ikke suser rundt
+        const omgang = ((til - måneTid) * SEK_PR_SEK) / (m.døgn * 86400);
+        rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), tid: 4 + 4 * omgang, retning: stedPåMåne(m, m.besøg.længde, m.besøg.bredde, til), min: m.r * 1.15, max: 450 });
       }
       const flyvTilMåne = (m, længde) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(m, længde), min: m.r * 1.15, max: 450 });
       function flyvBesøg(m, længde) {
@@ -716,7 +720,7 @@ export function lavIsgigant(cfg) {
       let fOversigt = 0; // toner pilene ind og ud
       if (MD && OVERSIGT.pile) {
         const m = store[0];
-        const omPlanet = lavRetningspil({ radius: R * PIL_RADIUS, grader: PIL_GRADER, retning: P.retning, tyk: 0.32, farve: PIL_PLANET, tekst: `${cfg.navn} drejer` });
+        const omPlanet = lavRetningspil({ radius: R * PIL_RADIUS, grader: PIL_GRADER, retning: P.retning, tyk: 0.32, over: R * 1.1, farve: PIL_PLANET, tekst: `${cfg.navn} drejer` });
         omPlanet.gruppe.rotation.y = (solVinkel + OVERSIGT.vinkel) * GRAD; // midten af pilen mod kameraet
         planetG.add(omPlanet.gruppe);
         const iBanen = lavRetningspil({ radius: m.afstand / S, grader: 34, start: 5, retning: m.retning ?? P.retning, tyk: 0.32, farve: PIL_MÅNE, tekst: `${m.navn} kredser` });
@@ -1015,6 +1019,8 @@ export function lavIsgigant(cfg) {
             const m = måneMed(id);
             return { måne: m.plads.position.clone().applyQuaternion(m.baneG.quaternion).toArray(), planet: new THREE.Vector3(1, 0, 0).applyAxisAngle(Y, døgn).toArray(), solLængde: længdeForSol(m, måneTid) };
           },
+          kameraPos: () => kamera.position.toArray(),
+          billede: (dt) => hvertBillede(dt), // ét billede uden at tegne (til at måle kameraets vej)
           pile3D: () => pile3D.map(({ pil }) => pil.test()),
           gejsere: () => gejsere?.test() ?? null,
           // Månernes ur (programmets sekunder)

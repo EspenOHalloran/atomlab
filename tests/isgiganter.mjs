@@ -8,8 +8,10 @@
 // stille i pause, buerne kredser mod uret på ca. 10,5 timer, "Voyagers farver" og "Vindene". UN4 (Uranus' måner):
 // tallene (NSSDC), omløbstiderne og retningen målt i 3D-billedet, den rigtige størrelse ved en måne, Cressida indhenter
 // Desdemona hver ca. 22. døgn, kortene hentes, skyggerne er sat, en måne i Uranus' skygge spoles ud, og tryk på en måne.
-// UN5: træet med stederne, flybyerne (Uranus 7 stop, hvor nordpolen og kappen ses i dag, skyderen "År" kører tilbage til 1986, og Ariel ses i sollys, Neptun 4 stop),
+// UN5: træet med stederne, flybyerne (Uranus 7 stop, hvor nordpolen og kappen ses i dag, skyderen "År" kører tilbage til 1986, og Ariel ses i sollys, Neptun 6 stop),
 // underteksterne under 160 tegn, Solen skjult i skyggen og ved ringbuerne, pletten i sollys, og "Infrarødt" ved Neptun.
+// Triton: tallene (Horizons, NSSDC), at den kredser modsat Neptuns drejning (målt i geometrien), pilene, besøget (Voyagers side i
+// sollys, uret spoles kun frem), gejserne kun med "Neptun i 1989", og siderne.
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 import { PLANETER, solBredde, solRetning, pol, baneNormal } from '../js/data/isgiganter.js';
 import { vindVed, neptunRå, uranusRå } from '../js/data/vinde-isgiganter.js';
@@ -93,7 +95,7 @@ const vinkel = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] *
   tjek('29 kendte måner med dato, og ved månerne er underteksterne under 160 tegn, og hver måne har en side', MU.ANTAL === 29 && MU.ANTAL_DATO && [...Object.values(MÅNE_STOP), SMÅ_STOP.tekst].every((t) => t.length < 160 && t.endsWith('.')) && [...MU.MÅNER.map((m) => m.id), 'maaner', 'smaa'].every((id) => URANUS_SIDER[id]?.kort && URANUS_SIDER[id].ærligt));
   // UN5: flybyerne og stederne
   const tekster = [...URANUS_TUR, ...NEPTUN_TUR, ...Object.values(URANUS_STED), ...Object.values(NEPTUN_STED)];
-  tjek('flybyerne har 7 og 4 stop, og alle undertekster ved stop og steder er under 160 tegn og slutter med et punktum', URANUS_TUR.length === 7 && NEPTUN_TUR.length === 4 && tekster.every((t) => t.tekst.length < 160 && t.tekst.endsWith('.') && t.nu.startsWith('<p><b>Lige nu:</b>')), JSON.stringify(tekster.map((t) => t.tekst.length)));
+  tjek('flybyerne har 7 og 6 stop, og alle undertekster ved stop og steder er under 160 tegn og slutter med et punktum', URANUS_TUR.length === 7 && NEPTUN_TUR.length === 6 && tekster.every((t) => t.tekst.length < 160 && t.tekst.endsWith('.') && t.nu.startsWith('<p><b>Lige nu:</b>')), JSON.stringify(tekster.map((t) => t.tekst.length)));
   const harSide = (sider, rod) => (t) => ['skygge', rod].includes(t.visning ?? t.id) || sider[t.visning ?? t.id]; // Uranus' skygge viser planetens side
   tjek('hvert stop og sted har sin egen side (eller planetens), og "Hvorfor?"-kortene findes', URANUS_TUR.every(harSide(URANUS_SIDER, 'uranus')) && NEPTUN_TUR.every(harSide(NEPTUN_SIDER, 'neptun')) && Object.keys(URANUS_STED).every((id) => URANUS_SIDER[id]) && Object.keys(NEPTUN_STED).every((id) => NEPTUN_SIDER[id]) && [URANUS_SIDE, NEPTUN_SIDE].flatMap((x) => x.emner).flatMap((e) => e.hvorfor ?? []).every((id) => HVORFOR[id]));
   tjek('Uranus\' flyby: månerne og nordpolen i dag, så tilbage til 1986, og Miranda, Ariel, ringene og skyggen i 1986 (Voyager 2)', URANUS_TUR.map((t) => `${t.id}:${t.år}`).join() === 'maaner:nu,nordpol:nu,uranus:tilbage,miranda:voyager,ariel:voyager,ringe:voyager,skygge:voyager');
@@ -268,14 +270,51 @@ async function neptunUN3() {
   await fm(() => atomlabTest.solsystem.trykPå('Vindene'));
 }
 
+// ---------- Triton ----------
+async function triton() {
+  const træ = await fm(() => atomlabTest.solsystem.træ());
+  tjek('Neptun: træet har Tritons bane og Triton, men ikke "Små måner"', ['maaner', 'triton'].every((id) => træ.some((t) => t.id === id)) && !træ.some((t) => t.id === 'smaa'), JSON.stringify(træ.map((t) => t.id)));
+  // Retningen om Neptuns nordpol (y) målt i geometrien: + er mod uret. Neptun drejes frem i det samme kald.
+  const o = await fm(() => {
+    const S = atomlabTest.solsystem, f = S.fænomen();
+    f.sætMåneUr(0);
+    const a = f.omløb('triton');
+    S.spol(4);
+    return [a, f.omløb('triton'), f.måner().find((m) => m.id === 'triton')];
+  });
+  const om = (a, c) => a[2] * c[0] - a[0] * c[2];
+  tjek('Triton kredser den modsatte vej af Neptuns drejning, og banen hælder 157° (NSSDC)', om(o[0].planet, o[1].planet) > 0 && om(o[0].måne, o[1].måne) < 0 && Math.abs(o[2].hældning - 157.345) < 0.1, JSON.stringify(o));
+  await fm(() => atomlabTest.solsystem.gåTil('maaner'));
+  await F('hop');
+  await s.waitForFunction(() => atomlabTest.solsystem.fænomen().pile3D().every((p) => p.ses), null, { timeout: 10000, polling: 100 }).catch(() => {});
+  const p = await F('pile3D');
+  tjek('Tritons bane: to pile, Neptuns mod uret og Tritons med uret, og spidserne vender samme vej som pilene', p.length === 2 && p.every((x) => x.ses && x.retning === x.spids) && p[0].retning === 1 && p[1].retning === -1, JSON.stringify(p));
+  // Besøget: månernes ur spoles kun frem, og Voyagers side har sol
+  await F('sætMåneUr', 300);
+  await fm(() => atomlabTest.solsystem.gåTil('triton'));
+  await F('hop');
+  await s.waitForFunction(() => { const f = atomlabTest.solsystem.fænomen(); return !f.tur().flyver && f.nær() === 1 && f.vejr().år1989 === 1 && f.gejsere().styrke === 1; }, null, { timeout: 15000, polling: 100 }).catch(() => {});
+  const kam = await F('kameraVed'), ur = await F('måneUr'), g = await F('gejsere'), pile = await F('pile3D');
+  tjek('Triton: kameraet ser længde 0-30° Ø på den sydlige halvdel med sol på, uret er spolet frem, og pilene er væk', kam.længde > 0 && kam.længde < 30 && kam.bredde < -20 && kam.sol < 50 && ur > 300 && pile.every((x) => !x.ses), JSON.stringify([kam, ur, pile]));
+  tjek('gejserne: Mahilani og Hili, 8 km høje, skyen 150 km mod vest, og begge er på den side, man ser, med navn', g.ses && g.gejsere.map((x) => x.navn).join() === 'Mahilani,Hili' && g.gejsere.every((x) => Math.abs(x.højde - 8) < 0.1 && Math.abs(x.sky - 150) < 2 && x.vest && x.foran && x.skilt), JSON.stringify(g));
+  await s.waitForTimeout(1500);
+  tjek('Triton: kameraet drejer ikke af sig selv, så gejserne bliver i billedet', Math.abs((await F('kameraVed')).længde - kam.længde) < 0.5);
+  await s.screenshot({ path: `${UD}/neptun-triton.png` });
+  await fm(() => atomlabTest.solsystem.trykPå('Neptun i 1989'));
+  await venteKontakt('', 'år1989', 0);
+  tjek('gejserne ses kun med "Neptun i 1989" (ingen ved, om der er gejsere nu)', !(await F('gejsere')).ses);
+  await fm(() => atomlabTest.solsystem.gåTil('neptun'));
+  await F('hop');
+}
+
 // ---------- UN5: træet, stederne og flybyerne ----------
 const J = (f) => s.evaluate(f);
 const efterFlyvning = () => s.waitForFunction(() => !atomlabTest.solsystem.fænomen().tur().flyver, null, { timeout: 15000, polling: 100 }).catch(() => {});
 async function flybyUN5(id) {
   const navn = id === 'uranus' ? 'Uranus' : 'Neptun';
   const træ = await J(() => atomlabTest.solsystem.træ());
-  const ventet = id === 'uranus' ? 'tur,uranus,nordpol,ringe,maaner' : 'tur,neptun,plet,buer';
-  tjek(`${navn}: træet har "▶ Flyby · ${id === 'uranus' ? 7 : 4} stop" øverst og Steder`, træ.map((p) => p.id).join().startsWith(ventet) && træ[0].navn.includes(`Flyby · ${id === 'uranus' ? 7 : 4} stop`), JSON.stringify(træ.map((p) => p.id)));
+  const ventet = id === 'uranus' ? 'tur,uranus,nordpol,ringe,maaner' : 'tur,neptun,plet,buer,maaner,triton';
+  tjek(`${navn}: træet har "▶ Flyby · ${id === 'uranus' ? 7 : 6} stop" øverst og Steder`, træ.map((p) => p.id).join().startsWith(ventet) && træ[0].navn.includes(`Flyby · ${id === 'uranus' ? 7 : 6} stop`), JSON.stringify(træ.map((p) => p.id)));
   const klar = await s.waitForFunction(() => atomlabTest.solsystem.fænomen().tur().klar, null, { timeout: 30000, polling: 200 }).then(() => true, () => false);
   tjek(`${navn}: "Start flyby" bliver aktiv, når kortene er hentet`, klar);
   const stop = await J(() => atomlabTest.solsystem.fænomen().flybyStop());
@@ -310,7 +349,7 @@ async function flybyUN5(id) {
     if (i < stop.length - 1) await s.click('#solsystemBjælke button:has-text("Næste")');
   }
   tjek(`${navn}: flybyen går gennem alle stop i rækkefølge med ${stop.length} prikker, og panelet viser stedets side`, set.every((x, i) => x.fase.includes(stop[i].titel) && x.prikker === stop.length && x.visning === stop[i].visning && x.side === (stop[i].egenSide ? `${id}:${stop[i].visning}` : id)) && set.slice(0, -1).every((x, i) => x.trin === i) && set.at(-1).trin === null && /Turen er slut/.test(set.at(-1).lige), JSON.stringify(set.map((x) => [x.fase.slice(0, 20), x.prikker, x.visning, x.side, x.trin])));
-  tjek(`${navn}: i det sidste stop står Solen bag planeten`, set.at(-1).skjult, JSON.stringify(set.map((x) => x.skjult)));
+  tjek(`${navn}: ved ${id === 'uranus' ? 'skyggen' : 'ringbuerne'} står Solen bag planeten`, set[id === 'uranus' ? 6 : 3].skjult, JSON.stringify(set.map((x) => x.skjult)));
   if (id === 'uranus') {
     tjek('Uranus\' flyby: oversigten og nordpolen i dag, Miranda, Ariel, ringene og skyggen i 1986, og kontakten "Infrarødt" ved ringene', Math.abs(set[0].år - 2026.85) < 0.3 && Math.abs(set[1].år - set[0].år) < 0.01 && set.slice(2).every((x) => Math.abs(x.år - 1986.07) < 0.01) && set[5].knapper.includes('Infrarødt (som JWST)'), JSON.stringify(set.map((x) => [x.år, x.knapper])));
     tjek('Uranus\' flyby: oversigten langt ude, Miranda tæt på', set[0].afstand > 50 && set[3].afstand < 1, JSON.stringify(set.map((x) => x.afstand)));
@@ -320,6 +359,7 @@ async function flybyUN5(id) {
   } else {
     tjek('Neptuns flyby: "Lige nu" ved vindene har Vindene og ⏩, og ved pletten er "Neptun i 1989" slået til', set[1].knapper.join() === 'Vindene,hurtig' && set[2].vejr > 0 && set[2].knapper.includes('Neptun i 1989'), JSON.stringify(set.map((x) => [x.knapper, x.vejr])));
     tjek('Neptuns flyby: pletten står i formiddagssol (ca. 45° over horisonten), og døgnet står stille dér', Math.abs(set[2].plet.højde - 45) < 6 && set[2].stille, JSON.stringify([set[2].plet, set[2].stille]));
+    tjek('Neptuns flyby: Tritons bane langt ude, og så Triton tæt på med sit kort', set[4].afstand > 50 && set[5].afstand < 1.5 && set[5].måne?.kort && set[5].måne.rigtig > 5, JSON.stringify([set[4].afstand, set[5].afstand, set[5].måne]));
   }
   // ✕ midt på turen, og et sted i træet midt på turen stopper turen
   await s.click('#solsystemBjælke button:has-text("Start flyby")');
@@ -358,7 +398,7 @@ for (const [id, navn, flad, hæld, kort] of [['uranus', 'Uranus', 24973 / 25559,
   const billeder = await F('billeder');
   tjek(`${navn} åbner, og kortet er hentet (1k i tests, i farver)`, (await F('hentet')) && billeder[kort] === 'farver', JSON.stringify(billeder));
   tjek(`${navn}: svag himmel (som i Solsystemet)`, !(await fm(() => atomlabTest.solsystem.tåger())));
-  const styr = id === 'uranus' ? ['▶ Start flyby', 'År', 'Modlys', 'Infrarødt (som JWST)', 'Navne'] : ['▶ Start flyby', 'Vindene', 'Modlys', 'Neptun i 1989', 'Voyagers farver (1989)', 'Infrarødt (som JWST)'];
+  const styr = id === 'uranus' ? ['▶ Start flyby', 'År', 'Modlys', 'Infrarødt (som JWST)', 'Navne'] : ['▶ Start flyby', 'Vindene', 'Modlys', 'Neptun i 1989', 'Voyagers farver (1989)', 'Infrarødt (som JWST)', 'Navne'];
   // "Start flyby" kan stadig hedde "(henter kort …)", hvis kortene ikke er hentet endnu
   const udenHent = (k) => k.map((x) => x.replace(/ \(henter kort …\)$/, ''));
   tjek(`${navn}: Styr-boksen har ${styr.join(', ')}`, JSON.stringify(udenHent(await fm(() => atomlabTest.solsystem.knapper()))) === JSON.stringify(styr), JSON.stringify(await fm(() => atomlabTest.solsystem.knapper())));
@@ -400,7 +440,7 @@ for (const [id, navn, flad, hæld, kort] of [['uranus', 'Uranus', 24973 / 25559,
   await s.waitForTimeout(300);
   await s.screenshot({ path: `${UD}/${id}.png` });
   if (id === 'uranus') { await uranusUN2(); await uranusUN4(); }
-  if (id === 'neptun') await neptunUN3();
+  if (id === 'neptun') { await neptunUN3(); await triton(); }
   await flybyUN5(id);
 }
 

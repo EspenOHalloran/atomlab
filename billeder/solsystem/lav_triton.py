@@ -22,7 +22,7 @@ from PIL import Image, ImageFilter
 
 Image.MAX_IMAGE_PIXELS = None
 SORT = 4  # pixel under dette er "ikke fotograferet"
-MÆTNING = 0.55
+MÆTNING = 0.22
 VARM = np.array([1.045, 1.0, 0.95])
 SKALA = 1.25
 
@@ -84,6 +84,7 @@ def lav(ind, ud):
     midt = np.array([(farve[..., k] * ml * cl).sum() / (ml * cl).sum() for k in range(3)])
     vægt = np.clip(n, 0, 1)[..., None]
     tone = VARM / VARM.mean() * (1 + MÆTNING * (farve / midt - 1) * vægt)
+    tone[..., 1] = np.minimum(tone[..., 1], tone[..., 0] * VARM[1] / VARM[0])  # intet grønt skær
     tone /= tone.mean(2, keepdims=True)
     t = Image.fromarray(np.clip(tone / SKALA * 255 + 0.5, 0, 255).astype(np.uint8))
     t.resize((256, 128), Image.BOX).save(os.path.join(ud, 'triton-tone.png'), optimize=True)
