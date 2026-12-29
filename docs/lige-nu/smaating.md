@@ -2,9 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 28. december 2026 (Hakkene).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 29. december 2026 (Kendte fejl).*
 
-**Senest lavet (28. december 2026): Hakkene på månerne og Mars** (punkt 1 og 2 i [prompt-hak.md](../prompt-hak.md)). *Ikke målt på Tab A11 endnu, så det er ikke løst, før I har målt (punkt S i [Ikke afprøvet](../ikke-afproevet.md)).* **Månerne:** De tre store hak (377, 334 og 230 ms) ligger bag det sorte tæppe. De ca. 30 ryk efter "Næste >" passer med puslespillet: Dér gik skarpheden op fra 1 til 1,5 igen. Nu bliver den lave skarphed, og puslespillets billede tegnes kun om, når det ændrer sig. **Mars:** Landskabets net og shadere blev lavet midt i flyvningen ned, og nu sker det, når kameraet står stille. Hjalp den lave skarphed før, sættes den bag tæppet før landingen. Første gang på en ny tablet ses skiftet stadig én gang. Resten (punkt 3-6) står i [prompt-hak-2.md](../prompt-hak-2.md).
+**Senest lavet (29. december 2026): Kendte fejl** (valgt af orkestratoren). På en lav telefon på langs er himlen i Tychos trin 5 nu stor nok, og navnet er ikke skåret over på en lille telefon. "Prøv igen" i bøgernes gåder rydder op hver gang. Skiltet "Metaloxid +" i Batteriet var allerede rettet og er frit i syv størrelser. De tre ustabile tests (`batteri-blender`, `kvante-laas` og `kosmos`) havde hver sin fejl i testen, ikke i programmet. Før og efter står i [arkivet](../arkiv/aabne-punkter-dec-2026.md).
+
+**Hakkene, næste:** Jeres måling (punkt S), og så [prompt-hak-2.md](../prompt-hak-2.md).
 
 **Venter på jeres prøve:** "▶ Se introen" på forsiden (punkt A).
 
