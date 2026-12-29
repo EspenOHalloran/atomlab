@@ -1,6 +1,6 @@
 # Fakta, del 6b: Triton (Neptuns store måne)
 
-*Slået op 29. december 2026 til Triton ved Neptun ([prompten](../prompt-triton-del2.md)). Resten af Neptun står i [del 6](del6-uranus-og-neptun.md). Mærker: **S** sikkert (slået op i kilden), **RS** ret sikkert, **U** usikkert.*
+*Slået op 29. december 2026 til Triton ved Neptun ([prompten](../arkiv/prompt-triton-del2.md)). Resten af Neptun står i [del 6](del6-uranus-og-neptun.md). Mærker: **S** sikkert (slået op i kilden), **RS** ret sikkert, **U** usikkert.*
 
 ## Tal
 - **Radius 1.353,4 km** (bredde ca. 2.700 km), **afstand 354.760 km**, **omløb 5,876854 døgn baglæns** ("R"), hældning **157,345°**, albedo 0,72, vender samme side mod Neptun (NSSDC, Neptunian Satellite Fact Sheet). JPL Horizons: 1.352,6 ± 2,4 km, 354.800 km, 157,3°. **S**.
@@ -39,3 +39,6 @@
 USGS/LPI, Paul Schenk, PIA18668 (21. august 2014), 600 m pr. pixel, orange, grønt og blåt filter: "The colors have been enhanced to bring out contrast but are a close approximation to Triton's natural colors". Farverne er forstærkede og kornede med et grønt skær, så vi har dæmpet dem og valgt et svagt rødligt skær. Wikipedia: "Triton's reddish color". Det siges i "Ærligt talt". Den berømte rosa og blå mosaik (PIA00317, USGS' ortografiske kort) bruger ultraviolet, violet og orange, så dens farver er falske, og den er ikke brugt.
 
 **Kilder:** [NSSDC](https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptuniansatfact.html), [Horizons](https://ssd.jpl.nasa.gov/horizons/), [Wikipedia](https://en.wikipedia.org/wiki/Triton_(moon)), [Hofgartner m.fl.](https://arxiv.org/abs/2112.04627), NASA Photojournal [PIA14448](https://photojournal.jpl.nasa.gov/catalog/PIA14448), [PIA12186](https://photojournal.jpl.nasa.gov/catalog/PIA12186), [PIA00317](https://photojournal.jpl.nasa.gov/catalog/PIA00317), [PIA00061](https://photojournal.jpl.nasa.gov/catalog/PIA00061) og [PIA18668](https://photojournal.jpl.nasa.gov/catalog/PIA18668).
+
+## Faktatjek af teksterne (29. december 2026)
+Alle påstande på siderne `maaner` og `triton` og i flybyens to stop er tjekket mod tabellerne ovenfor, og de vigtigste igen mod Wikipedias "Triton (moon)". Rettet: melonlandskabet ligger på "en stor del af den vestlige halvdel" ("probably covers much of Triton's western half"), og Voyager 2 så "mørke søjler" (flere end de to, man kender bedst).

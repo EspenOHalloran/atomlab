@@ -1,10 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 29. december 2026 (Triton, del 1).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 29. december 2026 (Triton er lavet).*
 
-**I gang (29. december 2026, jeres "Start dem nu"): Triton ved Neptun** på grenen `claude/triton`. Del 1 er lavet: Uranus' ikon uden hjerte, Tritons kort, banens tal og fakta. Næste er koden og teksterne ([prompten til del 2](../prompt-triton-del2.md)).
-
-**Senest lavet (26. december 2026): Uranus' flyby har syv stop** (status **prøve**, punkt O i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md)). Jeres svar: "ja, byg både nordpolen og Ariel". Nordpolen (stop 2, i dag) og Ariel (stop 5, 1986) er nye. **Længden:** flyvningerne og årene tager 33,2 s mod 28,3 s før, og underteksterne 162 ord mod 116. Kameraet ved Nordpolen er flyttet, også i træet, så man ser kappens kant.
+**Senest lavet (29. december 2026): Triton ved Neptun** (status **prøve**, punkt U i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md), [fakta](../fakta-solsystemet/del6b-triton.md)). Tritons bane med to pile (Neptun drejer den ene vej, Triton kredser den anden), et besøg ved Triton med Voyagers kort og de to gejsere i rigtig størrelse, og flybyen har nu seks stop (de to nye er godkendt af orkestratoren, kan ændres af jer). Farten er ikke målt på Tab A11. **Kan ændres af jer:** Gejserne er tynde streger på tabletten, fordi de har den rigtige størrelse.
 
 **Filmen over Olympus Mons** (Blender, prøve, 26. december 2026): Prøve 2 er lavet: åbningen (del A) og sten og grus tæt på ved calderaens kant (del B) ([plan-olympus-film.md](../plan-olympus-film.md)). Venter på jeres svar på spørgsmålene i planen. Intet er ændret i programmet.
 

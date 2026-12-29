@@ -9,7 +9,7 @@ Du er startet af orkestratoren (session_01VDmQu7YTfvpa7t68UPyDTT). Spor: Solsyst
 - **Uranus' ikon** er et rundt, lyseblåt SVG i `js/kosmos/uranus.js` (hjertet er væk). `js/faenomenskaerm.js` og `js/rejseskilt.js` sætter ikoner ind med `innerHTML`. Set på pc, tablet og telefon.
 - **Kortet:** `billeder/solsystem/lav_triton.py`, `triton-4k.jpg` (598 KB), `triton-2k.jpg` (213 KB) og `triton-tone.png` (13 KB), og linjen i `KILDER.md`.
 - **Tallene:** `js/data/maaner-neptun.js` (`MÅNER` med Triton, `SMÅ` tom, `TONE_SKALA`, `GEJSERE`, `GEJSER_HØJDE`, `GEJSER_SKY`). `pol` virker med `pol(måne, dato)` fra `isgiganter.js` og passer med JPL Horizons inden for 0,02°. To tjek i `tests/isgiganter.mjs`. Filen bruges ikke i programmet endnu.
-- **Fakta med kilder:** [del6b-triton.md](fakta-solsystemet/del6b-triton.md). Teksterne kan skrives ud fra den uden nye opslag.
+- **Fakta med kilder:** [del6b-triton.md](../fakta-solsystemet/del6b-triton.md). Teksterne kan skrives ud fra den uden nye opslag.
 
 ## Rammer
 - **Ikke med:** landing på Triton, nye ture, nyt om Uranus' måner. Uranus skal virke som før.
@@ -17,7 +17,7 @@ Du er startet af orkestratoren (session_01VDmQu7YTfvpa7t68UPyDTT). Spor: Solsyst
 - Kun Triton (Neptuns 15 andre måner er ikke med, og siden siger det).
 
 ## Læs
-`js/solsystem/isgigant.js` (hele, 59 KB), `js/kosmos/neptun.js`, `js/data/sider/neptun.js`, `js/data/sider/uranus.js` fra "UN4: månerne", [kode/isgiganter.md](kode/isgiganter.md) fra UN4, [del6b-triton.md](fakta-solsystemet/del6b-triton.md), tjekliste B og E (kameraet) og `erfaringer/fakta-faelder/solsystemet.md`.
+`js/solsystem/isgigant.js` (hele, 59 KB), `js/kosmos/neptun.js`, `js/data/sider/neptun.js`, `js/data/sider/uranus.js` fra "UN4: månerne", [kode/isgiganter.md](../kode/isgiganter.md) fra UN4, [del6b-triton.md](../fakta-solsystemet/del6b-triton.md), tjekliste B og E (kameraet) og `erfaringer/fakta-faelder/solsystemet.md`.
 
 ## Koden: det, der er fast til Uranus i `isgigant.js`
 1. `MÅNEDATA` får `neptun`, og `js/kosmos/neptun.js` får `måner: 'neptun'` og `måneTekster`.
