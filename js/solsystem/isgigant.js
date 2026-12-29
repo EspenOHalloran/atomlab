@@ -19,6 +19,10 @@
 // - UN5: stederne i træet (cfg.steder: Uranus' nordpol og ringe, Neptuns plet og ringbuer) og flybyen (cfg.tur,
 //   js/solsystem/flyby.js). Uranus' flyby kører skyderen "År" tilbage til 1986, som Voyager 2 så det. Neptun får også
 //   "Infrarødt (som JWST)".
+// - Triton (Neptun, cfg.måner: 'neptun', js/data/maaner-neptun.js): banens plan regnes af månens egen pol (m.pol), og den
+//   kredser baglæns (m.retning −1). Ved "Tritons bane" viser to pile (retningspil.js), hvilken vej Neptun drejer, og Triton
+//   kredser. Ved besøget (m.besøg) spoles månernes ur frem, mens kameraet flyver, til siden med Voyagers billeder har sol,
+//   og de to gejsere (gejsere.js) ses med kontakten "Neptun i 1989".
 
 import * as THREE from 'three';
 import { LAV_KVALITET, TEST_HURTIG, ROLIG, passerTil } from '../scene3d.js';
@@ -33,6 +37,9 @@ import { måneForstørrelse } from './maanestr.js';
 import { navneTil, navneKnap } from './navne.js';
 import { PLANETER, pol, knude, solRetning, baneNormal, solAfstand } from '../data/isgiganter.js';
 import * as MÅNER_URANUS from '../data/maaner-uranus.js';
+import * as MÅNER_NEPTUN from '../data/maaner-neptun.js';
+import { lavRetningspil } from './retningspil.js';
+import { lavGejsere } from './gejsere.js';
 import { vindVed } from '../data/vinde-isgiganter.js';
 import * as RINGE_URANUS from '../data/ringe-uranus.js';
 import * as RINGE_NEPTUN from '../data/ringe-neptun.js';
@@ -64,10 +71,13 @@ const NEPTUN_RING_LYS = 6;
 const TONING = 2; // kontakterne toner ind og ud på ca. et halvt sekund
 // Månerne (UN4): kortene er Voyagers (JPL/USGS, 1440 × 720) på alle skærme. De små måner er mørke som ringene
 // (albedo 0,07-0,08) og gjort LILLE_LYS gange lysere, så de kan ses (tegnet). Banerne ses kun langt ude.
-const MÅNEDATA = { uranus: MÅNER_URANUS };
+const MÅNEDATA = { uranus: MÅNER_URANUS, neptun: MÅNER_NEPTUN };
 const MÅNE_SEG = TEST_HURTIG || LAV_KVALITET ? 64 : 96;
 const LILLE_LYS = 5;
 const BANE_FRA = 30, BANE_TIL = 60; // banerne toner frem, når kameraet er så langt ude (enheder af 10.000 km)
+// Pilene ved oversigten (Neptun): farven, og om Neptun hvor langt ude (planetradier) og hvor mange grader den fylder
+const PIL_PLANET = '#8fd0ff', PIL_MÅNE = '#ffc27a';
+const PIL_RADIUS = 2.9, PIL_GRADER = 210;
 // Flybyen (UN5): "Start flyby" venter højst FORHÅND_TID på kortene (som ved Jupiter). ÅR_TID: så mange sekunder tager
 // det, når skyderen "År" kører af sig selv (Uranus' stop "Et år er 84 år"). VOYAGER_DATO: Voyager 2 ved Uranus.
 const FORHÅND_TID = 8000;
@@ -89,7 +99,9 @@ const DETALJER = !LAV_KVALITET && !TEST_HURTIG; // fine skyer tæt på (kun pc)
 // (kappen over polerne følger årstiden). Neptun (UN3): ringe: 'neptun' (med buerne) og vejr: true (høje skyer,
 // pletterne fra 1989, Voyagers farver og pilene). UN5: steder ([{ id, navn, undertitel }] i træet), stedTekster ({ id:
 // { titel, tekst, nu } }) og tur ({ stop, slut }, stop: [{ id, titel, knap, tekst, nu, visning?, kamera?, år? }], se
-// js/data/sider/uranus.js og neptun.js).
+// js/data/sider/uranus.js og neptun.js). Måner: måner ('uranus' eller 'neptun'), måneTekster ({ stop, nu, små, småNu,
+// oversigt: { titel, tekst, nu } }), måneTræ ({ titel, undertitel }) og måneKamera ({ vinkel, højde, nord }: hvorfra
+// oversigten ses, se retningVed, og pile: true viser pilene).
 export function lavIsgigant(cfg) {
   const P = PLANETER[cfg.id];
   const R = P.radius / S;
@@ -137,8 +149,11 @@ export function lavIsgigant(cfg) {
     træ: { rod: cfg.id, grupper: [
       ...(cfg.steder ? [{ navn: 'Steder', punkter: cfg.steder }] : []),
       ...(cfg.måner ? [{
-        navn: 'Måner', id: 'maaner', titel: 'Månerne', undertitel: 'De fem store måner i deres baner',
-        punkter: [...MÅNEDATA[cfg.måner].MÅNER.map((m) => ({ id: m.id, navn: m.navn })), { id: 'smaa', navn: 'Små måner', undertitel: 'To par, der kan støde sammen' }],
+        navn: 'Måner', id: 'maaner', titel: 'Månerne', ...cfg.måneTræ,
+        punkter: [
+          ...MÅNEDATA[cfg.måner].MÅNER.map((m) => ({ id: m.id, navn: m.navn })),
+          ...(MÅNEDATA[cfg.måner].SMÅ.length ? [{ id: 'smaa', navn: 'Små måner', undertitel: 'To par, der kan støde sammen' }] : []),
+        ],
       }] : []),
     ] },
     kamera: { retning: [0.2, 0.1, 1], radius: 21 },
@@ -167,6 +182,7 @@ export function lavIsgigant(cfg) {
       let voyager = false, fVoy = 0; // kontakten "Voyagers farver (1989)"
       let vinde = false, fPile = 0; // kontakten "Vindene" (pile)
       const solNu = new THREE.Vector3(); // i verden
+      const Y = new THREE.Vector3(0, 1, 0);
 
       // ---------- Kloden: aksen mod IAU's nordpol, kortets længde 0° mod knuden ----------
       const system = new THREE.Group();
@@ -274,12 +290,20 @@ export function lavIsgigant(cfg) {
       // Solens vinkelradius set fra planeten (radianer): halvskyggens bredde ved skyggerne
       const SOL_VINKEL = 695700 / (solAfstand(cfg.id, nu) * 1.496e8);
       if (MD) planet.mesh.material.uniforms.uSolVinkel.value = SOL_VINKEL;
+      // Er månens pol givet (Triton), ligger banen i planen vinkelret på den og ikke i ækvatorplanet
+      const planetOmvendt = planetG.quaternion.clone().invert();
+      function banensPlan(m, baneG) {
+        if (!m.pol) { baneG.rotation.x = (m.hældning ?? 0) * GRAD; return solVinkel; }
+        baneG.quaternion.setFromUnitVectors(Y, new THREE.Vector3(...pol(m, nu)).applyQuaternion(planetOmvendt));
+        const h = solLokal.clone().applyQuaternion(baneG.quaternion.clone().invert());
+        return Math.atan2(-h.z, h.x) / GRAD; // Solens retning i banens plan
+      }
       let måneTid = 0; // månernes ur (programmets sekunder). Står stille, mens man besøger en måne.
       let visning = cfg.id; // planeten, 'maaner' (oversigten), 'smaa' (de små måner) eller en måne
       const måner = MD ? [...MD.MÅNER.map((m) => ({ ...m, lille: false })), ...MD.SMÅ.map((m) => ({ ...m, lille: true }))].map((m) => {
         const r = m.r / S;
         const baneG = new THREE.Group(); // banens plan (Miranda hælder lidt)
-        baneG.rotation.x = (m.hældning ?? 0) * GRAD;
+        const solV = banensPlan(m, baneG);
         const bane = new THREE.LineLoop(
           new THREE.BufferGeometry().setFromPoints(Array.from({ length: 360 }, (_, j) => new THREE.Vector3(Math.cos((j / 360) * Math.PI * 2), 0, Math.sin((j / 360) * Math.PI * 2)).multiplyScalar(m.afstand / S))),
           new THREE.LineBasicMaterial({ color: 0xa9d6e6, transparent: true, opacity: 0, depthWrite: false }),
@@ -296,13 +320,13 @@ export function lavIsgigant(cfg) {
         etiket.visible = false;
         baneG.add(bane, plads, etiket);
         planetG.add(baneG);
-        return { ...m, r, klode, plads, krop, etiket, bane, baneG, forhold: etiket.scale.x / etiket.scale.y, vinkel: 0, hentet: false };
+        return { ...m, r, klode, plads, krop, etiket, bane, baneG, forhold: etiket.scale.x / etiket.scale.y, vinkel: 0, solV, hentet: false };
       }) : [];
       const store = måner.filter((m) => !m.lille);
       const erMåne = (id) => store.some((m) => m.id === id);
       const måneMed = (id) => måner.find((m) => m.id === id);
       // Vinklen i banen (grader, mod uret set fra IAU's nordpol) ved månernes ur t
-      const vinkelVed = (m, t = måneTid) => solVinkel + P.retning * (m.start + (360 * t * SEK_PR_SEK) / (m.døgn * 86400));
+      const vinkelVed = (m, t = måneTid) => m.solV + (m.retning ?? P.retning) * (m.start + (360 * t * SEK_PR_SEK) / (m.døgn * 86400));
       function placerMåner() {
         for (const m of måner) {
           m.vinkel = vinkelVed(m) * GRAD;
@@ -315,11 +339,12 @@ export function lavIsgigant(cfg) {
       function hentKort(m, klar) {
         if (m.hentet) return klar?.();
         m.hentet = true;
-        hent(`${m.id}-1440.jpg`, (t) => {
+        if (m.tone) hent(m.tone, (t) => { if (aktiv) m.klode.sætTone(t, MD.TONE_SKALA); }, { farve: false });
+        hent(m.kort ? (DETALJER ? m.kort.stor : m.kort.lille) : `${m.id}-1440.jpg`, (t) => {
           m.klode.sætKort(t);
           if (aktiv) verden.renderer.initTexture(t);
           klar?.();
-        }, { farve: false, kanaler: 1, fejl: klar });
+        }, { farve: false, kanaler: 1, fejl: klar, ...(m.kort ? { anisotropi: LAV_KVALITET ? 2 : 4 } : {}) });
       }
       // Indtil kortene er hentet og lagt i grafikkortet, er "Start flyby" grå (højst FORHÅND_TID, som ved Jupiter)
       let flybyKlar = false;
@@ -361,6 +386,7 @@ export function lavIsgigant(cfg) {
 
       // ---------- Urene ----------
       let vindTid = 0; // vindene (programmets sekunder)
+      let gejserTid = 0; // røgen i Tritons gejsere (tegnet)
       let døgn = 0; // planetens drejning om aksen (radianer, + er mod uret set fra IAU's nordpol)
 
       // ---------- Kameraets rejse ----------
@@ -384,7 +410,6 @@ export function lavIsgigant(cfg) {
       }
       // Startbilledet: set næsten fra Solen (som fra Jorden), lidt fra siden og oven over ekliptikken, så man ser
       // dagsiden og polen, der har sol
-      const Y = new THREE.Vector3(0, 1, 0);
       const START = sol.clone().applyAxisAngle(Y, 28 * GRAD).addScaledVector(Y, 0.15).normalize();
       const helPlanet = (retning) => rejse.flyv({ fokus: () => midtNul, afstand: passer(R * 1.08), retning, min: R * 1.15, max: 450 });
       // Hele ringsystemet i billedet (ud til lidt uden for epsilon-ringen)
@@ -398,24 +423,26 @@ export function lavIsgigant(cfg) {
       // ---------- Månerne: oversigten, de små måner og et besøg ----------
       const tekster = cfg.måneTekster ?? {};
       // En retning i systemet: vinklen om aksen fra Solens retning (grader, mod uret set fra IAU's nordpol) og højden over
-      // ækvatorplanet mod den pol, der har sol (grader)
-      const retningVed = (vinkel, højde) => {
-        const polSol = akse.clone().multiplyScalar(Math.sign(sol.dot(akse)) || 1);
+      // ækvatorplanet mod den pol, der har sol (grader). nord: altid mod IAU's nordpol (Neptun).
+      const retningVed = (vinkel, højde, nord = false) => {
+        const polSol = akse.clone().multiplyScalar(nord ? 1 : Math.sign(sol.dot(akse)) || 1);
         const vandret = sol.clone().addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, vinkel * GRAD);
         return vandret.multiplyScalar(Math.cos(højde * GRAD)).addScaledVector(polSol, Math.sin(højde * GRAD)).normalize();
       };
       const fokusHjælp = new THREE.Vector3();
       const fokusPå = (m) => () => fokusHjælp.copy(m.plads.position).applyEuler(m.baneG.rotation).applyQuaternion(planetG.quaternion);
-      // Oversigten: alle fem baner set fra den pol, der har sol, så de ligner en skydeskive
+      // Oversigten: Uranus' fem baner set fra den pol, der har sol, så de ligner en skydeskive. Neptun (cfg.måneKamera): skråt
+      // fra nord, så Neptun ses dreje mod uret og Triton kredse med uret.
+      const OVERSIGT = { vinkel: -30, højde: 55, nord: false, ...cfg.måneKamera };
       function tilMåner() {
         flyvMåner();
-        fase(null);
-        forklaring('');
+        fase(tekster.oversigt?.titel ?? null, tekster.oversigt?.tekst);
+        forklaring(tekster.oversigt?.nu ?? '');
       }
       function flyvMåner() {
         visning = 'maaner';
         const afstand = passer((MD.MÅNER[MD.MÅNER.length - 1].afstand / S) * 1.06);
-        rejse.flyv({ fokus: () => midtNul, afstand, retning: retningVed(-30, 55), min: R * 1.15, max: Math.max(450, afstand * 1.5) });
+        rejse.flyv({ fokus: () => midtNul, afstand, retning: retningVed(OVERSIGT.vinkel, OVERSIGT.højde, OVERSIGT.nord), min: R * 1.15, max: Math.max(450, afstand * 1.5) });
       }
       // De små måner: banerne set næsten fra polen, og månerne kredser videre (med ⏩ ses Cressida indhente Desdemona)
       function tilSmå() {
@@ -440,11 +467,38 @@ export function lavIsgigant(cfg) {
         } else vandret.copy(sol).addScaledVector(akse, -sol.dot(akse)).normalize().applyAxisAngle(akse, 60 * GRAD);
         return vandret.multiplyScalar(Math.cos(b * 0.65)).addScaledVector(akse, Math.sin(b * 0.65)).normalize();
       }
+      // En måne med besøg: { længde, bredde, sol: [fra, til] } (Triton): Kameraet står over det sted på månen, og månernes ur
+      // spoles frem (aldrig tilbage, for så ville Triton kredse den rigtige vej), til Solen står fra til til grader øst for det.
+      let måneTur = null; // { fra, til }: månernes ur, mens kameraet flyver
+      const længdeForSol = (m, t) => THREE.MathUtils.euclideanModulo(m.solV - vinkelVed(m, t), 360) - 180; // Solens østlige længde på månen
+      function tidTilBesøg(m) {
+        const [a, b] = m.besøg.sol, skridt = (m.døgn * 86400) / SEK_PR_SEK / 720;
+        for (let i = 0; i < 720; i++) {
+          const forskel = THREE.MathUtils.euclideanModulo(længdeForSol(m, måneTid + i * skridt) - m.besøg.længde, 360);
+          if (forskel >= a && forskel <= b) return måneTid + i * skridt;
+        }
+        return måneTid;
+      }
+      // Retningen fra månens midte mod et sted på den (grader), i systemets retninger, når månernes ur er t
+      function stedPåMåne(m, længde, bredde, t = måneTid) {
+        const v = (vinkelVed(m, t) + 180 + længde) * GRAD, b = bredde * GRAD;
+        return new THREE.Vector3(Math.cos(v) * Math.cos(b), Math.sin(b), -Math.sin(v) * Math.cos(b)).applyQuaternion(m.baneG.quaternion).applyQuaternion(planetG.quaternion);
+      }
+      function flyvTilSted(m) {
+        const til = tidTilBesøg(m);
+        måneTur = { fra: måneTid, til };
+        rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: stedPåMåne(m, m.besøg.længde, m.besøg.bredde, til), min: m.r * 1.15, max: 450 });
+      }
       const flyvTilMåne = (m, længde) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(m, længde), min: m.r * 1.15, max: 450 });
       function flyvBesøg(m, længde) {
         visning = m.id;
-        udAfSkygge(m);
         hentKort(m);
+        if (m.besøg) {
+          slå1989Til(); // gejserne hører til 1989
+          flyvTilSted(m);
+          return;
+        }
+        udAfSkygge(m);
         flyvTilMåne(m, længde);
       }
       function besøg(m) {
@@ -523,9 +577,12 @@ export function lavIsgigant(cfg) {
         }
         return bedst;
       }
+      function slå1989Til() {
+        if (!år1989) { år1989 = true; sætKontakt?.('Neptun i 1989', true); }
+      }
       function flyvPlet() {
         visning = 'plet';
-        if (!år1989) { år1989 = true; sætKontakt?.('Neptun i 1989', true); }
+        slå1989Til();
         sætVejr(); // pletternes plads lige nu
         const til = døgnVedPlet();
         drejTur = { fra: døgn, til };
@@ -551,13 +608,14 @@ export function lavIsgigant(cfg) {
         flyby?.afslut();
         årTur = null;
         drejTur = null;
+        måneTur = null;
         if (id === cfg.id) {
           visning = cfg.id;
           fase(null);
           forklaring('');
           helPlanet(kameraRetning());
         } else if (MD && id === 'maaner') tilMåner();
-        else if (MD && id === 'smaa') tilSmå();
+        else if (MD?.SMÅ.length && id === 'smaa') tilSmå();
         else if (erMåne(id)) besøg(måneMed(id));
         else if (stedTekster[id]) {
           flyvSted(id);
@@ -577,6 +635,7 @@ export function lavIsgigant(cfg) {
       function flyvTilStop(stop, nr) {
         årTur = null;
         drejTur = null;
+        måneTur = null;
         visning = cfg.id; // så skyderen ikke flytter kameraet, hvis man kommer fra en måne
         if (cfg.år && stop.år) {
           sætÅrOgSkyder(stop.år === 'voyager' ? voyagerÅr : årNu);
@@ -651,6 +710,31 @@ export function lavIsgigant(cfg) {
         lærred.addEventListener('pointerup', vedOp);
       }
 
+      // Pilene ved oversigten (Neptun): den ene om planeten foran kameraet, den anden foran månen i dens bane. Begge peger den
+      // vej, tallene siger (P.retning og m.retning), så de ikke kan vise noget andet end det, der sker.
+      const pile3D = [];
+      let fOversigt = 0; // toner pilene ind og ud
+      if (MD && OVERSIGT.pile) {
+        const m = store[0];
+        const omPlanet = lavRetningspil({ radius: R * PIL_RADIUS, grader: PIL_GRADER, retning: P.retning, tyk: 0.32, farve: PIL_PLANET, tekst: `${cfg.navn} drejer` });
+        omPlanet.gruppe.rotation.y = (solVinkel + OVERSIGT.vinkel) * GRAD; // midten af pilen mod kameraet
+        planetG.add(omPlanet.gruppe);
+        const iBanen = lavRetningspil({ radius: m.afstand / S, grader: 34, start: 5, retning: m.retning ?? P.retning, tyk: 0.32, farve: PIL_MÅNE, tekst: `${m.navn} kredser` });
+        m.baneG.add(iBanen.gruppe);
+        pile3D.push({ pil: omPlanet, følg: null }, { pil: iBanen, følg: m });
+      }
+      function opdaterPile(skridt) {
+        fOversigt = THREE.MathUtils.clamp(fOversigt + Math.sign((visning === 'maaner' ? 1 : 0) - fOversigt) * skridt, 0, 1);
+        for (const { pil, følg } of pile3D) {
+          if (følg) pil.gruppe.rotation.y = følg.vinkel;
+          pil.opdater(fOversigt, kamera, kamOp);
+        }
+      }
+      // Tritons gejsere: i månens krop, så de følger den. De ses kun ved besøget og med "Neptun i 1989".
+      const gejserMåne = MD?.GEJSERE ? store[0] : null;
+      const gejsere = gejserMåne ? lavGejsere({ gejsere: MD.GEJSERE, radius: gejserMåne.r, km: 1 / S, højde: MD.GEJSER_HØJDE, sky: MD.GEJSER_SKY }) : null;
+      if (gejsere) gejserMåne.krop.add(gejsere.gruppe);
+
       // Månerne hvert billede: størrelsen (større langt væk), banerne, navnene, lyset og skyggerne
       let nær = 0; // 0: ude i rummet (månerne større), 1: ved en måne (den rigtige størrelse)
       let fSmå = 0; // de små måner: 1 ved "Små måner" (tegnet større og med baner og navne), ellers 0 (rigtig størrelse)
@@ -690,14 +774,16 @@ export function lavIsgigant(cfg) {
           }
         }
         planet.sætMåner(skygger);
+        opdaterPile(skridt);
+        if (gejsere) gejsere.opdater({ tid: gejserTid, styrke: f1989 * nær * (visning === gejserMåne.id ? 1 : 0), navne: navneTil() && !rejse.flyver, sol: solNu, kamera, kamOp });
       }
 
       // ---------- Hvert billede ----------
       const op = new THREE.Vector3(0, 1, 0);
       // I skyggen og ved ringbuerne skal Solen blive bag planeten, så kameraet drejer ikke af sig selv dér (og ved
-      // pletten, så den bliver midt i billedet). Det sættes tilbage bagefter (tjekliste E).
+      // pletten og Triton, så stedet bliver midt i billedet). Det sættes tilbage bagefter (tjekliste E).
       let drejFør = false;
-      const stårStille = () => visning === 'skygge' || visning === 'buer' || visning === 'plet';
+      const stårStille = () => visning === 'skygge' || visning === 'buer' || visning === 'plet' || (erMåne(visning) && !!måneMed(visning).besøg);
       const midt = new THREE.Vector3();
       function hvertBillede(dt) {
         if (første) {
@@ -712,6 +798,12 @@ export function lavIsgigant(cfg) {
         if (drejTur) {
           døgn = THREE.MathUtils.lerp(drejTur.fra, drejTur.til, rejse.fremdrift);
           if (!rejse.flyver) drejTur = null;
+        }
+        // På vej til Triton spoles månernes ur frem
+        if (måneTur) {
+          måneTid = THREE.MathUtils.lerp(måneTur.fra, måneTur.til, rejse.fremdrift);
+          placerMåner();
+          if (!rejse.flyver) måneTur = null;
         }
         planet.mesh.rotation.y = døgn;
         rejse.opdater(dt);
@@ -772,6 +864,8 @@ export function lavIsgigant(cfg) {
         const a = THREE.DataUtils.fromHalfFloat(vindTekstur.image.data[i]), b = THREE.DataUtils.fromHalfFloat(vindTekstur.image.data[i + 1]);
         return (a + (b - a) * f) * VIND_SKALA;
       }
+      // Banens hældning mod planetens drejning (grader, højrehåndsreglen: over 90° er baglæns)
+      const hældningMod = (m) => new THREE.Vector3(0, m.retning, 0).applyQuaternion(m.baneG.quaternion).angleTo(new THREE.Vector3(0, P.retning, 0)) / GRAD;
       const iVerden = (v) => v.clone().applyQuaternion(rejse.drejning).toArray();
 
       return {
@@ -788,6 +882,7 @@ export function lavIsgigant(cfg) {
         opdater(dt) {
           const d = dt * (hurtig ? HURTIG : 1);
           vindTid += d;
+          gejserTid += d;
           if (!drejTur && !døgnStår()) døgn += d * DREJ;
           // Skyderen "År" kører af sig selv på flybyen, når kameraet er fremme
           if (årTur && !rejse.flyver) {
@@ -811,6 +906,8 @@ export function lavIsgigant(cfg) {
             m.bane.geometry.dispose();
             m.bane.material.dispose();
           }
+          for (const { pil } of pile3D) pil.stop();
+          gejsere?.stop();
           verden.opdateringer.delete(hvertBillede);
           rejse.stop();
           if (drejFør) orbit.autoRotate = true;
@@ -860,9 +957,10 @@ export function lavIsgigant(cfg) {
           kameraVed: () => {
             const ret = kamera.position.clone().sub(orbit.target).normalize().applyQuaternion(rejse.drejning.clone().invert());
             const m = erMåne(visning) ? måneMed(visning) : null; // og den østlige længde på månen, der vender mod kameraet
-            const lok = ret.clone().applyQuaternion(planetG.quaternion.clone().invert());
+            const lok = ret.clone().applyQuaternion(planetOmvendt);
+            if (m) lok.applyQuaternion(m.baneG.quaternion.clone().invert()); // i banens plan
             const længde = m ? THREE.MathUtils.euclideanModulo((Math.atan2(-lok.z, lok.x) - m.vinkel) / GRAD, 360) - 180 : null;
-            return { pol: ret.angleTo(akse) / GRAD, sol: ret.angleTo(sol) / GRAD, længde };
+            return { pol: ret.angleTo(akse) / GRAD, sol: ret.angleTo(sol) / GRAD, længde, bredde: m ? Math.asin(THREE.MathUtils.clamp(lok.y, -1, 1)) / GRAD : null };
           },
           // Er Solen skjult bag planeten set fra kameraet (I skyggen og ved ringbuerne)?
           solSkjult: () => {
@@ -906,11 +1004,19 @@ export function lavIsgigant(cfg) {
               id: m.id, lille: m.lille, vinkel: Math.atan2(-m.plads.position.z, m.plads.position.x) / GRAD, døgn: m.døgn,
               tegnet: Math.atan((rVerden * m.krop.scale.x) / afstand) / GRAD, rigtig: Math.atan(rVerden / afstand) / GRAD,
               navn: m.etiket.visible, hentet: m.hentet, kort: !!m.klode.gruppe.children[0].material.uniforms.tKort.value,
-              hældning: m.baneG.rotation.x / GRAD, bane: m.bane.visible,
+              hældning: m.pol ? hældningMod(m) : m.baneG.rotation.x / GRAD, bane: m.bane.visible,
               planetSkygge: m.klode.gruppe.children[0].material.uniforms.uPlanetR.value > 0,
               skyggeSat: !m.lille && u.uMaane.value.some((v) => Math.abs(v.w - rVerden) < 1e-9 && v.w > 0),
             };
           }),
+          // Triton: månens og et punkt på planetens ækvator i planetens retninger (nordpolen er y), så testen kan måle, hvilken
+          // vej hver af dem går, pilenes retning og styrke, gejserne og Solens længde på månen
+          omløb: (id) => {
+            const m = måneMed(id);
+            return { måne: m.plads.position.clone().applyQuaternion(m.baneG.quaternion).toArray(), planet: new THREE.Vector3(1, 0, 0).applyAxisAngle(Y, døgn).toArray(), solLængde: længdeForSol(m, måneTid) };
+          },
+          pile3D: () => pile3D.map(({ pil }) => pil.test()),
+          gejsere: () => gejsere?.test() ?? null,
           // Månernes ur (programmets sekunder)
           måneUr: () => måneTid,
           sætMåneUr: (t) => { måneTid = t; placerMåner(); },

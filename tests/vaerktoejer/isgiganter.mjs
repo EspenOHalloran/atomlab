@@ -43,7 +43,7 @@ for (const navn of navne.length ? navne : ['pc', 'tablet']) {
       if (sted === 'ringe' || sted === 'ringemodlys') await f(() => atomlabTest.solsystem.fænomen().visRinge());
       if (sted === 'ringemodlys') await kontakt('Modlys');
       // UN4: et sted i træet (månerne). Kameraet bliver der, så et årstal bagefter tages fra samme sted.
-      if (['maaner', 'smaa', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon'].includes(sted)) {
+      if (['maaner', 'smaa', 'triton', 'miranda', 'ariel', 'umbriel', 'titania', 'oberon'].includes(sted)) {
         await f((id) => atomlabTest.solsystem.gåTil(id), sted);
         await f(() => atomlabTest.solsystem.fænomen().hop());
         await s.waitForTimeout(2500);

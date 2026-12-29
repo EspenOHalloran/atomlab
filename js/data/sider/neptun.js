@@ -1,10 +1,11 @@
 // Teksterne i højre panel ved Neptun (siden i lag, U3 i docs/plan-ux.md). UN1 i docs/plan-uranus-neptun.md: kun den
 // korte tekst, billederne og "Ærligt talt". UN3: Den Store Mørke Plet, farverne og ringbuerne (faktatjekket i
 // fakta-solsystemet/del6, "Faktatjek UN3"). UN5: stederne (Den Store Mørke Plet og Ringbuerne), flybyen (TUR) og resten
-// af emnerne (faktatjekket i fakta-solsystemet/del6, "Faktatjek UN5").
+// af emnerne (faktatjekket i fakta-solsystemet/del6, "Faktatjek UN5"). Triton: BANE_STOP, TRITON_STOP og siderne
+// maaner og triton (kilderne står i fakta-solsystemet/del6b-triton.md).
 // Tallene er fra docs/fakta-solsystemet/del6-uranus-og-neptun.md (NSSDC og Voyager 2). Uden Three.js.
 
-import { kontakt, sted, tid } from '../../sideknap.js';
+import { gå, kontakt, sted, tid } from '../../sideknap.js';
 
 export const SIDE = {
   kort: 'Neptun er den yderste planet i solsystemet og en isgigant ligesom Uranus. Her blæser de hurtigste vinde på nogen planet, ca. 1.400 km/t ved ækvator. Du ser Neptun i den rigtige form, og den drejer rundt én gang på 16 timer og 7 minutter.',
@@ -29,10 +30,10 @@ export const SIDE = {
       titel: 'Triton, den baglæns måne',
       // Bredden 2 · 1.353,4 km (NSSDC). Fundet 10. oktober 1846, 17 dage efter Neptun (Wikipedia "Triton (moon)")
       tekst: '<p>Neptuns største måne, Triton, er ca. 2.700 km bred og kredser den forkerte vej, modsat den vej, Neptun drejer. Den er den eneste store måne i solsystemet, der gør det. Derfor tror man, at Triton engang var en dværgplanet fra Kuiperbæltet, et bælte af små iskloder uden for Neptuns bane, og at Neptun fangede den.</p>'
-        + '<p>William Lassell fandt Triton den 10. oktober 1846, kun 17 dage efter Neptun. Triton er ikke med her endnu.</p>',
+        + `<p>William Lassell fandt Triton den 10. oktober 1846, kun 17 dage efter Neptun. Se ${sted('maaner', 'Tritons bane')}, eller besøg ${sted('triton', 'Triton')}.</p>`,
     },
   ],
-  videre: [sted('plet', 'Den Store Mørke Plet'), sted('buer', 'Ringbuerne')],
+  videre: [sted('triton', 'Triton'), sted('plet', 'Den Store Mørke Plet'), sted('buer', 'Ringbuerne')],
   nørd: '<p><b>Vindene</b> er Voyager 2\'s målinger fra 1989 (Sromovsky m.fl. 1993): u = −398 + 0,188 φ² − 0,000012 φ⁴ m/s, hvor φ er bredden i grader. Ved ækvator blæser det ca. 400 m/s mod vest, mod Neptuns drejning, og omkring 70° bredde over 200 m/s mod øst. Omkring 50° bredde er der næsten stille. Enkelte målinger giver op til ca. 580 m/s.</p>'
     + '<p><b>Døgnet</b> er 16 t 7 min ifølge Voyagers radiomålinger. Erich Karkoschka fandt i 2011 15 t 58 min ud fra to skyer ved sydpolen, der holdt takten i over 20 år. Det er ikke det officielle tal.</p>'
     + '<p><b>Magnetfeltet</b> (NASA) hælder ca. 47° i forhold til aksen, og dets midte ligger ca. halvdelen af radius væk fra planetens midte.</p>',
@@ -64,7 +65,19 @@ export const STED_STOP = {
     nu: `<p><b>Lige nu:</b> Solen står bag Neptun, så støvet lyser. Ringene er tegnet lysere, end de er. Slå ${IR} til, som på Webbs billede.</p>`,
   },
 };
-// Flybyen (plan-uranus-neptun.md, afsnit 4, og jeres svar 5): 4 stop. id: stedet (dets side står i panelet), visning:
+// ---------- Triton ----------
+// Underteksterne (bjælkens linje, under ca. 160 tegn) og "Lige nu", både i træet og på flybyen
+export const BANE_STOP = {
+  titel: 'Den forkerte vej',
+  tekst: 'Neptun drejer den ene vej, og Triton kredser den anden. Ingen anden stor måne i solsystemet gør det.',
+  nu: `<p><b>Lige nu:</b> Pilene viser, hvilken vej de går. ${tid('hurtig', 'Se det med ⏩')} Langt væk er Triton tegnet større, men banen har den rigtige størrelse og hældning.</p>`,
+};
+export const TRITON_STOP = {
+  titel: 'Triton',
+  tekst: 'Triton var sandsynligvis en dværgplanet som Pluto, til Neptun fangede den. Kun Voyager 2 har været her, i 1989.',
+  nu: `<p><b>Lige nu:</b> ${kontakt('Neptun i 1989')} er slået til. De to mørke striber er gejsere, som Voyager 2 så. Ingen ved, om der er gejsere nu. Den grå del mod nord lå i mørke og er aldrig fotograferet.</p>`,
+};
+// Flybyen (plan-uranus-neptun.md, afsnit 4, og jeres svar 5): 6 stop (Triton kom med i december 2026). id: stedet (dets side står i panelet), visning:
 // hvad kameraet viser, når det ikke er stedet selv. kamera: 'system' (med ringene) eller 'sol' (hele kloden i sollys).
 // nu: "Lige nu" ved stoppet.
 export const TUR = [
@@ -82,6 +95,8 @@ export const TUR = [
   },
   { id: 'plet', ...STED_STOP.plet, titel: 'Neptun i 1989', knap: 'pletten' },
   { id: 'buer', ...STED_STOP.buer, knap: 'ringbuerne' },
+  { id: 'maaner', ...BANE_STOP, knap: 'Tritons bane' },
+  { id: 'triton', ...TRITON_STOP, knap: 'Triton' },
 ];
 export const TUR_SLUT = '<p><b>Turen er slut.</b> Drej selv rundt, slå kontakterne til og fra, eller vælg et sted i listen.</p>';
 
@@ -111,9 +126,55 @@ export const SIDER = {
         + `<p>Forfra kan ringene næsten ikke ses. Her står Solen bag Neptun, så støvet lyser, og du ser buerne kredse rundt på ca. 10½ time. Slå ${IR} til, så ser du ringene som på Webbs billede fra 2022. Ingen ved helt, hvorfor buerne ikke breder sig ud til en jævn ring.</p>`,
     },
     ],
-    videre: [sted('plet', 'Den Store Mørke Plet')],
+    videre: [sted('maaner', 'Tritons bane'), sted('plet', 'Den Store Mørke Plet')],
     nørd: '<p><b>Buerne</b> lå i 1986-1989 mellem 247° og 286° i et system, der følger ringen rundt. I 2003 var Liberté næsten væk, og Courage var sprunget ca. 8° frem.</p>',
     billeder: '<p>Ringene er tegnet efter NASA\'s tal for afstand, bredde og tæthed, og buerne efter Voyager 2 (1989) og Keck-teleskopet (2003). "Infrarødt" er lavet efter Webbs billede (NASA, ESA, CSA, STScI).</p>',
     ærligt: '<p>Ringene har den rigtige afstand og tæthed, men er gjort lysere, så de kan ses. Hvor buerne står i forhold til skyerne, er valgt af os. "Infrarødt" er falske farver, som på Webbs billede.</p>',
+  },
+  maaner: {
+    tal: [['Triton', 'ca. 354.800 km ude'], ['En omgang', 'ca. 5,9 døgn'], ['Retning', 'baglæns'], ['Banens hældning', '157°']],
+    kort: 'Her er Tritons bane om Neptun i den rigtige størrelse. Næsten alle store måner kredser den samme vej, som deres planet drejer. Triton gør det modsatte.',
+    emner: [
+      {
+        titel: 'Hvorfor er det mærkeligt?',
+        tekst: '<p>En måne, der er dannet sammen med sin planet, kredser den vej, planeten drejer, for de kommer af den samme sky af gas og støv, der drejede rundt. Triton går den anden vej. Den er altså nok dannet et andet sted og fanget af Neptun bagefter.</p>',
+      },
+      {
+        titel: 'Bliver Triton der?',
+        tekst: '<p>Ikke for evigt. Fordi Triton kredser baglæns, bremser Neptun den en lille smule hele tiden, så den langsomt kommer tættere på. Om mange milliarder år kan den komme så tæt på, at Neptun river den i stykker.</p>',
+      },
+    ],
+    videre: [sted('triton', 'Triton')],
+    nørd: '<p><b>157 grader:</b> Banens hældning måles fra den vej, planeten drejer. Under 90° kredser månen samme vej som planeten, og over 90° kredser den baglæns. Tritons bane hælder 157,3° (NASA). Det er det samme som 22,7° skævt for Neptuns ækvator og så den forkerte vej rundt.</p>'
+      + '<p>Neptun har også små måner. De er ikke med her.</p>',
+    billeder: '<p>Banens hældning er regnet ud fra den retning, Tritons akse peger i (IAU), og den passer med NASA\'s tal.</p>',
+    ærligt: '<p>Langt væk er Triton tegnet større, ellers kunne den ikke ses. Banen har den rigtige størrelse og hældning, men hvor Triton er i banen, er tegnet og ikke pladsen for i dag. Uret går 450 gange hurtigere end i virkeligheden, og ⏩ gør det 20 gange hurtigere endnu.</p>',
+  },
+  triton: {
+    tal: [['Bredde', 'ca. 2.700 km'], ['En omgang', 'ca. 5,9 døgn (baglæns)'], ['Fra Neptun', 'ca. 354.800 km'], ['Opdaget', '1846 (William Lassell)']],
+    kort: 'Triton er Neptuns største måne og en af de koldeste kloder, man har målt: ca. −235 °C. Overfladen er mest frossen kvælstof, det samme stof, som er det meste af luften på Jorden.',
+    emner: [
+      {
+        titel: 'Hvorfor kredser den baglæns?',
+        tekst: '<p>Man tror, at Triton engang var en dværgplanet i Kuiperbæltet, ligesom Pluto. Triton er lidt større end Pluto og lavet af næsten det samme. Så kom den for tæt på Neptun og blev fanget.</p>'
+          + `<p>Hvordan det skete, ved man ikke. Måske stødte den ind i noget, eller måske havde den en makker, der blev slynget væk. Se ${sted('maaner', 'Tritons bane')}.</p>`,
+      },
+      {
+        titel: 'Gejsere på en iskold måne', kontakt: 'Neptun i 1989',
+        tekst: '<p>Voyager 2 så to mørke søjler, der steg ca. 8 km lige op. Deroppe førte vinden røgen mod vest i en lang stribe, over 100 km lang. De hedder Mahilani og Hili.</p>'
+          + `<p>Hvad der driver dem, er forskerne ikke enige om. Måske varmer Solen mørkt stof under gennemsigtig is, til trykket får isen til at sprænge. Måske kommer varmen inde fra Triton selv. Slå ${kontakt('Neptun i 1989')} fra, så forsvinder de. Zoom helt ind for at se dem tæt på.</p>`,
+      },
+      {
+        titel: 'Hvorfor er noget af den grå?',
+        tekst: '<p>Da Voyager 2 fløj forbi i august 1989, havde nordpolen mørke, så den del er aldrig fotograferet. Kun ca. 40 % af Triton er set tæt på, og resten af billederne er taget langvejs fra og er grove. Ingen rumsonde har været der siden.</p>',
+      },
+    ],
+    videre: [sted('maaner', 'Tritons bane'), gå('solsystem:pluto', 'Pluto')],
+    nørd: '<p><b>Årstider:</b> Solen stod 45° syd for Tritons ækvator i 1989 og står 29° syd i dag (JPL Horizons). Den halvdel, Voyager 2 fotograferede, har altså stadig sol. Nordpolen får først sol igen omkring 2046.</p>'
+      + '<p><b>Ung overflade:</b> Triton har få kratere, så noget har fornyet overfladen. Et område mod vest er fuldt af runde fordybninger og ligner skallen på en melon. Det kendes ikke fra andre kloder.</p>'
+      + '<p><b>Gejserne:</b> Der er også ca. 120 mørke striber på isen mod syd. De er sandsynligvis faldet ned fra gejsere.</p>',
+    billeder: '<p>Kortet er lavet af Voyager 2\'s billeder fra august 1989 (NASA/JPL/USGS/LPI, Paul Schenk). Gejserne er tegnet efter Voyagers målinger.</p>',
+    ærligt: '<p>Farverne på kortet var forstærkede, så vi har dæmpet dem og fjernet et grønligt skær. Den grå del er en jævn flade uden billeder.</p>'
+      + '<p>Gejsernes sted, højde og længde er de målte, men deres form og bevægelse er tegnet. Solen står, hvor den står i dag, ikke som i 1989. På vej hertil bliver tiden spolet frem, så den side, du ser, har sol, og månen står stille, mens du besøger den.</p>',
   },
 };
