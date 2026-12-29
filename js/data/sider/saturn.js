@@ -75,7 +75,7 @@ export const SIDER = {
       },
     ],
     videre: [sted('mimas', 'Mimas'), sted('titan', 'Titan'), sted('iapetus', 'Iapetus')],
-    ærligt: '<p>Månerne kredser meget hurtigere end i virkeligheden, men i det rigtige forhold: Mimas kommer rundt på under et døgn, Titan på ca. 16 døgn og Iapetus på ca. 79 døgn. Langt væk er de tegnet større, så man kan se dem. Iapetus\' bane er så stor, at kun en del af den er i billedet. På en smal skærm står Iapetus uden for, så vælg den i listen.</p>',
+    ærligt: '<p>Månerne kredser meget hurtigere end i virkeligheden, men i det rigtige forhold: Mimas kommer rundt på under et døgn, Titan på ca. 16 døgn og Iapetus på ca. 79 døgn. Langt væk er de tegnet større, så man kan se dem. Iapetus\' bane er så stor, at kun en del af den er i billedet. På en smal skærm står Iapetus uden for billedet.</p>',
   },
   mimas: {
     tal: [['Bredde', '396 km'], ['Herschel', 'ca. 140 km'], ['En omgang', 'ca. 22½ timer'], ['Fra Saturn', 'ca. 185.500 km']],
