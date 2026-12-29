@@ -491,7 +491,7 @@ export function lavIsgigant(cfg) {
         måneTur = { fra: måneTid, til };
         // Jo længere månen spoles, jo længere tager flyvningen (4 til 8 s), så den ikke suser rundt
         const omgang = ((til - måneTid) * SEK_PR_SEK) / (m.døgn * 86400);
-        rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), tid: 4 + 4 * omgang, retning: stedPåMåne(m, m.besøg.længde, m.besøg.bredde, til), min: m.r * 1.15, max: 450 });
+        rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), tid: 4 + 4 * omgang, retning: stedPåMåne(m, m.besøg.længde, m.besøg.bredde, til), min: m.r * 1.4, max: 450 }); // (tættere på er kortet sløret)
       }
       const flyvTilMåne = (m, længde) => rejse.flyv({ fokus: fokusPå(m), afstand: passer(m.r * 1.08), retning: måneRetning(m, længde), min: m.r * 1.15, max: 450 });
       function flyvBesøg(m, længde) {

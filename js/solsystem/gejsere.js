@@ -13,17 +13,18 @@ const SKY_TYK = [0.8, 1.8]; // skyens halve tykkelse (km, tegnet)
 
 const VERTEX = /* glsl */ `
   attribute vec3 aOp;
-  varying vec2 vUv; varying vec3 vOp;
+  varying vec2 vUv; varying vec3 vOp; varying vec3 vVerden;
   void main() {
     vUv = uv;
     vOp = normalize(mat3(modelMatrix) * aOp);
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+    vVerden = (modelMatrix * vec4(position, 1.0)).xyz;
+    gl_Position = projectionMatrix * viewMatrix * vec4(vVerden, 1.0);
   }`;
 // uv.x: langs røgen (0 ved starten), uv.y: på tværs (0 til 1). uSky: 1 for skyen, 0 for søjlen.
 const FRAGMENT = /* glsl */ `
   uniform float uTid, uStyrke, uSky, uFroe;
   uniform vec3 uSol;
-  varying vec2 vUv; varying vec3 vOp;
+  varying vec2 vUv; varying vec3 vOp; varying vec3 vVerden;
   float h(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
   float stoej(vec2 p) {
     vec2 i = floor(p), f = fract(p);
@@ -34,8 +35,11 @@ const FRAGMENT = /* glsl */ `
     float x = vUv.x, y = abs(vUv.y - 0.5) * 2.0;
     float n = stoej(vec2(x * mix(5.0, 22.0, uSky) - uTid * mix(1.1, 0.5, uSky) + uFroe, vUv.y * 3.0 + uFroe));
     float kant = 1.0 - smoothstep(mix(0.55, 0.45, uSky), 1.0, y + (n - 0.5) * 0.5);
-    float langs = uSky > 0.5 ? (1.0 - smoothstep(0.5, 1.0, x)) * mix(0.7, 1.0, n) : 1.0;
+    float langs = uSky > 0.5 ? (1.0 - smoothstep(0.45, 1.0, x)) * mix(0.55, 1.0, n) : 1.0;
     float a = kant * langs * mix(0.95, 0.9, uSky) * uStyrke;
+    // Et bånd, der ses fra kanten, toner ud (ellers står det som en tynd, mørk streg midt i skyen)
+    vec3 N = normalize(cross(dFdx(vVerden), dFdy(vVerden)));
+    a *= smoothstep(0.1, 0.6, abs(dot(N, normalize(cameraPosition - vVerden))));
     if (a < 0.004) discard;
     float dag = max(dot(normalize(vOp), uSol), 0.0);
     gl_FragColor = vec4(vec3(0.075, 0.062, 0.055) * (0.1 + dag), a);

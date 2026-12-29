@@ -161,8 +161,8 @@ export const SIDER = {
       },
       {
         titel: 'Gejsere på en iskold måne', kontakt: 'Neptun i 1989',
-        tekst: '<p>Voyager 2 så to mørke søjler, der steg ca. 8 km lige op. Deroppe førte vinden det mørke stof med mod vest i en stribe på over 100 km. De hedder Mahilani og Hili.</p>'
-          + `<p>Hvad der driver dem, er forskerne ikke enige om. Måske varmer Solen mørkt stof under gennemsigtig is, til trykket får isen til at sprænge. Måske kommer varmen inde fra Triton selv. Slå ${kontakt('Neptun i 1989')} fra, så forsvinder de. Zoom helt ind for at se dem tæt på.</p>`,
+        tekst: '<p>Voyager 2 så mørke søjler, der steg ca. 8 km lige op. Deroppe førte vinden det mørke stof med mod vest i en stribe på over 100 km. De to, man kender bedst, hedder Mahilani og Hili.</p>'
+          + `<p>Hvad der driver dem, er forskerne ikke enige om. Måske varmer Solen mørkt stof under gennemsigtig is, til trykket får isen til at sprænge. Måske kommer varmen inde fra Triton selv. Slå ${kontakt('Neptun i 1989')} fra, så forsvinder de. Zoom lidt ind, så ser du dem bedre.</p>`,
       },
       {
         titel: 'Hvorfor er noget af den grå?',
@@ -171,10 +171,10 @@ export const SIDER = {
     ],
     videre: [sted('maaner', 'Tritons bane'), gå('solsystem:pluto', 'Pluto')],
     nørd: '<p><b>Årstider:</b> Solen stod 45° syd for Tritons ækvator i 1989 og står 29° syd i dag (JPL Horizons). Den halvdel, Voyager 2 fotograferede, har altså stadig sol. Nordpolen får først sol igen omkring 2046.</p>'
-      + '<p><b>Ung overflade:</b> Triton har få kratere, så noget har fornyet overfladen. Et område mod nordvest er fuldt af fordybninger og ligner skallen på en melon. Så vidt man ved, findes det kun på Triton.</p>'
+      + '<p><b>Ung overflade:</b> Triton har få kratere, så noget har fornyet overfladen. En stor del af den vestlige halvdel er fuld af fordybninger og ligner skallen på en melon. Så vidt man ved, findes det kun på Triton.</p>'
       + '<p><b>Gejserne:</b> Der er også ca. 120 mørke striber på isen mod syd. De er sandsynligvis faldet ned fra gejsere.</p>',
     billeder: '<p>Kortet er lavet af Voyager 2\'s billeder fra august 1989 (NASA/JPL/USGS/LPI, Paul Schenk). Gejserne er tegnet efter Voyagers målinger.</p>',
     ærligt: '<p>Farverne på kortet var forstærkede, så vi har dæmpet dem og fjernet et grønligt skær. Den grå del er en jævn flade uden billeder.</p>'
-      + '<p>Gejsernes sted, højde og længde er de målte, men deres form og bevægelse er tegnet. Solen står, hvor den står i dag, ikke som i 1989. På vej hertil bliver tiden spolet frem, så den side, du ser, har sol, og månen står stille, mens du besøger den.</p>',
+      + '<p>Gejserne har den rigtige størrelse, så de ses kun som tynde streger. Deres sted, højde og længde er målt, men form, bredde og bevægelse er tegnet. Solen står, hvor den står i dag, ikke som i 1989. På vej hertil bliver tiden spolet frem, så den side, du ser, har sol, og månen står stille, mens du besøger den.</p>',
   },
 };
