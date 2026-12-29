@@ -1,4 +1,4 @@
-// En måne af is eller sten (Saturns Mimas, Tethys, Dione og Rhea og Jupiters fire store måner): et kort i gråtoner,
+// En måne af is eller sten (Saturns Mimas, Tethys, Dione, Rhea og Iapetus og Jupiters fire store måner): et kort i gråtoner,
 // lyst op af Solen. Kortet har længdegrad 0° (siden, der vender mod planeten) i midten og øst til højre.
 // Indtil kortet er hentet (og når månen er langt væk), er den en jævn kugle i månens farve.
 //
@@ -11,6 +11,8 @@
 //
 // Valgfrit (Saturn, S3b): km (radius i km) giver sætForm(billede, net): et kort over radius (lav_saturn_former.py,
 // regnet fra km) skubber kuglen ud til den rigtige form, som Enceladus og Phobos (maane-form.js).
+//
+// Valgfrit (Iapetus): kontrast (gamma) på kortet, så forskellen på mørkt og lyst passer med det målte. 1: kortet, som det er.
 
 import * as THREE from 'three';
 import { læsForm, formNet, formRadius } from './maane-form.js';
@@ -18,10 +20,11 @@ import { læsForm, formNet, formRadius } from './maane-form.js';
 const FRAGMENT = /* glsl */ `
   uniform vec3 uSol, uFarve, uPlanet, uAkse;
   uniform sampler2D tKort, tTone;
-  uniform float uHarKort, uLys, uHarTone, uToneSkala, uPlanetR, uFlad, uSolVinkel;
+  uniform float uHarKort, uLys, uKontrast, uHarTone, uToneSkala, uPlanetR, uFlad, uSolVinkel;
   varying vec3 vNormal; varying vec3 vVerden; varying vec2 vUv;
   void main() {
     vec3 farve = uHarKort > 0.5 ? uFarve * texture2D(tKort, vUv).r * uLys : uFarve * 0.6;
+    if (uHarKort > 0.5 && uKontrast != 1.0) farve = uFarve * pow(texture2D(tKort, vUv).r, uKontrast) * uLys;
     if (uHarTone > 0.5) farve *= texture2D(tTone, vUv).rgb * uToneSkala;
     vec3 N = normalize(vNormal);
     vec3 V = normalize(cameraPosition - vVerden);
@@ -58,7 +61,7 @@ const VERTEX = /* glsl */ `
 
 // radius i scene-enheder. farve: et svagt skær (rgb). lys: ganges på kortet, så månerne får den rigtige lysstyrke i forhold til hinanden.
 // segmenter: felter rundt om kuglen. klump: { frø, styrke } (se øverst). km: radius i km (til formen, se øverst).
-export function lavIsmåne(radius, { farve = [1, 1, 1], lys = 1, segmenter = 96, klump = null, km = null } = {}) {
+export function lavIsmåne(radius, { farve = [1, 1, 1], lys = 1, segmenter = 96, klump = null, km = null, kontrast = 1 } = {}) {
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uSol: { value: new THREE.Vector3(1, 0, 0) },
@@ -66,6 +69,7 @@ export function lavIsmåne(radius, { farve = [1, 1, 1], lys = 1, segmenter = 96,
       tKort: { value: null },
       uHarKort: { value: 0 },
       uLys: { value: lys },
+      uKontrast: { value: kontrast },
       tTone: { value: null },
       uHarTone: { value: 0 },
       uToneSkala: { value: 1 },

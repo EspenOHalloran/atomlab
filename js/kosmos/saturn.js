@@ -70,10 +70,11 @@ const MÅNER = [
   {
     // Afstand, omløb og banens hældning (15,5° mod Saturns ækvator): JPL SAT441. banePol er regnet af IAU's pol for Iapetus,
     // Saturns pol og Saturns bane (J2000 + 5 år), så banen hælder den rigtige vej i forhold til Solen.
-    id: 'iapetus', navn: 'Iapetus', afstand: 3561700, r: 734, døgn: 79.33, farve: [1, 1, 1], lys: 1, form: true, tone: true,
+    id: 'iapetus', navn: 'Iapetus', afstand: 3561700, r: 734, døgn: 79.33, farve: [1, 1, 1], lys: 1.1, form: true, tone: true,
+    kontrast: 1.43, // kortets 0,11 og 0,59 (den mørke og den lyse side) bliver til ca. 0,05 og 0,52, som de målte (0,04 og 0,5-0,6)
     banePol: [0.2343, 0.9634, -0.1302], start: 215, net: LAV_KVALITET ? [256, 256] : null,
     kort: 'Den ene side er næsten så mørk som kul, den anden næsten så lys som sne. Langs ækvator går en bjergryg, der nogle steder er ca. 20 km høj.',
-    tur: { længde: -170, side: -40, højde: -6 }, // hvor den mørke og den lyse side mødes, med ryggen på kanten
+    tur: { længde: 150, side: -30, højde: -6 }, // den lyse side til venstre, den mørke til højre og ryggen på kanten
   },
 ];
 const TONE_SKALA = 1.25; // iapetus-tone.jpg er gemt delt med den (TONE i billeder/solsystem/lav_saturn.py)
@@ -189,7 +190,7 @@ export default {
       let klode;
       if (m.id === 'enceladus') klode = lavEnceladus(r);
       else if (m.id === 'titan') klode = lavTitan(r, S);
-      else klode = lavIsmåne(r, { farve: m.farve, lys: m.lys, km: m.r });
+      else klode = lavIsmåne(r, { farve: m.farve, lys: m.lys, km: m.r, kontrast: m.kontrast });
       const plads = new THREE.Group(); // stedet i banen
       const krop = new THREE.Group(); // drejes, så samme side vender mod Saturn, og gøres større langt væk
       krop.add(klode.gruppe);
@@ -557,6 +558,8 @@ export default {
         hop: () => rejse.hop(), // gør den igangværende flyvning færdig
         // de hentede billeder, og om de ligger med én kanal i grafikkortet
         billeder: () => hentedeBilleder(['saturn', ...MÅNER.map((m) => m.id)]),
+        // Månens afstand (km) og banens hældning mod ringenes plan (grader)
+        bane(id) { const m = måneMed(id); return { km: m.plads.position.length() * S, hældning: 2 * Math.acos(Math.min(1, Math.abs(m.hæld.w))) / GRAD }; },
         // S3: månens form (radius i km ved polerne og ækvator mod, på tværs af og væk fra Saturn) og fontænernes start.
         // punkter: [[bredde, længde], …] giver også radius dér (fx et stort krater).
         form(id, punkter = []) {
