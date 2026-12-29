@@ -44,3 +44,4 @@
 - **`kvante-trappe` igen** ("listen: Atomets toner …", Ordbogen 26. december 2026, sammen med andre, bestod alene): Udskriften viser `toner: false`, så strengens scene var ikke synlig endnu. Testen venter fast 400 ms efter skiftet (linje 68). Vent i stedet på `toner.synlig()` (ikke rettet).
 - **`kvante-trappe` fejlede også igen** i hele samlingen, Liv PR 4, 26. december 2026 (tredje gang, samme grund som ovenfor: `toner: false`).
 - **`kvante-trappe` er rettet** (28. december 2026): Den venter nu på, at strengen er vist, i stedet for 400 ms (de to punkter ovenfor om den er dermed lukket, hvis den ikke fejler igen).
+- **`opdagelser` gik ned én gang under dobbelt belastning** (29. december 2026, Iapetus): Et tryk ved linje 1462 ventede over 30 sekunder, mens to samlede testkørsler kørte samtidig. Alene består den (162 af 162), og også i den anden kørsel.

@@ -18,7 +18,7 @@ tjek('D-ringen er næsten gennemsigtig', tau(70000) > 0 && tau(70000) < 0.02, ta
 tjek('ringene ligger i rækkefølge uden overlap', RINGE.every((r, i) => r.ind < r.ud && (i === 0 || RINGE[i - 1].ud <= r.ind)) && MELLEMRUM.every((m) => m.ind > 122170 && m.ud < 136775));
 // 8k-kort kun til de måner, hvor originalen er skarp nok (Saturns kilde er kun 4k)
 const otteK = readdirSync(new URL('../billeder/solsystem/', import.meta.url)).filter((f) => f.endsWith('-8k.jpg') && !/^(mars|io|europa|ganymedes|callisto|maanen|venus|merkur|pluto)-/.test(f)).sort(); // (Mars, Merkur, Venus, Pluto, Jupiters måner og Månen har deres egne)
-tjek('8k-kort til Enceladus, Tethys, Dione og Rhea (ikke Saturn, Mimas og Titan)', otteK.join() === 'dione-8k.jpg,enceladus-8k.jpg,rhea-8k.jpg,tethys-8k.jpg', otteK.join());
+tjek('8k-kort til Enceladus, Tethys, Dione og Rhea (ikke Saturn, Mimas, Titan og Iapetus)', otteK.join() === 'dione-8k.jpg,enceladus-8k.jpg,rhea-8k.jpg,tethys-8k.jpg', otteK.join());
 tjek('Cassini-delingen er ca. 4.600 km bred', Math.abs(RINGE.find((r) => r.navn === 'Cassini-delingen').ud - RINGE.find((r) => r.navn === 'Cassini-delingen').ind - 4600) < 50);
 // Tætheden fra Cassinis måling (β Centauri, UVIS 2008, js/data/ringe-tau.js): kanterne og de skarpe træk ligger, hvor de skal
 tjek('8.192 målte punkter fra D-ringen til F-ringen', ringProfil().length === 8192);
@@ -78,16 +78,16 @@ const side = async (adresse) => {
     return k && { tekst: k.textContent.trim(), grå: k.disabled };
   });
   tjek('lige efter åbning: "Start flyby" er grå med "henter kort"', vedÅbning?.grå && /henter kort/.test(vedÅbning.tekst), JSON.stringify(vedÅbning));
-  const måneKort = ['mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan'].map((m) => `${m}-2k.jpg`);
+  const måneKort = ['mimas', 'enceladus', 'tethys', 'dione', 'rhea', 'titan', 'iapetus'].map((m) => `${m}-2k.jpg`);
   const klar = await s.waitForFunction(() => [...document.querySelectorAll('#solsystemBjælke button')].some((b) => b.textContent.trim() === '▶ Start flyby' && !b.disabled), null, { timeout: 30000, polling: 200 }).then(() => true, () => false);
   const hentetFør = await s.evaluate(() => atomlabTest.solsystem.fænomen().billeder());
-  tjek('"Start flyby" bliver aktiv, når alle seks månekort er hentet på forhånd', klar && måneKort.every((n) => n in hentetFør), JSON.stringify(hentetFør));
+  tjek('"Start flyby" bliver aktiv, når alle syv månekort er hentet på forhånd', klar && måneKort.every((n) => n in hentetFør), JSON.stringify(hentetFør));
   const knapper = async () => s.evaluate(() => atomlabTest.solsystem.knapper());
   const knapperNu = await knapper();
   tjek('bjælken: "▶ Start flyby", og Styr-boksen: kontakterne Modlys og Navne (stederne står i træet)', JSON.stringify(knapperNu) === JSON.stringify(['▶ Start flyby', 'Modlys', 'Navne']) && JSON.stringify(await s.evaluate(() => atomlabTest.solsystem.styr().map((x) => x.slags))) === '["kontakt","kontakt"]', JSON.stringify(knapperNu));
   const træ = await s.evaluate(() => atomlabTest.solsystem.træ());
   // (Under Saturns steder står forsøget "Under isen" og dens tur, spor Måner M2-M3)
-  tjek('træet: "▶ Flyby · 9 stop" øverst, så Saturn, Ringene, Måner og alle seks måner', træ.map((p) => p.id).slice(0, 10).join() === 'tur,saturn,ringe,maaner,mimas,enceladus,tethys,dione,rhea,titan' && træ[0].navn.includes('Flyby · 9 stop') && træ[1].valgt, JSON.stringify(træ.map((p) => p.id)));
+  tjek('træet: "▶ Flyby · 10 stop" øverst, så Saturn, Ringene, Måner og alle syv måner', træ.map((p) => p.id).slice(0, 11).join() === 'tur,saturn,ringe,maaner,mimas,enceladus,tethys,dione,rhea,titan,iapetus' && træ[0].navn.includes('Flyby · 10 stop') && træ[1].valgt, JSON.stringify(træ.map((p) => p.id)));
   tjek('Saturn: teksten om skyggerne', /skygge/.test(await s.textContent('#solsystemTekst')));
   tjek('Saturn: svag himmel (som i Solsystemet)', !(await s.evaluate(() => atomlabTest.solsystem.tåger())));
   const satSide = await s.evaluate(() => atomlabTest.solsystem.side());
@@ -100,12 +100,16 @@ const side = async (adresse) => {
   await s.keyboard.up('ArrowLeft');
   const efter = await s.evaluate(() => atomlabTest.solsystem.kamera());
   tjek('piletasterne drejer kameraet', Math.hypot(efter[0] - før[0], efter[2] - før[2]) > 0.5, JSON.stringify([før, efter]));
-  // Månerne: de seks store, og et tryk på en måne
+  // Månerne: de syv største, og et tryk på en måne
   const hop = async () => { await s.evaluate(() => atomlabTest.solsystem.fænomen().hop()); await s.waitForTimeout(300); };
   await s.click('#solsystemTræ button[data-sted="maaner"]');
   await hop();
-  tjek('Månerne: teksten om de seks store og tallet "Kendte måner"', /seks af Saturns største/.test(await s.textContent('#solsystemTekst')) && (await s.evaluate(() => atomlabTest.solsystem.side().tal[0])) === 'Kendte måner');
+  tjek('Månerne: teksten om de syv største og tallet "Kendte måner"', /Saturns syv største måner/.test(await s.textContent('#solsystemTekst')) && (await s.evaluate(() => atomlabTest.solsystem.side().tal[0])) === 'Kendte måner');
   await s.screenshot({ path: UD + '/2-maanerne.png' });
+  // Iapetus: i den rigtige afstand, men stadig i billedet, når oversigten åbnes, og Titans bane fylder det samme som før
+  const iap = await s.evaluate(() => { const f = atomlabTest.solsystem.fænomen(), r = document.querySelector('#solsystemVindue').getBoundingClientRect(); return { p: f.månePlads('Iapetus'), r: [r.left, r.top, r.right, r.bottom], navne: f.navne(), afstand: f.tur().afstand, bane: f.bane('iapetus') }; });
+  tjek('Månerne: Iapetus er i billedet med navn, og overblikket står i samme afstand som før (380)', iap.p.x > iap.r[0] && iap.p.x < iap.r[2] && iap.p.y > iap.r[1] && iap.p.y < iap.r[3] && iap.navne.includes('iapetus') && Math.abs(iap.afstand - 380) < 1, JSON.stringify(iap));
+  tjek('Iapetus: 3,56 mio. km fra Saturn, og banen hælder 15-16° mod ringene', Math.abs(iap.bane.km - 3561700) < 100 && iap.bane.hældning > 15 && iap.bane.hældning < 16, JSON.stringify(iap.bane));
   // Knappen "Navne" (js/solsystem/navne.js): slået fra skjules navnene, men man kan stadig trykke på månerne
   const navne = () => s.evaluate(() => atomlabTest.solsystem.fænomen().navne());
   const navneKnap = '#solsystemStyr .kontakt:has-text("Navne")';
@@ -147,6 +151,14 @@ const side = async (adresse) => {
     tjek(`${id} har sin form: længst mod Saturn, kortest mellem polerne`, f && f.mod > f.tværs + 2 && f.væk > f.tværs && f.nord < f.mod - 2 && f.syd < f.mod - 2, JSON.stringify(f));
     if (krater[id].length) tjek(`${id}: det store krater ligger mod vest (lavere end stedet spejlet mod øst)`, f && f.punkter[0] < f.punkter[1] - 2, JSON.stringify(f?.punkter));
   }
+  // Iapetus: fladtrykt, og bjergryggen ligger på ækvator i den mørke side (184° Ø), men ikke i den lyse (90° Ø)
+  await s.click('#solsystemTræ button[data-sted="iapetus"]');
+  await hop();
+  await s.waitForFunction(() => atomlabTest.solsystem.fænomen().form('iapetus'), null, { timeout: 15000 }).catch(() => {});
+  const iForm = await s.evaluate(() => atomlabTest.solsystem.fænomen().form('iapetus', [[0, -176], [6, -176], [0, 90], [6, 90]]));
+  tjek('Iapetus: ca. 34 km kortere fra midten til polen end til ækvator', iForm && iForm.tværs - iForm.nord > 30 && iForm.tværs - iForm.nord < 37, JSON.stringify(iForm));
+  tjek('Iapetus: ryggen er 15-20 km høj i den mørke side og er der ikke i den lyse', iForm && iForm.punkter[0] - iForm.punkter[1] > 15 && iForm.punkter[0] - iForm.punkter[1] < 21 && Math.abs(iForm.punkter[2] - iForm.punkter[3]) < 1, JSON.stringify(iForm?.punkter));
+  tjek('Iapetus: siden siger, at ryggens oprindelse er ukendt', /Det ved man ikke/.test(await s.textContent('#solsystemTekst')) && /mest sandsynlige/.test(await s.textContent('#solsystemTekst')));
   await s.click('#solsystemTræ button[data-sted="saturn"]');
   await hop();
   const ude = await s.evaluate(() => atomlabTest.solsystem.fænomen().tur());
@@ -184,13 +196,13 @@ const side = async (adresse) => {
   tjek('under pause flyver kameraet stadig hen til Mimas (uden at spole)', fløj && (await s.evaluate(() => atomlabTest.solsystem.fænomen().visning())) === 'mimas' && (await s.evaluate(() => atomlabTest.solsystem.pause())));
   await s.click('#solsystemTid button[data-tid="spil"]');
 
-  // Flybyen: ni stop med en undertekst og prikker, og "Næste" hele vejen til Titan. Den startes fra træet.
+  // Flybyen: ti stop med en undertekst og prikker, og "Næste" hele vejen til Iapetus. Den startes fra træet.
   await s.click('#solsystemTræ button[data-sted="saturn"]');
   await hop();
   await s.click('#solsystemTræ button[data-tur]');
   tjek('flybyen startes fra træet, og punktet lyser', (await s.evaluate(() => atomlabTest.solsystem.træ()))[0].valgt && (await s.evaluate(() => atomlabTest.solsystem.fænomen().tur().trin)) === 0);
   const titler = [];
-  for (let i = 0; i < 9; i++) {
+  for (let i = 0; i < 10; i++) {
     await hop();
     titler.push(await s.evaluate(() => [document.querySelector('.undertekst.fase')?.textContent ?? '', document.querySelectorAll('.undertekst.fase .ut-trin button').length, atomlabTest.solsystem.fænomen().tur().trin]));
     if (i === 2) await s.screenshot({ path: UD + '/4-flyby-ringene.png' });
@@ -203,18 +215,18 @@ const side = async (adresse) => {
       await hop();
       tjek('flybyen: en prik springer til Mimas', (await s.evaluate(() => [atomlabTest.solsystem.fænomen().visning(), atomlabTest.solsystem.fænomen().tur().trin].join())) === 'mimas,3');
     }
-    if (i < 8) await s.click('#solsystemBjælke button:has-text("Næste")');
+    if (i < 9) await s.click('#solsystemBjælke button:has-text("Næste")');
   }
-  const forventet = ['Saturn og de store måner', 'Saturn', 'Hen over ringene', 'Mimas', 'Enceladus', 'Tethys', 'Dione', 'Rhea', 'Titan'];
-  tjek('flybyen: ni stop i rækkefølge med prikker', titler.every(([t, prikker], i) => t.includes(forventet[i]) && prikker === 9), JSON.stringify(titler.map((x) => [x[0].slice(0, 30), x[1], x[2]])));
-  tjek('flybyen: knapperne under turen', titler.slice(0, 8).every(([, , trin]) => trin !== null) && titler[8][2] === null, JSON.stringify(titler.map((x) => x[2])));
-  await s.screenshot({ path: UD + '/5-flyby-titan.png' });
+  const forventet = ['Saturn og de store måner', 'Saturn', 'Hen over ringene', 'Mimas', 'Enceladus', 'Tethys', 'Dione', 'Rhea', 'Titan', 'Iapetus'];
+  tjek('flybyen: ti stop i rækkefølge med prikker', titler.every(([t, prikker], i) => t.includes(forventet[i]) && prikker === 10), JSON.stringify(titler.map((x) => [x[0].slice(0, 30), x[1], x[2]])));
+  tjek('flybyen: knapperne under turen', titler.slice(0, 9).every(([, , trin]) => trin !== null) && titler[9][2] === null, JSON.stringify(titler.map((x) => x[2])));
+  await s.screenshot({ path: UD + '/5-flyby-iapetus.png' });
   // Billederne (S1 i docs/plan-saturn-kvalitet.md): tests henter 2k, og månernes gråtonekort har kun én kanal
   await s.waitForFunction((navne) => navne.every((n) => n in atomlabTest.solsystem.fænomen().billeder()), måneKort, { timeout: 30000 }).catch(() => {});
   const hentet = await s.evaluate(() => atomlabTest.solsystem.fænomen().billeder());
   tjek('billederne: 2k i tests, månerne med én kanal og Saturn i farver', måneKort.every((n) => hentet[n] === 'én kanal') && hentet['saturn-2k.jpg'] === 'farver', JSON.stringify(hentet));
   const slut = await knapper();
-  tjek('efter flybyen: de almindelige knapper og "Under disen" ved Titan', slut.includes('▶ Start flyby') && slut.some((k) => k.startsWith('Under disen')) && /Turen er slut/.test(await s.textContent('#solsystemForklaring')), JSON.stringify(slut));
+  tjek('efter flybyen ved Iapetus: de almindelige knapper (uden "Under disen")', slut.includes('▶ Start flyby') && !slut.some((k) => k.startsWith('Under disen')) && /Turen er slut/.test(await s.textContent('#solsystemForklaring')), JSON.stringify(slut));
   // ✕ (stop flyby) midt i turen fjerner underteksten
   await s.click('#solsystemBjælke button:has-text("Start flyby")');
   await hop();
