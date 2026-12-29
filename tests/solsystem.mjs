@@ -67,7 +67,8 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   await vis(s, 'solsystem');
   // U1 (docs/plan-ux.md): kloderne på én række og et træ med den valgte klodes steder, måner og forsøg
   const kloder = await s.evaluate(() => [...document.querySelectorAll('#solsystem .sol-klode')].map((k) => k.textContent));
-  tjek('kloderne: Solsystemet (overblikket), Solen, Merkur, Venus, Jorden, Mars, Asteroidebæltet, Jupiter, Saturn, Uranus, Neptun og Pluto (efter afstanden til Solen)', kloder.join() === '🪐Solsystemet,☀️Solen,🌑Merkur,🟡Venus,🌍Jorden,🔴Mars,🪨Asteroidebæltet,🟠Jupiter,🪐Saturn,🩵Uranus,🔵Neptun,🤍Pluto', JSON.stringify(kloder));
+  tjek('kloderne: Solsystemet (overblikket), Solen, Merkur, Venus, Jorden, Mars, Asteroidebæltet, Jupiter, Saturn, Uranus, Neptun og Pluto (efter afstanden til Solen)', kloder.join() === '🪐Solsystemet,☀️Solen,🌑Merkur,🟡Venus,🌍Jorden,🔴Mars,🪨Asteroidebæltet,🟠Jupiter,🪐Saturn,Uranus,🔵Neptun,🤍Pluto', JSON.stringify(kloder));
+  tjek('Uranus har et rundt, tegnet ikon og intet hjerte (29. december 2026)', await s.evaluate(() => Boolean(document.querySelector('#solsystem .sol-klode[data-id="uranus"] .kosmos-valg-ikon svg circle'))));
   tjek('Solsystemet åbner på overblikket (forsiden, 15. november 2026)', (await s.evaluate(() => atomlabTest.solsystem.valgt())) === 'overblik');
   tjek('"Indstillinger" er foldet sammen fra start, også på pc (eftersynet, fund 5)', !(await s.evaluate(() => atomlabTest.solsystem.styrÅben())));
   const træ = () => s.evaluate(() => atomlabTest.solsystem.træ());

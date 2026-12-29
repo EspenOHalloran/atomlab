@@ -33,7 +33,7 @@ export function lavRejseskilt(vindue) {
   // er tegnet.
   function rejs(navn, ikon, gør) {
     const mit = ++nr;
-    mål.textContent = ikon ?? '';
+    mål.innerHTML = ikon ?? ''; // en emoji eller et lille SVG (Uranus)
     titel.textContent = `Kurs mod ${navn}`;
     linje = (linje + 1) % LINJER.length;
     tekst.textContent = LINJER[linje];

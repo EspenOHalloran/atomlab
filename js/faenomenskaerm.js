@@ -357,7 +357,7 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
       boks.scrollTo({ left: boks.scrollLeft + (b.left - l.left) - (l.width - b.width) / 2, behavior: ROLIG ? 'auto' : 'smooth' });
     }
     $('Set').textContent = setTekst();
-    $('Ikon').textContent = f.ikon;
+    $('Ikon').innerHTML = f.ikon; // en emoji eller et lille SVG (Uranus)
     $('Navn').textContent = f.navn;
     $('Undertitel').textContent = f.undertitel;
     $('Citat').innerHTML = f.citat ? citatHTML(f.citat) : '';
@@ -563,11 +563,11 @@ export function lavFænomenSkærm({ skærm, liste, forside = null, forsideAlene 
     if (fundet) {
       const { p, gruppe } = fundet;
       const slags = SLAGS[gruppe.navn] ?? {};
-      $('Ikon').textContent = p.ikon ?? slags.ikon ?? valgt.ikon;
+      $('Ikon').innerHTML = p.ikon ?? slags.ikon ?? valgt.ikon;
       $('Navn').textContent = p.titel ?? p.navn;
       $('Undertitel').textContent = p.undertitel ?? (slags.tekst ? `${slags.tekst} ${valgt.navn}` : valgt.navn);
     } else {
-      $('Ikon').textContent = valgt.ikon;
+      $('Ikon').innerHTML = valgt.ikon;
       $('Navn').textContent = valgt.navn;
       $('Undertitel').textContent = valgt.undertitel;
     }
