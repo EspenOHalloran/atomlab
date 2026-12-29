@@ -1,6 +1,8 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 26. december 2026 (Uranus' flyby).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 29. december 2026 (Triton, del 1).*
+
+**I gang (29. december 2026, jeres "Start dem nu"): Triton ved Neptun** på grenen `claude/triton`. Del 1 er lavet: Uranus' ikon uden hjerte, Tritons kort, banens tal og fakta. Næste er koden og teksterne ([prompten til del 2](../prompt-triton-del2.md)).
 
 **Senest lavet (26. december 2026): Uranus' flyby har syv stop** (status **prøve**, punkt O i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md)). Jeres svar: "ja, byg både nordpolen og Ariel". Nordpolen (stop 2, i dag) og Ariel (stop 5, 1986) er nye. **Længden:** flyvningerne og årene tager 33,2 s mod 28,3 s før, og underteksterne 162 ord mod 116. Kameraet ved Nordpolen er flyttet, også i træet, så man ser kappens kant.
 

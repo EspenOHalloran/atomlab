@@ -16,6 +16,7 @@ import { vindVed, neptunRå, uranusRå } from '../js/data/vinde-isgiganter.js';
 import { SIDE as URANUS_SIDE } from '../js/data/sider/uranus.js';
 import { RINGE, YDRE, ANTAL, ringProfil, støvVed, RING_IND, RING_UD, ALBEDO } from '../js/data/ringe-uranus.js';
 import { SIDE as NEPTUN_SIDE } from '../js/data/sider/neptun.js';
+import { MÅNER as MÅNER_NEPTUN } from '../js/data/maaner-neptun.js';
 import * as RN from '../js/data/ringe-neptun.js';
 import { PLETTER, BÅND, VOYAGER, pletFart, vindOmgang, pileBredder } from '../js/data/vejr-neptun.js';
 import * as MU from '../js/data/maaner-uranus.js';
@@ -49,6 +50,11 @@ const vinkel = (a, b) => Math.acos(Math.max(-1, Math.min(1, a[0] * b[0] + a[1] *
   const hU = vinkel(spinAkse('uranus'), baneNormal('uranus', nu)), hN = vinkel(spinAkse('neptun'), baneNormal('neptun', nu));
   tjek('aksens hældning regnet fra polens retning og banen: Uranus 97,77° og Neptun 28,32° (NSSDC)', Math.abs(hU - 97.77) < 0.1 && Math.abs(hN - 28.32) < 0.1, [hU, hN].join());
   tjek('IAU\'s nordpol ligger nord for banen (også Uranus\')', vinkel(pol('uranus', nu), baneNormal('uranus', nu)) < 90 && vinkel(pol('neptun', nu), baneNormal('neptun', nu)) < 90);
+  // Triton: banens plan fra IAU's pol. Solens bredde er fra JPL Horizons (del6b-triton.md), hældningen fra NSSDC (157,345°)
+  const T = MÅNER_NEPTUN.find((m) => m.id === 'triton');
+  const solPå = (d) => 90 - vinkel(pol(T, new Date(d)), solRetning('neptun', new Date(d)));
+  tjek('Triton: Solen står 45,4° syd for dens ækvator i august 1989 og 28,7° syd i december 2026 (Horizons)', Math.abs(solPå('1989-08-25T00:00Z') + 45.42) < 0.1 && Math.abs(solPå('2026-12-29T00:00Z') + 28.73) < 0.1, `${solPå('1989-08-25T00:00Z')} ${solPå('2026-12-29T00:00Z')}`);
+  tjek('Triton kredser baglæns: 157,3° mod Neptuns drejning', T.retning === -1 && Math.abs(180 - vinkel(pol(T, nu), pol('neptun', nu)) - 157.345) < 0.1);
   tjek('Uranus drejer med uret om IAU\'s nordpol, Neptun mod uret', PLANETER.uranus.retning === -1 && PLANETER.neptun.retning === 1);
   // Vindene (fakta-solsystemet/del6, afsnit 4)
   tjek('Neptuns vind: ca. 398 m/s mod drejningen (mod vest) ved ækvator, næsten stille ved ±50° og ca. 235 m/s med drejningen ved ±70°', Math.abs(vindVed('neptun', 0) + 398) < 1 && Math.abs(neptunRå(50)) < 10 && Math.abs(vindVed('neptun', 70) - 235) < 2 && Math.abs(vindVed('neptun', -70) - 235) < 2, [vindVed('neptun', 0), neptunRå(50), vindVed('neptun', 70)].join());

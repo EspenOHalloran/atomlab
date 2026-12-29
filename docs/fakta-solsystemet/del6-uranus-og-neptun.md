@@ -109,7 +109,7 @@ Solens bredde på planeten (kolonne 15 i Horizons, set fra Jorden, `CENTER=500@3
 - **Cressida overhaler Desdemona** ca. hver 21,8. døgn (regnet: 1/(1/0,4636 − 1/0,4737)). **S** (regnet).
 - **Fælde:** "To af Uranus' måner støder snart sammen." "Snart" betyder her millioner af år, og det er de små indre måner, ikke de fem store. Og for Cupid er det ikke længere sikkert.
 
-**Triton** (NSSDC): radius 1.353,4 km, tæthed 2.050 kg/m³, afstand 354.760 km, omløb 5,877 døgn **baglæns** (hældning 157,3°), vender samme side mod Neptun. Den eneste store måne i solsystemet, der kredser baglæns. Opdaget 1846 af Lassell (17 dage efter Neptun, **RS**). **S**.
+*(Mere om Triton, gejserne og kortet står i [del 6b](del6b-triton.md), 29. december 2026.)* **Triton** (NSSDC): radius 1.353,4 km, tæthed 2.050 kg/m³, afstand 354.760 km, omløb 5,877 døgn **baglæns** (hældning 157,3°), vender samme side mod Neptun. Den eneste store måne i solsystemet, der kredser baglæns. Opdaget 1846 af Lassell (17 dage efter Neptun, **RS**). **S**.
 - **Set fra Neptuns skyer er Triton 0,47° bred**, næsten som Månen set fra Jorden (0,53°). Neptun set fra Triton: 8,0°. **S** (regnet).
 - **Gejsere:** Voyager 2 så mørke skyer, der steg ca. 8 km op fra Tritons sydpolare kappe. **RS** (højden **U**).
 - **Triton er nok indfanget** fra Kuiperbæltet (fordi den kredser baglæns). Det er den mest udbredte forklaring, ikke bevist. **RS**.
