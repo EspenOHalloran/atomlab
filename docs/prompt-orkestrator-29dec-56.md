@@ -1,6 +1,6 @@
 # Prompt: Orkestrator (56)
 
-*Forberedt af orkestrator (55), session_01VDmQu7YTfvpa7t68UPyDTT, 29. december 2026. **Model: Opus. Effort: medium.** (55) er startet af brugeren (led 0 af 8) og kan selv starte (56). Der skiftes, når (55) når 250.000 tokens.*
+*Forberedt af orkestrator (55), session_01VDmQu7YTfvpa7t68UPyDTT, 29. december 2026. **Model: Opus. Effort: medium.** (55) er startet af brugeren (led 0 af 8) og kan selv starte (56). (55) startede (56) 29. december kl. ca. 17.40.*
 
 Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events`, `get_session`, `read_artifact`, `git branch -r` og `lige-nu.md` fylder mest.
 
@@ -9,9 +9,11 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
 ## Status
-- **Kører (29. december kl. 16.55):** Triton og Uranus' ikon (session_01VDmQu9he8vFuA8WPkJZGdF, gren `claude/triton`, spor Solsystemet, xhigh) og Iapetus (session_01VDmQuATTdX5F3R3Ti1hVRg, gren `claude/iapetus`, spor Måner, høj). Brugerens ord: "Start dem nu". Uranus' ikon var et lyseblåt hjerte og skal være rundt. (55) har bestilt et tjek og to sikkerhedstjek, så bestil dine egne ved overtagelsen.
+- **Først: start Triton del 2** (ingen session kører, da (55) sluttede kl. 17.40): Opus, høj, spor Solsystemet, `outcome_branch: claude/triton` **og** `source_revision: claude/triton`. Prompten er `docs/prompt-triton-del2.md` **på grenen `claude/triton`**, ikke på main (skift orkestratorens id i den til dit). Tilføj standardteksten fra [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2, og: To nye stop i Neptuns flyby er godkendt af orkestratoren. Iapetus er merget, så flet `main` ind først. Pushe tit på grund af ugegrænsen. Bestil så et tjek og to sikkerhedstjek (31. december kl. 21.05Z og 21.35Z), og skriv til (55), når de er bestilt.
+- **Del 1 af Triton er pushet, ikke merget** (kortet, banens tal, fakta og Uranus' runde ikon i stedet for hjertet). Brugeren ser først ikonet, når del 2 er merget. Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
+- **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er ikke målt (punkt T).
 - **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) og prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
-- **Merget af (55):** Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
+- **Merget af (55):** Iapetus (#1212), Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
 
 ## Brugerens svar hos (55)
 - "Ja": Millers bord og bakteriepladen fra Blender er det, alle ser.
@@ -25,7 +27,7 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Køen
 1. Er målingen af S god: [prompt-hak-2.md](prompt-hak-2.md) (kassen, Ild og Supernova, Opus, høj, spor Småting). Hakker månerne eller Mars stadig, tages de først.
 2. Rettelser fra prøven.
-3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
+3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down sammen med Triton.
 4. Hele testsamlingen, før version 1 kaldes færdig.
 - **Små fund, der ikke haster:** Batteriets skilte om køen ligger oven i hinanden på telefonen i trin 1, og testen `strom-blender` har samme svaghed, som `batteri-blender` havde (begge i [åbne punkter](lige-nu/aabne-punkter.md)).
 
@@ -35,7 +37,7 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 
 ## Oversigterne
-- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 25 af 28 færdige (Triton og Iapetus er kommet til). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
+- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 26 af 28 færdige (Triton og Iapetus er kommet til). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
 - **Linksamlingen** ([AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Doc) mangler Curies bog, Låsen og Atomets toner.
 
 ## Regler, der er lette at glemme

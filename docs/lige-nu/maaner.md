@@ -9,15 +9,12 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**25. december 2026: Den gule ring på Enceladus toner blødt ud** (jeres go). Før og efter: [billedet](../skitser/maane-ring-25dec.jpg).
-- **Før:** Landskabet dækker kloden fra flyvningens første billede, og ringen blev kun tegnet på kloden, så den var væk i ét hug. **Nu** tegner landskabet den også, mens den toner ud. På den hvide is kan den ses i ca. 1,5 sekund.
-- **Også rettet:** Ringen skiftede størrelse i det øjeblik, man trykkede (også på Europa), og den forsvandt i ét hug, når man rejste til en anden måne. Nu beholder den sin størrelse og toner ud på 0,8 sekund.
-- **"Reducer bevægelse":** Ringen bliver stående, mens billedet toner til sort.
-- **Test:** `maaner-staa` har fået et tjek for hver måne, og det på Enceladus fejler uden rettelsen.
-- **Set, ikke rettet:** Når man kommer op i kredsløb igen, er ringen der med det samme uden at tone ind.
+**29. december 2026: Iapetus ved Saturn** (jeres ønske samme dag, status **prøve**, punkt T i [Ikke afprøvet](../ikke-afproevet.md)).
+- **Klode og flyby:** Saturns tredjestørste måne har sit eget sted, sin egen side og det tiende og sidste stop på flybyen. Man ser den lyse og den mørke side og bjergryggen på kanten.
+- **Afstanden er den rigtige** (3,56 mio. km), og banen hælder ca. 15°. Overblikket står, som det gjorde. På pc er Iapetus i billedet, og på højkant vælges den i listen.
+- **Kortet** er Cassinis farvekort fra 2014. Kontrasten er sat, så forskellen på mørkt og lyst er som målt (ca. 1:10).
+- **Formen er delvis tegnet:** ellipsoiden og ryggens største højde er målt, højderne imellem ikke. Der er ikke fundet en åben formmodel (`sbnarchive.psi.edu` er lukket). Det står i "Ærligt talt".
 - **Ikke afprøvet:** på en rigtig skærm.
-
-**Samme dag: Lamper, der blev talt to gange, når shaderne laves på forhånd.** Målt og rettet ét sted (`lavShadereFørst` i `js/solsystem/shadere.js`): Rejsen i tid, Solstormen og Land med Huygens laver ikke længere deres shadere igen i det første billede. Billederne er ens pixel for pixel. Svaret og tallene står i [Åbne punkter](aabne-punkter.md). Ikke målt: hvor meget det giver på jeres pc og tablet.
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [arkivet over det, der ikke er afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.

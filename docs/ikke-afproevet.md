@@ -66,3 +66,6 @@
 - **S. Hakkene på månerne og Mars** (ny måling, 28. december 2026, Tab A11, ca. 5 minutter)
   - *Månerne:* Åbn `?maal#solsystem:staamaaner`, land på Europa, tryk "Nulstil" i måleren, tryk "Næste ›", læg de tre flager, og tryk "Kopiér". *Mars:* Åbn `?maal#solsystem:mars`, flyv til Gale, tryk "Nulstil", tryk "🧍 Stå på Mars" (Naukluft), kig rundt i 20 sekunder, og tryk "Kopiér".
   - *Hold øje med:* Hakker puslespillet? Står billedet stille, mens I flyver ned mod Mars? Venter I længere over stedet end før (det må højst være et halvt sekund)?
+- **T. Iapetus ved Saturn** (ny, 29. december 2026, Tab A11, ca. 3 minutter)
+  - *Måling (dig alene):* Åbn `?maal#solsystem:saturn`, vent til "▶ Start flyby" ikke er grå, tryk "Nulstil", tag hele flybyen (nu ti stop), og tryk "Kopiér". Hakker det på vej fra Titan ud til Iapetus?
+  - *Med din søn:* Kan han se bjergryggen på kanten? *Spørg:* Hvorfor er den ene side mørk?

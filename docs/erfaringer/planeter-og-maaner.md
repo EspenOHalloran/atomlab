@@ -81,3 +81,8 @@
 - **En grov formmodel kan ikke tjekkes mod fotoet** (Saturn S3, 19. november 2026): Enceladus' form på 2,2 km pr. pixel korrelerede ca. 0 med farvekortet, både som det er, spejlet og rullet 180°. Retningen må komme fra etiketterne (`.xml`: midterlængde og "Positive East"), og den bedste ellipsoide er et godt tjek: Den lange akse skal pege mod planeten (0° og 180°) og passe med IAU's akser.
 - **En formmodel som punkter bliver til et kort med stråler** (Saturn S3b, 20. november 2026): Det konvekse hylster om punkternes retninger (scipy) giver trekanterne, uanset om filen er ICQ, trekanter eller OBJ, og en stråle pr. pixel rammer én af dem (få sekunder for 720 × 360). Retningen tjekkes med de store kratere: Herschel og Odysseus skal være den laveste egn på den rigtige side (vest).
 - **En punktsky giver korn i lav sol:** Formmodeller lavet af en punktsky (fotogrammetri) har støj fra punkt til punkt på tiere af meter. Det var usynligt forfra, men kornet ved skyggegrænsen. Glat ca. én pixel (to gange [1, 2, 1] / 4) før den gemmes.
+
+## Iapetus (29. december 2026)
+- **Se på kortet, før det vælges:** I USGS' mosaik er lysstyrken jævnet ud, så den mørke side næsten forsvandt. NASA's farvekort (PIA18436) havde forskellen med. Længden blev tjekket ved at sammenligne de to kort.
+- **En måne langt ude kan stå i den rigtige afstand,** uden at overblikket ændres: Prøv alle vinkler i banen med et lille script, og vælg en, der er i billedet.
+- **Har en måne to forskellige sider,** skal et besøg også stille den op, ikke kun flybyen.

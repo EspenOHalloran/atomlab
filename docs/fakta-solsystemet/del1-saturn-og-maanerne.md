@@ -178,7 +178,21 @@ Teksterne til flybyen i `js/kosmos/saturn.js` er tjekket af en hjælpeagent (Opu
 | Antal måner: 293 i august 2026 (NASA, bekræftet i E13) | tallet vokser | NASA | "over 290 (2026)" |
 | Geometrisk albedo (Verbiscer m.fl. 2007): Mimas 0,96, Enceladus 1,38, Tethys 1,23, Dione 1,0, Rhea 0,95, Titan 0,22. NSSDC har ældre, lavere tal | kun til lysstyrken i tegningen | Science 315:815 | `lys` i `MÅNER` (forholdet mellem månerne) |
 
-**Hvor turen kigger hen** (østlig længde, som på kortene): Herschel ved ca. −112° (248° Ø), Odysseus ved ca. −129° og 33° N, Diones isklipper omkring 60-110° Ø.
+### 4c. Iapetus (faktatjek 29. december 2026)
+
+| Påstand | Vurdering | Kilde | Brugt i teksten |
+|---|---|---|---|
+| 1.469 km bred i snit (radius 734,3 km), ellipsoide 745,7 × 745,7 × 712,1 km, tredjestørst | OK | JPL, NAIF pck00011, NASA | "ca. 1.470 km", "ca. 1.490 km ved ækvator og ca. 1.425 km mellem polerne" |
+| 3.561.700 km fra Saturn, 79,33 døgn, 2,9 gange Titans afstand | OK | JPL SAT441 | "ca. 3,56 mio. km", "næsten tre gange så langt ude som Titan" |
+| Banen hælder ca. 15,5° mod Saturns ækvator (7,6° mod Laplace-planet) | OK, regnet efter af polerne i pck00011 (15,55°) | JPL, IAU | "ca. 15° i forhold til Saturns ringe" |
+| Mørk side: 3-5 % af lyset tilbage, lys side 50-60 %, ca. 10 gange lysere | OK | NASA PIA06166 og PIA11690, Spencer og Denk 2010 | "næsten så mørk som kul … næsten så lys som sne" (NASA's egne ord) |
+| Hvorfor: støv udefra på forsiden og så is, der flytter sig (termisk) | "sandsynligt", ikke bevist | Spencer og Denk 2010 (Science 327:432, kun set omtalt), NASA PIA11690, Tamayo m.fl. 2011 | "den mest sandsynlige forklaring" |
+| Støvet kommer fra Phoebe | OK med "nok" og "små måner længere ude" | Verbiscer m.fl. 2009 (ringen), Tamayo m.fl. 2011 | ja |
+| Ryggen: op til 20 km høj, op til 70 km bred, over 110° i længden (andre siger over 75 % af ækvator) | højden varierer meget (NASA: 10, 13 og 20 km) | Lopez Garcia m.fl. 2014, NASA | "nogle steder ca. 20 km høj" |
+| Ryggens oprindelse: ring eller lille måne, der faldt ned, eller kræfter indefra | **ukendt**, ingen er bevist | Ip 2006, Dombard m.fl. 2012, Giese m.fl. 2008 | "Det ved man ikke" |
+| Cassini fandt den i 1671 og så den kun på den ene side af Saturn | OK | NASA, Wikipedia | ja |
+
+**Hvor turen kigger hen** (østlig længde, som på kortene): Iapetus ved 150° Ø (den lyse side til venstre, den mørke til højre). Herschel ved ca. −112° (248° Ø), Odysseus ved ca. −129° og 33° N, Diones isklipper omkring 60-110° Ø.
 
 ---
 

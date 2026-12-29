@@ -24,12 +24,12 @@ await billede('3c-saturn', () => { saturnTest.tryk('Modlys'); });
 // Flybyen: hvert stop, når kameraet er fremme (billederne skal også nå at blive hentet)
 await side.evaluate(() => { saturnTest.flyby.start(); saturnTest.flyby.hop(); });
 await side.waitForTimeout(2500);
-for (let i = 0; i < 9; i++) {
+for (let i = 0; i < 10; i++) {
   await billede(`flyby-${i}`, () => saturnTest.flyby.hop(), i < 3 ? 800 : 1800);
   if (i === 4) await billede('flyby-4-modlys', () => { saturnTest.tryk('Modlys'); }, 800);
   if (i === 4) await side.evaluate(() => saturnTest.tryk('Modlys'));
-  if (i < 8) await side.evaluate(() => { saturnTest.flyby.næste(); });
+  if (i === 8) await billede('flyby-8-under-disen', () => { saturnTest.tryk('Under disen'); });
+  if (i < 9) await side.evaluate(() => { saturnTest.flyby.næste(); });
 }
-await billede('flyby-8-under-disen', () => { saturnTest.tryk('Under disen'); });
 await b.close();
 console.log(fejl.length ? fejl.join('\n') : 'Ingen konsolfejl');
