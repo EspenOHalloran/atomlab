@@ -83,7 +83,6 @@
 - **En punktsky giver korn i lav sol:** Formmodeller lavet af en punktsky (fotogrammetri) har støj fra punkt til punkt på tiere af meter. Det var usynligt forfra, men kornet ved skyggegrænsen. Glat ca. én pixel (to gange [1, 2, 1] / 4) før den gemmes.
 
 ## Iapetus (29. december 2026)
-- **Se på kortet, før det vælges:** USGS' mosaikker er lavet til at finde kratere, og lysstyrken er jævnet ud. På Iapetus forsvandt den mørke side næsten. NASA's farvekort (PIA18436) havde forskellen med. Tjek lysstyrken på to steder mod den målte.
-- **Længden tjekkes med to kort:** En krydskorrelation mod USGS' kort viste med det samme, at venstre kant var 0°, og at resten passede inden for 0,4°.
-- **En måne langt ude kan stå i den rigtige afstand,** uden at overblikket ændres: Kameraet ser den bagerste eller forreste del af banen. Prøv alle vinkler med et lille script, og vælg en, der er i billedet.
-- **Har en måne to forskellige sider,** skal et besøg også stille den op, ikke kun flybyen. Ellers ser man en tilfældig side.
+- **Se på kortet, før det vælges:** I USGS' mosaik er lysstyrken jævnet ud, så den mørke side næsten forsvandt. NASA's farvekort (PIA18436) havde forskellen med. Længden blev tjekket ved at sammenligne de to kort.
+- **En måne langt ude kan stå i den rigtige afstand,** uden at overblikket ændres: Prøv alle vinkler i banen med et lille script, og vælg en, der er i billedet.
+- **Har en måne to forskellige sider,** skal et besøg også stille den op, ikke kun flybyen.
