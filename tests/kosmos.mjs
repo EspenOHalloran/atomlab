@@ -120,7 +120,19 @@ await page.click('#kosmos .knap-kungrafik');
 {
   const ev = (f) => page.evaluate(f);
   await ev(() => atomlabTest.kosmos.vælg('pulsar'));
-  const teksturer = () => ev(async () => (await import('/js/scene3d.js')).verden.renderer.info.memory.textures);
+  // Teksturerne kommer først på kortet, når fænomenet er tegnet: Tæl, når tallet har været det samme i fem tegnede billeder i træk
+  const teksturer = () => ev(async () => {
+    const { info } = (await import('/js/scene3d.js')).verden.renderer;
+    let antal = -1, ens = 0, billede = info.render.frame;
+    for (const frist = performance.now() + 20000; ens < 5 && performance.now() < frist;) {
+      await new Promise(requestAnimationFrame);
+      if (info.render.frame === billede) continue;
+      billede = info.render.frame;
+      ens = info.memory.textures === antal ? ens + 1 : 0;
+      antal = info.memory.textures;
+    }
+    return ens < 5 ? NaN : antal; // (NaN: tallet blev aldrig roligt, så tjekket fejler)
+  });
   const før = await teksturer();
   await ev(() => atomlabTest.kosmos.vælg('supernova'));
   await page.waitForFunction(() => atomlabTest.kosmos.fænomen()?.sky().klar, null, { timeout: 30000, polling: 100 }).catch(() => {});

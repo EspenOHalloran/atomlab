@@ -1522,6 +1522,33 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await ctx.close();
 }
 
+// "Prøv igen" flere gange i alle bøgernes gåder (29. december 2026): Bogen skal hver gang kende den nyeste gåde, så den kan rydde den op. Før
+// blev den hængende ved den første nye. Knappen sættes ind, så hver gåde ikke skal løses først
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }, '&forloebstart#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  const hænger = [];
+  for (const [bog, opslag] of [['huygens', 'gaaden'], ['tycho', 'gaaden'], ['roemer', 'gaaden'], ['galilei', 'gaaden'], ['newton', 'gaaden'], ['oersted', 'gaaden'], ['bohr', 'gaaden'], ['curie', 'gaaden'], ['curie', 'skuret'], ['curie', 'splinten']]) {
+    await page.evaluate((x) => { atomlabTest.opdagelser.hylden(); atomlabTest.opdagelser.åbn(x); }, bog);
+    await vent(page, (x) => atomlabTest.opdagelser.vist()?.bog === x && atomlabTest.opdagelser.vist().opslag === 'forside', bog);
+    for (let i = 0; i < 9 && await page.evaluate((x) => atomlabTest.opdagelser.vist().opslag !== x, opslag); i++) { await page.evaluate(() => atomlabTest.opdagelser.bladr(1)); await page.waitForTimeout(60); }
+    const der = await vent(page, (x) => atomlabTest.opdagelser.vist()?.opslag === x && atomlabTest.opdagelser.scene()?.tilstand && document.querySelector('#opdBog .ag-forord'), opslag);
+    const nye = der && await page.evaluate(() => {
+      const O = atomlabTest.opdagelser, felt = document.querySelector('#opdBog .ag-forord').closest('.bog-scene'), sete = [O.scene()];
+      for (let i = 0; i < 3; i++) {
+        const k = document.createElement('button');
+        k.className = 'tg-igen ag-igen';
+        (felt.querySelector('.ag-efter') ?? felt.querySelector('.tg-efter') ?? felt).append(k);
+        k.click();
+        if (!O.scene().tilstand().forord) sete.push(O.scene());
+      }
+      return new Set(sete).size;
+    });
+    if (nye !== 4) hænger.push(`${bog} ${opslag}: ${nye}`);
+  }
+  tjek('"Prøv igen" tre gange i alle ti gåder: Bogen kender den nyeste gåde hver gang, og den begynder uden forordet', !hænger.length, hænger.join(' · '));
+  await ctx.close();
+}
 // Telefon på højkant og på langs i fortællingen: lærredet har plads, skyderen og tavlens tegninger er inden for skærmen,
 // og siden bliver ikke bredere end skærmen
 for (const [navn, opsætning] of [
