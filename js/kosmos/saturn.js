@@ -1,4 +1,4 @@
-// Prototype til Solsystemet (trin 1b i docs/plan-solsystemet.md): Saturn med ringene og de seks store måner i den
+// Prototype til Solsystemet (trin 1b i docs/plan-solsystemet.md): Saturn med ringene og de syv største måner i den
 // rigtige størrelse og afstand, med en guidet tur (flyby). Står i Solsystemet efter Mars (se js/solsystem.js).
 // Tal fra docs/fakta-solsystemet.md. Grafikken ligger i js/solsystem/, så Solsystemet kan genbruge den.
 //
@@ -28,8 +28,10 @@ const HÆLDNING = THREE.MathUtils.degToRad(26.73);
 const S = 10000; // km pr. enhed i systemet
 const GRAD = Math.PI / 180;
 
-// Saturns seks store måner: afstand fra Saturns centrum og radius i km og omløbstid i døgn (NASA/JPL).
+// Saturns syv største måner: afstand fra Saturns centrum og radius i km og omløbstid i døgn (NASA/JPL).
 // lys: hvor lyst kortet tegnes, så månerne har den rigtige lysstyrke i forhold til hinanden (Enceladus er den lyseste).
+// banePol: aksen for en bane, der hælder (i saturnG's retninger, y = Saturns nordpol). start: vinklen fra Solens retning ved
+// åbningen (grader). tone: et lille farvekort, der ganges på. net: et finere net til formen.
 // tur: hvor månen står på turen og hvorfra kameraet kigger (se stopVed). kort: underteksten (på turen og ved et besøg).
 const MÅNER = [
   {
@@ -65,14 +67,23 @@ const MÅNER = [
     tur: { bane: 81, retning: 98, højde: -8 }, // lidt fra siden, så Saturn ses ved siden af Titan
     pad: 2,
   },
+  {
+    // Afstand, omløb og banens hældning (15,5° mod Saturns ækvator): JPL SAT441. banePol er regnet af IAU's pol for Iapetus,
+    // Saturns pol og Saturns bane (J2000 + 5 år), så banen hælder den rigtige vej i forhold til Solen.
+    id: 'iapetus', navn: 'Iapetus', afstand: 3561700, r: 734, døgn: 79.33, farve: [1, 1, 1], lys: 1, form: true, tone: true,
+    banePol: [0.2343, 0.9634, -0.1302], start: 215, net: LAV_KVALITET ? [256, 256] : null,
+    kort: 'Den ene side er næsten så mørk som kul, den anden næsten så lys som sne. Langs ækvator går en bjergryg, der nogle steder er ca. 20 km høj.',
+    tur: { længde: -170, side: -40, højde: -6 }, // hvor den mørke og den lyse side mødes, med ryggen på kanten
+  },
 ];
+const TONE_SKALA = 1.25; // iapetus-tone.jpg er gemt delt med den (TONE i billeder/solsystem/lav_saturn.py)
 
 // Billederne (se billeder/solsystem/KILDER.md): pc, tablet og telefon henter -4k.jpg, tests -2k.jpg.
 // Pc henter -8k.jpg af de måner, hvor originalen er skarp nok (MÅNER_8K), hvis grafikkortet kan klare det.
 // De hentes med js/solsystem/hent.js og bliver i grafikkortet, så det går hurtigt at åbne prototypen igen.
 // Månernes kort er målinger i gråtoner og ligger med kun én kanal i grafikkortet (fylder en fjerdedel).
 const STØRRELSE = TEST_HURTIG ? '2k' : '4k';
-const MÅNER_8K = new Set(['enceladus', 'tethys', 'dione', 'rhea']);
+const MÅNER_8K = new Set(['enceladus', 'tethys', 'dione', 'rhea', 'iapetus']);
 // Månerne med en rigtig form (S3, S3b: alle undtagen Titan): et kort over radius (`<id>-form.png`, lav_saturn_former.py) og så mange felter i nettet
 const FORM_NET = TEST_HURTIG ? [128, 64] : LAV_KVALITET ? [256, 128] : [512, 256];
 const FORHÅND_TID = 8000; // ms: så længe venter "Start flyby" højst på månernes kort
@@ -80,7 +91,7 @@ const FORHÅND_TID = 8000; // ms: så længe venter "Start flyby" højst på må
 // Flybyen: et stop ved hvert sted. fokus 'saturn', 'ringe' eller en måne.
 const TUR = [
   { fokus: 'saturn', titel: 'Saturn og de store måner', afstand: 380, retning: 20, højde: -38,
-    tekst: 'Vi flyver ind til Saturn, hen over ringene og videre ud forbi de seks store måner.' },
+    tekst: 'Vi flyver ind til Saturn, hen over ringene og videre ud forbi de syv største måner. Iapetus er så langt ude, at den ikke er med i billedet her.' },
   { fokus: 'saturn', titel: 'Saturn', passer: 15, retning: 35, højde: -20,
     tekst: 'En kæmpe kugle af gas, mest brint og helium. Ca. 9½ Jorder kan ligge på række hen over den.' },
   { fokus: 'ringe', titel: 'Hen over ringene', knap: 'ringene', afstand: 6, højde: -30, side: -35,
@@ -92,13 +103,13 @@ const RING_TIL = 136000;
 const RING_TID = 24; // sekunder
 const RING_VINKEL = 40; // hvor på ringene (grader fra Solens retning)
 
-// Træet i listen til venstre (js/faenomenskaerm.js): ringene og de seks store måner. "Måner" er selv et sted
+// Træet i listen til venstre (js/faenomenskaerm.js): ringene og de syv største måner. "Måner" er selv et sted
 // (oversigten med banerne).
 const TRÆ = {
   rod: 'saturn',
   grupper: [
     { navn: 'Steder', punkter: [{ id: 'ringe', navn: 'Ringene', undertitel: 'Milliarder af isklumper', ikon: '💫' }] },
-    { navn: 'Måner', id: 'maaner', titel: 'Månerne', undertitel: 'De seks store måner i deres baner', punkter: MÅNER.map((m) => ({ id: m.id, navn: m.navn })) },
+    { navn: 'Måner', id: 'maaner', titel: 'Månerne', undertitel: 'De syv største måner i deres baner', punkter: MÅNER.map((m) => ({ id: m.id, navn: m.navn })) },
   ],
 };
 
@@ -166,8 +177,10 @@ export default {
     const solLokal = sol.clone().applyQuaternion(saturnG.quaternion.clone().invert());
     const solVinkel = Math.atan2(-solLokal.z, solLokal.x) / GRAD;
 
-    // ---------- Månerne: en bane, kloden og et navn. De kredser i ringenes plan. ----------
+    // ---------- Månerne: en bane, kloden og et navn. De kredser i ringenes plan (Iapetus i sit eget, banePol). ----------
     const måner = MÅNER.map((m, i) => {
+      const hæld = new THREE.Quaternion(); // fra ringenes plan til månens baneplan
+      if (m.banePol) hæld.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(...m.banePol).normalize());
       const bane = new THREE.LineLoop(
         new THREE.BufferGeometry().setFromPoints(Array.from({ length: 360 }, (_, j) => new THREE.Vector3(Math.cos(j / 360 * Math.PI * 2), 0, Math.sin(j / 360 * Math.PI * 2)).multiplyScalar(m.afstand / S))),
         new THREE.LineBasicMaterial({ color: 0x8aa6d8, transparent: true, opacity: 0.22, depthWrite: false }),
@@ -181,15 +194,17 @@ export default {
       const krop = new THREE.Group(); // drejes, så samme side vender mod Saturn, og gøres større langt væk
       krop.add(klode.gruppe);
       plads.add(krop);
+      bane.quaternion.copy(hæld);
       const etiket = skilt(m.navn, '#cfe0ff', 1);
       saturnG.add(bane, plads, etiket);
-      return { ...m, r, klode, plads, krop, etiket, bane, vinkel: i * 1.7, hentet: false };
+      return { ...m, r, klode, plads, krop, etiket, bane, hæld, vinkel: m.start != null ? (solVinkel + m.start) * GRAD : i * 1.7, hentet: false };
     });
     const måneMed = (id) => måner.find((m) => m.id === id);
+    const AKSE = new THREE.Vector3(0, 1, 0);
     function sætVinkel(m, grader) {
       m.vinkel = grader * GRAD;
-      m.plads.position.set(Math.cos(m.vinkel), 0, -Math.sin(m.vinkel)).multiplyScalar(m.afstand / S);
-      m.krop.rotation.y = m.vinkel + Math.PI; // længdegrad 0° vender mod Saturn
+      m.plads.position.set(Math.cos(m.vinkel), 0, -Math.sin(m.vinkel)).multiplyScalar(m.afstand / S).applyQuaternion(m.hæld);
+      m.krop.quaternion.setFromAxisAngle(AKSE, m.vinkel + Math.PI).premultiply(m.hæld); // længdegrad 0° vender mod Saturn
     }
     for (const m of måner) sætVinkel(m, m.vinkel / GRAD);
     const kan8k = verden.renderer.capabilities.maxTextureSize >= 8192;
@@ -200,7 +215,8 @@ export default {
       const navn = `${m.id}-${måneStørrelse(m.id)}.jpg`;
       if (m.hentet && !klar) return;
       m.hentet = true;
-      if (m.form && !m.klode.harForm) hent(`${m.id}-form.png`, (t) => { if (aktiv && !m.klode.harForm) m.klode.sætForm(t.image, FORM_NET); }, { farve: false, rundt: false, forhånd });
+      if (m.form && !m.klode.harForm) hent(`${m.id}-form.png`, (t) => { if (aktiv && !m.klode.harForm) m.klode.sætForm(t.image, m.net && !TEST_HURTIG ? m.net : FORM_NET); }, { farve: false, rundt: false, forhånd });
+      if (m.tone) hent(`${m.id}-tone.jpg`, (t) => { if (aktiv) m.klode.sætTone(t, TONE_SKALA); }, { farve: false, vendt: true, forhånd });
       hent(navn, (t) => {
         m.klode.sætKort(t);
         klar?.();
@@ -217,7 +233,7 @@ export default {
     }
 
     // De rigtige billeder (kommer lidt efter, indtil da ses det tegnede)
-    // Når de er hentet, hentes månernes kort på forhånd, én ad gangen, til flybyen. Første stop viser alle seks måner.
+    // Når de er hentet, hentes månernes kort på forhånd, én ad gangen, til flybyen. Første stop viser alle måner undtagen Iapetus.
     // Før gav det et hak, når flybyen startede: Alle kortene (ca. 23 MB på pc) blev hentet og lagt i grafikkortet
     // midt i den første flyvning. Indtil kortene er klar, er "Start flyby" grå (højst FORHÅND_TID).
     let aktiv = true;
@@ -257,8 +273,9 @@ export default {
     const hjælp2 = new THREE.Vector3();
     // Et punkt i ringenes plan (km fra centrum, vinkel i grader) i systemets enheder
     const iRingplan = (km, grader, ud = new THREE.Vector3()) => ud.set(Math.cos(grader * GRAD), 0, -Math.sin(grader * GRAD)).multiplyScalar(km / S).applyMatrix4(saturnG.matrix);
-    // En retning ud fra vinkel i ringenes plan og højde over planet (grader), i verden
-    const retningFra = (vinkel, højde) => new THREE.Vector3(Math.cos(højde * GRAD) * Math.cos(vinkel * GRAD), Math.sin(højde * GRAD), -Math.cos(højde * GRAD) * Math.sin(vinkel * GRAD)).applyQuaternion(saturnG.quaternion);
+    // En retning ud fra vinkel i ringenes plan og højde over planet (grader), i verden. hæld: en månes eget baneplan
+    const FLAD = new THREE.Quaternion();
+    const retningFra = (vinkel, højde, hæld = FLAD) => new THREE.Vector3(Math.cos(højde * GRAD) * Math.cos(vinkel * GRAD), Math.sin(højde * GRAD), -Math.cos(højde * GRAD) * Math.sin(vinkel * GRAD)).applyQuaternion(hæld).applyQuaternion(saturnG.quaternion);
     const fokusPå = (m) => () => hjælp.set(0, (m.forskyd ?? 0) * m.r, 0).add(m.plads.position).applyMatrix4(saturnG.matrix);
     // Afstanden, så en kugle med denne radius passer i 3D-billedet (mellem panelerne)
     function passer(radius) {
@@ -285,13 +302,19 @@ export default {
         færdig,
       });
     }
+    // Hvorfra kameraet kigger på en måne på turen (Iapetus: også ved et besøg, så begge farver altid kan ses)
+    const turRetning = (m) => retningFra(solVinkel + (m.tur.retning ?? m.tur.side), m.tur.højde, m.hæld);
+    function turVinkel(m) {
+      const t = m.tur;
+      sætVinkel(m, t.bane != null ? solVinkel + t.bane : solVinkel + t.side - 180 - t.længde);
+    }
     function flyvTilMåne(m, { retning, færdig } = {}) {
       ankomst.stop();
       hentKort(m);
       rejse.flyv({
         fokus: fokusPå(m),
         afstand: passer(m.r * (m.pad ?? 1.08)),
-        retning: retning ?? retningFra(solVinkel + 40, m.id === 'enceladus' ? -22 : -12),
+        retning: retning ?? (m.banePol ? turRetning(m) : retningFra(solVinkel + 40, m.id === 'enceladus' ? -22 : -12)),
         min: m.r * 1.15,
         max: 450,
         færdig,
@@ -314,6 +337,7 @@ export default {
       fase(m.navn, m.kort);
       visning = m.id;
       baner = false;
+      if (m.banePol) turVinkel(m); // (så langt ude, at man ikke ser den flytte sig)
       flyvTilMåne(m);
       forklaring('');
       lavKnapper();
@@ -346,10 +370,7 @@ export default {
     function startTur() {
       for (const m of måner) hentKort(m);
       // Månerne stilles op, så de kan besøges efter hinanden med Solen fra siden
-      for (const m of måner) {
-        const t = m.tur;
-        sætVinkel(m, t.bane != null ? solVinkel + t.bane : solVinkel + t.side - 180 - t.længde);
-      }
+      for (const m of måner) turVinkel(m);
       baner = false;
       flyby.start();
     }
@@ -368,9 +389,7 @@ export default {
         });
       } else {
         const m = måneMed(stop.fokus);
-        const t = m.tur;
-        const vinkel = t.retning != null ? solVinkel + t.retning : solVinkel + t.side;
-        flyvTilMåne(m, { retning: retningFra(vinkel, t.højde) });
+        flyvTilMåne(m, { retning: turRetning(m) });
       }
     }
     const flyby = lavFlyby({
@@ -467,7 +486,9 @@ export default {
       film = true;
       ankomst.stop();
       baner = false;
-      for (const m of måner) sætVinkel(m, solVinkel + { mimas: 200, enceladus: 158, tethys: 215, dione: 145, rhea: 170, titan: 190 }[m.id]);
+      const iapetus = måneMed('iapetus');
+      iapetus.plads.visible = false; // (kun med, når man selv er ved Saturn)
+      for (const m of måner) if (m !== iapetus) sætVinkel(m, solVinkel + { mimas: 200, enceladus: 158, tethys: 215, dione: 145, rhea: 170, titan: 190 }[m.id]);
       const mod = sol.clone().negate(); // herfra ser man Saturn lige foran Solen
       const side = new THREE.Vector3().crossVectors(op, mod).normalize(); // til højre på skærmen
       const vej = new THREE.Vector3().crossVectors(mod, side).multiplyScalar(Math.sin(rul * GRAD)).addScaledVector(side, Math.cos(rul * GRAD));

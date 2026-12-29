@@ -20,6 +20,10 @@
 #       https://planetarymaps.usgs.gov/mosaic/Dione_Cassini_Voyager_mosaic_global_154m.tif
 #   Rhea_Cassini_Voyager_mosaic_global_417m.tif       Rhea (NASA/JPL/SSI og Voyager, via USGS):
 #       https://planetarymaps.usgs.gov/mosaic/Rhea_Cassini_Voyager_mosaic_global_417m.tif
+#   PIA18436.jpg                                      Iapetus i farver (NASA/JPL-Caltech/SSI/Lunar and Planetary Institute, 2014):
+#       https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia18/pia18436/PIA18436.jpg
+#       USGS' kort (Iapetus_Cassini_Voyager_mosaic_global_783m.tif) bruges ikke: Lysstyrken er jævnet ud, så den
+#       mørke og den lyse side næsten ser ens ud.
 #
 # Kortene vendes, så længdegrad 0° (siden, der vender mod Saturn) står midt i billedet, ligesom på Jordens kort.
 # Ringbilledet passer ikke helt med de rigtige afstande (Cassini-delingen er for smal). Derfor bruges kun farverne,
@@ -27,7 +31,7 @@
 import sys
 import os
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 Image.MAX_IMAGE_PIXELS = None
 ind, ud = sys.argv[1], sys.argv[2]
@@ -69,6 +73,27 @@ for navn, fil, otte_k in (('mimas', 'MI_170630_DLR_basemap.tif', False), ('tethy
     if fak > 1:
         im = im.reduce(fak)  # de store kort gøres først mindre i hele trin (sparer hukommelse og tid)
     gem_jpg(im, navn, kvalitet=85, otte_k=otte_k)
+
+# Iapetus: Kortets venstre kant er 0°, så det rulles en halv omgang. Længden passer med USGS' kort i IAU's system inden for
+# 0,4° (krydskorrelation), og Engelier og Turgis ligger, hvor NASA skriver. De nederste ca. 9 rækker er tomme og fyldes med
+# den sidste gode række. Farverne i kortet er stærkere, end øjet ser dem (infrarødt og ultraviolet er med). Derfor gemmes kortet
+# i gråtoner, og farven for sig i et lille, udjævnet kort (farve delt med lysstyrke) med 60 % af farven tilbage, delt med TONE.
+if findes('PIA18436.jpg'):
+    im = Image.open(os.path.join(ind, 'PIA18436.jpg')).convert('RGB')
+    a = np.asarray(im)
+    a = np.roll(a, a.shape[1] // 2, axis=1).copy()
+    a[-12:] = a[-13]
+    a[0] = a[1]
+    im = Image.fromarray(a)
+    gem_jpg(im.convert('L'), 'iapetus', kvalitet=85, otte_k=True)
+    TONE = 1.25  # (står også i js/kosmos/saturn.js)
+    lille = np.asarray(im.resize((360, 180), Image.BOX), np.float64)
+    tre = Image.fromarray(np.clip(np.hstack([lille] * 3), 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))
+    c = np.asarray(tre, np.float64)[:, 360:720]
+    lum = c @ [0.299, 0.587, 0.114]
+    tone = 1 + 0.6 * (c / lum[..., None] - 1)
+    Image.fromarray(np.clip(tone / TONE * 255, 0, 255).round().astype(np.uint8)).save(os.path.join(ud, 'iapetus-tone.jpg'), quality=92, subsampling=0)
+    print('iapetus: tone i den mørke side', tone[90, 90].round(2), 'og i den lyse', tone[90, 270].round(2))
 
 # Titan: midten er 180°, så kortet rulles en halv omgang
 if findes('Titan_ISS_P19658_Mosaic_Global_4km.tif'):

@@ -1,5 +1,5 @@
 // Teksterne i højre panel ved Saturn (siden i lag, U3 i docs/plan-ux.md): Saturns egen side (SIDE) og en side for
-// ringene, oversigten over månerne og hver af de seks store måner (SIDER). Underteksten på stedet (bjælkens linje) står i
+// ringene, oversigten over månerne og hver af de syv største måner (SIDER). Underteksten på stedet (bjælkens linje) står i
 // TUR og MÅNER i js/kosmos/saturn.js og må ikke stå igen her. Faktatjekket i docs/fakta-solsystemet.md (del 1, afsnit
 // 1-4b, og "Faktatjek U3"). Uden Three.js, så teksterne kan testes i Node.
 
@@ -10,7 +10,7 @@ const MÅNE_ÆRLIGT = '<p>Månen står stille, mens du besøger den, og vender s
 const CASSINI = '<p>Kortet er lavet af billeder fra rumsonden Cassini (NASA/JPL/Space Science Institute) via USGS.</p>';
 
 export const SIDE = {
-  kort: 'Saturn er den næststørste planet i solsystemet og har de mest kendte ringe. Her står Saturn, ringene og seks af de største måner i den rigtige størrelse og afstand.',
+  kort: 'Saturn er den næststørste planet i solsystemet og har de mest kendte ringe. Her står Saturn, ringene og de syv største måner i den rigtige størrelse og afstand.',
   emner: [
     {
       titel: 'Hvorfor er Saturn fladtrykt?',
@@ -62,8 +62,8 @@ export const SIDER = {
     ærligt: '<p>Tætheden er målt langs én linje hen over ringene, og programmet tegner den ens hele vejen rundt. I virkeligheden bølger nogle kanter frem og tilbage. F-ringen er skæv og klumpet, så den står i sin gennemsnitlige afstand. D-ringen er for tynd til målingen, så den er tegnet. Ringenes farver er lagt på de rigtige grænser. Kameraet glider langsomt udad hen over ringene, fra B-ringen til uden for A-ringen.</p>',
   },
   maaner: {
-    tal: [['Kendte måner', 'over 290 (2026)'], ['Nærmest af de store (Mimas)', 'ca. 185.500 km'], ['Længst ude (Titan)', 'ca. 1,22 mio. km']],
-    kort: 'Her står seks af Saturns største måner i den rigtige afstand. Tryk på en måne for at besøge den.',
+    tal: [['Kendte måner', 'over 290 (2026)'], ['Nærmest af de store (Mimas)', 'ca. 185.500 km'], ['Længst ude (Iapetus)', 'ca. 3,56 mio. km']],
+    kort: 'Her står Saturns syv største måner i den rigtige afstand. Tryk på en måne for at besøge den. Iapetus er langt ude, næsten tre gange så langt fra Saturn som Titan.',
     emner: [
       {
         titel: 'Hvorfor vender de altid samme side mod Saturn?',
@@ -74,12 +74,12 @@ export const SIDER = {
         tekst: '<p>Over 290 kendte måner (august 2026), og der bliver stadig fundet nye. Titan er den største, større end planeten Merkur.</p>',
       },
     ],
-    videre: [sted('mimas', 'Mimas'), sted('titan', 'Titan')],
-    ærligt: '<p>Månerne kredser meget hurtigere end i virkeligheden, men i det rigtige forhold: Mimas kommer rundt på under et døgn, Titan på ca. 16 døgn. Langt væk er de tegnet større, så man kan se dem. Den tredjestørste måne, Iapetus (ca. 1.470 km bred), er ikke med endnu. Den kredser ca. 3,6 mio. km fra Saturn.</p>',
+    videre: [sted('mimas', 'Mimas'), sted('titan', 'Titan'), sted('iapetus', 'Iapetus')],
+    ærligt: '<p>Månerne kredser meget hurtigere end i virkeligheden, men i det rigtige forhold: Mimas kommer rundt på under et døgn, Titan på ca. 16 døgn og Iapetus på ca. 79 døgn. Langt væk er de tegnet større, så man kan se dem. Iapetus\' bane er så stor, at kun en del af den er i billedet.</p>',
   },
   mimas: {
     tal: [['Bredde', '396 km'], ['Herschel', 'ca. 140 km'], ['En omgang', 'ca. 22½ timer'], ['Fra Saturn', 'ca. 185.500 km']],
-    kort: 'Mimas er den mindste og inderste af de seks måner her.',
+    kort: 'Mimas er den mindste og inderste af de syv måner her.',
     emner: [
       {
         titel: 'Ligner den ikke Dødsstjernen?',
@@ -168,9 +168,35 @@ export const SIDER = {
         tekst: `<p>Ja. Sonden Huygens landede på Titan 14. januar 2005. Den havde fløjet med Cassini hele vejen til Saturn. ${gå('solsystem:landhuygens', 'Land med Huygens')}</p>`, // (spor Måner, M5b)
       },
     ],
-    videre: [sted('rhea', 'Rhea'), sted('maaner', 'Alle månerne'), '<button class="side-knap" data-gaa="solsystem:staamaaner" data-maane="titan">🧍 Stå ved Titans søer ›</button>'], // (spor Måner L4: data-maane vælger månen i Stå på månerne, drejebogens afsnit 18, svar 2)
+    videre: [sted('iapetus', 'Iapetus'), sted('maaner', 'Alle månerne'), '<button class="side-knap" data-gaa="solsystem:staamaaner" data-maane="titan">🧍 Stå ved Titans søer ›</button>'], // (spor Måner L4: data-maane vælger månen i Stå på månerne, drejebogens afsnit 18, svar 2)
     billeder: '<p>Titans overflade er Cassinis kort i nær-infrarødt lys, hvor man kan se gennem disen (PIA19658).</p>',
     ærligt: '<p>"Under disen" viser Titan, som et kamera med infrarødt lys ser den. Med øjnene ser man kun den orange dis. Disens højder er målt af Cassini, men hvor hurtigt den bliver tyndere opad, og farverne er tegnet. Det løse lag flytter sig med årstiderne: Det lå ca. 500 km oppe i 2005-2007, var væk i 2012-2015 og kom igen i 2016.</p>' + MÅNE_ÆRLIGT,
+  },
+  // Tallene: JPL SAT441 (afstand, omløb, banens hældning), NAIF pck00011 (formen). De to farver: Spencer og Denk 2010 (Science
+  // 327, 432) og NASA PIA11690. Ryggen: Porco m.fl. 2005, Giese m.fl. 2008, Lopez Garcia m.fl. 2014 (arXiv 1404.2337)
+  iapetus: {
+    tal: [['Bredde', 'ca. 1.470 km'], ['Fra Saturn', 'ca. 3,56 mio. km'], ['En omgang', 'ca. 79 døgn'], ['Bjergryggen', 'op til ca. 20 km høj']],
+    kort: 'Iapetus er Saturns tredjestørste måne. Den kredser næsten tre gange så langt ude som Titan.',
+    emner: [
+      {
+        titel: 'Hvorfor har den to farver?',
+        tekst: '<p>Den mørke side er den, der vender fremad i banen. Forskerne tror, at den har samlet mørkt støv op udefra, nok fra små måner længere ude som Phoebe. Det er lidt ligesom forruden på en bil, der rammer insekter.</p>'
+          + '<p>En mørk overflade bliver varmere i solen. Isen dér blev langsomt til damp og frøs fast igen på de lyse, koldere steder. Så blev det mørke mørkere og det lyse lysere. Det er den mest sandsynlige forklaring, og beregninger passer godt med Cassinis billeder.</p>',
+      },
+      {
+        titel: 'Hvor kommer bjergryggen fra?',
+        tekst: '<p>Det ved man ikke. Ryggen følger ækvator næsten helt præcist, og den er fuld af kratere, så den er meget gammel.</p>'
+          + '<p>Nogle forskere tror, at Iapetus engang havde en ring eller sin egen lille måne, og at stumperne faldt ned langs ækvator. Andre tror, at ryggen blev skubbet op indefra. Ingen af forklaringerne er bevist.</p>',
+      },
+      {
+        titel: 'Hvem opdagede de to farver?',
+        tekst: '<p>Astronomen Giovanni Cassini fandt Iapetus i 1671. Han kunne kun se den, når den var på den ene side af Saturn. Han gættede rigtigt: Den har en lys og en mørk side og vender altid samme side mod Saturn. Rumsonden Cassini har navn efter ham.</p>',
+      },
+    ],
+    videre: [sted('titan', 'Titan'), sted('maaner', 'Alle månerne')],
+    nørd: '<p><b>Banen</b> hælder ca. 15° i forhold til Saturns ringe. De andre store måner kredser næsten i ringenes plan, så derfra er ringene kun en tynd streg. Fra Iapetus kan man se dem skråt fra siden.</p>',
+    billeder: '<p>Kortet er lavet af billeder fra rumsonden Cassini (NASA/JPL-Caltech/Space Science Institute/Lunar and Planetary Institute, PIA18436).</p>',
+    ærligt: '<p>Afstanden og banens hældning er rigtige. Iapetus er fladtrykt: ca. 1.490 km bred ved ækvator og ca. 1.425 km mellem polerne. Bjergryggen er sat på efter Cassinis billeder og de målte højder, men højderne mellem målingerne er tegnet. Kraterne kommer kun fra fotoet. NASA\'s kort har stærkere farver, end øjet ser, så her er de gjort svagere. Ved polerne er kortet sløret, for dér mangler der skarpe billeder.</p>' + MÅNE_ÆRLIGT,
   },
 };
 

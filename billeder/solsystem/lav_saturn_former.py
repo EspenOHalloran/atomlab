@@ -22,6 +22,9 @@
 #   ligegyldigt), og radius er der, hvor strålen rammer. Der regnes med 2 × 2 stråler pr. pixel. Kræver scipy.
 #   Retningen er tjekket: Herschel (Mimas) er den laveste egn ved ca. 111° V, Odysseus (Tethys) ved ca. 35° N, 125° V.
 #
+#   Iapetus har ingen original her: Der er ikke fundet en åben formmodel (29. december 2026, sbnarchive.psi.edu er lukket).
+#   Formen er den målte ellipsoide (745,7 × 745,7 × 712,1 km, NAIF pck00011.tpc) med bjergryggen lagt på ækvator (se nederst).
+#
 # Formen gemmes som et kort over radius med 16 bit i rød og grøn (rød = de høje 8 bit) som Phobos og Deimos
 # (lav_maaner.py), men regnet fra en "nul" i km, for radius i meter kan ikke være i 16 bit: værdi = radius − nul + 32,768 km
 # i meter. Nul står også i js/kosmos/saturn.js (MÅNER, form.nul). Kortet har −180° til venstre, 0° (siden, der vender
@@ -158,3 +161,19 @@ if os.path.exists(os.path.join(ind, 'enceladus_2019pm_radius.tif')):
     topo = fyld(r_m - ell, gyldig)
     # Punktskyen giver støj fra punkt til punkt (tiere af meter), som bliver til korn i lav sol: glattes ca. 2 km
     gem_form(ell + glat(np.where(gyldig, r_m - ell, topo)), 252, 'enceladus-form.png')
+
+# Iapetus: ellipsoiden og bjergryggen. Ryggens tal: op til ca. 20 km høj og op til 70 km bred ved foden, mest trekantet i
+# tværsnit (Porco m.fl. 2005, Giese m.fl. 2008 og Lopez Garcia m.fl. 2014, arXiv 1404.2337), mindst 13 km høj ved 180°
+# (NASA PIA06166), og enkelte bjerge på ca. 10 km ved den lyse side. Hvor den er, er aflæst i kortet (PIA18436): fra ca. 150° Ø over
+# 180° til ca. 50° V, og bjergene ved ca. 155° og 168° Ø. HØJDERNE IMELLEM ER TEGNET, ikke målt. Kratere er ikke med i formen.
+RYG = [(148, 0), (152, 5), (155, 10), (159, 3), (165, 8), (169, 10), (173, 5), (177, 13), (180, 15), (184, 20), (189, 16),
+       (195, 19), (200, 14), (205, 17), (211, 13), (218, 14), (225, 11), (233, 12), (242, 8), (252, 8), (262, 6), (272, 7),
+       (284, 5), (296, 4), (303, 3), (310, 0)]  # (østlig længde, km)
+H, B = 360, 720
+lat = np.radians(90 - (np.arange(H) + 0.5) * 180 / H)[:, None]
+grader = -180 + (np.arange(B) + 0.5) * 360 / B
+a, c = 745.7, 712.1
+ell = 1 / np.sqrt((np.cos(lat) / a) ** 2 + (np.sin(lat) / c) ** 2)
+højde = np.interp(grader % 360, *zip(*RYG))[None, :]
+fod = 15 + 1.0 * højde  # km fra ryggens top til foden (35 km ved 20 km højde)
+gem_form((ell + højde * np.clip(1 - np.abs(lat) * 740 / fod, 0, 1)) * 1000, 734, 'iapetus-form.png')
