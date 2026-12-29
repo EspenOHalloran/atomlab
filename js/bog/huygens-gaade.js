@@ -145,7 +145,7 @@ export function lavAnagram(rod, anagram, { rolig = false, påRørt = null } = {}
 // Brikkernes faste blanding (ikke tilfældig, så testene og skærmbillederne er ens hver gang)
 const BLANDING = [5, 2, 7, 0, 3, 6, 1, 4];
 
-export function lavUdfordring(felt, anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavUdfordring(felt, anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster;
   const ord = anagram.ord;
   felt.classList.add('ag-felt');
@@ -254,7 +254,7 @@ export function lavUdfordring(felt, anagram, { rolig = false, tekster = {}, løs
     if (h.target.closest('.ag-igen')) {
       fjernLyttere();
       felt.classList.remove('ag-felt');
-      Object.assign(api, lavUdfordring(felt, anagram, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavUdfordring(felt, anagram, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     } else if (h.target.closest('.ag-videre')) påVidere?.();
     else if (h.target.closest('.ag-eget-knap')) visEget();
   });
@@ -294,7 +294,7 @@ export function lavUdfordring(felt, anagram, { rolig = false, tekster = {}, løs
   visStatus();
   if (erLøst) visEfter();
 
-  const api = {
+  return Object.assign(api, {
     fjern: fjernLyttere,
     test: {
       tilstand: () => ({ lagt, tal: tæller.sum(), hel: ag.classList.contains('hel'), løst: erLøst, eget: Boolean(felt.querySelector('.ag-eget:not([hidden])')), forord: Boolean(felt.querySelector('.ag-forord')) }),
@@ -312,7 +312,6 @@ export function lavUdfordring(felt, anagram, { rolig = false, tekster = {}, løs
         return felt.querySelector('.ag-eget-række').textContent;
       },
     },
-  };
-  return api;
+  });
 }
 

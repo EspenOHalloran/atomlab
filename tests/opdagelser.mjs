@@ -1522,6 +1522,33 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await ctx.close();
 }
 
+// "Prøv igen" flere gange i alle bøgernes gåder (29. december 2026): Bogen skal hver gang kende den nyeste gåde, så den kan rydde den op. Før
+// blev den hængende ved den første nye. Knappen sættes ind, så hver gåde ikke skal løses først
+{
+  const { page, ctx } = await nySide({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 }, '&forloebstart#opdagelser');
+  await vent(page, påHylden, null, 15000);
+  const hænger = [];
+  for (const [bog, opslag] of [['huygens', 'gaaden'], ['tycho', 'gaaden'], ['roemer', 'gaaden'], ['galilei', 'gaaden'], ['newton', 'gaaden'], ['oersted', 'gaaden'], ['bohr', 'gaaden'], ['curie', 'gaaden'], ['curie', 'skuret'], ['curie', 'splinten']]) {
+    await page.evaluate((x) => { atomlabTest.opdagelser.hylden(); atomlabTest.opdagelser.åbn(x); }, bog);
+    await vent(page, (x) => atomlabTest.opdagelser.vist()?.bog === x && atomlabTest.opdagelser.vist().opslag === 'forside', bog);
+    for (let i = 0; i < 9 && await page.evaluate((x) => atomlabTest.opdagelser.vist().opslag !== x, opslag); i++) { await page.evaluate(() => atomlabTest.opdagelser.bladr(1)); await page.waitForTimeout(60); }
+    const der = await vent(page, (x) => atomlabTest.opdagelser.vist()?.opslag === x && atomlabTest.opdagelser.scene()?.tilstand && document.querySelector('#opdBog .ag-forord'), opslag);
+    const nye = der && await page.evaluate(() => {
+      const O = atomlabTest.opdagelser, felt = document.querySelector('#opdBog .ag-forord').closest('.bog-scene'), sete = [O.scene()];
+      for (let i = 0; i < 3; i++) {
+        const k = document.createElement('button');
+        k.className = 'tg-igen ag-igen';
+        (felt.querySelector('.ag-efter') ?? felt.querySelector('.tg-efter') ?? felt).append(k);
+        k.click();
+        if (!O.scene().tilstand().forord) sete.push(O.scene());
+      }
+      return new Set(sete).size;
+    });
+    if (nye !== 4) hænger.push(`${bog} ${opslag}: ${nye}`);
+  }
+  tjek('"Prøv igen" tre gange i alle ti gåder: Bogen kender den nyeste gåde hver gang, og den begynder uden forordet', !hænger.length, hænger.join(' · '));
+  await ctx.close();
+}
 // Telefon på højkant og på langs i fortællingen: lærredet har plads, skyderen og tavlens tegninger er inden for skærmen,
 // og siden bliver ikke bredere end skærmen
 for (const [navn, opsætning] of [
@@ -1574,6 +1601,13 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Tychos tur har lærredet plads (mindst 140 px) i alle fem trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målT.length === 5 && målT.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målT));
+  if (navn === 'telefon på langs') { // Trin 5 på en lille telefon: Himlen var kun 22 px bred ved siden af skyderen (rettet 29. december 2026)
+    await page.setViewportSize({ width: 667, height: 375 });
+    await vent(page, () => document.querySelector('#opdBog canvas').getBoundingClientRect().right < 320);
+    const [him, sk, sa] = await O(() => ['canvas', '.hs-nat input', '.ts-sammen'].map((x) => { const r = document.querySelector(`#opdBog ${x}`).getBoundingClientRect(); return { b: Math.round(r.width), h: Math.round(r.height), top: r.top, bund: r.bottom }; }));
+    tjek('667 × 375: i "Stjernen falmer" er himlen mindst 220 px bred og 130 px høj, og skyderen og sammenligningerne står under den', him.b >= 220 && him.h >= 130 && sk.b >= 220 && sk.h >= 44 && sa.top >= him.bund && sa.bund <= 375, JSON.stringify([him, sk, sa]));
+    await page.setViewportSize(opsætning.viewport);
+  }
   // Rømers tur (R2): i alle fire trin har lærredet plads, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));

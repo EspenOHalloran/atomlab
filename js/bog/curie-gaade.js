@@ -33,7 +33,7 @@ const bland = (a, b, t) => a.map((x, i) => Math.round(mix(x, b[i], t)));
 const rgb = (c, a = 1) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 const fast = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); }; // faste, tilfældige tal
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster, S = T.skilte;
   let levende = true, erLøst = løst;
   let W = 0, H = 0, dpr = 1, ramme = 0, sidst = 0, ur = 0;
@@ -707,7 +707,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k?.classList.contains('tg-igen')) {
       lyd.klik();
       fjern();
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     } else if (h.target === lærred) {
       const [x, y] = lokal(h);
       if (j.fase === 'lagt') trykStreg(x, y);
@@ -730,7 +730,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   skriv(T.trin[0].start + (erLøst ? ` ${T.løstFør}` : ''));
   visKnapper();
   tilpas();
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       visGåden, udfør, lægSelv,
@@ -740,6 +740,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       steder: () => pladser().map((q) => ({ x: q.x, y: q.y - q.h / 2, gør: q.gør, i: q.i })),
       foto: () => { const f = foto(); return { ...f, nu: mix(f.y2, f.yn, b2.y), radium: nmX(RADIUM_NM), barium: BARIUM.map(([nm]) => nmX(nm)) }; },
     },
-  };
-  return api;
+  });
 }

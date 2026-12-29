@@ -9,11 +9,11 @@ const b = await chromium.launch({ args: ARGS });
 const fejl = [];
 const PC = { viewport: { width: 1280, height: 800 } };
 const TABLET = { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobile: true };
-const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 30000, polling: 100 }).then(() => true, () => false);
+const vent = (side, f, arg = null) => side.waitForFunction(f, arg, { timeout: 60000, polling: 100 }).then(() => true, () => false);
 const DELE = ['bord', 'fast_lak', 'fast_metal', 'bro_trae', 'aluminium_lak', 'led_lak', 'led_metal', 'arm_lak', 'arm_metal', 'lader_lak', 'lader_metal', 'lyn_lak'];
 
 // gammel: med ?batteri=gammel. tur: turen starter forfra. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { gammel = false, tur = false, bryd = null, langsom = null, godTid = false } = {}) {
+async function åbn(valg, { gammel = false, tur = false, bryd = null, langsom = null, godTid = !gammel && !bryd } = {}) {
   const ctx = await b.newContext({ deviceScaleFactor: 1, ...valg });
   await ctx.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { batteri: { taget: 1 } } })));
   const side = await ctx.newPage();
@@ -27,7 +27,8 @@ async function åbn(valg, { gammel = false, tur = false, bryd = null, langsom = 
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
-  // Nødløsningens ur (6 s, VENT i js/blender/hent.js) får 60 s, når prøven skal nå noget, mens filen er undervejs
+  // Nødløsningens ur (6 s, VENT i js/blender/hent.js) får 60 s, når prøven handler om bordet fra Blender: Kører andre tests samtidig, kan
+  // hentningen tage over 6 s, og så står det gamle batteri der (som det skal). Selve de 6 sekunder prøves i modulet()
   if (godTid) await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   await side.goto(`${ADRESSE}/?test${gammel ? '&batteri=gammel' : ''}#batteri`);
   await vent(side, (l) => { const T = window.atomlabTest?.batteri; return T && (l || !T.blender() || T.blender().klar); }, Boolean(langsom));
@@ -140,7 +141,7 @@ const filen = async () => {
   await luk();
 };
 const modulet = async () => {
-  const { side, giv, luk } = await åbn(PC, { langsom: '**/batteri/bord-blender.js' });
+  const { side, giv, luk } = await åbn(PC, { langsom: '**/batteri/bord-blender.js', godTid: false });
   const synlig = () => side.evaluate(() => atomlabTest.batteri.blender().synlig);
   const før = await synlig();
   const kom = await vent(side, () => atomlabTest.batteri.blender().synlig);

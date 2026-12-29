@@ -221,7 +221,8 @@ await låsKlar(t);
 await t.evaluate(() => atomlabTest.kvante.laas.startTur());
 const uenige = [];
 const set = new Set();
-const mærker = async (hvor) => { const r = await t.evaluate(() => { const l = atomlabTest.kvante.laas; l.spol(0.05); const v = document.getElementById('kvanteVindue').getBoundingClientRect(); return l.mærkeKasser().map((k) => ({ hvad: k.hvad, inde: k.left >= v.left && k.right <= v.right && k.top >= v.top && k.bottom <= v.bottom, kant: [k.left - v.left, v.right - k.right, k.top - v.top, v.bottom - k.bottom].map(Math.round) })); }); for (const m of r) { set.add(m.hvad); if (!m.inde) uenige.push(`${hvor}: ${m.hvad} ${m.kant}`); } };
+// Med reduceret bevægelse er alle overgange 0,01 ms (style.css), men lige efter en flytning måles stadig det gamle sted. Så de gøres færdige først
+const mærker = async (hvor) => { const r = await t.evaluate(() => { const l = atomlabTest.kvante.laas; l.spol(0.05); for (const o of document.getElementById('kvanteVindue').getAnimations({ subtree: true })) if (o instanceof CSSTransition) o.finish(); const v = document.getElementById('kvanteVindue').getBoundingClientRect(); return l.mærkeKasser().map((k) => ({ hvad: k.hvad, inde: k.left >= v.left && k.right <= v.right && k.top >= v.top && k.bottom <= v.bottom, kant: [k.left - v.left, v.right - k.right, k.top - v.top, v.bottom - k.bottom].map(Math.round) })); }); for (const m of r) { set.add(m.hvad); if (!m.inde) uenige.push(`${hvor}: ${m.hvad} ${m.kant}`); } };
 const vist = {};
 for (const id of ['smaek', 'gange', 'tilbage', 'rytme', 'skift']) {
   await trin(t, id);

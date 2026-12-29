@@ -44,7 +44,7 @@ const IKON = {
   rundt: '<circle cx="16" cy="16" r="10"/><path d="M13 2l4 4-4 4M19 22l-4 4 4 4"/>',
 };
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster, L = T.linjer, S = T.skilte;
   let levende = true, erLøst = løst;
   let W = 0, H = 0, dpr = 1, ramme = 0, sidst = 0, ur = 0;
@@ -550,7 +550,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k.classList.contains('tg-videre')) påVidere?.();
     else if (k.classList.contains('tg-igen')) {
       fjern();
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     }
   };
   // Piletasterne op og ned på en nål. Til siderne kommer de gennem tast (js/opdagelser.js), for ellers bladrer de
@@ -578,7 +578,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   if (medForord) skriv(L.drejer);
   else skrivStart();
   tilpas();
-  const api = {
+  return Object.assign(api, {
     fjern,
     tast,
     test: {
@@ -592,6 +592,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
           sted: Object.fromEntries(alle.map((x) => [x.id, { x: b.cx + x.z * b.r, y: b.cy - x.y * b.r }])) };
       },
     },
-  };
-  return api;
+  });
 }
