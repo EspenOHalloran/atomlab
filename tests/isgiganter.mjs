@@ -11,7 +11,7 @@
 // UN5: træet med stederne, flybyerne (Uranus 7 stop, hvor nordpolen og kappen ses i dag, skyderen "År" kører tilbage til 1986, og Ariel ses i sollys, Neptun 4 stop),
 // underteksterne under 160 tegn, Solen skjult i skyggen og ved ringbuerne, pletten i sollys, og "Infrarødt" ved Neptun.
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
-import { PLANETER, solBredde, pol, baneNormal } from '../js/data/isgiganter.js';
+import { PLANETER, solBredde, solRetning, pol, baneNormal } from '../js/data/isgiganter.js';
 import { vindVed, neptunRå, uranusRå } from '../js/data/vinde-isgiganter.js';
 import { SIDE as URANUS_SIDE } from '../js/data/sider/uranus.js';
 import { RINGE, YDRE, ANTAL, ringProfil, støvVed, RING_IND, RING_UD, ALBEDO } from '../js/data/ringe-uranus.js';
