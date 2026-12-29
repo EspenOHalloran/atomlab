@@ -4,12 +4,12 @@
 
 Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events`, `get_session`, `read_artifact`, `git branch -r` og `lige-nu.md` fylder mest.
 
-**Ved overtagelsen:** Kører der ingen sessioner, så bestil ingen tjek. Send dit id til de to chats herunder og til (55). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
+**Ved overtagelsen:** Kører der noget, så bestil et tjek og to sikkerhedstjek (ellers ingen). Send dit id til de to chats herunder og til (55). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
 ## Status
-- **Kører:** ingen arbejdssessioner, og ingen tjek er bestilt.
+- **Kører (29. december kl. 16.55):** Triton og Uranus' ikon (session_01VDmQu9he8vFuA8WPkJZGdF, gren `claude/triton`, spor Solsystemet, xhigh) og Iapetus (session_01VDmQuATTdX5F3R3Ti1hVRg, gren `claude/iapetus`, spor Måner, høj). Brugerens ord: "Start dem nu". Uranus' ikon var et lyseblåt hjerte og skal være rundt. (55) har bestilt et tjek og to sikkerhedstjek, så bestil dine egne ved overtagelsen.
 - **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) og prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
 - **Merget af (55):** Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
 
@@ -35,7 +35,7 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 
 ## Oversigterne
-- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 25 af 26 færdige. Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
+- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 25 af 28 færdige (Triton og Iapetus er kommet til). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
 - **Linksamlingen** ([AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Doc) mangler Curies bog, Låsen og Atomets toner.
 
 ## Regler, der er lette at glemme
