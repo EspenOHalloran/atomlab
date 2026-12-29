@@ -9,6 +9,7 @@
 - **Burn down:** [Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq) (privat side, 16 opgaver, 15 tilbage ved starten). Orkestratoren retter `OPGAVER`, `LOG` og `OPDATERET` i siden ved hver merge (`edit_version`).
 - **Jeres svar 26. december 2026:** Millers glasopstilling bygges efter anbefalingen ("gå med din anbefaling", [prompt](arkiv/prompt-miller-1.md)). Liv PR 4 (lille) er taget med bagefter ([prompt](arkiv/prompt-liv-4.md), pladen i Blender er lavet 27. december og er for alle fra 28. december, ligesom Millers bord: [prompt](arkiv/prompt-liv-plade.md)). To sessioner tager prøverne med jer: [sønnen](prompt-proeven-soen.md) og [målingerne](prompt-maalinger.md).
 - **Jeres svar 29. december 2026:** "Ja" til, at proteinet og ribosomet (Liv PR 3, [review-liv.md](review-liv.md)) venter til efter version 1.
+- **Undtagelse (jeres ord 29. december 2026: "Start dem nu"):** månerne Triton (Neptun) og Iapetus (Saturn) bygges før version 1, som kloder med tekst og et stop i flybyen, uden landing.
 - **Venter til efter version 1:** alle andre nye emner, dele og bøger, også dem på listerne herunder (fx Lehmann, mørkt stof, is og damp og drivhuseffekten). Nye idéer skrives i [ideer.md](ideer.md). Rettelser af det, der findes, må stadig laves.
 - **Derefter:** prøverne ([Ikke afprøvet](ikke-afproevet.md), kogt ned til ti punkter 25. december 2026) og [Før vi deler](foer-vi-deler.md).
 
