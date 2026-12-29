@@ -1195,6 +1195,12 @@ export const ORDBOG = [
     former: ['fontæne', 'fontænen', 'fontæner', 'fontænerne', 'fontænernes'],
     tekst: 'Vand og is, der sprøjter ud i rummet gennem revner i isen på en måne. Vandet kommer fra et hav under isen. Enceladus har over 100 fontæner ved sydpolen.',
   },
+  // Triton ved Neptun (docs/fakta-solsystemet/del6b-triton.md)
+  {
+    id: 'gejser', ord: 'Gejser',
+    former: ['gejser', 'gejseren', 'gejsere', 'gejserne', 'gejsernes'],
+    tekst: 'Et sted, hvor noget sprøjter op af jorden. På Island er det varmt vand og damp. På Neptuns måne Triton så Voyager 2 mørkt stof stige ca. 8 km op fra isen, selv om der er ca. −235 °C.',
+  },
   // Spor Måner, "Land med Huygens" trin 3 (docs/drejebog-maaner.md afsnit 14). Metan koger ved ca. −162 °C og fryser ved ca.
   // −182 °C (ved Jordens lufttryk), så ved Titans ca. −179 °C kan den være flydende. Regn og søer: fakta-maaner-liv.md afsnit 3.
   {

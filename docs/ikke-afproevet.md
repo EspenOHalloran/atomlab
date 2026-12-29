@@ -69,3 +69,6 @@
 - **T. Iapetus ved Saturn** (ny, 29. december 2026, Tab A11, ca. 3 minutter)
   - *Måling (dig alene):* Åbn `?maal#solsystem:saturn`, vent til "▶ Start flyby" ikke er grå, tryk "Nulstil", tag hele flybyen (nu ti stop), og tryk "Kopiér". Hakker det på vej fra Titan ud til Iapetus?
   - *Med din søn:* Kan han se bjergryggen på kanten? *Spørg:* Hvorfor er den ene side mørk?
+- **U. Triton ved Neptun** (ny, 29. december 2026, Tab A11, ca. 3 minutter)
+  - *Måling (dig alene):* Åbn `?maal#solsystem:neptun`, vent til "▶ Start flyby" ikke er grå, tryk "Nulstil", tag hele flybyen (nu seks stop), og tryk "Kopiér". Hakker det på vej ud til Triton?
+  - *Med din søn:* Kan han se på pilene, at Neptun og Triton går hver sin vej? Kan han finde de to gejsere (tynde, mørke streger)? *Spørg:* Hvorfor tror man, at Neptun har fanget Triton?

@@ -45,3 +45,4 @@
 - **`kvante-trappe` fejlede også igen** i hele samlingen, Liv PR 4, 26. december 2026 (tredje gang, samme grund som ovenfor: `toner: false`).
 - **`kvante-trappe` er rettet** (28. december 2026): Den venter nu på, at strengen er vist, i stedet for 400 ms (de to punkter ovenfor om den er dermed lukket, hvis den ikke fejler igen).
 - **`opdagelser` gik ned én gang under dobbelt belastning** (29. december 2026, Iapetus): Et tryk ved linje 1462 ventede over 30 sekunder, mens to samlede testkørsler kørte samtidig. Alene består den (162 af 162), og også i den anden kørsel.
+- **`gaader`, "Sort hul: linsen vises først, når dens shader er klar" (29. december 2026, Triton):** Fejlede én gang under belastning (`sagt: false`: beskeden om shaderen blev ikke set, men linsen blev vist, og der var ingen hak) og bestod alene. Triton rører ikke de filer. Ikke undersøgt.

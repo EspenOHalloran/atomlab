@@ -80,3 +80,10 @@
 - **Et sted, der ser rigtigt ud i testen, kan mangle pointen:** Set 65° over polen fyldte kappen hele skiven, så man så en bleg kugle og ingen kappe. Skal man se, at noget er en plet eller en kappe, skal kanten og det udenfor med i billedet (nu 20° over ækvator, fundet med billeder ved 15, 30 og 42°).
 - **En måne med et halvt kort vender en tilfældig side frem:** Kameraet stod fast i forhold til Solen, og månens længde afhang af, hvor den var i sin bane. Ved Ariel var en stor del af skiven den grå flade. I 1986 står Solen over polen, så længden kan vælges frit uden at ændre lyset (`længde` i `TUR`). Mål kortets detaljer pr. længde, før vinklen vælges.
 - **Kameraets vej afhænger af månernes ur, som går, mens man læser:** Prøv vejen for hele omgangen uden at tegne (kald `verden.opdateringer` med 0,05 s) i stedet for én gang. Miranda-flyvningen (uændret) strejfer Uranus' skyer i højst ca. 10 af de 271 sekunder, Mirandas omgang tager, og månernes ur er for det meste forbi det punkt nu, fordi Nordpolen kommer først.
+
+## Triton (29. december 2026)
+- **Regn kameraets vinkler for en skæv bane, før der tages billeder:** Banens åbning og hældning på skærmen for hver 10° gav svaret med det samme (første forsøg så banen næsten fra kanten, 12° åben, og den faldt skråt ud af billedet). Med planetens akse opad (`op`) kan man se, at banen er skæv for ækvator.
+- **`spol()` kalder kun fænomenets `opdater`, ikke kameraet.** Kameraets vej måles med `billede(dt)` sammen med `spol(0.05)`. En måling, der giver det samme tal hver gang, måler ikke det, man tror.
+- **Krydsende, gennemsigtige bånd** ses som en skarp streg, når et af dem står på kanten. Ton dem ud efter vinklen til kameraet.
+- **Et skilt på en kugle** bliver skåret over af kuglens runding: slå `depthTest` fra, og gem det selv bag horisonten.
+- **Det, der er pointen, skal ligge over underteksten:** Set fra 25° S lå gejserne bag underteksten på tablet og telefon. Fra 40° S er de fri.
