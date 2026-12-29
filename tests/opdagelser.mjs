@@ -1574,6 +1574,13 @@ for (const [navn, opsætning] of [
   }
   tjek(`${navn}: i Tychos tur har lærredet plads (mindst 140 px) i alle fem trin, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel`,
     målT.length === 5 && målT.every((m) => m.lærred >= 140 && m.inde && !m.bred && !m.dækker), JSON.stringify(målT));
+  if (navn === 'telefon på langs') { // Trin 5 på en lille telefon: Himlen var kun 22 px bred ved siden af skyderen (rettet 29. december 2026)
+    await page.setViewportSize({ width: 667, height: 375 });
+    await vent(page, () => document.querySelector('#opdBog canvas').getBoundingClientRect().right < 320);
+    const [him, sk, sa] = await O(() => ['canvas', '.hs-nat input', '.ts-sammen'].map((x) => { const r = document.querySelector(`#opdBog ${x}`).getBoundingClientRect(); return { b: Math.round(r.width), h: Math.round(r.height), top: r.top, bund: r.bottom }; }));
+    tjek('667 × 375: i "Stjernen falmer" er himlen mindst 220 px bred og 130 px høj, og skyderen og sammenligningerne står under den', him.b >= 220 && him.h >= 130 && sk.b >= 220 && sk.h >= 44 && sa.top >= him.bund && sa.bund <= 375, JSON.stringify([him, sk, sa]));
+    await page.setViewportSize(opsætning.viewport);
+  }
   // Rømers tur (R2): i alle fire trin har lærredet plads, alt er inden for skærmen, og vejen op ("Opdagelserne" i stien) er fremme og dækker ikke kapitlets titel
   await O(() => atomlabTest.opdagelser.hylden());
   await O(() => atomlabTest.opdagelser.åbn('roemer'));

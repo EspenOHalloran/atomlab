@@ -40,7 +40,7 @@ const KROP = {
 };
 const SPLINTFORM = [[-0.75, 0.1], [-0.3, 0.42], [0.1, 0.28], [0.5, 0.5], [0.8, -0.05], [0.25, -0.4], [-0.2, -0.24], [-0.55, -0.42]];
 
-export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påVidere = null, medForord = true } = {}) {
+export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster, S = T.skilte;
   let levende = true, W = 0, H = 0, dpr = 1, ramme = 0, sidst = 0, ur = 0;
   let s = nytSpil();
@@ -509,7 +509,7 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
     else if (k?.classList.contains('tg-igen')) {
       lyd.klik();
       fjern();
-      Object.assign(api, lavSplint(felt, { rolig, lav, tekster, påVidere, medForord: false }));
+      lavSplint(felt, { rolig, lav, tekster, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     }
   };
   const lyttere = { pointerdown: ned, pointermove: flyt, pointerup: op, pointercancel: op, click: klik };
@@ -527,7 +527,7 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
   skriv(T.klar);
   visKnapper();
   tilpas();
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       visSpillet, udfør, selv,
@@ -536,6 +536,5 @@ export function lavSplint(felt, { rolig = false, lav = false, tekster = {}, påV
       // Pladserne på lærredet (px): røret, sted 2, snorenes ender, skyggerne og krydset
       steder: () => { const q = geo(), p = P(); return { rør: [q.X(rørX()), q.Y(RØR_H)], sted2: [q.X(STEDER[1]), q.Y(RØR_H)], ender: [0, 1].map((i) => { const [x, y] = ende(i); return [q.X(x), q.Y(y)]; }), skygger: p.sk.map((x) => [q.X(x), q.Y(0)]), kryds: [q.X(p.kryds.x), q.Y(p.kryds.h)] }; },
     },
-  };
-  return api;
+  });
 }

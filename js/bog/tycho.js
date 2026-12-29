@@ -885,8 +885,11 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // ---------- Trin 4: stjernen falmer ----------
   function tegnFalmer() {
     natPlade(g, 0, 0, W, H);
-    const k = Math.min(W / 22, H * 0.86 / 10);
-    const til = wVisning(W / 2, H * 0.54, k);
+    // På en lav himmel (telefon) rykker W'et op, så navnet Schedir er med, og den nye stjerne er helt inde i billedet
+    const [nyY, sY] = ['ny', 'schedar'].map((id) => W_KORT.find((x) => x.id === id).y);
+    const under = 14 * pk() + 16; // navnet under Schedir
+    const k = Math.min(W / 22, H * 0.86 / 10, (H - under - 22) / (nyY - sY));
+    const til = wVisning(W / 2, Math.min(H * 0.54, H - under - (W_MIDTE.y - sY) * k), k);
     const n = klem(s.visMåned, 0, MÅNEDER.length - 1);
     const a = MÅNEDER[Math.floor(n)], b = MÅNEDER[Math.ceil(n)], t = n - Math.floor(n);
     const mag = mod(a.mag, b.mag, t);
@@ -901,8 +904,12 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       g.arc(sx, sy, 12, 0, 2 * Math.PI);
       g.stroke();
     }
-    if (mag < 6) tekst('Den nye stjerne', nx, nyy - Math.max(22, 1.4 * k), { str: 15, farve: '#f3dfa6', base: 'bottom' });
-    else {
+    const navnY = nyy - Math.max(22, 1.4 * k);
+    if (mag < 6) {
+      // Over stjernen, eller til venstre for den, når der ikke er plads til navnet foroven
+      if (navnY >= 20) tekst('Den nye stjerne', nx, navnY, { str: 15, farve: '#f3dfa6', base: 'bottom' });
+      else tekst('Den nye stjerne', nx - 30, nyy, { str: 15, farve: '#f3dfa6', align: 'right' });
+    } else {
       g.strokeStyle = 'rgba(243, 223, 166, 0.45)';
       g.setLineDash([3, 4]);
       g.lineWidth = 1.2;
@@ -1004,6 +1011,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   function sætTrin(trin) {
     rydTimere();
     s.trin = trin;
+    felt.dataset.tsTrin = trin; // (style.css: på en lav telefon står skyderen under himlen i 'falmer')
     s.lab = null;
     skyder = månedTekst = sammenTekst = sammen = mål = par = null;
     visning = null;
@@ -1160,6 +1168,7 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
       lærred.removeEventListener('pointerup', op);
       lærred.removeEventListener('pointercancel', afbryd);
       felt.replaceChildren();
+      delete felt.dataset.tsTrin;
     },
     test: {
       tilstand: () => {

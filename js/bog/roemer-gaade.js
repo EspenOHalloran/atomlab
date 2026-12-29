@@ -48,7 +48,7 @@ function ryst(el, rolig) {
   el.animate([{ transform: 'none' }, { transform: 'translateX(-5px)' }, { transform: 'translateX(5px)' }, { transform: 'none' }], { duration: 280 });
 }
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster;
   const L = T.linjer ?? {};
   let levende = true;
@@ -441,7 +441,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k.classList.contains('tg-igen')) {
       fjern();
       felt.classList.remove('tg-felt');
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     }
   };
   felt.addEventListener('click', klik);
@@ -466,7 +466,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   if (!tg.hidden) mål = måltagning();
   visFase();
 
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       tilstand: () => {
@@ -487,6 +487,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       svar,
       delTo: startDelTo,
     },
-  };
-  return api;
+  });
 }

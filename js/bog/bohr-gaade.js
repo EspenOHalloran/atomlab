@@ -31,7 +31,7 @@ const lysere = (c, t) => c.map((x) => Math.round(x + (255 - x) * t));
 // Atomets tegning på kortet: kernen (større for helium) og elektronerne på en ring. En stiplet plads viser den, der mangler
 const ikon = ({ elektroner, kerne }) => `<svg viewBox="0 0 32 32" width="34" height="34" aria-hidden="true"><circle cx="16" cy="16" r="12"/><circle class="fyldt" cx="16" cy="16" r="${kerne === 2 ? 4.4 : 3}"/><circle class="fyldt" cx="28" cy="16" r="2.6"/>${elektroner === 2 ? '<circle class="fyldt" cx="4" cy="16" r="2.6"/>' : kerne === 2 ? '<circle class="mangler" cx="4.6" cy="16" r="3.4"/>' : ''}</svg>`;
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster, L = T.linjer, S = T.skilte;
   let levende = true, erLøst = løst;
   let W = 0, H = 0, dpr = 1, ramme = 0, sidst = 0, ur = 0;
@@ -423,7 +423,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k.classList.contains('tg-videre')) påVidere?.();
     else if (k.classList.contains('tg-igen')) {
       fjern();
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     }
   };
   const tasten = (h) => { if (h.target === strimmel && h.key === 'ArrowUp') { h.preventDefault(); lægHydrogen(); } };
@@ -442,7 +442,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   skriv(L.start + (erLøst ? ` ${L.løstFør}` : ''));
   tilpas();
   tegnIgen();
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       visGåden, lægHydrogen, vælgAtom, lup: sætLup,
@@ -456,6 +456,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       // Farven i stjernens bånd (over det lagte bånd) ved en bølgelængde
       pixel: (nm) => { const p = geo(); return [...g.getImageData(Math.round(xVed(nm, p) * dpr), Math.round((p.y + p.bh * 0.2) * dpr), 1, 1).data]; },
     },
-  };
-  return api;
+  });
 }

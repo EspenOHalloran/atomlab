@@ -47,7 +47,7 @@ const STJERNER = (() => {
   return Array.from({ length: 90 }, () => ({ x: t(), y: t(), r: 0.4 + t() * 0.8, a: 0.12 + 0.4 * t() ** 2, f: t() * 6.28 }));
 })();
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster;
   const L = T.linjer ?? {};
   let levende = true;
@@ -748,7 +748,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k.classList.contains('tg-igen')) {
       fjern();
       felt.classList.remove('tg-felt');
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     }
   };
   felt.addEventListener('click', klik);
@@ -768,7 +768,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
   startNat(0);
   if (!gg.hidden) tilpas();
 
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       tilstand: () => ({
@@ -782,6 +782,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
       // Stedet i vinduets px, så en test kan trække med musen
       sted: (s) => { const r = spil.getBoundingClientRect(), p = sted(s); return { x: r.left + p.x, y: r.top + p.y }; },
     },
-  };
-  return api;
+  });
 }

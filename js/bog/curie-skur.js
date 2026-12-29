@@ -34,7 +34,7 @@ const bland = (a, b, t) => a.map((x, i) => Math.round(mix(x, b[i], t)));
 const rgb = (c, a = 1) => `rgba(${c[0]}, ${c[1]}, ${c[2]}, ${a})`;
 const fast = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5; return x - Math.floor(x); }; // faste, tilfældige tal
 
-export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVidere = null, medForord = true } = {}) {
+export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster, S = T.skilte;
   let levende = true, W = 0, H = 0, dpr = 1, ramme = 0, sidst = 0, ur = 0;
   let s = nytSkur();
@@ -565,7 +565,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
     else if (k?.classList.contains('tg-igen')) {
       lyd.klik();
       fjern();
-      Object.assign(api, lavSkur(felt, { rolig, lav, tekster, påVidere, medForord: false }));
+      lavSkur(felt, { rolig, lav, tekster, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     } else if (h.target === lærred && an && !['sluk', 'tænd'].includes(an.slags)) { an.t = 99; tegnIgen(); } // et tryk springer over, men ikke mørket
   };
   const lyttere = { pointerdown: flyt, pointermove: flyt, click: klik };
@@ -585,7 +585,7 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
   skriv(T.læs);
   visKnapper();
   tilpas();
-  const api = {
+  return Object.assign(api, {
     fjern,
     test: {
       visSkuret, udfør,
@@ -596,6 +596,5 @@ export function lavSkur(felt, { rolig = false, lav = false, tekster = {}, påVid
       farve: (x, y, b = 0.02) => { const d = hoved.getImageData(Math.round(x * lærred.width), Math.round(y * lærred.height), Math.max(1, Math.round(b * lærred.width)), Math.max(1, Math.round(b * lærred.width))).data, m = [0, 0, 0]; for (let i = 0; i < d.length; i += 4) for (let k = 0; k < 3; k++) m[k] += d[i + k]; return m.map((q) => Math.round(q / (d.length / 4))); },
       glas: () => (rum ? rum.p.glas.map((q) => ({ x: q.px / W, y: (q.py - q.ph * 0.18) / H, form: q.form, gammel: Boolean(q.gammel) })) : []),
     },
-  };
-  return api;
+  });
 }

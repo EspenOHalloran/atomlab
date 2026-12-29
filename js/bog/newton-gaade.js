@@ -32,7 +32,7 @@ const RIGTIG = BRIKKER.findIndex((n) => Math.abs(svagtFald(n) / MÅNE_M - 1) < 0
 const VOKS = 0.9; // sekunder, stregen er om at nå sin længde
 const MØDES_FRA = VOKS + 0.5, MØDES = MØDES_FRA + 1.1, RO = MØDES + 2; // som i "To ure"
 
-export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true } = {}) {
+export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = false, påLøst = null, påVidere = null, medForord = true, api = {} } = {}) {
   const T = tekster, L = T.linjer ?? {}, S = T.skilte ?? {};
   let levende = true, erLøst = løst;
   let valgt = -1; // brikken på tegningen
@@ -272,7 +272,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
     else if (k?.classList.contains('tg-videre')) påVidere?.();
     else if (k?.classList.contains('tg-igen')) {
       fjern();
-      Object.assign(api, lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false }));
+      lavGåde(felt, null, { rolig, tekster, løst: true, påLøst, påVidere, medForord: false, api }); // (det samme api hver gang, så bogen rydder den nyeste op)
     }
   };
   const lyttere = { pointerdown: ned, pointermove: flyt, pointerup: op, pointercancel: op, click: klik };
@@ -290,7 +290,7 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
 
   linje.textContent = (L.start ?? '') + (erLøst && T.løstFør ? ` · ${T.løstFør}` : '');
   tilpas();
-  const api = {
+  return Object.assign(api, {
     fjern,
     tast: (retning, mål) => del2?.tast(retning, mål) ?? false, // piletasterne (js/opdagelser.js)
     test: {
@@ -300,6 +300,5 @@ export function lavGåde(felt, _anagram, { rolig = false, tekster = {}, løst = 
         return { valgt, færdig, løst: erLøst, længde: længde(), px: længde() / MÅNE_M * b.L, L: b.L, sammen: sammen(), ude: b.y0 + længde() / MÅNE_M * b.L > H, W, H, linje: linje.textContent, forord: Boolean(felt.querySelector('.ag-forord')), del2: del2?.tilstand() ?? null, regn: regn?.tilstand() ?? null };
       },
     },
-  };
-  return api;
+  });
 }
