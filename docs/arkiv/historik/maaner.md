@@ -1,5 +1,15 @@
 # Historik: Måner
 
+**25. december 2026: Den gule ring på Enceladus toner blødt ud** (jeres go). Før og efter: [billedet](../../skitser/maane-ring-25dec.jpg).
+- **Før:** Landskabet dækker kloden fra flyvningens første billede, og ringen blev kun tegnet på kloden, så den var væk i ét hug. **Nu** tegner landskabet den også, mens den toner ud. På den hvide is kan den ses i ca. 1,5 sekund.
+- **Også rettet:** Ringen skiftede størrelse i det øjeblik, man trykkede (også på Europa), og den forsvandt i ét hug, når man rejste til en anden måne. Nu beholder den sin størrelse og toner ud på 0,8 sekund.
+- **"Reducer bevægelse":** Ringen bliver stående, mens billedet toner til sort.
+- **Test:** `maaner-staa` har fået et tjek for hver måne, og det på Enceladus fejler uden rettelsen.
+- **Set, ikke rettet:** Når man kommer op i kredsløb igen, er ringen der med det samme uden at tone ind.
+- **Ikke afprøvet:** på en rigtig skærm.
+
+**Samme dag: Lamper, der blev talt to gange, når shaderne laves på forhånd.** Målt og rettet ét sted (`lavShadereFørst` i `js/solsystem/shadere.js`): Rejsen i tid, Solstormen og Land med Huygens laver ikke længere deres shadere igen i det første billede. Billederne er ens pixel for pixel. Svaret og tallene står i [Åbne punkter](../../lige-nu/aabne-punkter.md). Ikke målt: hvor meget det giver på jeres pc og tablet.
+
 **24. december 2026: Skiftet mellem kloden og landskabet i "Stå på månerne"** (det åbne punkt fra 22. december er lukket). Før og efter: [billedet](../../skitser/maane-skiftet-24dec.jpg).
 - **Svaret:** På Enceladus var der et lille spring, og det var det samme ved alle klokkeslæt, også ved ankomsten. Lys og farve var ens, men de fine streger flyttede sig ca. en kvart pixel i ét billede, mens kameraet næsten stod stille. Tydeligst ved kanten af en revne. På Europa var der næsten intet at se.
 - **Årsagen:** Landskabet ligger op til ca. en halv km over klodens kugle, og kloden ses skråt. **Rettet:** Det ligger nu på kuglen, når det slås til, og rejser sig i løbet af de første sekunder.

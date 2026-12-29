@@ -18,7 +18,7 @@ tjek('D-ringen er næsten gennemsigtig', tau(70000) > 0 && tau(70000) < 0.02, ta
 tjek('ringene ligger i rækkefølge uden overlap', RINGE.every((r, i) => r.ind < r.ud && (i === 0 || RINGE[i - 1].ud <= r.ind)) && MELLEMRUM.every((m) => m.ind > 122170 && m.ud < 136775));
 // 8k-kort kun til de måner, hvor originalen er skarp nok (Saturns kilde er kun 4k)
 const otteK = readdirSync(new URL('../billeder/solsystem/', import.meta.url)).filter((f) => f.endsWith('-8k.jpg') && !/^(mars|io|europa|ganymedes|callisto|maanen|venus|merkur|pluto)-/.test(f)).sort(); // (Mars, Merkur, Venus, Pluto, Jupiters måner og Månen har deres egne)
-tjek('8k-kort til Enceladus, Tethys, Dione, Rhea og Iapetus (ikke Saturn, Mimas og Titan)', otteK.join() === 'dione-8k.jpg,enceladus-8k.jpg,iapetus-8k.jpg,rhea-8k.jpg,tethys-8k.jpg', otteK.join());
+tjek('8k-kort til Enceladus, Tethys, Dione og Rhea (ikke Saturn, Mimas, Titan og Iapetus)', otteK.join() === 'dione-8k.jpg,enceladus-8k.jpg,rhea-8k.jpg,tethys-8k.jpg', otteK.join());
 tjek('Cassini-delingen er ca. 4.600 km bred', Math.abs(RINGE.find((r) => r.navn === 'Cassini-delingen').ud - RINGE.find((r) => r.navn === 'Cassini-delingen').ind - 4600) < 50);
 // Tætheden fra Cassinis måling (β Centauri, UVIS 2008, js/data/ringe-tau.js): kanterne og de skarpe træk ligger, hvor de skal
 tjek('8.192 målte punkter fra D-ringen til F-ringen', ringProfil().length === 8192);

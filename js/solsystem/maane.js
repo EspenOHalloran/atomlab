@@ -20,10 +20,10 @@ import { læsForm, formNet, formRadius } from './maane-form.js';
 const FRAGMENT = /* glsl */ `
   uniform vec3 uSol, uFarve, uPlanet, uAkse;
   uniform sampler2D tKort, tTone;
-  uniform float uHarKort, uLys, uKontrast, uHarTone, uToneSkala, uPlanetR, uFlad, uSolVinkel;
+  uniform float uHarKort, uLys, uKontrast, uUden, uHarTone, uToneSkala, uPlanetR, uFlad, uSolVinkel;
   varying vec3 vNormal; varying vec3 vVerden; varying vec2 vUv;
   void main() {
-    vec3 farve = uHarKort > 0.5 ? uFarve * texture2D(tKort, vUv).r * uLys : uFarve * 0.6;
+    vec3 farve = uHarKort > 0.5 ? uFarve * texture2D(tKort, vUv).r * uLys : uFarve * uUden;
     if (uHarKort > 0.5 && uKontrast != 1.0) farve = uFarve * pow(texture2D(tKort, vUv).r, uKontrast) * uLys;
     if (uHarTone > 0.5) farve *= texture2D(tTone, vUv).rgb * uToneSkala;
     vec3 N = normalize(vNormal);
@@ -61,7 +61,7 @@ const VERTEX = /* glsl */ `
 
 // radius i scene-enheder. farve: et svagt skær (rgb). lys: ganges på kortet, så månerne får den rigtige lysstyrke i forhold til hinanden.
 // segmenter: felter rundt om kuglen. klump: { frø, styrke } (se øverst). km: radius i km (til formen, se øverst).
-export function lavIsmåne(radius, { farve = [1, 1, 1], lys = 1, segmenter = 96, klump = null, km = null, kontrast = 1 } = {}) {
+export function lavIsmåne(radius, { farve = [1, 1, 1], lys = 1, segmenter = 96, klump = null, km = null, kontrast = 1, uden = 0.6 } = {}) {
   const mat = new THREE.ShaderMaterial({
     uniforms: {
       uSol: { value: new THREE.Vector3(1, 0, 0) },
@@ -70,6 +70,7 @@ export function lavIsmåne(radius, { farve = [1, 1, 1], lys = 1, segmenter = 96,
       uHarKort: { value: 0 },
       uLys: { value: lys },
       uKontrast: { value: kontrast },
+      uUden: { value: uden }, // lysstyrken, indtil kortet er hentet
       tTone: { value: null },
       uHarTone: { value: 0 },
       uToneSkala: { value: 1 },

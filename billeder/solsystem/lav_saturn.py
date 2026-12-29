@@ -85,7 +85,7 @@ if findes('PIA18436.jpg'):
     a[-12:] = a[-13]
     a[0] = a[1]
     im = Image.fromarray(a)
-    gem_jpg(im.convert('L'), 'iapetus', kvalitet=85, otte_k=True)
+    gem_jpg(im.convert('L'), 'iapetus', kvalitet=85)  # (ikke 8k, selv om kilden kan: budgettet for Saturn på pc)
     TONE = 1.25  # (står også i js/kosmos/saturn.js)
     lille = np.asarray(im.resize((360, 180), Image.BOX), np.float64)
     tre = Image.fromarray(np.clip(np.hstack([lille] * 3), 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(7))

@@ -71,6 +71,7 @@ const MÅNER = [
     // Afstand, omløb og banens hældning (15,5° mod Saturns ækvator): JPL SAT441. banePol er regnet af IAU's pol for Iapetus,
     // Saturns pol og Saturns bane (J2000 + 5 år), så banen hælder den rigtige vej i forhold til Solen.
     id: 'iapetus', navn: 'Iapetus', afstand: 3561700, r: 734, døgn: 79.33, farve: [1, 1, 1], lys: 1.1, form: true, tone: true,
+    uden: 0.15, // (0,6 er hvid is, og den ville blinke hvidt, før kortet er hentet)
     kontrast: 1.43, // kortets 0,11 og 0,59 (den mørke og den lyse side) bliver til ca. 0,05 og 0,52, som de målte (0,04 og 0,5-0,6)
     banePol: [0.2343, 0.9634, -0.1302], start: 215, net: LAV_KVALITET ? [256, 256] : null,
     kort: 'Den ene side er næsten så mørk som kul, den anden næsten så lys som sne. Langs ækvator går en bjergryg, der nogle steder er ca. 20 km høj.',
@@ -84,7 +85,7 @@ const TONE_SKALA = 1.25; // iapetus-tone.jpg er gemt delt med den (TONE i billed
 // De hentes med js/solsystem/hent.js og bliver i grafikkortet, så det går hurtigt at åbne prototypen igen.
 // Månernes kort er målinger i gråtoner og ligger med kun én kanal i grafikkortet (fylder en fjerdedel).
 const STØRRELSE = TEST_HURTIG ? '2k' : '4k';
-const MÅNER_8K = new Set(['enceladus', 'tethys', 'dione', 'rhea', 'iapetus']);
+const MÅNER_8K = new Set(['enceladus', 'tethys', 'dione', 'rhea']); // (Iapetus nøjes med 4k: Saturn henter allerede ca. 25 MB på pc, budgettet i docs/retning.md)
 // Månerne med en rigtig form (S3, S3b: alle undtagen Titan): et kort over radius (`<id>-form.png`, lav_saturn_former.py) og så mange felter i nettet
 const FORM_NET = TEST_HURTIG ? [128, 64] : LAV_KVALITET ? [256, 128] : [512, 256];
 const FORHÅND_TID = 8000; // ms: så længe venter "Start flyby" højst på månernes kort
@@ -190,7 +191,7 @@ export default {
       let klode;
       if (m.id === 'enceladus') klode = lavEnceladus(r);
       else if (m.id === 'titan') klode = lavTitan(r, S);
-      else klode = lavIsmåne(r, { farve: m.farve, lys: m.lys, km: m.r, kontrast: m.kontrast });
+      else klode = lavIsmåne(r, { farve: m.farve, lys: m.lys, km: m.r, kontrast: m.kontrast, uden: m.uden });
       const plads = new THREE.Group(); // stedet i banen
       const krop = new THREE.Group(); // drejes, så samme side vender mod Saturn, og gøres større langt væk
       krop.add(klode.gruppe);
