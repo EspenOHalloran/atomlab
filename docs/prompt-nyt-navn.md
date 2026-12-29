@@ -1,6 +1,6 @@
 # Prompt: find et nyt navn (til en anden AI)
 
-*Skrevet 29. december 2026 på jeres ønske. Kopiér alt under stregen ind i en anden AI. Den kender ikke programmet på forhånd, så alt, den skal vide, står i teksten. Jeres navn og adressen på siden er udeladt med vilje. Svarene skrives ind i [Idéer til senere](ideer.md) under "Nyt navn".*
+*Skrevet 29. december 2026 på jeres ønske. Kopiér alt under stregen ind i en anden AI. Den kender ikke programmet på forhånd, så alt, den skal vide, står i teksten. Jeres navn og adressen på siden er udeladt med vilje. Svarene skrives ind i [Idéer til senere](ideer.md) under "Nyt navn". **Brugt i to AI'er samme dag** (runde 3 og 4). Listen nederst er rettet efter dem.*
 
 ---
 
@@ -62,8 +62,8 @@ Et stort plus er en dobbelt betydning eller en lille historie, man får lyst til
 Er du ikke sikker på, hvor et ord kommer fra, så skriv det. Jeg vil have ærlige vurderinger og ikke tales efter munden.
 
 ## Det har vi allerede
-- **Fravalgt:** Starstuff (optaget af et spilfirma og et læringsspil).
-- **På listen, ikke afgjort:** Femto, Protonaut, Femtonaut, Kvark, Mikromakro, Elementarium, Atomarium og Made of Atoms.
+- **Fravalgt:** Starstuff, Protonaut, Atomarium, Spira og Apeiron (optaget af spil eller læringsprogrammer), Panta (betyder at pante flasker på svensk), Nanova, Altom, Holon, Ask, Atto, Rav, Clinamen og Scintilla.
+- **På listen, ikke afgjort:** Femto, Glimt, Femtonaut, Kvark, Mikromakro, Elementarium og Made of Atoms.
 
 Find først dine egne. Vurdér til sidst navnene på vores liste på lige fod med dine, med én linje til hvert.
 
