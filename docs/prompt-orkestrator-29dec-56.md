@@ -9,10 +9,10 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
 ## Status
-- **Først: start Triton del 2** (ingen session kører, da (55) sluttede kl. 17.40): Opus, høj, spor Solsystemet, `outcome_branch: claude/triton` **og** `source_revision: claude/triton`. Prompten er `docs/prompt-triton-del2.md` **på grenen `claude/triton`**, ikke på main (skift orkestratorens id i den til dit). Tilføj standardteksten fra [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2, og: To nye stop i Neptuns flyby er godkendt af orkestratoren. Iapetus er merget, så flet `main` ind først. Pushe tit på grund af ugegrænsen. Bestil så et tjek og to sikkerhedstjek (31. december kl. 21.05Z og 21.35Z), og skriv til (55), når de er bestilt.
-- **Del 1 af Triton er pushet, ikke merget** (kortet, banens tal, fakta og Uranus' runde ikon i stedet for hjertet). Brugeren ser først ikonet, når del 2 er merget. Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
+- **Opdateret af (56) 29. december kl. 18.30: Ingen session kører, og ingen tjek er bestilt.** Resten af filen er stadig status.
+- **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er ikke målt (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
 - **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er ikke målt (punkt T).
-- **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) og prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
+- **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret, så målinger sendes til orkestratoren. Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
 - **Merget af (55):** Iapetus (#1212), Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
 
 ## Brugerens svar hos (55)
@@ -21,13 +21,13 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 - "Ja" (29. december): **Proteinet og ribosomet (Liv PR 3) venter til efter version 1.** Skriv først prompten dér, efter [review-liv.md](review-liv.md) PR 3 (Opus xhigh).
 
 ## Venter på brugeren
-1. **Måling på Tab A11, ca. 8 minutter:** punkt R (bakteriepladen) og S (Europa og Mars) i [ikke-afproevet.md](ikke-afproevet.md). Trinene og linkene er sendt i (55)'s chat. Ingen af rettelserne er bekræftet på tabletten. Ventetiden over stedet på Mars kan være vokset 0,4-0,8 s (skøn). Er den for lang, kan shaderne laves ved Gale.
+1. **Måling på Tab A11, ca. 8 minutter:** punkt R (bakteriepladen) og S (Europa og Mars) i [ikke-afproevet.md](ikke-afproevet.md). Trinene og linkene er sendt i (55)'s chat, og S igen i (56)'s. Ingen af rettelserne er bekræftet på tabletten. Ventetiden over stedet på Mars kan være vokset 0,4-0,8 s (skøn). Er den for lang, kan shaderne laves ved Gale.
 2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
 
 ## Køen
 1. Er målingen af S god: [prompt-hak-2.md](prompt-hak-2.md) (kassen, Ild og Supernova, Opus, høj, spor Småting). Hakker månerne eller Mars stadig, tages de først.
 2. Rettelser fra prøven.
-3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down sammen med Triton.
+3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
 4. Hele testsamlingen, før version 1 kaldes færdig.
 - **Små fund, der ikke haster:** Batteriets skilte om køen ligger oven i hinanden på telefonen i trin 1, og testen `strom-blender` har samme svaghed, som `batteri-blender` havde (begge i [åbne punkter](lige-nu/aabne-punkter.md)).
 
@@ -37,7 +37,7 @@ Navngiv chatten "Orkestrator (56)". Læs [prompt-orkestrator.md](prompt-orkestra
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 
 ## Oversigterne
-- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 26 af 28 færdige (Triton og Iapetus er kommet til). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
+- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 27 af 28 færdige (kun Låsen L3 mangler). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
 - **Linksamlingen** ([AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Doc) mangler Curies bog, Låsen og Atomets toner.
 
 ## Regler, der er lette at glemme
