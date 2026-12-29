@@ -1,5 +1,7 @@
 # Prompt: Orkestrator (55)
 
+**Afløst:** Den aktuelle status står i [prompt-orkestrator-29dec-56.md](prompt-orkestrator-29dec-56.md).
+
 *Forberedt af orkestrator (54), session_01VDmQu7UATXBn7FAhK1k3Yk, 27. december 2026 kl. ca. 00.45 dansk tid. **Model: Opus. Effort: medium.** **Startes af brugeren selv i en ny chat, ikke af (54):** (54) er led 7 af 8, og en session, den starter, bliver led 8 og kan ikke bestille tjek.*
 
 Navngiv chatten "Orkestrator (55)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events` (altid `limit` 10 eller mindre), `get_environment`, `update_environment`, `get_session`, `read_artifact` og `lige-nu.md` fylder mest.
