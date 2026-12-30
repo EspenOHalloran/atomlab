@@ -10,13 +10,14 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Lige nu (30. december kl. 22, rettet af (57) ved overtagelsen)
 - **(57) er i gang:** session_01VDmQuAWFZ9WQyidggg8yGj, startet af (56). Ingen arbejdssession bygger noget, og ingen tjek er bestilt.
-- **Målingerne på Tab A11 foregår i en anden chat:** "Prøven · Målinger 2" (session_01VDmQuBERag3j4LKVLDhYGP, Sonnet), startet af (56), fordi brugeren skrev: "er der mange målinger du manlger? for så var en sonnet session måske bedre". Den tager puslespillet på Europa ([første måling](maalinger/hak-s-europa-2026-12-30.md)), Mars (punkt S), bakteriepladen (R), Iapetus (T) og Triton (U) i [ikke-afproevet.md](ikke-afproevet.md) og skriver til orkestratoren, når de er færdige. **Bed ikke selv om målinger, og skub ikke til den chat.**
-- **Ét spørgsmål er stillet, og det må vente, til målingerne er færdige** (spørgsmål 2 i [drejebogen](drejebog-volt.md)): "Skal jeg bygge første del af Volt og ampere, når ugegrænsen er nulstillet i morgen, 31. december, kl. 22?" (anbefaling: ja, kun PR 1, og resten, når brugeren har set den på Tab A11). Stil derefter spørgsmål 3-5, ét ad gangen. **Uden et ja til det og svar på 3-5 bygges intet.**
+- **Målingerne på Tab A11 er færdige** (#1226, "Prøven · Målinger 2", session_01VDmQuBERag3j4LKVLDhYGP, [tallene](maalinger/version-1-2026-12.md)): Brugeren mærkede ingen hak af betydning på Europa (med puslespillet) og Mars. Ryk ved bakteriepladen er faldet fra 218 til 75 ms. Saturn med Iapetus og Neptun med Triton har ingen ryk over 50 ms efter indlæsningen. Største tilbage: 350 ms, når Neptun åbnes. *Ikke svaret:* om billedet står stille ned mod Mars, om ventetiden dér føles længere, og om Neptuns 350 ms kan mærkes.
+- **Næste kendte fejl:** [prompt-hak-2.md](prompt-hak-2.md) må startes, når ugegrænsen er nulstillet (kravet om punkt S er opfyldt).
+- **Ét spørgsmål er stillet, men ikke besvaret** (spørgsmål 2 i [drejebogen](drejebog-volt.md)): "Skal jeg bygge første del af Volt og ampere, når ugegrænsen er nulstillet i morgen, 31. december, kl. 22?" (anbefaling: ja, kun PR 1, og resten, når brugeren har set den på Tab A11). Stil derefter spørgsmål 3-5, ét ad gangen. **Uden et ja til det og svar på 3-5 bygges intet.**
 
 ## Status
 - **30. december kl. 10.30: Ingen session kører, og ingen tjek er bestilt.** [Drejebogen til volt og ampere](drejebog-volt.md) er merget (#1220), og prompten til PR 1 er [prompt-volt-1.md](prompt-volt-1.md). Den har fem spørgsmål i afsnit 10. Nr. 1 er besvaret ("Ja, alle fem trin"), og nr. 2 (hvornår) er stillet. Stil resten ét ad gangen, skriv svarene under "Jeres svar" i drejebogen, og byg først efter et go. Skønnet er nu fem sessioner. Ved spørgsmål 5 (kortslutningen): Sig ærligt, at han kan finde på at prøve det med rigtige batterier.
-- **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er ikke målt (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
-- **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er ikke målt (punkt T).
+- **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er målt 30. december og er fin efter indlæsningen (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
+- **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er målt 30. december og er fin (punkt T).
 - **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret og afløst af "Prøven · Målinger 2" (se "Lige nu"). Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
 - **Merget af (55):** Iapetus (#1212), Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
 
@@ -30,11 +31,11 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Filmen over Olympus Mons** (29. december): "hvor meget arbejde resterer for turen over olympus mons er klar?" og "er der allerede lavet 45 sekunder?" Svaret var ca. 3-4 sessioner (skøn) og ca. 11 timers regnetid, og at kun 12 sekunders prøveklip er lavet. **Spurgt, ikke besvaret:** ét prøveklip lavt over stenene og ud over kanten efter 31. december (anbefaling: ja). Selve filmen venter til efter version 1. Spørg først igen, når volt, ampere og watt er besvaret.
 
 ## Venter på brugeren
-1. **Målingerne på Tab A11** (punkt R, S, T og U i [ikke-afproevet.md](ikke-afproevet.md)) tages i "Prøven · Målinger 2". Ingen af rettelserne er bekræftet på tabletten. Ventetiden over stedet på Mars kan være vokset 0,4-0,8 s (skøn). Er den for lang, kan shaderne laves ved Gale.
+1. **Målingerne på Tab A11 er færdige** (se "Lige nu"). Punkt R, T og U mangler kun "Med din søn".
 2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
 
 ## Køen
-1. Er målingen af S god: [prompt-hak-2.md](prompt-hak-2.md) (kassen, Ild og Supernova, Opus, høj, spor Småting). Hakker månerne eller Mars stadig, tages de først.
+1. Målingen af S er god, så næste er [prompt-hak-2.md](prompt-hak-2.md) (kassen, Ild og Supernova, Opus, høj, spor Småting).
 2. Rettelser fra prøven.
 3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
 4. Hele testsamlingen, før version 1 kaldes færdig.
