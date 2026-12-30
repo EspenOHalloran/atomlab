@@ -8,6 +8,12 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
+## Lige nu (30. december kl. 22, brugeren sidder ved Tab A11)
+- **Brugerens ord:** "sidder på a11 nu, hvilke tests har du brug for? 1 ad gangen". Giv altså én test ad gangen med link, korte trin og "Kopiér", og skriv hver måling i `docs/maalinger/`.
+- **Europa er målt én gang** ([tallene](maalinger/hak-s-europa-2026-12-30.md)): meget bedre, men turen blev forladt med "Udforsk selv ›", så puslespillet er ikke bekræftet. (56) har bedt om en ny måling af puslespillet, som sendes til din chat.
+- **Derefter, i den rækkefølge:** Mars (punkt S), bakteriepladen (R), Iapetus (T) og Triton (U) i [ikke-afproevet.md](ikke-afproevet.md).
+- **Når målingerne er slut:** Spørgsmål 2 til drejebogen om volt er stillet, men ikke besvaret: "Skal jeg bygge første del, når ugegrænsen er nulstillet i morgen kl. 22?" (anbefaling: ja, PR 1 efter 31. december kl. 22, resten når den er set på Tab A11). Stil derefter spørgsmål 3-5.
+
 ## Status
 - **30. december kl. 10.30: Ingen session kører, og ingen tjek er bestilt.** [Drejebogen til volt og ampere](drejebog-volt.md) er merget (#1220), og prompten til PR 1 er [prompt-volt-1.md](prompt-volt-1.md). Den har fem spørgsmål i afsnit 10. Nr. 1 er besvaret ("Ja, alle fem trin"), og nr. 2 (hvornår) er stillet. Stil resten ét ad gangen, skriv svarene under "Jeres svar" i drejebogen, og byg først efter et go. Skønnet er nu fem sessioner. Ved spørgsmål 5 (kortslutningen): Sig ærligt, at han kan finde på at prøve det med rigtige batterier.
 - **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er ikke målt (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
