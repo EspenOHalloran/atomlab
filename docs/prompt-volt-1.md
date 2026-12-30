@@ -1,6 +1,6 @@
 # Prompt: Volt og ampere PR 1 (bordet, volt og ampere)
 
-*Skrevet 30. december 2026 af sessionen, der skrev [drejebogen](drejebog-volt.md). **Kræver jeres go og svarene i drejebogens afsnit 10.** Ny session, ny gren `claude/volt-1` fra main, Opus, xhigh (ny del, hvor udseendet er halvdelen af opgaven).*
+*Skrevet 30. december 2026 af sessionen, der skrev [drejebogen](drejebog-volt.md). **Jeres go: "Ja, byg første del" (30. december 2026), efter 31. december kl. 22. Alle fem svar står i drejebogens "Jeres svar".** Ny session, ny gren `claude/volt-1` fra main, Opus, xhigh (ny del, hvor udseendet er halvdelen af opgaven).*
 
 > Spor Strøm og magneter, "Volt og ampere" PR 1. Navngiv chatten "Volt · PR 1: Bordet, volt og ampere". Ny gren `claude/volt-1` fra main. Opus, xhigh. Tjek først `git log origin/main`, `git branch -r` og åbne PR'er, om nogen er i gang.
 >

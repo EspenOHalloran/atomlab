@@ -154,4 +154,4 @@ Orkestratoren skønnede ca. tre sessioner. **Fem er mere realistisk:** Strøm og
 2. **Hvornår:** "Ja, byg første del" (30. december 2026), altså PR 1 efter 31. december kl. 22, og resten, når I har set den på Tab A11.
 3. **Pladsen:** "Egen del" (30. december 2026), altså "Volt og ampere" (`#volt`), først i Elektricitet.
 4. **Billedet:** "Cykelkæden" (30. december 2026).
-5. *Ikke besvaret endnu.*
+5. **Kortslutningen:** "Ja, med advarsel" (30. december 2026). Aftalt med jer: Advarslen siger også hvorfor, og ikke kun, at man ikke må: Rigtige batterier kan blive så varme, at man brænder sig, og nogle typer kan gå i brand (teksten faktatjekkes, når den skrives).
