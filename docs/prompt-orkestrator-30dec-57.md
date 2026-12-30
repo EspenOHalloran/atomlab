@@ -9,7 +9,7 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
 ## Status
-- **30. december: Ingen session kører, og ingen tjek er bestilt.**
+- **30. december kl. 10.18: Drejebogen til volt, ampere og watt kører** (session_01VDmQu9qq1HRzkZypmnw5k5, `claude/volt-drejebog`, Opus xhigh, spor Strøm og magneter, kun dokumenter). Når den er merget, så giv brugeren drejebogen kort, og stil dens spørgsmål ét ad gangen. Byg først efter et go. (56) har bestilt et tjek og to sikkerhedstjek (31. december kl. 21.05Z og 21.35Z).
 - **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er ikke målt (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
 - **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er ikke målt (punkt T).
 - **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret, så målinger sendes til orkestratoren. Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
@@ -21,7 +21,7 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 - "Ja" (29. december): **Proteinet og ribosomet (Liv PR 3) venter til efter version 1.** Skriv først prompten dér, efter [review-liv.md](review-liv.md) PR 3 (Opus xhigh).
 
 ## Brugerens input hos (56)
-- **Volt, ampere og watt** (30. december): "Vi snakkede på et tidspunkt om en super flot og super pædagogisk forklaring af volt, ampere og watt mv. Kan vi bygge den nu". Idéen står i [ideer.md](ideer.md) under Elektricitet. Der er hverken drejebog eller kode. Den er et nyt emne og kræver en undtagelse fra lukningen til version 1. **Spurgt, ikke besvaret:** "Skal jeg starte drejebogen til volt, ampere og watt, når ugegrænsen er nulstillet 31. december?" Anbefaling: ja, kun drejebog og fakta først (Opus xhigh, spor Strøm og magneter), som brugeren ser, før der bygges. Derefter ca. 3 sessioner (skøn).
+- **Volt, ampere og watt** (30. december): "Vi snakkede på et tidspunkt om en super flot og super pædagogisk forklaring af volt, ampere og watt mv. Kan vi bygge den nu". Idéen står i [ideer.md](ideer.md) under Elektricitet. Der er hverken drejebog eller kode. Den er et nyt emne og kræver en undtagelse fra lukningen til version 1. **Svar 30. december: "Start den nu"** (drejebogen, også før ugegrænsen er nulstillet). Derefter ca. 3 sessioner (skøn).
 - **Filmen over Olympus Mons** (29. december): "hvor meget arbejde resterer for turen over olympus mons er klar?" og "er der allerede lavet 45 sekunder?" Svaret var ca. 3-4 sessioner (skøn) og ca. 11 timers regnetid, og at kun 12 sekunders prøveklip er lavet. **Spurgt, ikke besvaret:** ét prøveklip lavt over stenene og ud over kanten efter 31. december (anbefaling: ja). Selve filmen venter til efter version 1. Spørg først igen, når volt, ampere og watt er besvaret.
 
 ## Venter på brugeren
