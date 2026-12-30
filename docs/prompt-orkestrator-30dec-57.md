@@ -9,7 +9,7 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
 ## Status
-- **30. december kl. 10.18: Drejebogen til volt, ampere og watt kører** (session_01VDmQu9qq1HRzkZypmnw5k5, `claude/volt-drejebog`, Opus xhigh, spor Strøm og magneter, kun dokumenter). Når den er merget, så giv brugeren drejebogen kort, og stil dens spørgsmål ét ad gangen. Byg først efter et go. (56) har bestilt et tjek og to sikkerhedstjek (31. december kl. 21.05Z og 21.35Z).
+- **30. december kl. 10.30: Ingen session kører, og ingen tjek er bestilt.** [Drejebogen til volt og ampere](drejebog-volt.md) er merget (#1220), og prompten til PR 1 er [prompt-volt-1.md](prompt-volt-1.md). Den har fem spørgsmål i afsnit 10. Nr. 1 (trinene) er stillet kl. 10.30. Stil resten ét ad gangen, skriv svarene under "Jeres svar" i drejebogen, og byg først efter et go. Skønnet er nu fem sessioner. Ved spørgsmål 5 (kortslutningen): Sig ærligt, at han kan finde på at prøve det med rigtige batterier.
 - **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er ikke målt (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
 - **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er ikke målt (punkt T).
 - **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret, så målinger sendes til orkestratoren. Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
@@ -41,7 +41,7 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 
 ## Oversigterne
-- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 27 af 28 færdige (kun Låsen L3 mangler). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
+- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 28 af 29 færdige (kun Låsen L3 mangler). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
 - **Linksamlingen** ([AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Doc) mangler Curies bog, Låsen og Atomets toner.
 
 ## Regler, der er lette at glemme
