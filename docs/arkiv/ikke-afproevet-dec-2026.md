@@ -149,3 +149,8 @@
   - *Introturen på pc'en (25. december 2026):* `?maal#introtur` med Høj på 4K-skærmen, hele turen. Er den sorte pause før Gåderne og bøgerne kortere (før 1.680 og 548 ms), og kører det sorte hul glattere (før 42 billeder/s)?
   - *Gør:* Tryk "Nulstil" hvert sted, drej i 10 sekunder, tryk "Kopiér", og send teksten.
   - *Hold øje med:* Under ca. 30 billeder i sekundet, eller hak, du kan mærke.
+
+- **S. Hakkene på månerne og Mars** (ny måling, 28. december 2026, Tab A11, ca. 5 minutter)
+  - *Månerne:* Åbn `?maal#solsystem:staamaaner`, land på Europa, tryk "Nulstil" i måleren, tryk "Næste ›", læg de tre flager, og tryk "Kopiér". *Mars:* Åbn `?maal#solsystem:mars`, flyv til Gale, tryk "Nulstil", tryk "🧍 Stå på Mars" (Naukluft), kig rundt i 20 sekunder, og tryk "Kopiér".
+  - *Hold øje med:* Hakker puslespillet? Står billedet stille, mens I flyver ned mod Mars? Venter I længere over stedet end før (det må højst være et halvt sekund)?
+  - *Målt 30. december 2026 (Tab A11):* Europa med puslespillet og Stå på Mars, ingen hak af betydning. Der er ikke svaret på, om billedet står stille ned mod Mars, eller om ventetiden føles længere. Tallene: docs/maalinger/version-1-2026-12.md.
