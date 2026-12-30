@@ -1,0 +1,75 @@
+# Faktagrundlag: Volt, ampere, ohm og watt
+
+*Lavet 30. december 2026, **lavet af Opus xhigh i stedet for Fable**. Hører til [drejebog-volt.md](drejebog-volt.md). Bygger videre på [fakta-strom-og-lys.md](fakta-strom-og-lys.md) afsnit 2 (elektronernes antal og fart, 230 V og 50 Hz, strømmens retning, 30 mA), som ikke gentages her. Teksterne skal stadig gennem `/faktatjek`, når de bygges.*
+
+**Sikkerhed:** **S** = regnet efter eller lærebogsfysik. **RS** = læst i en god sekundær kilde. **SR** = kun set som uddrag i et søgeresultat (siden kunne ikke åbnes). **U** = usikker, skriv det ikke, før det er slået op.
+**Lukkede domæner 30. december 2026:** spark.iop.org, open.edu, cdc.gov, energizer.com, kanthal.com, energinet.dk, sik.dk. Der er brugt andre kilder.
+
+## 1. Volt, ampere og ohm
+| Påstand | Kilde | |
+|---|---|---|
+| Batterier i række lægger deres skub sammen: 4 gange 1,5 V er 6 V | Lærebog | S |
+| Tegnes én kugle for hver milliard milliarder elektroner (10¹⁸), er 1 ampere **6,2 kugler i sekundet** og 0,5 ampere 3,1. Det kan tælles med øjnene | 1 / 1,602·10⁻¹⁹ | S |
+| Strømmen er lige stor før og efter lampen. Elektronerne bliver ikke brugt op, det gør energien i batteriet | Lærebog (Kirchhoffs strømlov) | S |
+| Mange elever tror, at strømmen bliver brugt op i lampen (Shipstone, fundet i flere lande). Skriv "mange", ikke en procent | Søgning: artikler, der henviser til Shipstone 1988 | SR |
+| Ohms lov: ampere = volt / ohm. 6 V / 6 Ω = 1 A, 6 V / 12 Ω = 0,5 A, 3 V / 6 Ω = 0,5 A | Regnet | S |
+| Dobbelt så lang tråd har dobbelt så mange ohm (samme tykkelse og materiale) | Lærebog | S |
+| Loven gælder de fleste ledende materialer, men ikke alt. En lysdiode følger den ikke | Wikipedia "Ohm's law" ("some materials do not obey Ohm's law") | RS |
+| **Georg Ohm** udgav den i 1827. Han begyndte med batterier, men skiftede til et termoelement (to metaller, varmt i den ene ende og koldt i den anden), fordi spændingen var mere stabil. Han målte strømmen med et galvanometer (en magnetnål, der drejer) og prøvede tråde med forskellig længde | Wikipedia "Ohm's law" og "Georg Ohm" | RS |
+
+## 2. Tråden, der bremser
+| Påstand | Kilde | |
+|---|---|---|
+| **Varmetråd af kanthal** (jern, chrom og aluminium) sidder bl.a. i brødristere. Den bremser næsten det samme kold og varm: +49 milliontedele pr. grad, altså ca. 3-4 % mere ved 700 °C. Smelter ved ca. 1.425-1.500 °C | Wikipedia "Kanthal (alloy)" | RS |
+| **Lampens glødetråd** (wolfram) bremser ca. 15 gange mere, når den lyser, end når den er kold. Derfor passer Ohms lov dårligt på en glødepære, hvis man tror, at ohm er et fast tal | Wikipedia "Incandescent light bulb" ("about 1/15") | RS |
+| Under 5 % af energien i en glødepære bliver til synligt lys. Resten bliver til varme | Samme | RS |
+| **Hvorfor tråden bremser:** Elektronerne spredes af atomernes rysten og af uorden (urenheder og blandede atomer). I en blanding er uordenen det meste, og derfor ændrer varme næsten ikke modstanden. I rent kobber ligger atomerne i orden, og der er det mest rystelserne. "Elektronerne støder ind i atomerne" er en forenkling | Wikipedia "Joule heating" og "Electrical resistivity", lærebog | RS |
+
+**Regnet til scenen (skøn, til PR 1-3):**
+- **Lampen** er en 6 V-pære på 0,5 A (3 W). En glødetråds temperatur følger ca. volt i 0,42 og strømmen ca. volt i 0,55:
+
+| Volt | Ampere | Watt | Temperatur | Ser ud |
+|---|---|---|---|---|
+| 1,5 | 0,23 | 0,35 | ca. 1.500 K | svagt, mørkt orange |
+| 3 | 0,34 | 1,0 | ca. 2.000 K | orange |
+| 4,5 | 0,43 | 1,9 | ca. 2.400 K | gult |
+| 6 | 0,50 | 3,0 | ca. 2.700 K | varmt hvidt |
+
+- **Varmetråden:** 0,15 mm tyk, 15 cm lang = 12 Ω, 7,6 cm = 6 Ω. I stille luft (skøn med varmetab til luft og stråling):
+
+| Volt og ohm | Ampere | Watt | Temperatur |
+|---|---|---|---|
+| 6 V, 6 Ω | 1 | 6 | ca. 700 °C, gløder rødt |
+| 6 V, 12 Ω | 0,5 | 3 | ca. 300 °C, mørk |
+| 3 V, 6 Ω | 0,5 | 1,5 | ca. 300 °C, mørk |
+| 3 V, 3 Ω | 1 | 3 | ca. 700 °C, gløder rødt |
+
+  Gløden følger altså watt *pr. centimeter tråd*. Skriv ikke "flere watt gløder altid mere".
+- **Rigtige AA-batterier** kan ikke holde 6 V ved 1 A, for de har selv lidt modstand (det, Batteriet viser som spændingsfald). Tallet for et AA-batteri er ikke slået op (**U**). "Ærligt talt" siger det uden tal.
+
+## 3. Watt
+| Påstand | Kilde | |
+|---|---|---|
+| Watt = volt · ampere = joule i sekundet. Fordobles volt ved samme ohm, bliver der fire gange så mange watt (3 V · 0,5 A = 1,5 W, 6 V · 1 A = 6 W) | Regnet | S |
+| 1 joule er ca. det, det koster at løfte 100 gram 1 meter (0,1 · 9,82 · 1 = 0,98 J) | Regnet | S |
+| På en cykel er watt trykket gange farten, præcis som volt gange ampere | Lærebog (P = F · v) | S |
+| **En voksen i god form** kan træde ca. 50-150 W i en time, eliteryttere ca. 440 W. Skriv "en voksen", ikke "dig": Tallet for en 13-årig er ikke fundet | Wikipedia "Human power" | RS |
+| **Elkedel:** 1.200-2.400 W (lex.dk: 600-2.400). 2.000 W / 230 V = 8,7 A. Ca. 3 minutter til en kande | lex.dk "Elkedel" (åbnet), Bolius (SR) | RS |
+| **Spilcomputer:** ca. 300-500 W under spil | HP, PC Gamer og andre | SR |
+| **Oplader:** 5 V · 2 A = 10 W. Hurtige opladere giver mere | Regnet. Slå en almindelig oplader op i PR 4 | S / U |
+| **Lynlader** til en elbil: 150.000 W (1.500 cyklister) er drejebogens tal og ikke slået op | Slå op i PR 4 | U |
+| Elkedlen i 3 minutter og en oplader på 10 W i 10 timer bruger lige meget energi: 100 watt-timer | Regnet | S |
+| **Højspænding:** De samme watt med flere volt kræver færre ampere, og så går mindre tabt som varme i ledningen | Wikipedia "Electric power transmission" | RS |
+| Banerytteren Robert Förstemann ristede et stykke brød med en brødrister på 700 W i 2015 (en studenterfilm fra Stockholm) | TNT Sports, Fast Company | SR |
+| Et lyn har i gennemsnit ca. 30.000 ampere. Elektriske ål kan give op til 860 volt | Wikipedia "Lightning", "Electric eel" | RS |
+
+## 4. Kroppen og stikkontakten
+- Tør hud kan have op til ca. 100.000 ohm, våd eller såret hud ned til ca. 1.000 (NIOSH, ordret i Wikipedia "Electrical injury"). Høj spænding bryder huden ned, så modstanden falder. **RS**
+- 230 V er ca. 153 gange 1,5 V. Regnet ved 1.000 ohm: 1,5 V giver 1,5 mA, 230 V giver 230 mA. Over ca. 30 mA vekselstrøm i over et sekund kan få hjertet til at flimre. **S** (regnet), **RS** (30 mA)
+- Skriv altid begge dele: Strømmen gennem kroppen skader, og spændingen (og huden) bestemmer, hvor stor den bliver.
+
+## 5. Billedet i hovedet
+Reb-modellen bruges i engelske skoler: En holder et reb i ring og trækker (batteriet), en anden klemmer om rebet (lampen) og mærker, at hænderne bliver varme. Styrken er, at alt bevæger sig på én gang, og at man ser, hvor energien ender (Institute of Physics' lærerkurser i Physics World og Open University, **SR**). Drejebogen bruger det samme som en cykelkæde.
+
+## 6. Fælder
+Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt, ampere og watt".

@@ -1,5 +1,14 @@
 # Historik: Strøm og magneter
 
+Flyttet 30. december 2026 (efter drejebogen til Volt og ampere):
+
+**Senest lavet (bordet fra Blender for alle, 23. december 2026, status prøve, nr. 66 i [Ikke afprøvet](../ikke-afproevet-25-dec-2026.md)):** Jeres valg samme dag: "Brug Blender-bordet, det kører glat på Tab A11".
+- **Alle får det,** og elektromagneten har de samme former: batteri, afbryder, stativ og søm.
+- **Mens det hentes** (0,65 MB på tabletten), er bordet mørkt med "Henter bordet …", og så rejser tingene sig, mens lampen tænder. Kan det ikke hentes, eller tager det over 6 sekunder, kommer det gamle bord.
+- **Rettet:** Klemmerne er blanke, stængerne gyldne og bordets forkant lysere. Ture-kortet har fået et nyt billede.
+- **Ikke lavet:** Spolen, skinnen, lampen og vindmøllen er stadig de gamle former. De passer til det nye bord, men er enklere.
+- `?bord=gammel` viser det gamle bord. Tal, kode og erfaringer: [plan-grafisk-loeft.md](../../plan-grafisk-loeft.md), [kode/strom.md](../../kode/strom.md) og [erfaringer/blender.md](../../erfaringer/blender.md).
+
 Flyttet 23. december 2026 (efter bordet fra Blender for alle):
 
 **Senest lavet (prøven med bordet fra Blender, 23. december 2026, nr. 62 i [Ikke afprøvet](../../ikke-afproevet.md)):** Med `?bord=blender` i adressen er Ørsteds bord bygget og belyst i Blender. Uden den er alt som før, og intet nyt hentes.
