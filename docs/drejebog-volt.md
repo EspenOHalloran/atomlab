@@ -153,4 +153,5 @@ Orkestratoren skønnede ca. tre sessioner. **Fem er mere realistisk:** Strøm og
 1. **Trinene:** "Ja, alle fem trin" (30. december 2026). Orkestratoren har sagt til jer, at kernesætningen kortes ned, før den bygges (alle fire ord på én gang er meget). Det gøres i PR 3, hvor den hele kernesætning kommer med.
 2. **Hvornår:** "Ja, byg første del" (30. december 2026), altså PR 1 efter 31. december kl. 22, og resten, når I har set den på Tab A11.
 3. **Pladsen:** "Egen del" (30. december 2026), altså "Volt og ampere" (`#volt`), først i Elektricitet.
-4.-5. *Ikke besvaret endnu.*
+4. **Billedet:** "Cykelkæden" (30. december 2026).
+5. *Ikke besvaret endnu.*
