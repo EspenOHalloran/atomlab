@@ -63,12 +63,12 @@
 - **R. Pladen med bakterier** (fra Blender, for alle fra 28. december 2026)
   - *Måling på Tab A11 (dig alene, ca. 3 min.):* Åbn `?maal#liv`, vent 10 sekunder, og tryk "Nulstil" i måleren. Tryk "Stigen" og så "Sæt bakterier på pladen" (under Pladen i Leg frit). Se godt efter, mens stigen toner ud, og pladen kommer: Hakker det? Sæt en bakterie, lad pladen gro til, og tryk "Kopiér". Før var der et stop på 218 ms, da pladen blev hentet. Det gælder kun den første gang, pladen åbnes, så genindlæs siden, hvis du vil prøve igen.
   - *Med din søn:* "Tur 4: Fejlen, der hjalp" og bagefter Pladen under Leg frit. Kan han se, at det er en skål med gelé og bakterier? Er prikkerne lette at ramme, og kan han finde den gule prik i trin 4?
-- **S. Hakkene på månerne og Mars** (ny måling, 28. december 2026, Tab A11, ca. 5 minutter)
-  - *Månerne:* Åbn `?maal#solsystem:staamaaner`, land på Europa, tryk "Nulstil" i måleren, tryk "Næste ›", læg de tre flager, og tryk "Kopiér". *Mars:* Åbn `?maal#solsystem:mars`, flyv til Gale, tryk "Nulstil", tryk "🧍 Stå på Mars" (Naukluft), kig rundt i 20 sekunder, og tryk "Kopiér".
-  - *Hold øje med:* Hakker puslespillet? Står billedet stille, mens I flyver ned mod Mars? Venter I længere over stedet end før (det må højst være et halvt sekund)?
+  - *Målt 30. december 2026:* 75 ms ved knappen. Mangler: "Med din søn".
 - **T. Iapetus ved Saturn** (ny, 29. december 2026, Tab A11, ca. 3 minutter)
   - *Måling (dig alene):* Åbn `?maal#solsystem:saturn`, vent til "▶ Start flyby" ikke er grå, tryk "Nulstil", tag hele flybyen (nu ti stop), og tryk "Kopiér". Hakker det på vej fra Titan ud til Iapetus?
   - *Med din søn:* Kan han se bjergryggen på kanten? *Spørg:* Hvorfor er den ene side mørk?
+  - *Målt 30. december 2026:* alle ti stop, ingen ryk over 50 ms på vejen til Iapetus. Mangler: "Med din søn".
 - **U. Triton ved Neptun** (ny, 29. december 2026, Tab A11, ca. 3 minutter)
   - *Måling (dig alene):* Åbn `?maal#solsystem:neptun`, vent til "▶ Start flyby" ikke er grå, tryk "Nulstil", tag hele flybyen (nu seks stop), og tryk "Kopiér". Hakker det på vej ud til Triton?
   - *Med din søn:* Kan han se på pilene, at Neptun og Triton går hver sin vej? Kan han finde de to gejsere (tynde, mørke streger)? *Spørg:* Hvorfor tror man, at Neptun har fanget Triton?
+  - *Målt 30. december 2026:* ingen ryk over 50 ms efter indlæsningen (350 ms ved åbningen af Neptun). Mangler: "Med din søn".
