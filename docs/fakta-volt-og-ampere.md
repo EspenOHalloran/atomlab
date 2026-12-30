@@ -57,6 +57,7 @@
 | **Elkedel:** 1.200-2.400 W (lex.dk: 600-2.400). 2.000 W / 230 V = 8,7 A. Ca. 3 minutter til en kande | lex.dk "Elkedel" (åbnet), Bolius (SR) | RS |
 | **Spilcomputer:** ca. 300-500 W under spil | HP, PC Gamer og andre | SR |
 | **Oplader:** 5 V · 2 A = 10 W. Hurtige opladere giver mere | Regnet. Slå en almindelig oplader op i PR 4 | S / U |
+| **Lynlader** til en elbil: 150.000 W (1.500 cyklister) er drejebogens tal og ikke slået op | Slå op i PR 4 | U |
 | Elkedlen i 3 minutter og en oplader på 10 W i 10 timer bruger lige meget energi: 100 watt-timer | Regnet | S |
 | **Højspænding:** De samme watt med flere volt kræver færre ampere, og så går mindre tabt som varme i ledningen | Wikipedia "Electric power transmission" | RS |
 | Banerytteren Robert Förstemann ristede et stykke brød med en brødrister på 700 W i 2015 (en studenterfilm fra Stockholm) | TNT Sports, Fast Company | SR |

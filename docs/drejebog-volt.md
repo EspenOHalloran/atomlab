@@ -52,7 +52,7 @@ Fem trin, to gæt. Turens `om`: *"hvad volt, ampere, ohm og watt er"* ("En tur i
 ### Trin 1: Volt (`volt`)
 - **Man ser:** Et enkelt batteri i røret. Pærens tråd gløder svagt i et mørkt rum. Tre batterier ligger ved siden af.
 - **Spørg:** "Ét batteri får kun lige lampens tråd til at gløde. Der er plads til tre mere."
-- **Gør:** "Læg batterierne i røret ved den lyseblå ring. Hold øje med lampen og den hvide pil."
+- **Gør:** "Læg batterierne i røret ved den gule ring. Hold øje med lampen og den hvide pil."
 - **Så:** "Hvert batteri skubber med 1,5 volt. Fire skubber sammen med 6 volt, og lampen lyser klart. Volt er, hvor hårdt der skubbes."
 - **"Hvad er det, der bliver skubbet?"** "Elektroner. Ledningen er fuld af dem, også når lampen er slukket. Batteriet skubber hele rækken på én gang, som når du træder i pedalerne, og hele cykelkæden flytter sig."
 - **Ord:** volt, spænding.
