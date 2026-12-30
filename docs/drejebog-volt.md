@@ -150,4 +150,5 @@ Orkestratoren skønnede ca. tre sessioner. **Fem er mere realistisk:** Strøm og
 5. **Skal kortslutningen være med som noget, man selv finder?** (a) Ja, med en kort tekst bagefter: "Det må du aldrig gøre med et rigtigt batteri". (b) Nej, klemmen stopper før. *Anbefaling: (a).* Det viser, hvorfor sikringer findes.
 
 ## Jeres svar
-*(Ingen endnu.)*
+1. **Trinene:** "Ja, alle fem trin" (30. december 2026). Orkestratoren har sagt til jer, at kernesætningen kortes ned, før den bygges (alle fire ord på én gang er meget). Det gøres i PR 3, hvor den hele kernesætning kommer med.
+2.-5. *Ikke besvaret endnu.*
