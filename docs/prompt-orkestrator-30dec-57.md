@@ -8,17 +8,16 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
-## Lige nu (30. december kl. 22, brugeren sidder ved Tab A11)
-- **Brugerens ord:** "sidder på a11 nu, hvilke tests har du brug for? 1 ad gangen". Giv altså én test ad gangen med link, korte trin og "Kopiér", og skriv hver måling i `docs/maalinger/`.
-- **Europa er målt én gang** ([tallene](maalinger/hak-s-europa-2026-12-30.md)): meget bedre, men turen blev forladt med "Udforsk selv ›", så puslespillet er ikke bekræftet. (56) har bedt om en ny måling af puslespillet, som sendes til din chat.
-- **Derefter, i den rækkefølge:** Mars (punkt S), bakteriepladen (R), Iapetus (T) og Triton (U) i [ikke-afproevet.md](ikke-afproevet.md).
-- **Når målingerne er slut:** Spørgsmål 2 til drejebogen om volt er stillet, men ikke besvaret: "Skal jeg bygge første del, når ugegrænsen er nulstillet i morgen kl. 22?" (anbefaling: ja, PR 1 efter 31. december kl. 22, resten når den er set på Tab A11). Stil derefter spørgsmål 3-5.
+## Lige nu (30. december kl. 22, rettet af (57) ved overtagelsen)
+- **(57) er i gang:** session_01VDmQuAWFZ9WQyidggg8yGj, startet af (56). Ingen arbejdssession bygger noget, og ingen tjek er bestilt.
+- **Målingerne på Tab A11 foregår i en anden chat:** "Prøven · Målinger 2" (session_01VDmQuBERag3j4LKVLDhYGP, Sonnet), startet af (56), fordi brugeren skrev: "er der mange målinger du manlger? for så var en sonnet session måske bedre". Den tager puslespillet på Europa ([første måling](maalinger/hak-s-europa-2026-12-30.md)), Mars (punkt S), bakteriepladen (R), Iapetus (T) og Triton (U) i [ikke-afproevet.md](ikke-afproevet.md) og skriver til orkestratoren, når de er færdige. **Bed ikke selv om målinger, og skub ikke til den chat.**
+- **Ét spørgsmål er stillet, og det må vente, til målingerne er færdige** (spørgsmål 2 i [drejebogen](drejebog-volt.md)): "Skal jeg bygge første del af Volt og ampere, når ugegrænsen er nulstillet i morgen, 31. december, kl. 22?" (anbefaling: ja, kun PR 1, og resten, når brugeren har set den på Tab A11). Stil derefter spørgsmål 3-5, ét ad gangen. **Uden et ja til det og svar på 3-5 bygges intet.**
 
 ## Status
 - **30. december kl. 10.30: Ingen session kører, og ingen tjek er bestilt.** [Drejebogen til volt og ampere](drejebog-volt.md) er merget (#1220), og prompten til PR 1 er [prompt-volt-1.md](prompt-volt-1.md). Den har fem spørgsmål i afsnit 10. Nr. 1 er besvaret ("Ja, alle fem trin"), og nr. 2 (hvornår) er stillet. Stil resten ét ad gangen, skriv svarene under "Jeres svar" i drejebogen, og byg først efter et go. Skønnet er nu fem sessioner. Ved spørgsmål 5 (kortslutningen): Sig ærligt, at han kan finde på at prøve det med rigtige batterier.
 - **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er ikke målt (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
 - **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er ikke målt (punkt T).
-- **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret, så målinger sendes til orkestratoren. Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
+- **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret og afløst af "Prøven · Målinger 2" (se "Lige nu"). Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
 - **Merget af (55):** Iapetus (#1212), Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
 
 ## Brugerens svar hos (55)
@@ -31,7 +30,7 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Filmen over Olympus Mons** (29. december): "hvor meget arbejde resterer for turen over olympus mons er klar?" og "er der allerede lavet 45 sekunder?" Svaret var ca. 3-4 sessioner (skøn) og ca. 11 timers regnetid, og at kun 12 sekunders prøveklip er lavet. **Spurgt, ikke besvaret:** ét prøveklip lavt over stenene og ud over kanten efter 31. december (anbefaling: ja). Selve filmen venter til efter version 1. Spørg først igen, når volt, ampere og watt er besvaret.
 
 ## Venter på brugeren
-1. **Måling på Tab A11, ca. 8 minutter:** punkt R (bakteriepladen) og S (Europa og Mars) i [ikke-afproevet.md](ikke-afproevet.md). Trinene og linkene er sendt i (55)'s chat, og S igen i (56)'s. Ingen af rettelserne er bekræftet på tabletten. Ventetiden over stedet på Mars kan være vokset 0,4-0,8 s (skøn). Er den for lang, kan shaderne laves ved Gale.
+1. **Målingerne på Tab A11** (punkt R, S, T og U i [ikke-afproevet.md](ikke-afproevet.md)) tages i "Prøven · Målinger 2". Ingen af rettelserne er bekræftet på tabletten. Ventetiden over stedet på Mars kan være vokset 0,4-0,8 s (skøn). Er den for lang, kan shaderne laves ved Gale.
 2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
 
 ## Køen
