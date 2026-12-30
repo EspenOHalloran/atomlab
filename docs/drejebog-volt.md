@@ -151,4 +151,5 @@ Orkestratoren skønnede ca. tre sessioner. **Fem er mere realistisk:** Strøm og
 
 ## Jeres svar
 1. **Trinene:** "Ja, alle fem trin" (30. december 2026). Orkestratoren har sagt til jer, at kernesætningen kortes ned, før den bygges (alle fire ord på én gang er meget). Det gøres i PR 3, hvor den hele kernesætning kommer med.
-2.-5. *Ikke besvaret endnu.*
+2. **Hvornår:** "Ja, byg første del" (30. december 2026), altså PR 1 efter 31. december kl. 22, og resten, når I har set den på Tab A11.
+3.-5. *Ikke besvaret endnu.*
