@@ -23,6 +23,8 @@ function udenDobbelteLamper(objekt, scene) {
 // mål: et andet mål at tegne i end scenens (fx Gådernes sorte hul, der tegnes i et lag for sig).
 // alle: også det, der er skjult lige nu (fx regnen, fontænerne og isklumpen i Stå på månerne, som ellers lavede deres
 // shadere, første gang de blev vist: 25-66 ms i jeres målinger 7.-8. december 2026). Gøres synligt kun under compile.
+// Skjulte lamper tælles ikke med: Antallet af lamper står i shaderen, så ellers passer ingen af dem til det, der ses (Ild fik
+// 4 lamper i stedet for 1, og 9 shadere blev lavet igen, netop når bordet kom frem: 498 ms på Tab A11, 31. december 2026).
 // scene, kamera: en anden scene og et andet kamera end verdens (fx skyggernes regnescene i landskab-kerne.js, hvor
 // verdens lys ellers ville give en anden udgave af shaderen).
 export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true, færdig = () => {}, mål, alle = false, scene: sc, kamera: ka } = {}) {
@@ -35,8 +37,15 @@ export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true
   // Samme mål som tegningen: Gløden tegner scenen i et billede uden tonemapping (komponistens buffer), testene direkte
   // på skærmen. Ellers bliver det andre udgaver af shaderne, end dem der bruges.
   renderer.setRenderTarget(mål !== undefined ? mål : TEST_HURTIG ? null : komponist.readBuffer);
-  const skjulte = [];
-  if (alle) objekt.traverse((o) => { if (!o.visible) { skjulte.push(o); o.visible = true; } });
+  const skjulte = [], slukkede = [];
+  if (alle) {
+    objekt.traverse((o) => {
+      if (!o.isLight) return;
+      for (let f = o; f && f !== objekt; f = f.parent) if (!f.visible) { slukkede.push([o, o.visible]); return; }
+    });
+    objekt.traverse((o) => { if (!o.visible) { skjulte.push(o); o.visible = true; } });
+    for (const [o] of slukkede) o.visible = false;
+  }
   try {
     materialer = [...renderer.compile(udenDobbelteLamper(objekt, scene), kamera, scene)];
   } catch {
@@ -44,6 +53,7 @@ export function lavShadereFørst(objekt, aktiv = () => true, { hovedtråd = true
     return;
   } finally {
     for (const o of skjulte) o.visible = false;
+    for (const [o, synlig] of slukkede) o.visible = synlig;
     renderer.setRenderTarget(før);
   }
   const færdige = new Set();

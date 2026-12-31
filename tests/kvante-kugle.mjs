@@ -164,10 +164,24 @@ const længder = (x) => x.pile.map((q) => K.længde(q));
 tjek('turens trin 4: begge pile op, så kortere mens båndet kommer, så væk, og 10 par med ens svar af begge slags',
   nær(længder(før4), [1, 1]) && længder(halvt).every((l) => l > 0.1 && l < 0.95) && halvt.bånd > 0.2 && længder(trin4).every((l) => l < 1e-6)
   && trin4.svarene.length === 10 && trin4.svarene.every((x) => x === '00' || x === '11') && new Set(trin4.svarene).size === 2, JSON.stringify({ halvt, trin4 }));
+// Mens kasserne hentes (filen holdes 1,2 s), står kameraet stille på sin plads: Ellers gled stjernerne, mens shaderne blev lavet, og det hakkede
+await p.route(/kasse[^/]*\.glb/, async (r) => { await new Promise((f) => setTimeout(f, 1200)); await r.continue(); });
+await T(async () => {
+  const { verden } = await import('/js/scene3d.js');
+  const U = (window.udenKasser = []);
+  const se = () => {
+    const klar = atomlabTest.kvante.kugle.kasser() && document.querySelector('.kvk-kasse')?.offsetWidth > 0;
+    if (atomlabTest.kvante.forløb.trin() === 'kasser' && !klar) U.push(verden.kamera.position.toArray());
+    if (!klar) requestAnimationFrame(se);
+  };
+  requestAnimationFrame(se);
+});
 await p.click('#kvante .forløb-linje .fl-næste');
 // Trin 5: "Kig", før stjernen er gemt, giver et vink. Et tryk på selve kassen (og ikke kun knappen) gemmer den
 const kassePå = (p) => p.waitForFunction(() => atomlabTest.kvante.kugle.kasser() && document.querySelector('.kvk-kasse').offsetWidth > 0, null, { timeout: 20000, polling: 100 });
 await kassePå(p);
+const stille = await T(async () => { const { verden } = await import('/js/scene3d.js'); const n = window.udenKasser.slice(3), slut = verden.kamera.position.toArray(); return { n: n.length, flyt: Math.max(0, ...n.map((q) => Math.hypot(...q.map((x, i) => x - slut[i])))) }; });
+tjek('turens trin 5: kameraet står på sin plads, mens kasserne hentes', stille.n > 3 && stille.flyt < 0.01, JSON.stringify(stille));
 await p.waitForTimeout(1200);
 await p.locator('#kvante .fl-gæt', { hasText: 'Også op til' }).click();
 await p.click('.forløb-linje [data-knap="kig"]');

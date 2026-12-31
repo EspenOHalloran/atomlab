@@ -416,6 +416,9 @@ export function lavKugleDel({ vindue, skilt, efterTur = () => {}, startLåsen })
     if (iMaskinen()) return nedtur.stil();
     const { kamera: k, styring } = verden;
     const { mål: m, kasse } = udsnit();
+    // Mens kasserne hentes, er scenen tom. Så går kameraet straks på plads, for ellers gled stjernerne hen over skærmen, mens
+    // kassernes shadere blev lavet, og det hakkede (220 ms på Tab A11, 26. december 2026)
+    if (måde === 'kasser' && !kasser.klar()) straks = true;
     if (blødt && !straks) {
       k.position.copy(styring.target).addScaledVector(ret, Math.max(k.position.distanceTo(styring.target), 6));
       styring.update();

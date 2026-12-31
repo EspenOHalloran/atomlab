@@ -72,6 +72,10 @@
   - *Måling (dig alene):* Åbn `?maal#solsystem:neptun`, vent til "▶ Start flyby" ikke er grå, tryk "Nulstil", tag hele flybyen (nu seks stop), og tryk "Kopiér". Hakker det på vej ud til Triton?
   - *Med din søn:* Kan han se på pilene, at Neptun og Triton går hver sin vej? Kan han finde de to gejsere (tynde, mørke streger)? *Spørg:* Hvorfor tror man, at Neptun har fanget Triton?
   - *Målt 30. december 2026:* ingen ryk over 50 ms efter indlæsningen (350 ms ved åbningen af Neptun). Mangler: "Med din søn".
+- **W. Hakkene i Ild og ved kasserne** (ny, 31. december 2026, dig alene, Tab A11, ca. 4 minutter)
+  - *Ild:* Åbn `?maal#ild`, vent 10 sekunder, til bordet står der, og tryk "Kopiér" (uden "Nulstil", for det er starten, der måles). Før: 498 ms.
+  - *Kasserne:* Åbn `?maal&forloeb=kuglen#kvante`, og tag turen til trin 4 ("Bind sammen"). Tryk "Nulstil", så "Næste ›" til kasserne, og "Kopiér", når de står der. Før: 220 ms.
+  - *Svar også på:* Så du noget hakke? Et kort stop, mens skærmen er tom, er i orden.
 - **V. Volt og ampere** (ny, 31. december 2026, Tab A11, ca. 5 minutter)
   - *Måling (dig alene):* Åbn `?maal#volt`, tag hele turen, træk et par batterier frem og tilbage, og tryk "Kopiér". Hakker det, når lampen tænder?
   - *Med din søn:* Bliver han overrasket, når lyset vokser frem? Kan han tælle kuglerne gennem ringen? *Spørg:* Hvad er forskellen på volt og ampere, og bliver strømmen brugt op i lampen?
