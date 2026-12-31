@@ -158,6 +158,33 @@ const første = await intro.side.evaluate(() => [atomlabTest.introtur.tilstand()
 tjek('introturen viser ikke "Henter bordet …", og dens første scene er bordet fra Blender', bjælken && underVejs.skjult && underVejs.start && !underVejs.på && kører && første[1] && første[2], JSON.stringify([bjælken, underVejs, kører, første]));
 await intro.luk();
 
+// Shaderne på forhånd: En skjult lampe tælles ikke med (før fik bordet 4 lamper i stedet for 1, og 9 shadere blev lavet igen, da det kom frem)
+const lampen = await åbn(PC);
+await vent(lampen.side, () => atomlabTest.ild.blender()?.på);
+const nyeProgrammer = await lampen.side.evaluate(async () => {
+  const THREE = await import('three');
+  const { verden } = await import('/js/scene3d.js');
+  const { lavShadereFørst } = await import('/js/solsystem/shadere.js');
+  const gruppe = new THREE.Group(), gemt = new THREE.Group(), lampe = new THREE.PointLight(0xffffff, 1);
+  const net = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial({ defines: { STANDARD: '', LAMPE_TEST: 1 } }));
+  const inde = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial());
+  net.frustumCulled = false;
+  gemt.add(lampe, inde);
+  gemt.visible = gruppe.visible = false;
+  gruppe.add(net, gemt);
+  verden.scene.add(gruppe);
+  const { programs } = verden.renderer.info, start = programs.length;
+  await new Promise((færdig) => lavShadereFørst(gruppe, () => true, { alle: true, færdig }));
+  const lavet = programs.length - start, skjult = !gruppe.visible && !gemt.visible && lampe.visible;
+  gruppe.visible = true;
+  verden.renderer.render(verden.scene, verden.kamera);
+  const nye = programs.length - start - lavet;
+  gruppe.removeFromParent();
+  return { lavet, nye, skjult };
+});
+tjek('shaderne på forhånd passer til de lamper, der ses (skjulte lamper tælles ikke), og alt er skjult igen', nyeProgrammer.lavet >= 1 && nyeProgrammer.nye === 0 && nyeProgrammer.skjult, JSON.stringify(nyeProgrammer));
+await lampen.luk();
+
 tjek('ingen fejl i konsollen', !fejl.length, fejl.slice(0, 5).join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);
