@@ -8,8 +8,8 @@ export const SKUBBET = {
   om: 'hvad volt og ampere er',
   kernesætning: 'Volt er, hvor hårdt der skubbes. Ampere er, hvor mange elektroner der kommer forbi hvert sekund.',
   opsamling: {
-    hvorfor: 'V og A står på næsten alt med et stik eller et batteri. Se på opladeren til en telefon: V er, hvor hårdt den skubber, og A er, hvor meget der højst kan løbe.',
-    betydning: 'Elektronerne skal have en vej ud og en vej tilbage. Derfor har et batteri to ender, og et stik har mindst to ben. Er ledningen klippet over ét sted, stopper det hele, som en cykelkæde, der er knækket.',
+    hvorfor: 'V og A står på mange ting med et stik eller et batteri. Se på opladeren til en telefon: V er, hvor hårdt den skubber, og A er, hvor meget der højst kan løbe.',
+    betydning: 'Elektronerne skal have en vej ud og en vej tilbage. Derfor har et batteri to ender, og et stik til stikkontakten har mindst to ben. Er ledningen klippet over ét sted, stopper det hele, som en cykelkæde, der er knækket.',
   },
   trin: [
     {
@@ -17,7 +17,7 @@ export const SKUBBET = {
       fokus: 'hele',
       spørg: 'Ét batteri får kun lige lampens tråd til at gløde. Der er plads til tre mere.',
       gør: 'Læg batterierne i røret ved den gule ring. Hold øje med lampen og den hvide pil.',
-      så: 'Hvert batteri skubber med 1,5 volt. Fire skubber sammen med 6 volt, og lampen lyser klart. Volt er, hvor hårdt der skubbes.',
+      så: 'Hvert batteri skubber med 1,5 volt. Fire skubber sammen med 6 volt, og lampen lyser klart. Volt er, hvor hårdt der skubbes.',
       mereSpørg: 'Hvad er det, der bliver skubbet?',
       mere: 'Elektroner. Ledningen er fuld af dem, også når lampen er slukket. Batteriet skubber hele rækken på én gang, som når du træder i pedalerne, og hele cykelkæden flytter sig.',
       ord: ['spaending'],
@@ -25,7 +25,7 @@ export const SKUBBET = {
     {
       id: 'ampere',
       fokus: 'ringe',
-      spørg: 'Ringen før lampen tæller elektronerne: 0,5 ampere. Hvad viser ringen efter lampen?',
+      spørg: 'Ringen før lampen tæller elektronerne: 0,5 ampere. Hvad viser ringen efter lampen?',
       gæt: {
         valg: [
           { tekst: 'Mindre', efter: 'Prøv det!', svar: 'Det tror mange. Men lampen beholder ingen elektroner.' },

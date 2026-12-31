@@ -20,8 +20,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', 'biblioteket', 'ture'];
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
-const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
-const ANTAL_TURE = 36; // rettes, når der kommer en ny tur
+const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['volt', 'batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
+const ANTAL_TURE = 37; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);
@@ -39,7 +39,7 @@ const ANTAL_TURE = 36; // rettes, når der kommer en ny tur
   tjek('kravene: hver tur står efter den, den bygger på, og før-linket i turen siger det samme', Object.entries(TUR_KRAV).every(([id, før]) => nr(før) >= 0 && nr(før) < nr(id))
     && FORLØB.every((f) => !f.før || (f.før.id === TUR_KRAV[f.id] && f.før.del === forløbMed(f.før.id).del)));
   tjek('turlinjen: en taget tur springes over, og Kernerne (ingen ture) får den næste i det hele taget', turTilVerden('rummet', med()).tur.id === 'overblik'
-    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('batteri')).tur.id === 'stregkode' && turTilVerden('elektricitet', med('batteri', 'stregkode')).tur.id === 'naalen' && turTilVerden('elektricitet', med('batteri', 'stregkode', 'naalen')).tur.id === 'foerste-atom');
+    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('volt')).tur.id === 'batteri' && turTilVerden('elektricitet', med('volt', 'batteri')).tur.id === 'stregkode' && turTilVerden('elektricitet', med('volt', 'batteri', 'stregkode', 'naalen')).tur.id === 'foerste-atom');
   const igen = turTilVerden('rummet', alle);
   tjek('turlinjen: er alle ture taget, vises verdenens første igen', igen.igen && igen.tur.id === 'overblik' && turTilVerden('kerner', alle).igen);
   const start = ider(overraskBlandt(med()));
@@ -223,7 +223,7 @@ for (const [navn, opts] of størrelser) {
       await p.evaluate(() => { location.hash = ''; });
       await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
     }
-    tjek('pc: alle dele i Elektricitet åbner fra feltet (Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'batteri,lys,strom', åbnet.join());
+    tjek('pc: alle dele i Elektricitet åbner fra feltet (Volt og ampere, Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'volt,batteri,lys,strom', åbnet.join());
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 

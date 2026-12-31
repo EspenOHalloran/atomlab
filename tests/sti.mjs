@@ -36,7 +36,7 @@ async function til(page, hash, gør) {
   const skærm = hash.split(':')[0];
   if (gør) await page.evaluate(gør);
   await page.evaluate((id) => {
-    if (!['vaerksted', 'fusion', 'reaktor', 'batteri', 'lys', 'strom', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'solsystem', 'kosmos'].includes(id)) return; // uden paneler
+    if (!['vaerksted', 'fusion', 'reaktor', 'volt', 'batteri', 'lys', 'strom', 'ild', 'liv', 'begyndelsen', 'kvante', 'molekyler', 'solsystem', 'kosmos'].includes(id)) return; // uden paneler
     const p = window.atomlabTest.paneler;
     if (p.valg(id)?.venstre) p.skiftPanel(id, 'venstre');
     if (p.valg(id)?.højre) p.skiftPanel(id, 'højre');

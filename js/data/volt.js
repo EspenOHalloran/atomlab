@@ -64,7 +64,7 @@ export const KORT = [
 
 export const MERE = [
   'Én kugle i ledningen er en milliard milliarder elektroner. Ved 1 ampere kommer der lidt over seks kugler forbi hvert sekund.',
-  'Volt er opkaldt efter italieneren Alessandro Volta, der byggede det første batteri i 1800. Ampere er opkaldt efter franskmanden André-Marie Ampère.',
+  'Volt er opkaldt efter italieneren Alessandro Volta, der i 1800 fortalte om det første rigtige batteri. Ampere er opkaldt efter franskmanden André-Marie Ampère.',
 ];
 export const ÆRLIGT = [
   'Elektronerne er tegnet alt for store og alt for hurtige. I en rigtig ledning flytter de sig så langsomt, at det kan tage timer at komme en halv meter.',
