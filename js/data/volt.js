@@ -1,0 +1,67 @@
+// Volt og ampere (#volt, docs/drejebog-volt.md): fysikken og panelets tekster. Ren data uden Three.js, så det kan testes i Node.
+// Fakta og kilder: docs/fakta-volt-og-ampere.md afsnit 1-2.
+
+export const BATTERIER = 4; // så mange er der plads til i røret
+export const PR_BATTERI = 1.5; // volt i ét AA-batteri
+// Én kugle i ledningen er en milliard milliarder elektroner (10^18). 1 ampere er 6,24 · 10^18 elektroner i sekundet
+export const KUGLE = 1e18;
+const ELEKTRON = 1.602177e-19; // elektronens ladning (coulomb)
+
+export const volt = (antal) => antal * PR_BATTERI;
+export const kuglerISekundet = (ampere) => ampere / (ELEKTRON * KUGLE);
+
+// Lampen: en pære til 6 volt og 0,5 ampere. Glødetråden bremser mere, jo varmere den er, så strømmen følger ikke Ohms lov med ét fast
+// tal: Den vokser ca. som volt i 0,55, og temperaturen (kelvin) som volt i 0,42 (skøn, tabellen i faktafilens afsnit 2)
+export const LAMPE = { volt: 6, ampere: 0.5, kelvin: 2700, stue: 293 };
+export const lampeAmpere = (u) => (u > 0 ? LAMPE.ampere * (u / LAMPE.volt) ** 0.55 : 0);
+export const lampeKelvin = (u) => (u > 0 ? LAMPE.kelvin * (u / LAMPE.volt) ** 0.42 : LAMPE.stue);
+export const watt = (u, i) => u * i;
+
+// Ohms lov til varmetråden (PR 2): ampere = volt / ohm
+export const ohmsLov = (u, ohm) => u / ohm;
+
+// Så kraftigt lyser lampen på skærmen (0-1). I virkeligheden er forskellen meget større: Lyset vokser ca. som volt i 3,4, så ét batteri giver
+// under 1 % af lyset fra fire. Øjet vænner sig til mørke, og det efterligner tallet her
+export const lampeSkær = (kelvin) => Math.max(0, (kelvin - 1050) / (LAMPE.kelvin - 1050)) ** 2.3;
+
+// Farven af noget, der gløder (lineært lys, den stærkeste farve er 1), fra 1.000 til 3.000 K (Tanner Hellands tilnærmelse til Plancks lov)
+export function glødFarve(kelvin) {
+  const t = Math.min(6600, Math.max(1000, kelvin)) / 100;
+  const g = (99.4708 * Math.log(t) - 161.1196) / 255;
+  const b = t <= 19 ? 0 : (138.5177 * Math.log(t - 10) - 305.0448) / 255;
+  const lin = (x) => Math.min(1, Math.max(0, x)) ** 2.2;
+  return [1, lin(g), lin(b)];
+}
+
+// ---------- Panelet i laboratoriet ----------
+export const PANEL = {
+  tom: { titel: 'Røret er tomt', tekst: 'Uden batterier er der intet, der skubber. Elektronerne er der stadig, men de løber ingen steder.' },
+  svag: { titel: 'Et lille skub', tekst: 'Lampens tråd gløder kun svagt. Læg flere batterier i, og hold øje med lampen og ringene.' },
+  mere: { titel: 'Et større skub', tekst: 'Flere batterier skubber hårdere, og der kommer flere elektroner forbi hvert sekund.' },
+  fuld: { titel: 'Fire batterier', tekst: 'Fire batterier skubber sammen, og lampen lyser klart. De to ringe viser det samme.' },
+};
+export const panelFor = (antal) => (antal === 0 ? 'tom' : antal === 1 ? 'svag' : antal < BATTERIER ? 'mere' : 'fuld');
+
+// Kortene i højre panel (js/lag.js)
+export const KORT = [
+  {
+    id: 'straks',
+    spørgsmål: 'Hvorfor tænder lampen med det samme?',
+    svar: 'Ledningen er fuld af elektroner hele tiden, også inde i lampen. Når batteriet skubber, flytter hele rækken sig på én gang, som en cykelkæde. Den første elektron skal altså ikke nå hele vejen hen til lampen først.',
+  },
+  {
+    id: 'ringene',
+    spørgsmål: 'Hvorfor viser ringene det samme?',
+    svar: 'Elektronerne løber rundt i én ring og bliver ikke brugt op. Derfor kommer der lige mange forbi hvert sekund, uanset hvor på ledningen du måler. Det, lampen bruger, er energi fra batterierne.',
+  },
+];
+
+export const MERE = [
+  'Én kugle i ledningen er en milliard milliarder elektroner. Ved 1 ampere kommer der lidt over seks kugler forbi hvert sekund.',
+  'Volt er opkaldt efter italieneren Alessandro Volta, der byggede det første batteri i 1800. Ampere er opkaldt efter franskmanden André-Marie Ampère.',
+];
+export const ÆRLIGT = [
+  'Elektronerne er tegnet alt for store og alt for hurtige. I en rigtig ledning flytter de sig så langsomt, at det kan tage timer at komme en halv meter.',
+  'Pilen og kuglerne viser elektronernes vej: ud af batteriets minus og ind i plus. På tegninger i skolen går strømmen den anden vej. Det er en aftale fra før, nogen kendte elektronen.',
+  'Rigtige batterier bliver lidt trætte, når de arbejder, og giver så lidt mindre end 1,5 volt hver.',
+];
