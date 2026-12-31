@@ -3727,6 +3727,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   .tur-stille button { padding: 0 8px; }
   .turlinje.ved-ture .tur-stille { display: none; }
 }
+/* Lav og smal telefon (360×640): Elektricitet har fire dele, og så viger linjen under navnet, så atomet stadig kan ses */
+@media (max-width: 560px) and (max-height: 700px) and (orientation: portrait) { .vi-linje { display: none; } .vi-navn { font-size: 23px; } .verden-dele { gap: 4px; margin: 4px 0 2px; } }
 @media (max-width: 400px) and (orientation: portrait) { .tur-start { padding: 4px 12px; gap: 8px; } .tl-navn { font-size: 14px; white-space: nowrap; } } /* så turens navn står på én linje, og docken ikke flytter sig */
 /* Smalt: verdenen over turens navn i knappen */
 @media (max-width: 560px), (max-height: 500px) and (orientation: landscape) {

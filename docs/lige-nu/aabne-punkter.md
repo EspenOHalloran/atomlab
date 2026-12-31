@@ -46,3 +46,5 @@
 - **`kvante-trappe` er rettet** (28. december 2026): Den venter nu på, at strengen er vist, i stedet for 400 ms (de to punkter ovenfor om den er dermed lukket, hvis den ikke fejler igen).
 - **`opdagelser` gik ned én gang under dobbelt belastning** (29. december 2026, Iapetus): Et tryk ved linje 1462 ventede over 30 sekunder, mens to samlede testkørsler kørte samtidig. Alene består den (162 af 162), og også i den anden kørsel.
 - **`gaader`, "Sort hul: linsen vises først, når dens shader er klar" (29. december 2026, Triton):** Fejlede én gang under belastning (`sagt: false`: beskeden om shaderen blev ikke set, men linsen blev vist, og der var ingen hak) og bestod alene. Triton rører ikke de filer. Ikke undersøgt.
+- **`kvante` fejler også på `main`** (31. december 2026, fundet i Volt og ampere PR 1): "lampen og skyggerne hører kun til bænken" siger, at der er skygger og svagt lys ved Bakken (`skygger: true, lys: 1,46`). Fejlen er der også uden Volt. Hører til sporet, der arbejder i `js/kvante/`: Er det koden eller testen, der er gammel?
+- **`kvante-bakke` fejlede ét tjek** sammen med andre i hele samlingen (31. december 2026) og bestod alene.

@@ -393,8 +393,8 @@ for (const [navn, opts] of størrelser) {
   await landet();
   await p.click('.tur-start');
   let iGang = true;
-  try { await p.waitForFunction(() => location.hash === '#batteri' && document.querySelector('#batteri.i-forløb .forløb-linje'), null, { timeout: 60000 }); } catch { iGang = false; }
-  tjek(`${navn}: et tryk på turlinjen starter turen (Batteriet)`, iGang);
+  try { await p.waitForFunction(() => location.hash === '#volt' && document.querySelector('#volt.i-forløb .forløb-linje'), null, { timeout: 60000 }); } catch { iGang = false; }
+  tjek(`${navn}: et tryk på turlinjen starter turen (Volt og ampere)`, iGang);
   await p.evaluate(() => { location.hash = ''; });
 
   // En klaret del får ✓, og "Din fremgang" viser tallene
@@ -405,12 +405,12 @@ for (const [navn, opts] of størrelser) {
     localStorage.removeItem('atomlabKosmosSet'); // "Overrask mig" kan have valgt turen i Kosmos ovenfor, og så er ét fænomen besøgt
   });
   const menuKlar = async () => { await p.reload(); await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter')); };
-  // Elektricitet: Batteriets opgaver er klaret, men turene i Lys og farver og Strøm og magneter mangler, så verdenen har intet ✓ endnu
+  // Elektricitet: Batteriets opgaver er klaret, men turene i Volt og ampere, Lys og farver og Strøm og magneter mangler, så verdenen har intet ✓ endnu
   await menuKlar();
   const halv = await p.evaluate(() => ({ batteri: document.querySelector('#menu a[href="#batteri"]').classList.contains('klaret'), lys: document.querySelector('#menu a[href="#lys"]').classList.contains('klaret'),
     verden: document.querySelector('#menu .verden[data-verden="elektricitet"]').classList.contains('klaret'), ikon: document.querySelector('.menu-ikon[data-verden="elektricitet"]').classList.contains('klaret') }));
   tjek(`${navn}: er kun Batteriet klaret, har Elektricitet intet ✓ endnu`, halv.batteri && !halv.lys && !halv.verden && !halv.ikon, JSON.stringify(halv));
-  await p.evaluate(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ ...JSON.parse(localStorage.getItem('atomlabFremgang')), forløb: { stregkode: { taget: 1 }, naalen: { taget: 1 } } })));
+  await p.evaluate(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ ...JSON.parse(localStorage.getItem('atomlabFremgang')), forløb: { volt: { taget: 1 }, stregkode: { taget: 1 }, naalen: { taget: 1 } } })));
   await menuKlar();
   const klaret = await p.evaluate(() => {
     const efter = (el) => getComputedStyle(el, '::after').content;
