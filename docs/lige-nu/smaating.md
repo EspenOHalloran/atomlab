@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 31. december 2026 (Hakkene del 2).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 31. december 2026 (testen `kvante`).*
 
-**Senest lavet (31. december 2026): Hakkene del 2** ([prompt-hak-2.md](../prompt-hak-2.md)). *Ikke målt på Tab A11 endnu (punkt W i [Ikke afprøvet](../ikke-afproevet.md)), så det er ikke løst, før I har målt.* **Ild:** 9 shadere blev lavet to gange, netop når bordet kom frem, fordi skjulte lamper blev talt med. Nu laves de én gang (27 → 18). **Kasserne** (Pilen på kuglen, trin 5): Kameraet står straks på sin plads, mens de hentes, så intet glider, mens shaderne laves. **Supernova og Neptun** er ikke rettet: Stoppet ligger før det første billede, så intet i scenen bevæger sig. Millers forsøg er ikke rørt. Resultatet pr. punkt står i [målingerne](../maalinger/version-1-2026-12.md).
+**Senest lavet (31. december 2026): Testen `kvante` og lyset ved Bakken** (kendt fejl, valgt af orkestratoren). Koden var rigtig, og kun testen er ændret: Bakken har sin egen lampe med vilje. Lyset er målt i alle scenerne: 4,3 i menuen og ved Kuglen (uden skygger), 1,72 på bænken og 1,46 ved Bakken, det samme hver gang. `volt` kunne ikke fås til at fejle ([Åbne punkter](aabne-punkter.md)).
 
 **Hakkene, næste:** Jeres måling (punkt W). Er den god, er hakkene færdige.
 

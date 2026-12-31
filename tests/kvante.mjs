@@ -483,8 +483,13 @@ const shadere = await frisk.evaluate(async () => {
 await roCtx.close();
 tjek('en lukket sprække og kuglerne laver ingen nye shadere på en frisk side, antallet af lamper er det samme, og med "reducer bevægelse" dæmpes lampen langsommere',
   new Set(shadere.ud).size === 1 && shadere.dæmp > 0.2 && shadere.dæmp < 0.55, JSON.stringify(shadere));
+// Bakken har sin egen lampe, siden alle fik apparaterne fra Blender (26. december 2026). Kuglen har ingen, så dér skal det almindelige lys være helt tilbage
 await T(() => { atomlabTest.kvante.vælgScene('bakke'); });
+await page.waitForFunction(() => atomlabTest.kvante.bakke.blender().på && atomlabTest.kvante.bakke.synlig(), null, { timeout: 30000, polling: 100 });
 const vedBakken = await fælles();
+await T(() => { atomlabTest.kvante.vælgScene('kugle'); });
+await page.waitForFunction(() => document.getElementById('kvante').classList.contains('qubit'), null, { timeout: 30000, polling: 100 });
+const vedKuglen = await fælles();
 await T(() => { atomlabTest.kvante.vælgScene('baenk'); });
 const tilbage = await fælles();
 
@@ -495,9 +500,11 @@ const ryddet = await T(() => ({ synlig: atomlabTest.kvante.synlig(), opdateres: 
 tjek('et skærmskift rydder op (bænken skjult og ikke opdateret)', !ryddet.synlig && !ryddet.opdateres && !ryddet.holder, JSON.stringify(ryddet));
 
 const iMenuen = await fælles();
-tjek('lampen og skyggerne hører kun til bænken: Bakken og menuen har det almindelige lys og ingen skygger, og på bænken er det svagere, også når man kommer tilbage',
-  påBænken.skygger && tilbage.skygger && !vedBakken.skygger && !iMenuen.skygger && vedBakken.lys === iMenuen.lys && påBænken.lys < 0.5 * iMenuen.lys && Math.abs(tilbage.lys - påBænken.lys) < 0.01 * iMenuen.lys,
-  JSON.stringify({ påBænken, vedBakken, tilbage, iMenuen }));
+// (Slukkede bænkens lampe ikke, blev Bakkens lys dæmpet to gange: ca. 0,14 af det almindelige lys i stedet for ca. 0,34)
+tjek('bænkens lampe og skygger følger ikke med ud: Kuglen og menuen har det almindelige lys og ingen skygger, Bakken har sin egen lampe og er ikke dæmpet to gange, og på bænken er det svagere, også når man kommer tilbage',
+  påBænken.skygger && tilbage.skygger && !vedKuglen.skygger && !iMenuen.skygger && Math.abs(vedKuglen.lys - iMenuen.lys) < 0.01 * iMenuen.lys && påBænken.lys < 0.5 * iMenuen.lys && Math.abs(tilbage.lys - påBænken.lys) < 0.01 * iMenuen.lys
+  && vedBakken.skygger && vedBakken.lys > 0.25 * iMenuen.lys && vedBakken.lys < 0.5 * iMenuen.lys,
+  JSON.stringify({ påBænken, vedBakken, vedKuglen, tilbage, iMenuen }));
 
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 await b.close();
