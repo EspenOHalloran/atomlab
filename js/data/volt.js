@@ -33,6 +33,12 @@ export function glødFarve(kelvin) {
   return [1, lin(g), lin(b)];
 }
 
+// Lampens lys på bordet: Øjet vænner sig til det varme lys, så fire batterier ser næsten hvide ud, og ét batteri mørkt orange
+export function lysFarve(kelvin) {
+  const hvid = glødFarve(LAMPE.kelvin);
+  return glødFarve(kelvin).map((x, i) => x / hvid[i] ** 0.6);
+}
+
 // ---------- Panelet i laboratoriet ----------
 export const PANEL = {
   tom: { titel: 'Røret er tomt', tekst: 'Uden batterier er der intet, der skubber. Elektronerne er der stadig, men de løber ingen steder.' },
