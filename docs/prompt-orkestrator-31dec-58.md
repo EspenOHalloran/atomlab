@@ -8,11 +8,11 @@ Navngiv chatten "Orkestrator (58)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ugegrænsen** blev nulstillet 31. december kl. 22 dansk tid.
 
-## Lige nu (31. december kl. 22.55)
+## Lige nu (1. januar 2027 kl. 00.15)
 - **Volt og ampere PR 1 er merget** (#1234, [planen](plan-volt.md), valg 1-10 kan ændres af brugeren). Linket til Tab A11 (`?maal#volt`) og fem ting at se efter er sendt til brugeren (punkt V i [ikke-afproevet.md](ikke-afproevet.md)). **PR 2 ([prompt-volt-2.md](prompt-volt-2.md), ny session, Opus, xhigh) bygges først, når brugeren har set PR 1 og siger go.** Alle svar står i [drejebogen](drejebog-volt.md).
-- **Kører:** Småting · Hakkene del 2 (session_01VDmQu8bWm38k1dqp6ZH7Sw, gren `claude/hak-2`). Den tester og merger selv. Ved 268.879 tokens kl. 22.50, så giv den ikke mere.
+- **Ingen session kører, og ingen tjek er bestilt.** Køen er tom, til brugeren har set Volt og ampere.
+- **Merget:** Hakkene del 2 (#1236: Ild og kasserne i "Pilen på kuglen", ikke Supernova og Neptun) og testen `kvante` (#1237: testen var gammel, koden var rigtig). **Når brugeren har prøvet Volt og ampere, så giv punkt W** i [ikke-afproevet.md](ikke-afproevet.md) (to målinger på Tab A11, ca. 4 minutter, lovet brugeren).
 - **Målingerne på Tab A11 er færdige** (#1226, [tallene](maalinger/version-1-2026-12.md)): ingen hak af betydning på Europa og Mars.
-- **Næste kendte fejl (må startes uden at spørge, når Hakkene del 2 er merget):** Testen `kvante` fejler på `main` i "lampen og skyggerne hører kun til bænken" ([åbne punkter](lige-nu/aabne-punkter.md)). Skal være grøn, før version 1 kaldes færdig.
 
 ## Status
 - **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er målt 30. december og er fin efter indlæsningen (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
@@ -35,7 +35,7 @@ Navngiv chatten "Orkestrator (58)". Læs [prompt-orkestrator.md](prompt-orkestra
 2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
 
 ## Køen
-1. Hakkene del 2 (kører), og så testen `kvante` (se "Lige nu").
+1. Volt og ampere PR 2, når brugeren siger go.
 2. Rettelser fra prøven.
 3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
 4. Hele testsamlingen, før version 1 kaldes færdig.
