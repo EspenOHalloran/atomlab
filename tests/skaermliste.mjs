@@ -34,7 +34,7 @@ const vist = (p, id) => vent(p, (id) => window.atomlabTest?.aktiv() === id && do
   await p.goto(`${ADRESSE}/?test`);
   await vent(p, () => window.atomlabTest && document.getElementById('menu').dataset.midt);
   tjek('menuen henter ingen skærmmoduler', hentet.length === 0, hentet.join(', '));
-  tjek('ingen skærm er bygget i menuen', await p.evaluate(() => ['vaerksted', 'molekyler', 'system', 'fusion', 'reaktor', 'batteri', 'liv', 'begyndelsen', 'ild', 'kvante', 'lys', 'strom', 'kosmos', 'solsystem', 'ordbog', 'gaader', 'opdagelser'].every((id) => !atomlabTest.hentet(id))));
+  tjek('ingen skærm er bygget i menuen', await p.evaluate(() => ['vaerksted', 'molekyler', 'system', 'fusion', 'reaktor', 'volt', 'batteri', 'liv', 'begyndelsen', 'ild', 'kvante', 'lys', 'strom', 'kosmos', 'solsystem', 'ordbog', 'gaader', 'opdagelser'].every((id) => !atomlabTest.hentet(id))));
   tjek('✓ på Solsystemet uden at hente det', await p.evaluate(() => document.querySelector('#menu a[href="#solsystem"]').classList.contains('klaret')));
 
   // 2. Listerne over fænomener i js/data/faenomener.js passer med skærmenes egne
@@ -122,7 +122,7 @@ const vist = (p, id) => vent(p, (id) => window.atomlabTest?.aktiv() === id && do
 // 5. Hver skærm kan åbnes som den første (et link direkte til skærmen)
 {
   const { p, fejl, luk } = await nySide();
-  for (const id of ['vaerksted', 'fusion', 'reaktor', 'batteri', 'liv', 'kosmos', 'ordbog', 'gaader', 'opdagelser']) {
+  for (const id of ['vaerksted', 'fusion', 'reaktor', 'volt', 'batteri', 'liv', 'kosmos', 'ordbog', 'gaader', 'opdagelser']) {
     await p.goto(`${ADRESSE}/?test#${id}`);
     await vist(p, id);
   }

@@ -128,6 +128,13 @@
           <small>Lyn i en kolbe: Hvordan kan livet være begyndt?</small>
         </span>
       </a>
+      <a href="#volt">
+        <span class="kort-ikon ikon-volt"></span>
+        <span class="kort-tekst">
+          <strong>Volt og ampere</strong>
+          <small>Læg batterier i røret, og se lampen gå fra glød til klart lys</small>
+        </span>
+      </a>
       <a href="#batteri">
         <span class="kort-ikon ikon-batteri"></span>
         <span class="kort-tekst">
@@ -1266,6 +1273,52 @@
         <p><strong>Sammenlign:</strong> Slå kontakten til, og se to stregkoder over hinanden. Den øverste er det, der lyser nu, og med ‹ og › bladrer du i de andre, du har fundet.</p>
         <p><strong>Udfordringer:</strong> Vælg en af de tre til venstre. Svaret finder du på bordet med flammen, prismet og stregkoderne. × stopper udfordringen.</p>
         <p>Træk ved siden af tingene for at dreje lidt, og rul eller knib for at zoome.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Volt og ampere (første del i Elektricitet, js/volt.js): bordet med batterirøret, lampen og de to ringe, der tæller -->
+  <section id="volt" class="skærm skjult" aria-label="Volt og ampere">
+    <header class="topbjælke">
+      <a class="knap lille" href="#">‹ Menu</a>
+      <h2>Volt og ampere</h2>
+      <div class="topknapper">
+        <button class="knap lille ikon" data-lyd-knap title="Lyd til/fra">🔊</button>
+        <button class="knap lille ikon" id="voltHjælp" title="Hjælp">?</button>
+        <button class="knap lille ikon knap-fuldskaerm" title="Fuld skærm"></button>
+      </div>
+    </header>
+    <aside class="panel side-panel venstre-panel">
+      <h4 class="panel-overskrift" id="voltAntalNavn">Batterier i røret</h4>
+      <div class="volt-antal" id="voltAntal" role="group" aria-labelledby="voltAntalNavn"></div>
+      <button class="knap lille svag" id="voltTæt">Tæt på ringene</button>
+      <button class="knap lille svag" id="voltForfra">Forfra</button>
+    </aside>
+    <div class="vindue" id="voltVindue" data-log></div>
+    <aside class="panel side-panel højre-panel">
+      <h3 class="liv-titel" id="voltTitel"></h3>
+      <p class="liv-tekst" id="voltTekst"></p>
+      <dl class="liv-tal" id="voltTal"></dl>
+      <div class="liv-hvorfor" id="voltHvorfor"></div>
+      <details class="forklaring-boks lag-boks lag-mere" data-lag="volt-nørd" name="volt-lag">
+        <summary><strong>Vil du vide mere?</strong></summary>
+        <div id="voltMere"></div>
+      </details>
+      <details class="forklaring-boks lag-boks" data-lag="volt-ærligt" name="volt-lag">
+        <summary><strong>Ærligt talt</strong><span class="lag-kort">Hvad tegningen snyder med</span></summary>
+        <div id="voltErligt"></div>
+      </details>
+    </aside>
+  </section>
+
+  <div class="overlag skjult" id="hjælpVolt" role="dialog" aria-label="Hjælp til Volt og ampere">
+    <div class="dialog">
+      <header><h3>Volt og ampere</h3><button class="knap lille luk" data-luk>Luk</button></header>
+      <div class="hjælp-indhold">
+        <p><strong>Turen "Skubbet og strømmen"</strong> viser i to korte trin, hvad volt og ampere er. <button class="knap lille" id="voltHjælpTur">Tag turen ›</button></p>
+        <p><strong>Batterierne:</strong> Tryk på et batteri, eller træk det hen i røret. Tryk på et batteri i røret for at tage det sidste ud igen.</p>
+        <p><strong>Ringene:</strong> De tæller elektronerne i ledningen, før og efter lampen. Tryk på en ring for at slukke eller tænde den.</p>
+        <p><strong>Kameraet:</strong> Træk ved siden af tingene for at se bordet fra en anden vinkel, og zoom med hjulet eller to fingre.</p>
       </div>
     </div>
   </div>

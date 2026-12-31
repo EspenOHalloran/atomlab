@@ -33,6 +33,7 @@ import { HIMLENS_UR } from './roemer.js';
 import { REJSEN_I_TID, HVORDAN_KAN_DET_SKE } from './tid.js';
 import { DEN_NYE_STJERNE } from './tycho.js';
 import { UNDER_ISEN } from './under-isen.js';
+import { SKUBBET } from './volt.js';
 import { STÅ_PÅ_MÅNERNE } from './staa-paa-maanerne.js';
 
 // Rækkefølgen, turene foreslås i: verden for verden (bøgerne til sidst, i samme rækkefølge som på hylden)
@@ -40,7 +41,7 @@ export const FORLØB = [
   FØRSTE_ATOM, STRIBER, TONER, BAKKEN, KUGLEN, LÅSEN, // Atomer
   MØDES, ILD_1, ILD_2, ILD_3, KNALDGAS_1, // Kemi
   OPSKRIFTEN, ORDENE, KOPIEN, FEJLEN, BEGYNDELSEN, // Liv
-  BATTERI_1, STREGKODE, NÅLEN, // Elektricitet
+  SKUBBET, BATTERI_1, STREGKODE, NÅLEN, // Elektricitet
   OVERBLIK, STÅ_PÅ_MÅNERNE, ÅRSTIDER, ASTEROIDEBÆLTET, UNDER_ISEN, LAND_MED_HUYGENS, REJSEN_I_TID, HVORDAN_KAN_DET_SKE, // Rummet
   DEN_NYE_STJERNE, TRE_SMÅ_STJERNER, SATURNS_ØRER, HIMLENS_UR, STENEN_OG_MÅNEN, DEN_UROLIGE_NÅL, STENEN, LIGE_HURTIGT, DET_UMULIGE_ATOM, // Biblioteket
 ];

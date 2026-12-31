@@ -1507,6 +1507,30 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 @media (max-width: 560px) and (orientation: portrait) { #lys { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(44vh, 1fr) auto auto; grid-template-areas: "top" "vindue" "venstre" "højre"; } #lys .side-panel { overflow: visible; min-height: auto; } }
 @media (max-height: 500px) and (orientation: landscape) { #lys { grid-template-columns: minmax(180px, 28%) minmax(0, 1fr) minmax(200px, 31%); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top top" "venstre vindue højre"; } #lys .lys-mærke span:not(.rør) { display: none; } #lys .lys-mærke::first-letter { text-transform: uppercase; } }
 
+/* Volt og ampere (#volt, js/volt.js): panelerne som Strøm og magneter, tallene og navnene i scenen */
+#volt { grid-template-columns: minmax(230px, 270px) minmax(0, 1fr) minmax(270px, 330px); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top top" "venstre vindue højre"; }
+#volt .vindue { grid-area: vindue; }
+#volt [hidden] { display: none; }
+#volt .venstre-panel > .knap { width: 100%; min-height: 44px; margin-bottom: 10px; color: var(--tekst); border-color: rgba(185, 205, 245, 0.25); }
+#volt .venstre-panel > .knap.til { border-color: var(--accent); }
+#volt .venstre-panel > .kontakt { justify-content: flex-start; }
+#volt .volt-antal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+#volt .volt-antal .knap { min-height: 44px; padding: 0; font-size: 16px; color: var(--tekst); }
+#volt .volt-antal .knap.valgt { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); }
+#voltTal dd { white-space: nowrap; --lt-tal: 2.2em; --lt-enhed: 4.2em; }
+#volt .volt-mærke { position: absolute; left: 0; top: 0; z-index: 1; margin: 0; padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #e8eefc; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
+#volt .volt-mærke span { margin-left: 6px; color: #ffd34d; }
+#volt .volt-stort { width: 4.7em; box-sizing: border-box; text-align: center; font-size: 19px; color: #fff; }
+#volt .volt-ring { width: 8.6em; box-sizing: border-box; text-align: center; line-height: 1.2; } #volt .volt-ring small { display: block; font-size: 13px; font-weight: 500; color: #b9c8e6; } #volt .volt-ring b { font-size: 17px; color: #bdf3ff; } #volt .volt-ring.slukket b { color: #ffd34d; }
+.ikon-volt { background: radial-gradient(circle at 50% 40%, rgba(255, 224, 168, 0.32), rgba(255, 255, 255, 0.03)); }
+.ikon-volt::before { content: ""; position: absolute; left: calc(50% - 9px); top: 9px; width: 18px; height: 18px; box-sizing: border-box; border: 2px solid #ffd98a; border-radius: 50%; box-shadow: 0 0 10px rgba(255, 200, 110, 0.6); }
+.ikon-volt::after { content: ""; position: absolute; left: calc(50% - 5px); top: 28px; width: 10px; height: 8px; border-radius: 0 0 3px 3px; background: #d2a24c; }
+@media (max-width: 560px), (max-height: 500px) { #volt .volt-mærke { font-size: 13px; padding: 2px 7px; } #volt .volt-stort { font-size: 16px; } #volt .volt-ring b { font-size: 15px; } #volt .volt-ring small { font-size: 12px; } }
+@media (max-width: 1150px) { #volt { grid-template-columns: minmax(210px, 240px) minmax(0, 1fr) minmax(240px, 290px); } }
+@media (max-width: 820px) and (orientation: portrait), (max-width: 820px) and (min-height: 501px) { #volt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(45vh, 1fr) auto; grid-template-areas: "top top" "vindue vindue" "venstre højre"; overflow-y: auto; } }
+@media (max-width: 560px) and (orientation: portrait) { #volt { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(44vh, 1fr) auto auto; grid-template-areas: "top" "vindue" "venstre" "højre"; } #volt .side-panel { overflow: visible; min-height: auto; } }
+@media (max-height: 500px) and (orientation: landscape) { #volt { grid-template-columns: minmax(180px, 28%) minmax(0, 1fr) minmax(200px, 31%); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top top" "venstre vindue højre"; } }
+
 /* Strøm og magneter (#strom, js/strom.js): panelerne som Lys og farver og navnene i scenen */
 #strom { grid-template-columns: minmax(230px, 270px) minmax(0, 1fr) minmax(270px, 330px); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top top" "venstre vindue højre"; }
 #strom .vindue { grid-area: vindue; }
@@ -3105,9 +3129,9 @@ button.sol-gruppe-navn::after { content: " ›"; }
 .skærm.skjul-højre > .højre-panel:not(.fl-vis), #vaerksted.skjul-højre > #infopanel:not(.fl-vis),
 .skærm.kun-grafik > .side-panel:not(.fl-vis), #vaerksted.kun-grafik > .panel:not(.fl-vis) { display: none; }
 /* :is() med id'erne, så reglerne vinder over fx "#fusion .vindue { grid-area: vindue }" */
-:is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #strom, #molekyler, #kosmos, #solsystem).skjul-venstre > .vindue { grid-column-start: 1; }
-:is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #strom, #molekyler, #kosmos, #solsystem).skjul-højre > .vindue { grid-column-end: -1; }
-:is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #strom, #molekyler, #kosmos, #solsystem).kun-grafik > .vindue { grid-column: 1 / -1; grid-row: 2 / -1; }
+:is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #volt, #strom, #molekyler, #kosmos, #solsystem).skjul-venstre > .vindue { grid-column-start: 1; }
+:is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #volt, #strom, #molekyler, #kosmos, #solsystem).skjul-højre > .vindue { grid-column-end: -1; }
+:is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #volt, #strom, #molekyler, #kosmos, #solsystem).kun-grafik > .vindue { grid-column: 1 / -1; grid-row: 2 / -1; }
 .panel-fane {
   position: absolute; top: 50%; z-index: 3; width: 22px; height: 60px; margin-top: -30px; padding: 0;
   border: 1px solid var(--panel-kant); background: var(--panel); color: var(--svag);
@@ -3156,7 +3180,7 @@ button.sol-gruppe-navn::after { content: " ›"; }
    nederst på skærmen, når panelerne er swipet ned ("Kun grafik"). Den skal kunne ses, så man ved, at panelet kan trækkes. */
 .panel-greb { display: none; }
 @media (max-width: 560px) and (orientation: portrait) and (pointer: coarse) {
-  :is(#fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #strom, #kosmos, #solsystem) { grid-template-rows: auto minmax(44vh, 1fr) auto auto auto; grid-template-areas: "top" "vindue" "greb" "venstre" "højre"; }
+  :is(#fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #volt, #strom, #kosmos, #solsystem) { grid-template-rows: auto minmax(44vh, 1fr) auto auto auto; grid-template-areas: "top" "vindue" "greb" "venstre" "højre"; }
   #vaerksted { grid-template-rows: auto auto minmax(140px, 1fr) auto auto auto; grid-template-areas: "top" "info" "vindue" "greb" "byg" "tabel"; }
   /* Molekyler har greb-stregen siden M5 (js/paneler.js), med panelerne i samme rækkefølge som før */
   #molekyler { grid-template-rows: auto minmax(44vh, 1fr) auto auto auto; grid-template-areas: "top" "vindue" "greb" "højre" "venstre"; }
@@ -3167,8 +3191,8 @@ button.sol-gruppe-navn::after { content: " ›"; }
   }
   .panel-greb span { width: 44px; height: 5px; border-radius: 3px; background: var(--svag); opacity: 0.75; }
   /* Panelerne er væk: 3D-billedet fylder skærmen, og stregen står på en lille kant forneden */
-  :is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #strom, #molekyler, #kosmos, #solsystem).kun-grafik { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top" "vindue" "greb"; overflow: hidden; }
-  :is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #strom, #molekyler, #kosmos, #solsystem).kun-grafik > .vindue { grid-area: vindue; }
+  :is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #volt, #strom, #molekyler, #kosmos, #solsystem).kun-grafik { grid-template-rows: auto minmax(0, 1fr) auto; grid-template-areas: "top" "vindue" "greb"; overflow: hidden; }
+  :is(#vaerksted, #fusion, #reaktor, #batteri, #ild, #liv, #begyndelsen, #kvante, #lys, #volt, #strom, #molekyler, #kosmos, #solsystem).kun-grafik > .vindue { grid-area: vindue; }
   .skærm.kun-grafik > .panel-greb { height: 36px; margin: 0 0 -8px; padding-bottom: env(safe-area-inset-bottom); background: var(--panel); border: 1px solid var(--panel-kant); border-bottom: 0; border-radius: 14px 14px 0 0; }
   /* Panelerne glider ned (0,25 s) og op igen (0,3 s) */
   #vaerksted.paneler-ud > #infopanel { opacity: 0; transition: opacity 0.25s ease-in; }
@@ -3703,6 +3727,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
   .tur-stille button { padding: 0 8px; }
   .turlinje.ved-ture .tur-stille { display: none; }
 }
+/* Lav og smal telefon (360×640): Elektricitet har fire dele, og så viger linjen under navnet, så atomet stadig kan ses */
+@media (max-width: 560px) and (max-height: 700px) and (orientation: portrait) { .vi-linje { display: none; } .vi-navn { font-size: 23px; } .verden-dele { gap: 4px; margin: 4px 0 2px; } }
 @media (max-width: 400px) and (orientation: portrait) { .tur-start { padding: 4px 12px; gap: 8px; } .tl-navn { font-size: 14px; white-space: nowrap; } } /* så turens navn står på én linje, og docken ikke flytter sig */
 /* Smalt: verdenen over turens navn i knappen */
 @media (max-width: 560px), (max-height: 500px) and (orientation: landscape) {
