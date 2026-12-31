@@ -1,5 +1,7 @@
 # Prompt: Orkestrator (57)
 
+*Afløst af [prompt-orkestrator-31dec-58.md](prompt-orkestrator-31dec-58.md).*
+
 *Forberedt af orkestrator (56), session_01VDmQuArVj2Mp7K8oNJidZV, 30. december 2026. **Model: Opus. Effort: medium.** (56) er led 1 af 8 (startet af (55)) og kan selv starte (57). (57) startes, når (56) når 250.000 tokens.*
 
 Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events`, `get_session`, `read_artifact`, `git branch -r` og `lige-nu.md` fylder mest.
