@@ -364,6 +364,7 @@ function vinkVed() {
 }
 
 // ---------- Mærkerne i scenen ----------
+const [mPil, mFør, mEfter, mBat, mLampe] = Array.from({ length: 5 }, () => new THREE.Vector3()); // mærkernes steder (genbruges hvert billede)
 const voltTekst = (v) => `${String(v).replace('.', ',')} volt`;
 function tegnMærker() {
   const vindue = $('voltVindue').getBoundingClientRect();
@@ -375,11 +376,11 @@ function tegnMærker() {
   const op = tV2.setFromMatrixColumn(verden.kamera.matrixWorld, 1); // (batteriets navn står under den gule oval)
   // [id, vises, sted, side (−1 over, 1 under)]
   const liste = [
-    ['pil', klar && trin !== 'ampere' && !(lab && tæt.til) && t.pil[0] > 0.5, bord.punkt('pil', new THREE.Vector3()).setY(5.6), -1],
-    ['før', klar && (lab || trin === 'ampere'), new THREE.Vector3(-RING.x, HØJDE + 2, RING.z), -1],
-    ['efter', klar && (lab || trin === 'ampere'), new THREE.Vector3(RING.x, HØJDE + 2, RING.z), -1],
-    ['batteri', klar && !træk && !(lab && tæt.til) && (trin === 'volt' || lab) && bord.næste() >= 0 && !t.flyver, bord.næste() >= 0 ? bord.punkt(`batteri${bord.næste()}`, new THREE.Vector3()).addScaledVector(op, -1.62) : new THREE.Vector3(), 1],
-    ['lampe', klar && trin === 'volt', new THREE.Vector3(TRÅD.x + 3.4, TRÅD.y + 1.6, TRÅD.z), 0],
+    ['pil', klar && trin !== 'ampere' && !(lab && tæt.til) && t.pil[0] > 0.5, bord.punkt('pil', mPil).setY(5.6), -1],
+    ['før', klar && (lab || trin === 'ampere'), mFør.set(-RING.x, HØJDE + 2, RING.z), -1],
+    ['efter', klar && (lab || trin === 'ampere'), mEfter.set(RING.x, HØJDE + 2, RING.z), -1],
+    ['batteri', klar && !træk && !(lab && tæt.til) && (trin === 'volt' || lab) && bord.næste() >= 0 && !t.flyver, bord.næste() >= 0 ? bord.punkt(`batteri${bord.næste()}`, mBat).addScaledVector(op, -1.62) : mBat, 1],
+    ['lampe', klar && trin === 'volt', mLampe.set(TRÅD.x + 3.4, TRÅD.y + 1.6, TRÅD.z), 0],
   ];
   const skriv = (id, tekst) => { const b = mærker.get(id).querySelector('b'); if (b.textContent !== tekst) b.textContent = tekst; };
   skriv('pil', voltTekst(t.volt));

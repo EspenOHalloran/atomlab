@@ -133,7 +133,7 @@ async function pc() {
 }
 
 async function telefon() {
-  const { side: t, bytes } = await åbn(TELEFON);
+  const { side: t, bytes } = await åbn({ ...TELEFON, reducedMotion: 'reduce' }); // (hele turen virker også med "reducer bevægelse")
   await stille(t);
   const m1 = await mærker(t);
   for (let i = 0; i < 3; i++) {

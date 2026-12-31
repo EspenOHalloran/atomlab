@@ -73,3 +73,13 @@ Reb-modellen bruges i engelske skoler: En holder et reb i ring og trækker (batt
 
 ## 6. Fælder
 Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt, ampere og watt".
+
+## Tilføjet 31. december 2026 (PR 1, `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| Volt er opkaldt efter Alessandro Volta, der i 1800 fortalte om det første rigtige batteri | APS News marts 2006 og Wikipedia "Alessandro Volta" (søgeresultat): brev til Royal Society 20. marts 1800, enheden fik navnet i 1881. Opfundet i 1799 efter nogle kilder, derfor "fortalte om" og ikke "byggede" | RS |
+| Ampere er opkaldt efter franskmanden André-Marie Ampère | National MagLab, IEEE Spectrum og NIST (søgeresultat) | RS |
+| På en oplader er V, hvor hårdt den skubber, og A det højeste, der kan løbe | Huawei support og Ankers forklaring (søgeresultat): "2A" er den største strøm, opladeren kan give | RS |
+| Elektronerne kan være timer om en halv meter | HyperPhysics m.fl. (søgeresultat) og regnet: 2 mm kobber og 1 ampere giver ca. 8 cm i timen | S |
+| "V og A står på mange ting med et stik eller et batteri" | Skrevet forsigtigere end "næsten alt". Almindelige AA-batterier har kun V | S |
+| "Et stik til stikkontakten har mindst to ben" | Almindelig viden: Strømmen skal have en vej ud og en vej tilbage | S |

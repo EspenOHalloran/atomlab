@@ -6,6 +6,7 @@ Lær om atomer og grundstoffer i 3D:
 - **Det periodiske system:** alle 118 grundstoffer på en buet 3D-væg med fakta, og et kort for hver kategori med et lille atom, der viser hvorfor, og et animeret forsøg (fx alkalimetal i vand)
 - **Stjerneovnen:** fusion som i Solens kerne (pp-kæden) og carbon i røde kæmper
 - **Reaktoren:** spalt uran og styr en kædereaktion
+- **Volt og ampere:** læg batterier i et rør, se lampen gå fra glød til klart lys, og tæl elektronerne før og efter lampen
 - **Batteriet:** se ioner og elektroner, når et lithium-ion-batteri (her et LiPo-batteri) lades op og aflades
 - **Solsystemet:** Solen (solstorme og Solens fremtid), Jorden (årstiderne og sol- og måneformørkelser), Mars med de rigtige højder og Saturn og dens måner i den rigtige størrelse (med en flyby)
 - **Kosmos:** 11 fænomener, der fortæller en historie: Big Bang, en ny stjerne, en hvid dværg, der eksploderer, supernovaer, pulsarer, kilonovaer, rumtid, tyngdebølger, sorte huller, kvasarer og ormehuller

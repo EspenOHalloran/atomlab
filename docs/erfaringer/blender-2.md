@@ -84,3 +84,9 @@
 - **Støj, der skal rulles (`np.roll`), skal gå rundt i ring.** Ellers kommer der lige streger på stenene.
 - **Kanter mellem land og land:** Skriv afstanden ud som en AOV (så blandes den over pixlen ligesom farven), og bland luften for den nærmeste og den fjerneste nabo efter den. Det er gratis i forhold til dobbelt opløsning.
 - **Ændres en fælles funktion (`læs_pas`, `læg_sammen`, `materiale`), så regn ét billede af hver scene, der bruger den.** Åbningen var gået i stykker, og det ses ikke i de automatiske tests.
+
+## Volt og ampere (31. december 2026)
+- **Lyset som hovedperson:** Ét bagt lag for pæren og ét for natten, som ganges med hver sin farve i browseren. Så kan lampen gå fra glød til klart lys uden en ny lampe eller nye skygger.
+- **"Næsten sort" skal stadig have former.** Med for lidt nattelys så ét batteri ud som en fejl. Et svagt, koldt lys gør forskellen til fire batterier større, ikke mindre.
+- **En minusstreg ved siden af et tal bliver læst med tallet** ("11,5 V" eller "−1,5 V"). Giv den sit eget felt.
+- **Bag i en kopi af mappen** (scratchpad), og kopiér filerne ind bagefter. Så kan tests og billeder køre imens uden halve filer.
