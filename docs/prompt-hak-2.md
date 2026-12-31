@@ -2,7 +2,7 @@
 
 *Skrevet 28. december 2026 efter del 1 ([prompt-hak.md](prompt-hak.md), månerne og Mars). **Model: Opus. Effort: høj.** Spor: Småting. Gren: `claude/hak-2`. Navngiv chatten "Småting · Hakkene del 2".*
 
-**Lavet 31. december 2026** (punkt 1 og Ild i punkt 2 er rettet, Supernova og Neptun skulle ikke rettes, Miller er ikke rørt). Ikke målt på Tab A11 (punkt V i [Ikke afprøvet](ikke-afproevet.md)).
+**Lavet 31. december 2026** (punkt 1 og Ild i punkt 2 er rettet, Supernova og Neptun skulle ikke rettes, Miller er ikke rørt). Ikke målt på Tab A11 (punkt W i [Ikke afprøvet](ikke-afproevet.md)).
 
 **Kan startes:** Faren målte punkt S 30. december 2026 og mærkede ingen hak af betydning på månerne og Mars. Tallene står i [maalinger/version-1-2026-12.md](maalinger/version-1-2026-12.md).
 
