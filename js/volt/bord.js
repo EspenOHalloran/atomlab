@@ -317,7 +317,8 @@ export function lavBord() {
       felt.visible = ramme.material.opacity > 0.01;
       if (tilPlads) this.punkt('plads', felt.position);
     },
-    tilstand: () => ({ antal: rør.length, lukket, volt: volt(rør.length), ampere: lukket ? lampeAmpere(volt(rør.length)) : 0, kelvin, skær: vist, kæde, flyver: flyver(), talt: ringe.map((r) => r.talt), tændt: ringe.map((r) => r.tændt), skjult: stykker[1].skjult, dæk: stykker[1].dæk, pil: led.map((m) => m.scale.x), sted: batterier.map((b) => b.sted) }),
+    // (et batteri i luften skubber ikke endnu)
+    tilstand: () => ({ antal: rør.length, lukket, volt: volt(rør.filter((i) => batterier[i].t >= 1).length), ampere: lukket ? lampeAmpere(volt(rør.length)) : 0, kelvin, skær: vist, kæde, flyver: flyver(), talt: ringe.map((r) => r.talt), tændt: ringe.map((r) => r.tændt), skjult: stykker[1].skjult, dæk: stykker[1].dæk, pil: led.map((m) => m.scale.x), sted: batterier.map((b) => b.sted) }),
     opdater(dt) {
       ur += dt;
       // Batterierne på vej
