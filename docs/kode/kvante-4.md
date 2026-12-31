@@ -31,6 +31,7 @@
 ## To qubits og fire kasser (K3, turens trin 4 og 5)
 - **`js/kvante/par.js` (`lavPar({ rng })`):** To kugler fra `lavKugle` i 0,8 størrelse. "Bind sammen" går fra 0 til 1 på 3,4 s (`bindDelvist`): Pilenes længde og båndets styrke (`sammenfiltring`) kommer begge fra regnestykket. Svarene står i et stativ med ti pladser, og er de to i et par ens, lyser pladsen. Turens frø er `PAR_FRØ` 3.
 - **`js/kvante/kasser.js` (`lavKasser({ vindue, rng, aktiv, påGem })`):** Kasserne fra Blender, og bølgerne i én shader, hvor `uHoejde` er `kassetrin()`. `gem(i)` lægger stjernen, `kig()` spiller de tre trin (`TRIN_TID`, 4,3 s i alt). "Mål for tidligt" findes kun i laboratoriet. Knapperne over kasserne er rigtige knapper (`.kvk-kasse`), så de virker med tastatur.
+- **Mens kasserne hentes**, sætter `kamera()` i `js/kvante-kugle.js` kameraet på plads med det samme (`!kasser.klar()`), også når turen beder om et blødt skift (31. december 2026, ellers hakkede det).
 - **Kassen** laves af `billeder/kvante/lav_kasse.py` (`kasse.glb` 163 KB, `kasse-lille.glb` 121 KB til tablet og telefon). Kommer den ikke, vises simple kasser (`?simpel` viser dem).
 - **Hvorfor resten er kode:** Pilene, båndet og bølgerne følger regnestykket i hvert billede.
 - **Laboratoriet:** `vælgMåde('en' | 'to' | 'kasser' | 'maskine')` i `js/kvante-kugle.js`. `data-kvk-kun` på grupperne i `index.html` siger, hvilken måde de hører til. "Til kuglen ›" går tilbage fra maskinen, og det gør man også ved at gå helt ned.

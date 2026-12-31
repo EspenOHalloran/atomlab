@@ -2,11 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 29. december 2026 (Kendte fejl).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 31. december 2026 (Hakkene del 2).*
 
-**Senest lavet (29. december 2026): Kendte fejl** (valgt af orkestratoren). På en lav telefon på langs er himlen i Tychos trin 5 nu stor nok, og navnet er ikke skåret over på en lille telefon. "Prøv igen" i bøgernes gåder rydder op hver gang. Skiltet "Metaloxid +" i Batteriet var allerede rettet og er frit i syv størrelser. De tre ustabile tests (`batteri-blender`, `kvante-laas` og `kosmos`) havde hver sin fejl i testen, ikke i programmet. Før og efter står i [arkivet](../arkiv/aabne-punkter-dec-2026.md).
+**Senest lavet (31. december 2026): Hakkene del 2** ([prompt-hak-2.md](../prompt-hak-2.md)). *Ikke målt på Tab A11 endnu (punkt V i [Ikke afprøvet](../ikke-afproevet.md)), så det er ikke løst, før I har målt.* **Ild:** 9 shadere blev lavet to gange, netop når bordet kom frem, fordi skjulte lamper blev talt med. Nu laves de én gang (27 → 18). **Kasserne** (Pilen på kuglen, trin 5): Kameraet står straks på sin plads, mens de hentes, så intet glider, mens shaderne laves. **Supernova og Neptun** er ikke rettet: Stoppet ligger før det første billede, så intet i scenen bevæger sig. Millers forsøg er ikke rørt. Resultatet pr. punkt står i [målingerne](../maalinger/version-1-2026-12.md).
 
-**Hakkene, næste:** Jeres måling (punkt S), og så [prompt-hak-2.md](../prompt-hak-2.md).
+**Hakkene, næste:** Jeres måling (punkt V). Er den god, er hakkene færdige.
 
 **Venter på jeres prøve:** "▶ Se introen" på forsiden (punkt A).
 
