@@ -27,12 +27,14 @@ async function åbn(bredde, højde, { rolig = false } = {}) {
   await p.waitForFunction(() => window.atomlabTest?.aktiv?.() === 'begyndelsen' && atomlabTest.begyndelsen, null, { timeout: 40000, polling: 100 });
   return { p, T: (f, x) => p.evaluate(f, x), luk: () => ctx.close() };
 }
-// Skiltene står inden for scenen og ikke oven i hinanden, når kameraet er færdigt med at zoome
+// Skiltene står inden for scenen og ikke oven i hinanden, når kameraet er færdigt med at zoome. Før de er sat ud, har de alle samme plads (og er
+// også "ens" to gange, når maskinen har travlt). Det tæller ikke som færdigt. Kommer de aldrig fra hinanden, fejler tjekket som før
 async function skiltene({ p, T }) {
   let før = '';
   for (let i = 0; i < 40; i++) {
     const nu = await T(() => JSON.stringify(atomlabTest.begyndelsen.opstilling().skilte));
-    if (nu === før) break;
+    const sat = new Set(JSON.parse(nu).map((x) => `${x.x},${x.y}`)).size > 1;
+    if (sat && nu === før) break;
     før = nu;
     await p.waitForTimeout(400);
   }
