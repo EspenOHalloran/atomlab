@@ -9,10 +9,11 @@ Navngiv chatten "Orkestrator (57)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ugegrænsen** er tæt på (`allowed_warning`) og nulstilles 31. december kl. 22 dansk tid.
 
 ## Lige nu (30. december kl. 22, rettet af (57) ved overtagelsen)
-- **(57) er i gang:** session_01VDmQuAWFZ9WQyidggg8yGj, startet af (56). Ingen arbejdssession bygger noget.
+- **(57) er i gang:** session_01VDmQuAWFZ9WQyidggg8yGj, startet af (56).
 - **Målingerne på Tab A11 er færdige** (#1226, "Prøven · Målinger 2", session_01VDmQuBERag3j4LKVLDhYGP, [tallene](maalinger/version-1-2026-12.md)): Brugeren mærkede ingen hak af betydning på Europa (med puslespillet) og Mars. Ryk ved bakteriepladen er faldet fra 218 til 75 ms. Saturn med Iapetus og Neptun med Triton har ingen ryk over 50 ms efter indlæsningen. Største tilbage: 350 ms, når Neptun åbnes. *Ikke svaret:* om billedet står stille ned mod Mars, om ventetiden dér føles længere, og om Neptuns 350 ms kan mærkes.
 - **Næste kendte fejl:** [prompt-hak-2.md](prompt-hak-2.md) må startes, når ugegrænsen er nulstillet (kravet om punkt S er opfyldt).
-- **Volt og ampere:** Brugeren svarede 30. december "Ja, byg første del" (kun PR 1, [prompt-volt-1.md](prompt-volt-1.md), efter 31. december kl. 22). Spørgsmål 3 i [drejebogen](drejebog-volt.md) er besvaret ("Egen del") og nr. 4 også ("Cykelkæden"). Nr. 5: "Ja, med advarsel" (advarslen skal også sige hvorfor). **Alle fem er besvaret, så PR 1 må bygges.** Et tjek er bestilt til 31. december kl. 22.05, som starter PR 1 og hakkene del 2.
+- **Kører fra 31. december kl. 21.25:** Volt og ampere PR 1 (session_01VDmQuBceYyFEwpBRH6CA5m, gren `claude/volt-1`), startet før nulstillingen, fordi brugeren skrev "Start volt og ampere". Tjek er bestilt kl. 22.05 og 22.35, og kl. 22.05 startes hakkene del 2.
+- **Volt og ampere:** Brugeren svarede 30. december "Ja, byg første del" (kun PR 1, [prompt-volt-1.md](prompt-volt-1.md), efter 31. december kl. 22). Spørgsmål 3 i [drejebogen](drejebog-volt.md) er besvaret ("Egen del") og nr. 4 også ("Cykelkæden"). Nr. 5: "Ja, med advarsel" (advarslen skal også sige hvorfor). **Alle fem er besvaret, så PR 1 må bygges.**
 
 ## Status
 - **30. december kl. 10.30: Ingen session kører, og ingen tjek er bestilt.** [Drejebogen til volt og ampere](drejebog-volt.md) er merget (#1220), og prompten til PR 1 er [prompt-volt-1.md](prompt-volt-1.md). Den har fem spørgsmål i afsnit 10. Nr. 1 og 2 er besvaret. Stil resten ét ad gangen, skriv svarene under "Jeres svar" i drejebogen, og byg først efter et go. Skønnet er nu fem sessioner. Ved spørgsmål 5 (kortslutningen): Sig ærligt, at han kan finde på at prøve det med rigtige batterier.
