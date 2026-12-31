@@ -2,6 +2,8 @@
 
 *Planen er [plan-strom.md](../plan-strom.md), drejebogen [drejebog-strom.md](../drejebog-strom.md), koden [kode/strom.md](../kode/strom.md).*
 
+**I gang (Volt og ampere PR 1, 31. december 2026):** Første halvdel er bygget og pushet på grenen `claude/volt-1`: modellen fra Blender (hurtig bagning), bordet, turens trin 1-2 og laboratoriet. Det kører uden fejl på pc, men er ikke testet, faktatjekket eller set på telefon og tablet, og der er ingen PR endnu. Næste: [prompten til resten](../prompt-volt-1b.md) i en ny session. Valgene står i [plan-volt.md](../plan-volt.md).
+
 **Senest lavet (drejebogen til den nye del "Volt og ampere", 30. december 2026, kun dokumenter):** Jeres ord: "Start den nu" (en undtagelse fra lukningen for nye emner).
 - **[drejebog-volt.md](../drejebog-volt.md)** (turen i fem trin, laboratoriet, udseendet og fem PR'er) og **[fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md)**. Lavet af Opus xhigh i stedet for Fable.
 - **Kernesætningen:** "Volt skubber, ohm bremser, og ampere er det, der løber. Volt gange ampere er watt: hvor meget energi lampen får hvert sekund."
