@@ -225,25 +225,27 @@ def pæren(styrke=1.0, r=0.5):
 
 # ---------- Delopgaverne ----------
 def del_tegn():
-    """Batteriets papir: petroleumsblåt med en gylden plus-ende og "1,5 V" to steder rundt. Tegnes liggende (som man ser det) og vendes."""
+    """Batteriets papir: petroleumsblåt med en gylden plus-ende, en sort minus-ende og "1,5 V" to steder rundt. Tegnes liggende (som man ser
+    det) og vendes. Minus har sit eget sorte felt, så det ikke læses sammen med tallet ("-1,5 V" eller "11,5 V")."""
     L, O_ = 2048, 1792  # langs batteriet (minus til venstre) og rundt om (nedad)
     im = Image.new('RGB', (L, O_), (13, 82, 92))
     g = ImageDraw.Draw(im)
     guld, creme = (232, 182, 78), (246, 236, 212)
     g.rectangle([1500, 0, L, O_], fill=guld)
-    for a, b, c in ((1470, 1482, guld), (1500, 1508, (120, 84, 28)), (L - 34, L - 26, (150, 108, 36)), (24, 36, guld), (52, 58, guld)):
+    g.rectangle([0, 0, 300, O_], fill=(16, 18, 22))
+    for a, b, c in ((1470, 1482, guld), (1500, 1508, (120, 84, 28)), (L - 34, L - 26, (150, 108, 36)), (24, 32, guld), (300, 314, guld)):
         g.rectangle([a, 0, b, O_], fill=c)
-    fo, lille = ImageFont.truetype(FONT, 430), ImageFont.truetype(FONT, 92)
+    fo, lille = ImageFont.truetype(FONT, 400), ImageFont.truetype(FONT, 92)
     for i in range(2):
         y = round(O_ * (0.19 + 0.5 * i))  # vendt mod et kamera 22° over bordet
-        g.text((800, y - 20), '1,5 V', font=fo, fill=creme, anchor='mm')
-        g.text((800, y + 235), 'AA', font=lille, fill=guld, anchor='mm')
+        g.text((890, y - 20), '1,5 V', font=fo, fill=creme, anchor='mm')
+        g.text((890, y + 235), 'AA', font=lille, fill=guld, anchor='mm')
         x = 1775
         g.rounded_rectangle([x - 130, y - 32, x + 130, y + 32], 14, fill=(34, 24, 12))
         g.rounded_rectangle([x - 32, y - 130, x + 32, y + 130], 14, fill=(34, 24, 12))
-        g.rounded_rectangle([118, y - 110, 172, y + 110], 14, fill=creme)
+        g.rounded_rectangle([168 - 88, y - 26, 168 + 88, y + 26], 12, fill=creme)
         yy = y + O_ // 4
-        g.line([(130, yy), (1440, yy)], fill=(40, 118, 126), width=8)
+        g.line([(330, yy), (1440, yy)], fill=(40, 118, 126), width=8)
     im = im.filter(ImageFilter.GaussianBlur(1.6))
     a = np.asarray(im, dtype=np.float32) / 255
     a = np.transpose(a, (1, 0, 2))[::-1]  # (rækkerne er langs batteriet med plus øverst, søjlerne er rundt om)

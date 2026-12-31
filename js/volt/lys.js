@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { bagt } from '../blender/bagt.js';
 
 export const TRÅD = new THREE.Vector3(0, 9, -4.5); // glødetrådens midte (LAMPE og TRAAD i billeder/volt/lav_bord.py)
+const NAT = 5; // nattelyset: næsten sort, men bordets former kan anes
 export const FULD = 2.6; // pærens styrke på bordet med fire batterier
 const NAVN = 'volt';
 const LYS = { rumlys: [1, 1, 1], bund: [0, 0, 0], loft: 1.1 };
@@ -14,15 +15,15 @@ const LYS = { rumlys: [1, 1, 1], bund: [0, 0, 0], loft: 1.1 };
 export const U = {
   uPaere: { value: new THREE.Vector3() }, // pærens lys (farve og styrke)
   uLampe: { value: new THREE.Vector3() }, // det, metal og glas spejler: rummet i pærens lys og lidt af natten
-  uNat: { value: new THREE.Vector3(0.62, 0.8, 1.25) },
+  uNat: { value: new THREE.Vector3(0.5, 0.78, 1.45).multiplyScalar(NAT) },
 };
 // skær: 0-1, så kraftigt lyser pæren. farve: glødetrådens
 export function sætLys(skær, [r, g, b]) {
   U.uPaere.value.set(r, g, b).multiplyScalar(FULD * skær);
   U.uLampe.value.set(r, g, b).multiplyScalar(0.95 * skær ** 0.8);
-  U.uLampe.value.x += 0.028;
-  U.uLampe.value.y += 0.036;
-  U.uLampe.value.z += 0.055;
+  U.uLampe.value.x += 0.021 * NAT;
+  U.uLampe.value.y += 0.028 * NAT;
+  U.uLampe.value.z += 0.045 * NAT;
 }
 
 // Pærens skær på ting: et punktlys, der passer med det bagte lys på bordet (80 / afstanden²), en smal og en bred spejling

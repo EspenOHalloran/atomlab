@@ -5,7 +5,7 @@
 // Et tryk på pæren får glødetråden til at dirre (det står ingen steder, stilguiden C3).
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
+import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, visRumstøv, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
@@ -18,6 +18,7 @@ import { lavBord, RØR, PLADS, HØJDE, RING } from './volt/bord.js';
 import { TRÅD } from './volt/lys.js';
 import { lavHentBord } from './volt/hent-bord.js';
 import { lavKontakt } from './kontakt.js';
+import { visSti } from './sti.js';
 
 const $ = (id) => document.getElementById(id);
 const FANG = 48; // px: så tæt på en ting skal fingeren være
@@ -100,7 +101,9 @@ const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.link })
 export function start() {
   aktiv = true;
   sætVindue($('voltVindue'));
+  visSti('volt');
   verden.styring.autoRotate = false;
+  visRumstøv(false); // (støv fra rummet hører ikke til i et værelse)
   verden.opdateringer.add(opdater);
   bord.gruppe.visible = hentBord.åbn();
   forfra();
@@ -118,6 +121,7 @@ export function stop() {
   drej = null;
   stopKamera();
   begrænsDrejning(null);
+  visRumstøv(true);
   verden.opdateringer.delete(opdater);
   bord.gruppe.visible = false;
   $('hjælpVolt').classList.add('skjult');
@@ -210,11 +214,13 @@ function drejKamera(dt) {
 }
 const labSted = () => sted(tæt.til ? 'ringe' : 'hele');
 function tilSted(s) {
+  bord.tætPå(tæt.til);
   retBlødt(s);
   fokusPå({ mål: s.mål, kasse: s.kasse });
 }
 function kamera() {
   const s = labSted();
+  bord.tætPå(tæt.til);
   verden.styring.target.copy(s.mål);
   ret(s);
   passerTilBoks(...s.kasse);
@@ -366,12 +372,13 @@ function tegnMærker() {
   const klar = hentBord.klar() && !slut;
   const lab = !trin && !kørerForløb();
   const brugt = [];
+  const op = tV2.setFromMatrixColumn(verden.kamera.matrixWorld, 1); // (batteriets navn står under den gule oval)
   // [id, vises, sted, side (−1 over, 1 under)]
   const liste = [
     ['pil', klar && trin !== 'ampere' && !(lab && tæt.til) && t.pil[0] > 0.5, bord.punkt('pil', new THREE.Vector3()).setY(5.6), -1],
-    ['før', klar && (lab || trin === 'ampere'), new THREE.Vector3(-RING.x, HØJDE + 1.5, RING.z), -1],
-    ['efter', klar && (lab || trin === 'ampere'), new THREE.Vector3(RING.x, HØJDE + 1.5, RING.z), -1],
-    ['batteri', klar && !træk && !(lab && tæt.til) && (trin === 'volt' || lab) && bord.næste() >= 0 && !t.flyver, bord.næste() >= 0 ? bord.punkt(`batteri${bord.næste()}`, new THREE.Vector3()).setY(-0.6) : new THREE.Vector3(), 1],
+    ['før', klar && (lab || trin === 'ampere'), new THREE.Vector3(-RING.x, HØJDE + 2, RING.z), -1],
+    ['efter', klar && (lab || trin === 'ampere'), new THREE.Vector3(RING.x, HØJDE + 2, RING.z), -1],
+    ['batteri', klar && !træk && !(lab && tæt.til) && (trin === 'volt' || lab) && bord.næste() >= 0 && !t.flyver, bord.næste() >= 0 ? bord.punkt(`batteri${bord.næste()}`, new THREE.Vector3()).addScaledVector(op, -1.62) : new THREE.Vector3(), 1],
     ['lampe', klar && trin === 'volt', new THREE.Vector3(TRÅD.x + 3.4, TRÅD.y + 1.6, TRÅD.z), 0],
   ];
   const skriv = (id, tekst) => { const b = mærker.get(id).querySelector('b'); if (b.textContent !== tekst) b.textContent = tekst; };
@@ -468,6 +475,7 @@ const DEL = {
   },
   fokus: (navn) => {
     const s = sted(navn && STEDER[navn] ? navn : 'hele');
+    bord.tætPå(navn === 'ringe');
     retBlødt(s);
     return { mål: s.mål, kasse: s.kasse };
   },

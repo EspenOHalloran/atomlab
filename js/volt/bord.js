@@ -143,7 +143,7 @@ export function lavBord() {
     }
   }
   const tråd = new THREE.Mesh(new THREE.TubeGeometry(new Spiral(), LAV_KVALITET ? 260 : 420, 0.036, 5, false), new THREE.MeshBasicMaterial({ color: 0x222222 }));
-  const [kerne, skær, sky] = [glød(0xffffff, 3.4, 0), glød(0xffffff, 11, 0), glød(0xffffff, 34, 0)];
+  const [kerne, skær, sky] = [glød(0xffffff, 3.4, 0), glød(0xffffff, 10, 0), glød(0xffffff, 32, 0)];
   for (const [i, s] of [kerne, skær, sky].entries()) {
     s.position.copy(TRÅD);
     s.renderOrder = 8 + i;
@@ -155,7 +155,8 @@ export function lavBord() {
   const pil = new THREE.Group();
   pil.position.set(PIL.x, PIL.y, PIL.z);
   pil.rotation.x = -0.32;
-  const hvid = new THREE.MeshBasicMaterial({ color: 0xe9eefb, transparent: true, opacity: 0.94, side: THREE.DoubleSide });
+  // (hvid nok til at læses som hvid, men så mørk, at gløden ikke tager fat i den)
+  const hvid = new THREE.MeshBasicMaterial({ color: 0xc3cadb, transparent: true, opacity: 0, side: THREE.DoubleSide });
   const flade = (p) => new THREE.ShapeGeometry(new THREE.Shape(p.map((q) => new THREE.Vector2(...q))));
   const spids = new THREE.Mesh(flade([[-0.9, 0], [0.75, 0.86], [0.75, -0.86]]), hvid);
   pil.add(spids);
@@ -172,6 +173,11 @@ export function lavBord() {
   const gul = new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, depthTest: false });
   const gulRing = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 64), gul);
   gulRing.renderOrder = 12;
+  // Om et batteri, som er langt og smalt, er ringen en oval, så den ikke går hen over naboerne og navnet
+  const oval = (b, h) => { const f = new THREE.Shape(); f.moveTo(-b + h, -h).lineTo(b - h, -h).absarc(b - h, 0, h, -Math.PI / 2, Math.PI / 2).lineTo(-b + h, h).absarc(-b + h, 0, h, Math.PI / 2, Math.PI * 1.5); return f; };
+  const [OVAL, KANT] = [[3.25, 1.3], 0.15];
+  const gulOval = new THREE.Mesh(new THREE.ShapeGeometry(Object.assign(oval(...OVAL), { holes: [oval(OVAL[0] - KANT, OVAL[1] - KANT)] }), 24), gul);
+  gulOval.renderOrder = 12;
   const felt = new THREE.Group(); // en gul ramme i røret, dér hvor det næste batteri skal ligge
   const ramme = new THREE.Mesh(new THREE.BufferGeometry(), gul.clone());
   {
@@ -182,7 +188,7 @@ export function lavBord() {
   ramme.renderOrder = 12;
   felt.rotation.x = -0.7;
   felt.add(ramme);
-  rod.add(gulRing, felt);
+  rod.add(gulRing, gulOval, felt);
 
   // ---------- Tilstanden ----------
   let pynt = null;
@@ -193,6 +199,8 @@ export function lavBord() {
   let ampere = 0;
   let ur = 0;
   let rystet = 0; // et tryk på pæren får tråden til at dirre (det står ingen steder, stilguiden C3)
+  let nær = 0; // 1: tæt på ringene. Pilen er væk, og sløret om pæren er mindre, så ringene og kuglerne står skarpt
+  let nærMål = 0;
   let hændelse = () => {};
   const flyver = () => batterier.some((b) => b.sted === 'finger' || b.t < 1);
   const kontaktX = () => PLADS[0] + AA / 2 + AA * (rør.length - 1);
@@ -282,6 +290,7 @@ export function lavBord() {
     // Skjuler elektronerne efter lampen bag et væv, til man har trykket på ringen
     dæk(til) { stykker[1].skjult = til; },
     ryst() { rystet = 1; },
+    tætPå(til, straks = false) { nærMål = til ? 1 : 0; if (straks) nær = nærMål; },
     punkt(id, v = new THREE.Vector3()) {
       if (id.startsWith('batteri')) return batterier[Number(id.slice(7))].g.getWorldPosition(v);
       if (id === 'før' || id === 'efter') return v.set((id === 'før' ? -1 : 1) * RING.x, HØJDE, RING.z);
@@ -294,11 +303,15 @@ export function lavBord() {
       const puls = 0.72 + 0.28 * Math.sin(ur * 4.2);
       const til = (m, x) => { m.opacity += (x - m.opacity) * 0.15; };
       til(gul, id ? puls : 0);
-      gulRing.visible = gul.opacity > 0.01;
+      const lang = id ? id.startsWith('batteri') : gulOval.visible;
+      gulRing.visible = !lang && gul.opacity > 0.01;
+      gulOval.visible = lang && gul.opacity > 0.01;
       if (id) {
-        this.punkt(id, gulRing.position);
-        gulRing.quaternion.copy(kamera.quaternion);
-        gulRing.scale.setScalar((id.startsWith('batteri') ? 2.9 : 1.75) * (1 + 0.03 * puls));
+        const m = lang ? gulOval : gulRing;
+        this.punkt(id, m.position);
+        m.quaternion.copy(kamera.quaternion);
+        if (lang) m.rotateZ(batterier[Number(id.slice(7))].g.rotation.y);
+        m.scale.setScalar((lang ? 1 : 1.75) * (1 + 0.03 * puls));
       }
       til(ramme.material, tilPlads ? puls : 0);
       felt.visible = ramme.material.opacity > 0.01;
@@ -344,13 +357,18 @@ export function lavBord() {
       const rå = glødFarve(kelvin);
       const varm = THREE.MathUtils.smoothstep(kelvin, 700, 1500);
       tråd.position.y = rystet * 0.05 * Math.sin(ur * 60);
-      tråd.material.color.setRGB(0.012 + varm * (0.8 + 6 * k) * rå[0], 0.012 + varm * (0.25 + 5.2 * k) * (rå[1] + 0.35 * k), 0.013 + varm * 4.4 * k * (rå[2] + 0.42 * k));
+      nær += (nærMål - nær) * (ROLIG ? 1 : 1 - Math.exp(-dt / 0.45));
+      hvid.opacity = 0.94 * (1 - nær);
+      pil.visible = hvid.opacity > 0.01;
+      const blænd = 1 - 0.62 * nær; // (øjet vænner sig til lyset, når man går tæt på)
+      const s = k * (1 - 0.55 * nær);
+      tråd.material.color.setRGB(0.012 + varm * (0.8 + 6 * s) * rå[0], 0.012 + varm * (0.25 + 5.2 * s) * (rå[1] + 0.35 * k), 0.013 + varm * 4.4 * s * (rå[2] + 0.42 * k));
       kerne.material.color.setRGB(farve[0], farve[1] * 0.92, farve[2] * 0.8);
-      kerne.material.opacity = 0.16 * varm + 0.75 * k;
+      kerne.material.opacity = (0.16 * varm + 0.7 * k) * blænd;
       skær.material.color.setRGB(farve[0], farve[1] * 0.85, farve[2] * 0.7);
-      skær.material.opacity = 0.05 * varm + 0.42 * k;
+      skær.material.opacity = (0.05 * varm + 0.34 * k) * blænd;
       sky.material.color.copy(skær.material.color);
-      sky.material.opacity = 0.13 * k;
+      sky.material.opacity = 0.11 * k * blænd * blænd;
       // Elektronerne: Hver gang en kugle går gennem en ring, blinker den
       const skridt = kuglerISekundet(ampere) * dt * AFSTAND;
       for (const [nr, r] of ringe.entries()) {
@@ -382,8 +400,8 @@ export function lavBord() {
       }
       spids.visible = led[0].visible;
       // Batteriernes skygger på bordet toner væk, når de løfter sig
-      const nær = (b, q) => 1 - THREE.MathUtils.smoothstep(b.g.position.distanceTo(q), 0.15, 1.6);
-      pynt?.skygger(batterier.map((b) => nær(b, b.hjem)), PLADS.map((px) => Math.max(...batterier.map((b) => nær(b, V.set(px, RØR.y, RØR.z))))));
+      const liggerDer = (b, q) => 1 - THREE.MathUtils.smoothstep(b.g.position.distanceTo(q), 0.15, 1.6);
+      pynt?.skygger(batterier.map((b) => liggerDer(b, b.hjem)), PLADS.map((px) => Math.max(...batterier.map((b) => liggerDer(b, V.set(px, RØR.y, RØR.z))))));
     },
   };
 }
