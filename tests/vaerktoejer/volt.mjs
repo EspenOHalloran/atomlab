@@ -1,0 +1,45 @@
+// Skærmbilleder af Volt og ampere: turens trin og laboratoriet (fuld grafik).
+// Brug: node tests/vaerktoejer/volt.mjs [pc|tablet|tablet-hoej|telefon|telefon-hoej] [scene …]   (tests/billeder/volt). BORD=gammel viser de simple former
+import { chromium, ADRESSE, ARGS, billedmappe } from '../hjaelp.mjs';
+const UD = billedmappe('volt');
+const BORD = process.env.BORD;
+const STØRRELSER = { pc: [1280, 800, false], tablet: [1340, 800, true], 'tablet-hoej': [800, 1340, true], telefon: [844, 390, true], 'telefon-hoej': [390, 844, true] };
+// trin: nummeret i turen. gør(l) stiller scenen op (l er atomlabTest.volt), og så spoles der s sekunder
+const fyld = (n) => `for (let i = 1; i < ${n}; i++) { l.lægI(); l.spol(1.6); }`;
+const SCENER = {
+  et: { trin: 1, gør: '', s: 2 },
+  to: { trin: 1, gør: fyld(2), s: 2 },
+  tre: { trin: 1, gør: fyld(3), s: 2 },
+  fire: { trin: 1, gør: fyld(4), s: 1.2 },
+  flyver: { trin: 1, gør: 'l.lægI();', s: 0.35, vent: 0 },
+  gaet: { trin: 2, gør: '', s: 3 },
+  tryk: { trin: 2, gør: 'l.spol(3); l.trykRing("efter");', s: 3 },
+  lab: { gør: 'l.antal(3);', s: 5 },
+  labtaet: { gør: 'l.antal(4); l.spol(4); l.tæt(true);', s: 4 },
+};
+const [størrelse = 'pc', ...navne] = process.argv.slice(2);
+const [w, h, touch] = STØRRELSER[størrelse];
+const b = await chromium.launch({ args: ARGS, fuldGrafik: true });
+const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+await Promise.all((navne.length ? navne : Object.keys(SCENER)).map(async (navn) => {
+  const p = await ctx.newPage();
+  p.on('pageerror', (e) => console.log('pageerror:', e.message));
+  p.on('console', (m) => { if (['error', 'warning'].includes(m.type())) console.log(m.type(), m.text().slice(0, 1500)); });
+  const s = SCENER[navn];
+  await p.goto(`${ADRESSE}/?test&scene=${navn}${BORD ? `&bord=${BORD}` : ''}#volt`);
+  await p.waitForFunction(() => globalThis.atomlabTest?.volt?.synlig?.(), null, { timeout: 60000, polling: 100 });
+  if (s.trin) {
+    await p.evaluate(async (n) => {
+      (await import('/js/fremgang.js')).markérForløb('volt', 'taget');
+      atomlabTest.volt.startTur();
+      document.querySelectorAll('#volt .fl-prik')[n - 1]?.click();
+    }, s.trin);
+  }
+  await p.waitForTimeout(1500);
+  await p.evaluate(([kode, sek]) => { const l = atomlabTest.volt; new Function('l', kode)(l); l.spol(sek); }, [s.gør, s.s]);
+  if (s.vent !== 0) await p.waitForTimeout(s.trin ? 2500 : 800);
+  await p.screenshot({ path: `${UD}/${størrelse}-${navn}${BORD ? `-${BORD}` : ''}.png` });
+  await p.close();
+}));
+await b.close();
+console.log('færdig', størrelse);
