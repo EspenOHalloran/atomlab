@@ -76,3 +76,6 @@
   - *Ild:* Åbn `?maal#ild`, vent 10 sekunder, til bordet står der, og tryk "Kopiér" (uden "Nulstil", for det er starten, der måles). Før: 498 ms.
   - *Kasserne:* Åbn `?maal&forloeb=kuglen#kvante`, og tag turen til trin 4 ("Bind sammen"). Tryk "Nulstil", så "Næste ›" til kasserne, og "Kopiér", når de står der. Før: 220 ms.
   - *Svar også på:* Så du noget hakke? Et kort stop, mens skærmen er tom, er i orden.
+- **V. Volt og ampere** (ny, 31. december 2026, Tab A11, ca. 5 minutter)
+  - *Måling (dig alene):* Åbn `?maal#volt`, tag hele turen, træk et par batterier frem og tilbage, og tryk "Kopiér". Hakker det, når lampen tænder?
+  - *Med din søn:* Bliver han overrasket, når lyset vokser frem? Kan han tælle kuglerne gennem ringen? *Spørg:* Hvad er forskellen på volt og ampere, og bliver strømmen brugt op i lampen?

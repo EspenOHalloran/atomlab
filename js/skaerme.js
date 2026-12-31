@@ -18,6 +18,7 @@ export const SKÆRME = [
   { id: 'reaktor', verden: 'kerner', titel: 'Reaktoren', modul: './reaktor.js', status: 'færdig', høj: true },
   { id: 'liv', verden: 'liv', titel: 'Liv', modul: './liv.js', status: 'prøve', høj: true },
   { id: 'begyndelsen', verden: 'liv', titel: 'Begyndelsen', modul: './begyndelsen.js', status: 'prøve', høj: 'tung' },
+  { id: 'volt', verden: 'elektricitet', titel: 'Volt og ampere', modul: './volt.js', status: 'prøve', høj: true },
   { id: 'batteri', verden: 'elektricitet', titel: 'Batteriet', modul: './batteri.js', status: 'færdig', høj: true },
   { id: 'lys', verden: 'elektricitet', titel: 'Lys og farver', modul: './lys.js', status: 'prøve', høj: true },
   { id: 'strom', verden: 'elektricitet', titel: 'Strøm og magneter', modul: './strom.js', status: 'prøve', høj: true },

@@ -1,6 +1,6 @@
 # Drejebog: Volt og ampere
 
-*Skrevet 30. december 2026, **lavet af Opus xhigh i stedet for Fable**. Jeres ord: "en ekstremt pædagogisk og flot 3d animation der forklarer forholdet mellem strømstyrke, spænding og effekt. Og evt ohms lov mv." (25. december) og "Start den nu" (30. december). Fakta: [fakta-volt-og-ampere.md](fakta-volt-og-ampere.md). Spørgsmålene til jer står i afsnit 10. **Intet er bygget. Der bygges først, når I har sagt go.***
+*Skrevet 30. december 2026, **lavet af Opus xhigh i stedet for Fable**. Jeres ord: "en ekstremt pædagogisk og flot 3d animation der forklarer forholdet mellem strømstyrke, spænding og effekt. Og evt ohms lov mv." (25. december) og "Start den nu" (30. december). Fakta: [fakta-volt-og-ampere.md](fakta-volt-og-ampere.md). Spørgsmålene til jer står i afsnit 10. **PR 1 er lavet 31. december 2026 ([plan-volt.md](plan-volt.md)).***
 
 ## 1. Kernesætningen
 *Efter fem minutter kan brugeren sige:*
@@ -138,7 +138,7 @@ Fem trin, to gæt. Turens `om`: *"hvad volt, ampere, ohm og watt er"* ("En tur i
 | **4. Laboratoriet** | De to borde, udfordringer, kort og ord |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde |
 
-Orkestratoren skønnede ca. tre sessioner. **Fem er mere realistisk:** Strøm og magneter tog også fem (1, 2, 3a, 3b og 4) og så bordet i Blender oveni. Prompten til den første: [prompt-volt-1.md](prompt-volt-1.md).
+Orkestratoren skønnede ca. tre sessioner. **Fem er mere realistisk:** Strøm og magneter tog også fem (1, 2, 3a, 3b og 4) og så bordet i Blender oveni. Prompten til den første: [prompt-volt-1.md](arkiv/prompt-volt-1.md).
 
 **Valgt fra:** parallelle kredsløb (kæden kan ikke dele sig, og det er en ny idé), lysdioder og vekselstrøm i turen, transformere og statisk elektricitet. Parallelle kredsløb er den bedste udvidelse senere.
 

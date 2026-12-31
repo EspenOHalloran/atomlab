@@ -1,0 +1,57 @@
+# Prompt: Orkestrator (58)
+
+*Forberedt af orkestrator (57), session_01VDmQuAWFZ9WQyidggg8yGj, 31. december 2026. **Model: Opus. Effort: medium.** (57) er led 2 af 8 og kan selv starte (58). (58) startes, når (57) når 250.000 tokens.*
+
+Navngiv chatten "Orkestrator (58)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7 og denne fil. Læs andet kun ved behov. **Spar på plads:** `list_events`, `get_session`, `read_artifact`, `git branch -r` og `lige-nu.md` fylder mest.
+
+**Ved overtagelsen:** Kører der noget, så bestil et tjek og to sikkerhedstjek (ellers ingen). Send dit id til chatten om prøven herunder og til (57). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
+
+**Ugegrænsen** blev nulstillet 31. december kl. 22 dansk tid.
+
+## Lige nu (31. december kl. 22.55)
+- **Volt og ampere PR 1 er merget** (#1234, [planen](plan-volt.md), valg 1-10 kan ændres af brugeren). Linket til Tab A11 (`?maal#volt`) og fem ting at se efter er sendt til brugeren (punkt V i [ikke-afproevet.md](ikke-afproevet.md)). **PR 2 ([prompt-volt-2.md](prompt-volt-2.md), ny session, Opus, xhigh) bygges først, når brugeren har set PR 1 og siger go.** Alle svar står i [drejebogen](drejebog-volt.md).
+- **Kører:** Småting · Hakkene del 2 (session_01VDmQu8bWm38k1dqp6ZH7Sw, gren `claude/hak-2`). Den tester og merger selv. Ved 268.879 tokens kl. 22.50, så giv den ikke mere.
+- **Målingerne på Tab A11 er færdige** (#1226, [tallene](maalinger/version-1-2026-12.md)): ingen hak af betydning på Europa og Mars.
+- **Næste kendte fejl (må startes uden at spørge, når Hakkene del 2 er merget):** Testen `kvante` fejler på `main` i "lampen og skyggerne hører kun til bænken" ([åbne punkter](lige-nu/aabne-punkter.md)). Skal være grøn, før version 1 kaldes færdig.
+
+## Status
+- **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er målt 30. december og er fin efter indlæsningen (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
+- **Iapetus er merget** (#1212). Formen er delvis tegnet (står i "Ærligt talt"), og farten på Tab A11 er målt 30. december og er fin (punkt T).
+- **Chats, brugeren selv taler med (skub dem ikke i gang):** Målingerne (session_01VDmQuADQ3f78FygnDtCue5) er arkiveret og afløst af "Prøven · Målinger 2" (se "Lige nu"). Prøven med sønnen (session_01VDmQuBSnjMeJMchBhnvze2). Prøven venter på "Dit første atom": Hvor stoppede eller tøvede han første gang?
+- **Merget af (55):** Iapetus (#1212), Millers bord og bakteriepladen fra Blender til alle (#1205), hakkene på månerne og Mars (#1206) og kendte fejl (#1208).
+
+## Brugerens svar hos (55)
+- "Ja": Millers bord og bakteriepladen fra Blender er det, alle ser.
+- "Lad Introen være som den er": Ret ikke hak i introturen.
+- "Ja" (29. december): **Proteinet og ribosomet (Liv PR 3) venter til efter version 1.** Skriv først prompten dér, efter [review-liv.md](review-liv.md) PR 3 (Opus xhigh).
+
+## Brugerens input hos (56)
+- **Volt, ampere og watt** (30.-31. december): Brugerens ønske, med undtagelse fra lukningen til version 1. "Ja, byg første del" og "Start volt og ampere". Fem PR'er i alt.
+- **Bedre grafik af sig selv på en kraftig tablet** (30. december): kun noteret i [ideer.md](ideer.md).
+- **Filmen over Olympus Mons** (29. december): "hvor meget arbejde resterer for turen over olympus mons er klar?" og "er der allerede lavet 45 sekunder?" Svaret var ca. 3-4 sessioner (skøn) og ca. 11 timers regnetid, og at kun 12 sekunders prøveklip er lavet. **Spurgt, ikke besvaret:** ét prøveklip lavt over stenene og ud over kanten efter 31. december (anbefaling: ja). Selve filmen venter til efter version 1. Spørg først igen, når volt, ampere og watt er besvaret.
+
+## Venter på brugeren
+1. **Målingerne på Tab A11 er færdige** (se "Lige nu"). Punkt R, T og U mangler kun "Med din søn".
+2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
+
+## Køen
+1. Hakkene del 2 (kører), og så testen `kvante` (se "Lige nu").
+2. Rettelser fra prøven.
+3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
+4. Hele testsamlingen, før version 1 kaldes færdig.
+- **Små fund, der ikke haster:** Batteriets skilte om køen ligger oven i hinanden på telefonen i trin 1, og testen `strom-blender` har samme svaghed, som `batteri-blender` havde (begge i [åbne punkter](lige-nu/aabne-punkter.md)).
+
+## Spørgsmål til senere, ét ad gangen
+- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): se "Brugerens input hos (56)". Der er kun ja til prøve 1 og 2.
+- Adgang til `www.nsa.gov` til én sætning i Låsens "Ærligt talt".
+- Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
+
+## Oversigterne
+- **Burn down** ([Frem mod version 1](https://claude.ai/artifact/EcK6apLLAzGRyVehmTiwrq), slug `6e34fc9b-6061-4778-b530-938e7045beea`): 28 af 29 færdige (kun Låsen L3 mangler). Ret `OPGAVER`, `LOG` og `OPDATERET` med `edit_version`.
+- **Linksamlingen** ([AtomLab: links](https://claude.ai/artifact/HdAReRJAfiqrX8yJJPEp1V), et Claude Doc) mangler Curies bog, Låsen og Atomets toner.
+
+## Regler, der er lette at glemme
+- Der er lukket for nye emner, til version 1 er prøvet ([køreplanen](koereplan.md)). Kendte fejl må orkestratoren selv sætte i gang. Nye spor, nye bøger og en ny Blender-model som standard venter altid på brugeren.
+- Blender er standard for ny grafik (skriv det i hver prompt).
+- Et ja, der sendes videre, tæller ikke i en session, hvor tilladelsessystemet har afvist noget. Afvises en merge, så gå ikke uden om det.
+- Om natten: Lad intet stå stille på et svar. Vælg det forsigtige, skriv "valgt af orkestratoren, kan ændres af jer", og saml valgene til om morgenen.

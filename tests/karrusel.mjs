@@ -20,8 +20,8 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const VERDENER = ['kerner', 'atomer', 'kemi', 'liv', 'elektricitet', 'rummet', 'biblioteket', 'ture'];
 // Dele, der ikke står i "Din fremgang": Biblioteket og Kvantefysik (til turen kommer i PR 2, 20. november 2026)
 const UDEN_FREMGANG = ['ordbog', 'gaader', 'opdagelser'];
-const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
-const ANTAL_TURE = 36; // rettes, når der kommer en ny tur
+const DELE = { kerner: ['fusion', 'reaktor'], atomer: ['vaerksted', 'system', 'kvante'], kemi: ['molekyler', 'ild'], liv: ['liv', 'begyndelsen'], elektricitet: ['volt', 'batteri', 'lys', 'strom'], rummet: ['solsystem', 'kosmos'], biblioteket: ['ordbog', 'gaader', 'opdagelser'], ture: [] };
+const ANTAL_TURE = 37; // rettes, når der kommer en ny tur
 // ---------- Rækkefølgen og kravene (ren data) ----------
 {
   const med = (...ider) => (id) => ider.includes(id);
@@ -39,7 +39,7 @@ const ANTAL_TURE = 36; // rettes, når der kommer en ny tur
   tjek('kravene: hver tur står efter den, den bygger på, og før-linket i turen siger det samme', Object.entries(TUR_KRAV).every(([id, før]) => nr(før) >= 0 && nr(før) < nr(id))
     && FORLØB.every((f) => !f.før || (f.før.id === TUR_KRAV[f.id] && f.før.del === forløbMed(f.før.id).del)));
   tjek('turlinjen: en taget tur springes over, og Kernerne (ingen ture) får den næste i det hele taget', turTilVerden('rummet', med()).tur.id === 'overblik'
-    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('batteri')).tur.id === 'stregkode' && turTilVerden('elektricitet', med('batteri', 'stregkode')).tur.id === 'naalen' && turTilVerden('elektricitet', med('batteri', 'stregkode', 'naalen')).tur.id === 'foerste-atom');
+    && turTilVerden('rummet', med('overblik')).tur.id === 'staa-paa-maanerne' && turTilVerden('kerner', med('foerste-atom')).tur.id === 'striber' && turTilVerden('elektricitet', med('volt')).tur.id === 'batteri' && turTilVerden('elektricitet', med('volt', 'batteri')).tur.id === 'stregkode' && turTilVerden('elektricitet', med('volt', 'batteri', 'stregkode', 'naalen')).tur.id === 'foerste-atom');
   const igen = turTilVerden('rummet', alle);
   tjek('turlinjen: er alle ture taget, vises verdenens første igen', igen.igen && igen.tur.id === 'overblik' && turTilVerden('kerner', alle).igen);
   const start = ider(overraskBlandt(med()));
@@ -223,7 +223,7 @@ for (const [navn, opts] of størrelser) {
       await p.evaluate(() => { location.hash = ''; });
       await p.waitForFunction(() => !document.getElementById('menu').classList.contains('skjult'));
     }
-    tjek('pc: alle dele i Elektricitet åbner fra feltet (Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'batteri,lys,strom', åbnet.join());
+    tjek('pc: alle dele i Elektricitet åbner fra feltet (Volt og ampere, Batteriet, Lys og farver og Strøm og magneter)', åbnet.join() === 'volt,batteri,lys,strom', åbnet.join());
     tjek('pc: tilbage i menuen står Elektricitet forrest', (await venMidt('elektricitet')) === 'elektricitet', await midt());
   }
 
@@ -393,8 +393,8 @@ for (const [navn, opts] of størrelser) {
   await landet();
   await p.click('.tur-start');
   let iGang = true;
-  try { await p.waitForFunction(() => location.hash === '#batteri' && document.querySelector('#batteri.i-forløb .forløb-linje'), null, { timeout: 60000 }); } catch { iGang = false; }
-  tjek(`${navn}: et tryk på turlinjen starter turen (Batteriet)`, iGang);
+  try { await p.waitForFunction(() => location.hash === '#volt' && document.querySelector('#volt.i-forløb .forløb-linje'), null, { timeout: 60000 }); } catch { iGang = false; }
+  tjek(`${navn}: et tryk på turlinjen starter turen (Volt og ampere)`, iGang);
   await p.evaluate(() => { location.hash = ''; });
 
   // En klaret del får ✓, og "Din fremgang" viser tallene
@@ -405,12 +405,12 @@ for (const [navn, opts] of størrelser) {
     localStorage.removeItem('atomlabKosmosSet'); // "Overrask mig" kan have valgt turen i Kosmos ovenfor, og så er ét fænomen besøgt
   });
   const menuKlar = async () => { await p.reload(); await p.waitForFunction(() => document.getElementById('menu').dataset.midt && !document.getElementById('henter')); };
-  // Elektricitet: Batteriets opgaver er klaret, men turene i Lys og farver og Strøm og magneter mangler, så verdenen har intet ✓ endnu
+  // Elektricitet: Batteriets opgaver er klaret, men turene i Volt og ampere, Lys og farver og Strøm og magneter mangler, så verdenen har intet ✓ endnu
   await menuKlar();
   const halv = await p.evaluate(() => ({ batteri: document.querySelector('#menu a[href="#batteri"]').classList.contains('klaret'), lys: document.querySelector('#menu a[href="#lys"]').classList.contains('klaret'),
     verden: document.querySelector('#menu .verden[data-verden="elektricitet"]').classList.contains('klaret'), ikon: document.querySelector('.menu-ikon[data-verden="elektricitet"]').classList.contains('klaret') }));
   tjek(`${navn}: er kun Batteriet klaret, har Elektricitet intet ✓ endnu`, halv.batteri && !halv.lys && !halv.verden && !halv.ikon, JSON.stringify(halv));
-  await p.evaluate(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ ...JSON.parse(localStorage.getItem('atomlabFremgang')), forløb: { stregkode: { taget: 1 }, naalen: { taget: 1 } } })));
+  await p.evaluate(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ ...JSON.parse(localStorage.getItem('atomlabFremgang')), forløb: { volt: { taget: 1 }, stregkode: { taget: 1 }, naalen: { taget: 1 } } })));
   await menuKlar();
   const klaret = await p.evaluate(() => {
     const efter = (el) => getComputedStyle(el, '::after').content;

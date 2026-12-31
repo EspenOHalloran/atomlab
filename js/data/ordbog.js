@@ -639,7 +639,7 @@ export const ORDBOG = [
   // coulomb (SI): energien pr. ladning. "Skubber" er forenklingen, og den præcise sætning står bagefter
   {
     id: 'spaending', ord: 'Spænding',
-    former: ['spænding', 'spændingen', 'spændinger'],
+    former: ['spænding', 'spændingen', 'spændinger', 'volt'],
     tekst: 'Hvor hårdt elektronerne i en ledning bliver skubbet, fx af et batteri eller en generator. Den måles i volt (V). Mere præcist er det, hvor meget energi hver elektron får med sig på vejen rundt.',
   },
   {
@@ -1157,7 +1157,7 @@ export const ORDBOG = [
   // Strøm og magneter, turens trin 1 (docs/fakta-strom-og-lys.md afsnit 2). Kun i turene, for "strøm" står rigtig mange steder.
   {
     id: 'stroem', ord: 'Strøm', kunI: '.fl-tekst',
-    former: ['strøm', 'strømmen'],
+    former: ['strøm', 'strømmen', 'ampere'],
     tekst: 'Elektrisk ladning, der flytter sig. I en ledning af metal er det elektroner, der bliver skubbet frem i en lang række. Man måler strøm i ampere: 1 ampere er ca. 6 milliarder milliarder elektroner i sekundet.',
   },
   // Strøm og magneter, turens trin 4 (docs/fakta-strom-og-lys.md afsnit 5). Kun i den del, for "spole" er også at spole tiden.

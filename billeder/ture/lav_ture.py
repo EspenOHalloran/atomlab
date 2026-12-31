@@ -46,6 +46,7 @@ T = {
     'fejlen': dict(fil='fejlen-4b', x=.46, y=.42, r=.28, fyld=.95, gamma=1.2),
     'begyndelsen': dict(fil='begyndelsen-2b', x=.5, y=.47, r=.33, fyld=.82),
     # Elektricitet
+    'volt': dict(fil='volt-2b', x=.5, y=.385, r=.37, fyld=.97, gamma=1.15),
     'batteri': dict(fil='batteri-1b', x=.5, y=.39, r=.46, fyld=.98),
     'stregkode': dict(fil='stregkode-gammel', x=.63, y=.28, r=.33, fyld=.95, styrke=1.1),
     'naalen': dict(fil='naalen-gammel', x=.46, y=.40, r=.42, fyld=.95, gamma=1.15),

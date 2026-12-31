@@ -215,7 +215,7 @@ function åbnSkærm(ny, modul, sted) {
 // Paneler, der kan rulles, toner ud forneden, så man kan se, at der er mere (rullebjælkerne er skjult).
 // følgRulning(rod) holder øje med panelerne i rod. Kaldes ved start og ved hvert skærmskift (en skærm, der er hentet
 // senere, har lavet nye paneler, 10a). Paneler, den allerede kender, springes over.
-const RULLEPANELER = '.side-panel, .byg, .fane, .system-kort, .dialog, .ordbog-liste, #menu, #fusion, #reaktor, #batteri, #liv, #begyndelsen, #ild, #kvante, #lys, #strom, #solsystem, #kosmos';
+const RULLEPANELER = '.side-panel, .byg, .fane, .system-kort, .dialog, .ordbog-liste, #menu, #fusion, #reaktor, #batteri, #liv, #begyndelsen, #ild, #kvante, #lys, #volt, #strom, #solsystem, #kosmos';
 const rullepaneler = new Set();
 const tjekRulning = (el) => el.classList.toggle('mere', el.scrollHeight - el.scrollTop - el.clientHeight > 8);
 let rulleVenter = false;
@@ -274,6 +274,8 @@ function fremgangPrDel() {
   ud.kvante = { løst: ['striber', 'toner', 'bakken', 'kuglen', 'laasen'].filter((id) => fremgang.forløbTaget(id)).length, ialt: 5, slags: 'ture' };
   // Lys og farver har ingen opgaver endnu, kun turen
   ud.lys = { løst: fremgang.forløbTaget('stregkode') ? 1 : 0, ialt: 1, slags: 'ture' };
+  // Volt og ampere har ingen opgaver endnu, kun turen
+  ud.volt = { løst: fremgang.forløbTaget('volt') ? 1 : 0, ialt: 1, slags: 'ture' };
   // Strøm og magneter har ingen opgaver endnu, kun turen
   ud.strom = { løst: fremgang.forløbTaget('naalen') ? 1 : 0, ialt: 1, slags: 'ture' };
   for (const id of ['solsystem', 'kosmos']) {

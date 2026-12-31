@@ -1,5 +1,12 @@
 # Historik: Strøm og magneter
 
+Flyttet 31. december 2026 (efter Volt og ampere PR 1):
+
+**Senest lavet (drejebogen til den nye del "Volt og ampere", 30. december 2026, kun dokumenter):** Jeres ord: "Start den nu" (en undtagelse fra lukningen for nye emner).
+- **[drejebog-volt.md](../../drejebog-volt.md)** (turen i fem trin, laboratoriet, udseendet og fem PR'er) og **[fakta-volt-og-ampere.md](../../fakta-volt-og-ampere.md)**. Lavet af Opus xhigh i stedet for Fable.
+- **Kernesætningen:** "Volt skubber, ohm bremser, og ampere er det, der løber. Volt gange ampere er watt: hvor meget energi lampen får hvert sekund."
+- **Intet er bygget.** Næste skridt er jeres svar på de fem spørgsmål i drejebogens afsnit 10. Derefter [prompten til PR 1](../../prompt-volt-1.md) i en ny session (Opus, xhigh).
+
 Flyttet 30. december 2026 (efter drejebogen til Volt og ampere):
 
 **Senest lavet (bordet fra Blender for alle, 23. december 2026, status prøve, nr. 66 i [Ikke afprøvet](../ikke-afproevet-25-dec-2026.md)):** Jeres valg samme dag: "Brug Blender-bordet, det kører glat på Tab A11".
