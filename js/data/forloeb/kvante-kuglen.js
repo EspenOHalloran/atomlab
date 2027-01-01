@@ -30,7 +30,7 @@ export const KUGLEN = {
       gør: 'Træk pilen ned til den gule ring, så den er vandret, og tryk Mål. Så måles der 20 gange.',
       så: 'Hver måling gav 0 eller 1, aldrig noget midt imellem. En vandret pil giver ca. halvt af hver.',
       mereSpørg: 'Er pilen så både 0 og 1?',
-      mere: 'Ikke helt. Den peger i én bestemt retning, og retningen bestemmer chancen for 0 og 1. Peger den mellem op og ned, hedder det superposition. Først målingen giver 0 eller 1, og bagefter peger pilen på svaret.',
+      mere: 'Ikke helt: Den peger i én bestemt retning, som afgør chancen for 0 og 1. Mellem op og ned hedder det superposition. Først målingen giver 0 eller 1, og bagefter peger pilen på svaret.',
       ord: ['superposition'],
     },
     {
