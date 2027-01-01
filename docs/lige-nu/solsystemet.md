@@ -1,10 +1,10 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 1. januar 2027 (Olympus-filmen, session 1b).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 1. januar 2027 (Olympus-filmen, session 2).*
 
 **Senest lavet (29. december 2026): Triton ved Neptun** (status **prøve**, punkt U i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md), [fakta](../fakta-solsystemet/del6b-triton.md)). Tritons bane med to pile (Neptun drejer den ene vej, Triton kredser den anden), et besøg ved Triton med Voyagers kort og de to gejsere i rigtig størrelse, og flybyen har nu seks stop (de to nye er godkendt af orkestratoren, kan ændres af jer). Farten er ikke målt på Tab A11. **Kan ændres af jer:** Gejserne er tynde streger på tabletten, fordi de har den rigtige størrelse.
 
-**Filmen over Olympus Mons** (Blender, [planen](../plan-olympus-film.md), jeres go 1. januar 2027, fire sessioner): **Session 1 er færdig:** turen over kanten og ned langs klippevæggen ([klippet, 11 sekunder](../blender-proeve/olympus-vaeggen-klip-1920x1080.mp4)). **Næste: session 2**, sletten og skrænten ([prompten](../prompt-olympus-film-2.md)). Intet er ændret i programmet.
+**Filmen over Olympus Mons** (Blender, [planen](../plan-olympus-film.md), jeres go 1. januar 2027, fire sessioner): **Session 1 er færdig:** turen over kanten og ned langs klippevæggen ([klippet, 11 sekunder](../blender-proeve/olympus-vaeggen-klip-1920x1080.mp4)). **Session 2 er klar til at blive regnet:** skrænten er flyttet til nordsiden, hvor morgensolen rammer, og banerne og stillbillederne er lavet. **Næste: session 2b**, regn de to klip ([prompten](../prompt-olympus-film-2b.md)). Intet er ændret i programmet.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 

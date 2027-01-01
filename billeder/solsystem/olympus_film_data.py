@@ -27,6 +27,7 @@ OMR = {
     'skraent': ((23.55, 20.15, -139.0, -136.45), .45, 26, (21.75, -137.85)),
     'caldera': ((19.45, 17.05, -134.55, -132.0), .25, 22, (18.25, -133.3)),
     'flanke': ((19.1, 16.5, -139.7, -137.2), .5, 20, (18.2, -137.9)),
+    'nord': ((24.3, 22.3, -137.5, -135.0), .3, 26, (23.28, -136.2)),  # skrænten mod nord (filmen, session 2): om morgenen får den lys fra siden
 }
 # Fejlpletter i calderaens striber (række, søjle, radius i pixel på 120 m), fundet på et skyggebillede
 PLETTER = {'caldera': [(210, 565, 34), (890, 665, 46), (1025, 682, 24), (715, 232, 24), (655, 8, 12), (210, 556, 30)]}

@@ -60,12 +60,12 @@ def hent(D, navn):
     return f
 
 
-def sol(D, navn):
+def sol(D, navn, bredde=17.8, mappe='hirise'):
     """Solens retning (kompas) og afstand fra lodret (radianer) i billedet, regnet ud af årstiden (Ls) og klokken i PDS-beskrivelsen."""
     import re, urllib.request
-    f = f'{D}/hirise/{navn}.LBL'
+    f = f'{D}/{mappe}/{navn}.LBL'
     if not os.path.exists(f): urllib.request.urlretrieve(f'{URL[9:]}{navn}_RED/{navn}_RED.LBL', f)
-    t = open(f, errors='replace').read(); v = lambda n: float(re.search(r'\b' + n + r'\s*=\s*([-\d.]+)', t)[1]); d = math.asin(math.sin(math.radians(25.19)) * math.sin(math.radians(v('SOLAR_LONGITUDE')))); h = math.radians((v('LOCAL_TIME') - 12) * 15); b = math.radians(17.8)
+    t = open(f, errors='replace').read(); v = lambda n: float(re.search(r'\b' + n + r'\s*=\s*([-\d.]+)', t)[1]); d = math.asin(math.sin(math.radians(25.19)) * math.sin(math.radians(v('SOLAR_LONGITUDE')))); h = math.radians((v('LOCAL_TIME') - 12) * 15); b = math.radians(bredde)
     inc = math.acos(math.sin(b) * math.sin(d) + math.cos(b) * math.cos(d) * math.cos(h)); print(f"{navn}: afstand fra lodret {math.degrees(inc):.1f}, i beskrivelsen {v('INCIDENCE_ANGLE'):.1f}", flush=True); return math.atan2(-math.cos(d) * math.sin(h), math.sin(d) * math.cos(b) - math.cos(d) * math.sin(b) * math.cos(h)), math.radians(v('INCIDENCE_ANGLE'))
 
 
