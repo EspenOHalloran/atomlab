@@ -87,6 +87,23 @@ def _klippe(W, tone, u0, v0, d, O, eu, ev, ew, w0, E, gd, zb, zh, zt, tab, zlo, 
 
 
 @njit(parallel=True, fastmath=True)
+def _støt(W, u0, v0, d):
+    """Siderne, der går lige ind i væggen, bliver til ujævn klippe, der skråner ca. 55-75 grader. Uden det blev udhæng til flade, stribede forhæng."""
+    n = W.shape[0]
+
+    def fald(i, j): u, v = u0 + j * d, v0 + i * d; return d * min(max(2.3 + 1.5 * _støj(u / 1.7, v / 1.7, 61) + 1.1 * _støj(u / .5, v / .5, 62), 1.45), 4.)
+    for i in prange(n):
+        for j in range(1, n): W[i, j] = max(W[i, j], W[i, j - 1] - fald(i, j))
+        for j in range(n - 2, -1, -1): W[i, j] = max(W[i, j], W[i, j + 1] - fald(i, j))
+    for b in prange(n // 64 + 1):  # 64 søjler ad gangen, så hukommelsen læses i rækkefølge
+        j0, j1 = b * 64, min(n, b * 64 + 64)
+        for i in range(1, n):
+            for j in range(j0, j1): W[i, j] = max(W[i, j], W[i - 1, j] - fald(i, j))
+        for i in range(n - 2, -1, -1):
+            for j in range(j0, j1): W[i, j] = max(W[i, j], W[i + 1, j] - fald(i, j))
+
+
+@njit(parallel=True, fastmath=True)
 def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant):
     """Støv og ur lægger sig i hylderne og kløfterne. W: klippen (bliver til den færdige flade), L: klippen glattet over nogle meter."""
     n = W.shape[0]
@@ -115,7 +132,7 @@ class Flade:
             return w
         w0 = løs(land); FW = w0 if grov is None else løs(grov); kant = kant if grov else 1e-3; P = s.p(U, V, w0); e = E(P[..., 0], P[..., 1]); ind = np.full_like(U, 1e3) if fri is None else fri(P[..., 0], P[..., 1]); zb, zh, zt = lagene; zlo = zb[0]; tab = np.searchsorted(zb, zlo + np.arange(int((zb[-1] - zlo) * 10)) / 10 + .05, side='right') - 1; tab = np.clip(tab, 1, len(zh) - 2)
         s.w0, s.e, s.gd = w0, e, gd; s.H = np.empty((N, N), np.float32); s.tone = np.empty((N, N), np.float32); s.kl = np.empty((N, N), np.float32)
-        _klippe(s.H, s.tone, s.u0, s.v0, d, s.O, s.eu, s.ev, s.ew, w0, e, gd, zb, zh, zt, tab.astype(np.int64), zlo, A, B, .16); m = N // 8; c = s.H[:m * 8, :m * 8].reshape(m, 8, m, 8).mean((1, 3)); L = nd.gaussian_filter(np.maximum(c, -4.5), (5.0 / (8 * d), 2.6 / (8 * d)), mode='nearest')
+        _klippe(s.H, s.tone, s.u0, s.v0, d, s.O, s.eu, s.ev, s.ew, w0, e, gd, zb, zh, zt, tab.astype(np.int64), zlo, A, B, .16); _støt(s.H, s.u0, s.v0, d); m = N // 8; c = s.H[:m * 8, :m * 8].reshape(m, 8, m, 8).mean((1, 3)); L = nd.gaussian_filter(np.maximum(c, -4.5), (5.0 / (8 * d), 2.6 / (8 * d)), mode='nearest')
         s.L = L; _ur(s.H, s.kl, L, e, w0, FW, ind, s.u0, s.v0, d, gd, kant)
 
     def p(s, u, v, w): return s.O + np.asarray(u)[..., None] * s.eu + np.asarray(v)[..., None] * s.ev + np.asarray(w)[..., None] * s.ew

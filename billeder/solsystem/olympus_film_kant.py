@@ -23,7 +23,7 @@ FELTER = (.01, .06, .6)       # m mellem punkterne: 82 m, 490 m og 4,9 km
 SOL = (73, 13)                # kompas og højde. 4 grader højere end i prøve 2, for jorden hælder væk fra Solen før kanten
 FLADE = ((-45, 165), 45, 37)  # klippevæggens skrå felt: midten (m), retningen, den vender mod, og hældningen
 FLADENET = (.12, .04)         # m mellem punkterne i det grove (983 m) og det fine (328 m) skrå felt
-FLADEFEJL = .95               # hvor mange pixel trekanterne må være ved siden af i de skrå felter (.55 i de andre). Ved .55 blev det 19,7 mio. trekanter og over 14 GB
+FLADEFEJL = 1.15              # hvor mange pixel trekanterne må være ved siden af i de skrå felter (.65 i de andre). Ved .55 blev det 19,7 mio. trekanter og over 14 GB
 BAR = (.036, .082)             # hvor ru HiRISE-fotoet er, hvor klippen begynder at stikke frem, og hvor den er helt bar
 LAG = 8                       # et tal, der vælger lagene i klippen
 LUKKER = .17                  # hvor stor en del af billedets tid lukkeren er åben
@@ -174,7 +174,7 @@ HÅND = [(-15.5, 1.9, .85, 0, .6), (-12.4, -1.7, .62, 3, 2.1), (-9.2, 3.4, 1.15,
 
 # ---------- Scenen ----------
 class Kant(Nær):
-    def __init__(s, D, B, H, samples, b=None, kun=None, frø=11, grænse=.55, tau=.30, lag=.30, blød=True):
+    def __init__(s, D, B, H, samples, b=None, kun=None, frø=11, grænse=.65, tau=.30, lag=.30, blød=True):
         import bpy
         import lav_olympus_film as lf, olympus_film_blender as bl, olympus_film_data as da, olympus_film_hirise as hi, olympus_film_stenform as sf
         from PIL import Image
@@ -312,7 +312,7 @@ def billede(D, nr, B=1920, samples=64, navn='kant', **ekstra):
     return s
 
 
-def klip(D, B=1920, samples=16, hver=1, mappe='kant_klip', stop=None, **ekstra):
+def klip(D, B=1920, samples=9, hver=1, mappe='kant_klip', stop=None, **ekstra):
     """Hele klippet, ét billede ad gangen. Færdige billeder springes over, så det kan fortsætte. stop: sekunder, før kørslen slutter af sig selv."""
     from PIL import Image
     t0 = time.time(); ud = f'{D}/{mappe}'; os.makedirs(ud, exist_ok=True); n = len(bane()['s']) - 2; mangler = [i for i in range(0, n, hver) if not os.path.exists(f'{ud}/{i:04d}.png')]
