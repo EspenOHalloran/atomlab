@@ -2,7 +2,7 @@
 // Drejebogen er docs/drejebog-kvantecomputer.md afsnit 4, og det, der rører scenen, står i js/kvante-laas.js under samme trin-id.
 // Tallene er fra docs/fakta-kryptering.md. Fælderne: docs/erfaringer/fakta-faelder/kvantecomputer.md.
 // Lavet 25. december 2026: trin 1-3 (L1), trin 4 og 5 (L2a) og opsamlingen (L2b). Teksterne er valgt af orkestratoren 25. december 2026,
-// kan ændres af jer. Skriv aldrig, at en lås "ikke kan brydes", eller at RSA er brudt (docs/fakta-kryptering.md afsnit 5, 6 og 10).
+// kan ændres af jer. "Brugbar" genvej i trin 5 er med vilje (docs/eftersyn-omstridt-2027-01.md). Skriv aldrig, at en lås "ikke kan brydes", eller at RSA er brudt (docs/fakta-kryptering.md afsnit 5, 6 og 10).
 export const LÅSEN = {
   id: 'laasen',
   del: 'kvante',
@@ -40,7 +40,7 @@ export const LÅSEN = {
       id: 'tilbage',
       spørg: 'Nu den anden vej. Du kender kun låsens tal, 391. Hvilke to primtal er det lavet af?',
       gør: 'Drej hjulet, og prøv primtallene ét ad gangen, til der ikke er noget til rest.',
-      så: 'At gange tog ét forsøg, men at finde 17 og 23 igen tager syv, når man begynder med 2. Rigtige låse kan have 617 cifre. Så ville det tage mange millioner år med de metoder, der er offentligt kendt.',
+      så: 'At gange tog ét forsøg, men at finde 17 og 23 igen tager syv, når man begynder med 2. Rigtige låse kan have 617 cifre. Så ville det tage dagens computere mange millioner år med de metoder, der er offentligt kendt.',
       mereSpørg: 'Findes der ikke en genvej?',
       mere: 'Man har ledt i mange år. Rekorden er et tal med 270 cifre (september 2026). Men ingen har bevist, at der ikke findes en genvej.',
       ord: [],
@@ -64,7 +64,7 @@ export const LÅSEN = {
         ],
       },
       gør: 'Skift til den nye lås, og send så kassen.',
-      så: 'En låst kasse kan gemmes, til nogen en dag kan åbne den. Derfor er man i gang med at skifte til nye låse, og det hedder kvantesikker kryptering. De bygger på et andet regnestykke, som ingen kender en genvej til, heller ikke med en kvantecomputer.',
+      så: 'En låst kasse kan gemmes, til nogen en dag kan åbne den. Derfor er man i gang med at skifte til nye låse, og det hedder kvantesikker kryptering. De bygger på et andet regnestykke, som ingen kender en brugbar genvej til, heller ikke med en kvantecomputer.',
       mereSpørg: 'Har jeg selv en ny lås?',
       mere: 'Det har du måske. Hos firmaet Cloudflare brugte ca. tre ud af fire besøg fra mennesker en ny slags lås i slutningen af 2026. Den bruges sammen med en gammel, så begge skal åbnes.',
       ord: ['kvantesikker'],

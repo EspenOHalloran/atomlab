@@ -807,7 +807,7 @@ export const GÅDER = [
         overskrift: 'Hvordan finder vi ud af det?',
         spørg: 'Hvordan kan forskerne finde ud af, hvad mørk energi er?',
         måder: [
-          { tekst: 'Tegn et kort over galakserne', efter: 'DESI i Arizona har på fem år målt, hvor over 47 millioner galakser er. Svaret om mørk energi ventes i 2027.' }, // nr. 17-18
+          { tekst: 'Tegn et kort over galakserne', efter: 'DESI i Arizona har på fem år målt, hvor over 47 millioner galakser er. Hvad hele kortet siger om mørk energi, ventes i 2027.' }, // nr. 17-18
           { tekst: 'Find flere eksploderende stjerner', efter: 'Rumteleskopet Roman blev sendt op 30. august 2026. Det skal finde tusindvis af dem.' }, // nr. 20-21
           { tekst: 'Se, hvordan galakserne klumper sig sammen', efter: 'Jo mere mørk energi skubber, jo langsommere vokser klumperne. Det måler rumteleskopet Euclid, og de første svar ventes i 2027.' }, // nr. 19
         ],

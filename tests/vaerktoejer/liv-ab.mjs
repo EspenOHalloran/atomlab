@@ -26,7 +26,7 @@ for (const adresse of [process.env.FOER ?? 'http://localhost:8766', ADRESSE]) {
     V.renderer.setAnimationLoop(null);
     await (await import('/js/stjernehimmel.js')).hentMælkevej();
     window.skridt = (n) => { for (let i = 0; i < n; i++) { for (const f of V.opdateringer) f(0.05, 1); if (V.målAfstand != null) { V.kamera.position.sub(V.styring.target).setLength(V.målAfstand).add(V.styring.target); V.målAfstand = null; } } };
-    window.stil = (t) => { const L = atomlabTest.liv; if (t === 'ret') L.proteinStart('ret'); else if (t === 'ribosom') L.proteinStart('genet'); else if (t === 'kopien') { L.proteinStop(); L.gåTil('stige'); L.kopiLab(); } else if (t.startsWith('plade')) L.pladeLab(); else L.gåTil(t); skridt(70); };
+    window.stil = (t) => { const L = atomlabTest.liv; if (t === 'ret') L.proteinStart('ret'); else if (t === 'ribosom' || t === 'protein') L.proteinStart('genet'); else if (t === 'kopien') { L.proteinStop(); L.gåTil('stige'); L.kopiLab(); } else if (t.startsWith('plade')) L.pladeLab(); else L.gåTil(t); skridt(70); };
     window.tid = (hel, n = 8) => {
       const gl = V.renderer.getContext(), px = new Uint8Array(4);
       const t0 = performance.now();
@@ -42,6 +42,7 @@ for (const trin of TRIN) {
   for (const p of sider) {
     await p.evaluate((t) => stil(t), trin);
     if (trin.startsWith('plade')) await p.waitForFunction(() => atomlabTest.liv.plade?.()?.klar ?? true, null, { polling: 200 }); // (pladen fra Blender er hentet)
+    if (trin === 'protein') await p.evaluate(() => { const L = atomlabTest.liv; for (let i = 0; i < 400 && L.tilstandProtein() !== 'færdig'; i++) L.proteinSpol(0.5); L.proteinSpol(6); });
     if (trin === 'ribosom') { // (modellen er hentet, og der er to budbringere og 13 aminosyrer)
       await p.waitForFunction(() => (atomlabTest.liv.ribosom?.() ?? 'blender') === 'blender', null, { polling: 200 });
       await p.evaluate(() => { const L = atomlabTest.liv; for (let i = 0; i < 400 && L.tilstandProtein() !== 'oversæt'; i++) L.proteinSpol(0.5); L.proteinSpol(19.3); });

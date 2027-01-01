@@ -36,9 +36,10 @@ export const TRIN_PROTEIN = {
   },
   fold: {
     titel: 'Proteinet',
-    tekst: 'Ved ordet "stop" slipper ribosomet kæden, og den folder sig til en bestemt form. De aminosyrer, der skyr vand (gule), gemmer sig inde i midten. Fire kæder sammen bliver til ét hæmoglobin, der bærer ilt i dit blod.',
-    tal: [['Aminosyrer', '147'], ['Proteinet', 'β-kæden i hæmoglobin']],
-    nørd: { tekst: 'Den første aminosyre klippes af bagefter, så kæden i blodet har 146. Hæmoglobin har to β-kæder og to α-kæder, og det kan bære fire iltmolekyler (O₂).' },
+    // "De fleste": 55 af de 82 gule er gemt for vandet i den målte form (under 20 % af overfladen er fri), regnet på 2DN2
+    tekst: 'Ved ordet "stop" slipper ribosomet kæden, og den folder sig til en bestemt form. De fleste aminosyrer, der skyr vand (gule), gemmer sig inde i midten. Fire kæder sammen bliver til ét hæmoglobin, og de røde plader holder på ilten i dit blod.',
+    tal: [['Bygget', '147 aminosyrer'], ['Proteinet', 'β-kæden i hæmoglobin']],
+    nørd: { tekst: 'Cellen klipper den første aminosyre (M) af igen, så kæden i blodet har 146. Båndet er kædens ryg, og det snor sig i otte spiraler. Hæmoglobin har to β-kæder (violette) og to α-kæder (blågrå). Hver kæde har en rød plade, der hedder hæm. Midt i den sidder et jernatom, hvor ét iltmolekyle (O₂) kan sætte sig.' },
   },
   læs: {
     titel: 'Læs selv',
@@ -57,7 +58,7 @@ export const TRIN_PROTEIN = {
 export const OPGAVER_PROTEIN = [
   {
     id: 'liv-protein', titel: 'Se et gen blive til et protein', tip: 'Tryk "Se genet blive læst", og se det hele til ende (⏩ går hurtigere).',
-    fakta: 'Ribosomet bygger en kæde på 147 aminosyrer. Den første klippes af bagefter, og resten er β-kæden i hæmoglobin. Et typisk protein i din krop har ca. 375 aminosyrer.',
+    fakta: 'Ribosomet bygger en kæde på 147 aminosyrer. Den første klipper cellen af igen, og resten er β-kæden i hæmoglobin. Et typisk protein i din krop har ca. 375 aminosyrer.',
   },
   {
     id: 'liv-læs', titel: 'Læs de første 9 ord i genet', tip: 'Tryk "Læs selv", og find hvert ord i kodehjulet.',

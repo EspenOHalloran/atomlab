@@ -6,7 +6,9 @@
 // - 'oversæt': Ribosomet læser tre bogstaver ad gangen. En budbringer (tRNA) med den rigtige aminosyre kommer ind på
 //   pladsen til højre (A), kæden flytter over på den, og RNA'et rykker et ord til venstre. Den tomme budbringer
 //   flyver væk. Kæden vokser ud af toppen af ribosomet.
-// - 'fold': Ved stop slipper ribosomet kæden, og den folder sig. Aminosyrerne, der skyr vand, gemmer sig inde i midten.
+// - 'fold': Ved stop slipper ribosomet kæden, og den folder sig til β-kædens målte form (js/liv/haemoglobin.js). Det første M
+//   falder af. Kun HBB bliver foldet (begge kaldere giver HBB).
+// - 'færdig': De tre andre kæder i hæmoglobin kommer til (samlet, 0-1), og molekylet drejer langsomt.
 // - 'ret': "Skift et bogstav": begyndelsen af RNA'et ligger stille, og kæden står over den, én perle pr. ord.
 // - 'ord', 'vokser' og så 'fold' og 'færdig' (enkel = true): forløbet "Hvad står der i opskriften?" (js/liv-ordene.js).
 //   DNA'et (begge sider, lige ud, med bogstaverne på den side, man læser) og kæden over det, én perle pr. ord, der er
@@ -20,6 +22,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { hindeMateriale } from './celle.js';
 import { lavRibosom, lavBudbringer, vådtMateriale } from './ribosom.js';
+import { Baand, Foldning, lavKvartet, FARVE_BETA, SKALA } from './haemoglobin.js';
 import { BASE_FARVE } from './stige.js';
 import { U_FARVE } from './kodehjul.js';
 import { KODE, STOP, AMINOSYRER, SLAGS, tilRNA, kodoner, aminosyre } from '../data/liv/kode.js';
@@ -48,7 +51,10 @@ const P_TOP = new THREE.Vector3(-0.45, 4.9, -1.8);
 const STI_START = [[-0.35, 5.75, -1.65], [-0.5, 6.6, -1.4], [-0.6, 7.45, -1.2], [-0.6, 8.35, -1.1], [-0.6, 9.25, -1.0]]; // tunnelen op gennem ribosomet
 const KÆDE_MIDT = new THREE.Vector3(-1.5, 12.8, -0.6);
 const FOLD_MIDT = new THREE.Vector3(0, 7.5, 0);
-const FOLD_R = 3.6;
+const ANTAL_FOLDET = 146; // β-kæden uden det første M
+const FOLD_TID = 5; // sekunder
+const SAML = [1, 3]; // de tre andre kæder: ventetid og varighed i sekunder
+const R_FOLDET = 0.25; // byggestenene er lidt mindre i den foldede kæde, så båndet kan ses
 // Forløbet ('ord'): DNA'ets to sider lige ud, bogstaverne over den side, man læser, og kæden over dem
 const ORD_RYG_I = 0; // rygraden på den side, der bliver læst
 const ORD_RYG_II = -2.1; // den anden side
@@ -219,6 +225,8 @@ export class ProteinTegning {
     this.polymerase.scale.set(5.6, 3.1, 3.1);
     this.polymerase.position.set(-3.1, 0.4, 0);
     this.ribosom = lavRibosom();
+    this.bånd = null; // ryggen i den foldede kæde og de tre andre kæder (laves i lavHæm, når en kæde skal bygges)
+    this.kvartet = null;
     this.budbringere = [0, 1, 2].map(() => lavBudbringer(D, R_BASE, R_PERLE)); // P-pladsen (flyver væk fra E), A-pladsen og starten
     // Kopien: to ringe (hullet, hvor et bogstav skal sættes, og en fejl), lynlåsen og skiltet med fejlene
     const ringGeo = new THREE.TorusGeometry(1, 0.06, 8, LAV_KVALITET ? 32 : 48);
@@ -258,6 +266,8 @@ export class ProteinTegning {
     this.venter = false;
     this.p = 0;
     this.t = 0;
+    this.s = 0;
+    this.foldning = null;
     this.k = 0;
     this.u = 0;
     this.f = 3;
@@ -273,6 +283,7 @@ export class ProteinTegning {
   startAflæs(dna) {
     this.tøm();
     this.sætGen(dna);
+    this.lavHæm();
     this.ribosom.hent(() => this.tilstand !== 'tom');
     this.tilstand = 'aflæs';
     this.tegn();
@@ -283,6 +294,7 @@ export class ProteinTegning {
     this.tøm();
     this.sætGen(dna);
     this.manuel = manuel;
+    this.lavHæm();
     this.ribosom.hent(() => this.tilstand !== 'tom');
     this.tilstand = 'oversæt';
     this.k = 0;
@@ -381,6 +393,7 @@ export class ProteinTegning {
   // "Læs resten": kæden vokser fra de læste ord til hele proteinet (fx 147 byggesten) og folder sig bagefter
   læsResten(protein) {
     if (this.tilstand !== 'ord') return;
+    this.lavHæm();
     this.kæde = protein;
     this.t = 0;
     this.voksFra = this.ordPerler().length;
@@ -399,7 +412,7 @@ export class ProteinTegning {
       p.addScaledVector(ret, 0.88);
       this.foldFra.push(p.clone());
     }
-    this.foldTil = this.lavFold(protein);
+    this.foldning = new Foldning(this.foldFra, FOLD_MIDT);
     this.tilstand = 'vokser';
     this.skift();
   }
@@ -485,7 +498,10 @@ export class ProteinTegning {
     else if (this.tilstand === 'oversæt') this.kørOversæt(d);
     else if (this.tilstand === 'fold') this.kørFold(d);
     else if (this.tilstand === 'vokser') this.kørVokser(d);
-    else if (this.tilstand === 'færdig') this.indhold.rotation.y += ROLIG ? 0 : d * 0.15;
+    else if (this.tilstand === 'færdig') {
+      this.indhold.rotation.y += ROLIG ? 0 : d * 0.15;
+      this.s = ROLIG ? 1 : Math.min(1, this.s + d / (SAML[0] + SAML[1]));
+    }
     this.ribosom.opdater(dt, ['ud', 'oversæt'].includes(this.tilstand), this.tilstand === 'oversæt' || this.tilstand === 'fold');
     if (this.tilstand !== 'tom') this.tegn();
   }
@@ -521,8 +537,7 @@ export class ProteinTegning {
       if (this.ord[this.k] == null || KODE[this.ord[this.k]] === STOP) {
         this.tilstand = 'fold';
         this.t = 0;
-        this.foldFra = this.kædePladser();
-        this.foldTil = this.lavFold(this.kæde);
+        this.foldning = new Foldning(this.kædePladser(), FOLD_MIDT);
         this.skift();
         return;
       }
@@ -573,7 +588,7 @@ export class ProteinTegning {
   }
 
   kørFold(d) {
-    this.t = Math.min(1, this.t + d / 3.2);
+    this.t = Math.min(1, this.t + d / FOLD_TID);
     if (this.t >= 1) {
       this.tilstand = 'færdig';
       this.skift();
@@ -606,21 +621,53 @@ export class ProteinTegning {
     this.sti = sti;
   }
 
-  // Foldningen: aminosyrerne, der skyr vand, inderst, de ladede yderst. Retningen skifter langsomt langs kæden.
-  lavFold(protein) {
-    const orden = { skyr: 0, elsker: 1, plus: 2, minus: 2 };
-    const rang = [...protein].map((aa, i) => [orden[AMINOSYRER[aa].slags] + i * 1e-4, i]).sort((a, b) => a[0] - b[0]);
-    const rFor = new Array(protein.length);
-    rang.forEach(([, i], n) => { rFor[i] = FOLD_R * Math.cbrt((n + 0.5) / protein.length); });
-    const r = frø(11);
-    const ret = new THREE.Vector3(1, 0.3, 0.2).normalize();
-    return [...protein].map((_, i) => {
-      ret.x += (r() - 0.5) * 0.9;
-      ret.y += (r() - 0.5) * 0.9;
-      ret.z += (r() - 0.5) * 0.9;
-      ret.normalize();
-      return FOLD_MIDT.clone().addScaledVector(ret, rFor[i] + 0.3);
-    });
+  // Båndet og de tre andre kæder laves, når man trykker på noget, der bygger en kæde (ikke, når Liv åbnes)
+  lavHæm() {
+    if (this.kvartet) return;
+    this.båndMat = vådtMateriale();
+    this.bånd = new Baand(ANTAL_FOLDET, this.båndMat);
+    this.kvartet = lavKvartet();
+    this.kvartet.gruppe.position.copy(FOLD_MIDT);
+    this.indhold.add(this.bånd.mesh, this.kvartet.gruppe);
+  }
+
+  // Hvor langt de tre andre kæder er kommet (0-1)
+  get samlet() {
+    return THREE.MathUtils.clamp((this.s * (SAML[0] + SAML[1]) - SAML[0]) / SAML[1], 0, 1);
+  }
+
+  // Til tests (i Å): afstanden mellem naboerne på ryggen, hvor langt den er fra den målte form, og hvad der er fremme
+  hæmTal() {
+    const f = this.foldning;
+    if (!f) return null;
+    const nabo = f.P.slice(2).map((p, i) => p.distanceTo(f.P[i + 1]) / SKALA);
+    return {
+      samlet: this.samlet, klippet: f.klippet(this.tilstand === 'fold' ? this.t : 1), kæderne: this.kvartet.gruppe.visible, bånd: this.bånd.mesh.visible,
+      nabo: [Math.min(...nabo), Math.max(...nabo)], skævt: Math.max(...f.P.slice(1).map((p, i) => p.distanceTo(f.N[i + 1]))) / SKALA,
+      bredde: Math.max(...f.P.map((p) => p.distanceTo(FOLD_MIDT))),
+    };
+  }
+
+  // Den foldede kæde: kuglerne (giver antallet) og båndet gennem ryggen
+  tegnFoldet(enkel) {
+    const f = this.foldning;
+    const t = this.tilstand === 'fold' ? this.t : 1;
+    if (f.tegnet !== t) {
+      f.tegnet = t;
+      f.samlet = f.sæt(t);
+      this.bånd.sæt(f.P.slice(1), f.fladt, glat((t - 0.1) / 0.5));
+      this.båndMat.uniforms.uFarve.value.lerpColors(KÆDE_PIND, FARVE_BETA, glat((t - 0.1) / 0.5));
+    }
+    // Når de tre andre kommer til, glider kæden hen på sin plads i molekylet
+    tD.copy(f.centrum).multiplyScalar(glat(this.samlet));
+    this.bånd.mesh.position.copy(tD);
+    const r = R_PERLE + (R_FOLDET - R_PERLE) * f.samlet;
+    const af = f.klippet(t);
+    for (let i = 0; i < f.antal; i++) {
+      kugleVed(this.perler, i, tA.addVectors(f.B[i], tD), i ? r : r * (1 - af));
+      this.perler.setColorAt(i, enkel ? BYGGESTEN : AA_FARVE[this.kæde[i]]);
+    }
+    return f.antal;
   }
 
   // Punktet på stien ved en alder (med brøkdele)
@@ -864,15 +911,19 @@ export class ProteinTegning {
         før = (før ?? new THREE.Vector3()).copy(tA);
         if (i === info.navn) skilte.push([AMINOSYRER[aa].navn, x, ORD_NAVN + dy, 0.6, true]);
       }
-    } else if (s === 'oversæt' || s === 'fold' || s === 'færdig' || s === 'vokser') {
-      const pladser = s === 'oversæt' ? this.kædePladser() : null;
-      const ft = s === 'fold' ? glat(this.t) : s === 'vokser' ? 0 : 1;
+    } else if (s === 'fold' || s === 'færdig') {
+      np = this.tegnFoldet(enkel);
+      if (this.foldning.klippet(s === 'fold' ? this.t : 1) === 0) { // det første M sidder stadig fast
+        pindMellem(this.kædePinde, 0, this.foldning.B[0], this.foldning.P[1], 0.12);
+        this.kædePinde.setColorAt(nkp++, KÆDE_PIND);
+      }
+    } else if (s === 'oversæt' || s === 'vokser') {
+      const pladser = s === 'oversæt' ? this.kædePladser() : this.foldFra;
       const antal = s === 'vokser' ? this.vokset : this.kæde.length;
       const brud = enkel && this.smal && s === 'vokser' ? this.ord.length / 2 : -1; // ingen pind mellem de to rækker
       let før = null;
       for (let i = 0; i < antal; i++) {
-        if (pladser) tA.copy(pladser[i]);
-        else tA.lerpVectors(this.foldFra[i], this.foldTil[i], ft);
+        tA.copy(pladser[i]);
         kugleVed(this.perler, np, tA, R_PERLE);
         this.perler.setColorAt(np++, enkel ? BYGGESTEN : AA_FARVE[this.kæde[i]]);
         if (før && i !== brud) {
@@ -922,12 +973,18 @@ export class ProteinTegning {
     this.sætAlpha(this.dnaMat, enkel ? ordA : s === 'kopi' ? 1 : dnaA);
     this.sætAlpha(this.rnaMat, rnaA);
     this.sætAlpha(this.kædeMat, kædeA);
+    if (this.kvartet) {
+      const foldet = s === 'fold' || s === 'færdig';
+      this.bånd.mesh.visible = foldet;
+      this.sætAlpha(this.båndMat, foldet ? 1 : 0);
+      this.kvartet.sæt(s === 'færdig' ? this.samlet : 0, syn);
+    }
     // Billedet flytter sig, så kæden over ribosomet kan ses
     const k = ROLIG || s === 'ret' || s === 'ord' || s === 'kopi' || s === 'aflæs' || s === 'tom' ? 1 : 1 - Math.exp(-(this.dt ?? 0) * 2.5);
     const k0 = ROLIG || s === 'tom' ? 1 : 1 - Math.exp(-(this.dt ?? 0.05) * 4);
     // Står kodehjulet fremme (øverst til højre), rykker tegningen lidt ned og til venstre
     this.indhold.position.x += (this.flyt.x - this.indhold.position.x) * k0;
-    const mål = this.flyt.y + (s === 'oversæt' ? -2.6 - 4.2 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
+    const mål = this.flyt.y + (s === 'oversæt' ? -2.6 - 4.2 * glat(this.kæde.length / 40) : s === 'fold' ? 1 - this.foldning.højde : s === 'færdig' ? -6.5 - glat(this.samlet) : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
     this.indhold.position.y += (mål - this.indhold.position.y) * k;
     if (s !== 'færdig') this.indhold.rotation.y = 0;
   }
@@ -1045,7 +1102,8 @@ export class ProteinTegning {
     if (this.tilstand === 'ord') return this.smal ? [9.2, 7.4] : [19.2, 3.6];
     if (this.tilstand === 'kopi') return [7.5, 6.1]; // åben, med lynlåsen til venstre, bogstaverne og skiltet
     if (this.tilstand === 'vokser') return this.smal ? [9.2, 11] : [19.2, 9.5];
-    if (this.tilstand === 'fold' || this.tilstand === 'færdig') return [6.5, 6.5];
+    if (this.tilstand === 'fold') return [6.5, 6.5];
+    if (this.tilstand === 'færdig') return [8.2, 9.4]; // hele hæmoglobinet, også mens det drejer, med luft til "Næste skridt" og farverne
     return [11, 10.4];
   }
 }

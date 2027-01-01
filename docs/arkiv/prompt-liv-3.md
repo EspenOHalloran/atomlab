@@ -6,7 +6,7 @@
 
 **Brugerens go:** 1. januar 2027: "Ja, start Liv PR 3 og kør resten af pakken". Det ændrer svaret fra 29. december (vent til efter version 1).
 
-**Læs:** tabellen (nr. 2 og 3) og PR 3 i [review-liv.md](review-liv.md), `docs/lige-nu/molekyler.md`, `docs/kode/liv-*.md`, [fakta-faelder-liv.md](erfaringer/fakta-faelder-liv.md) og tjekliste E (og B, hvis tekster ændres). Reviewet er fra før cellen og væsken blev bygget, så se på de to skærme, som de er nu, først.
+**Læs:** tabellen (nr. 2 og 3) og PR 3 i [review-liv.md](../review-liv.md), `docs/lige-nu/molekyler.md`, `docs/kode/liv-*.md`, [fakta-faelder-liv.md](../erfaringer/fakta-faelder-liv.md) og tjekliste E (og B, hvis tekster ændres). Reviewet er fra før cellen og væsken blev bygget, så se på de to skærme, som de er nu, først.
 
 **Opgaven**
 1. **Proteinet** foldes til hæmoglobinets rigtige form efter målte koordinater fra Protein Data Bank. Vælg selv strukturen, og skriv nummer, kilde og licens ind samme sted som DNA'ets. Koordinaterne skæres ned til det, der vises, og lægges i repoet. Intet hentes fra PDB, mens programmet kører.
@@ -16,7 +16,7 @@
 
 **Grafikken:** Blender er standard, men proteinet bygger på data, så det laves i koden (reviewets vurdering). Afgør selv ribosomet, og skriv grunden i PR'en.
 
-**Grænser:** Ingen nye scener eller ture. Turens trin og gæt virker som før. Vejen, kæden foldes ad, er en forenkling: sig det i "Ærligt talt". Det skal kunne køre på Tab A11 (`LAV_KVALITET`), og filerne skal holdes små (cellens grænse var ca. 0,6 MB på tablet). Skriv en kort måleopgave med `?maal` i [ikke-afproevet.md](ikke-afproevet.md).
+**Grænser:** Ingen nye scener eller ture. Turens trin og gæt virker som før. Vejen, kæden foldes ad, er en forenkling: sig det i "Ærligt talt". Det skal kunne køre på Tab A11 (`LAV_KVALITET`), og filerne skal holdes små (cellens grænse var ca. 0,6 MB på tablet). Skriv en kort måleopgave med `?maal` i [ikke-afproevet.md](../ikke-afproevet.md).
 
 **Domænet `files.rcsb.org`** var lukket, da prompten blev skrevet. Orkestratoren har bedt brugeren åbne det. Er det stadig lukket, så begynd med ribosomets udseende, lyset og budbringerne, og skriv til orkestratoren. Gæt aldrig koordinater.
 
