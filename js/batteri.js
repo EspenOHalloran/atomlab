@@ -467,7 +467,7 @@ function skilteStørrelse() {
 // over de bageste pladser og inden for scenen, og "Kø ved kanten" over stregen, men fri af det. Dækker turens graf
 // stregens top (telefon på langs), står det under grafen på elektrolyttens side af stregen.
 const TELEFON = matchMedia('(max-width: 560px), (max-height: 500px)');
-const KØ_PX = 13.5;
+const KØ_PX = 14; // (de står tættere på kameraet end midten, så det svarer til ca. 12,9 i testens mål, plads().skrift)
 const KØ_LUFT = 7; // px mellem skiltene og til kanten
 const telefonA = new THREE.Vector3();
 const telefonB = new THREE.Vector3();
