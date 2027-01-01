@@ -1,4 +1,4 @@
-# Lavt over stenene og ud over kanten (prøve 3): kameraet flyver 1-2 m over jorden mod calderaens sydlige kant, og dybet åbner sig.
+# Lavt over stenene, ud over kanten (prøve 3) og ned langs klippevæggen (filmen, session 1, olympus_film_vaeg.py), 11 sekunder i alt.
 # Kaldes af lav_olympus_film.py kant-billede og kant. Bygger på olympus_film_sten.py (støj, former, fordeling, materialer) og
 # olympus_film_hirise.py (målte billeder af væggen og bunden). Scenen er i meter med nulpunktet på jorden ved kanten.
 #
@@ -7,7 +7,7 @@
 # Bevægelsen regnes af Blender selv (lukkeren er åben en del af hvert billede), så kanten af en nær sten ikke bliver grødet.
 #
 # Målt: landet i stort (CTX, 20 m) og formerne fra ca. 4 til 120 m på væggen og bunden (regnet ud af HiRISE-fotos, "skygge til form").
-# TILFØJET: alt under ca. 4 m, trinene i klippen, alle sten, gruset og støvet om dem.
+# TILFØJET: alt under ca. 4 m, trinene og lagene i klippen (op til ca. 15 m høje), alle sten, gruset og støvet om dem.
 import json, math, os, time
 import numpy as np
 from numba import njit, prange
@@ -330,6 +330,6 @@ def klip(D, B=1920, samples=9, hver=1, mappe='kant_klip', stop=None, **ekstra):
 def måling(D, mappe='kant_klip'):
     """Flimmer før, ved og efter kanten (som st.flimmer), og om banen er blød: hvor meget farten og drejningen skifter fra billede til billede."""
     k = np.load(f'{D}/{mappe}/kam.npz'); kam = lambda i: dict(p=k['p'][i], a=k['a'][i], fov=k['fov'])
-    for navn, par in (('før', range(6, 60, 9)), ('kanten', range(64, 100, 7)), ('efter', range(104, 142, 7))): print(navn, end=': '); st.flimmer(D, par, mappe, kam)
+    for navn, par in (('før', range(6, 80, 9)), ('kanten', range(84, 136, 9)), ('væggen', range(142, 236, 12)), ('slutningen', range(238, 262, 6))): print(navn, end=': '); st.flimmer(D, par, mappe, kam)
     v = np.linalg.norm(np.diff(k['p'] * 1000, axis=0), axis=1) * 24; f = k['a'][:, 2]; w = np.degrees(np.arccos(np.clip((f[1:] * f[:-1]).sum(1), -1, 1))) * 24
     print(f'farten {v.min():.1f}-{v.max():.1f} m/s, skifter højst {np.abs(np.diff(v)).max():.2f} m/s pr. billede. Drejningen højst {w.max():.1f} grader/s, skifter højst {np.abs(np.diff(w)).max():.2f} pr. billede')

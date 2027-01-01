@@ -8,7 +8,7 @@
 #       python lav_olympus_film.py aabning <mappe> [bredde] [samples] [fps] [sekunder]    solopgangen (olympus_film_aabning.py)
 #       python lav_olympus_film.py sten-billede <mappe> [n|no] [bredde] [samples]    sten tæt på ved calderaens kant (olympus_film_sten.py)
 #       python lav_olympus_film.py sten <mappe> [bredde] [samples] [fps] [sekunder]   klippet forbi stenene (i <mappe>/sten_klip)
-#       python lav_olympus_film.py kant-billede <mappe> <nr,nr> [bredde] [samples]    billeder af turen ud over kanten, nr 0-143 (olympus_film_kant.py)
+#       python lav_olympus_film.py kant-billede <mappe> <nr,nr> [bredde] [samples]    billeder af turen ud over kanten og ned langs væggen, nr 0-263 (olympus_film_kant.py)
 #       python lav_olympus_film.py kant <mappe> [bredde] [samples] [hver n'te] [mappe] [stop efter sekunder]    hele turen (fortsætter, hvor den slap)
 #       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip]     samler klippet (ffmpeg)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
