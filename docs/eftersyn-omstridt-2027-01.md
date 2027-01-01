@@ -2,7 +2,7 @@
 
 *Lavet af Opus xhigh i stedet for Fable, efter [prompt-eftersyn-omstridt.md](prompt-eftersyn-omstridt.md). Kun fakta og ord: ingen trin, gæt eller scener er ændret. **S** = læst i kilden i dag, **U** = kun set i et søgeresultat.*
 
-**Kort svar:** Teksterne holder. Der var ingen forkerte tal. Seks steder er gjort mere præcise. Det vigtigste er ordet "genvej" om de nye låse: Siden 30. november 2026 findes der på papiret en genvej for en kæmpestor kvantecomputer, men ikke en, der kan bruges mod låsene.
+**Kort svar:** Teksterne holder. Jeg fandt ingen forkerte tal. Seks steder er gjort mere præcise. Det vigtigste er ordet "genvej" om de nye låse: Siden 30. november 2026 findes der på papiret en genvej for en kæmpestor kvantecomputer, men ikke en, der kan bruges mod låsene.
 
 ## Tjekket
 | Emne | Dom |
@@ -34,6 +34,7 @@
 - **NSA-nyheden** er stadig udeladt med vilje. Det nyeste står i [fakta-kryptering.md](fakta-kryptering.md) afsnit 5.
 
 ## Kunne ikke tjekkes
+- Tal, der ikke er nævnt her, er kun holdt op mod faktafilerne og regnet efter, ikke slået op igen i kilden.
 - NSA's egen side og den uafhængige vurdering af gitrene (cirg.org) er lukket i miljøet.
 - Wikipedia-siderne om BICEP/Keck og Simons-observatoriet svarede ikke i dag, så r < 0,036 er ikke læst igen. Afstemningens 68 % er læst i resuméet for mødet i København, men ikke i tabellen for de 1.675.
 - **Part i sagen:** Metoden mod gitrene er fra Anthropic, og sessionen kører på en model derfra. Ordlyden bygger derfor på Cloudflare og Wikipedia.
