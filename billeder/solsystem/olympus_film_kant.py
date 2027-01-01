@@ -25,19 +25,19 @@ FLADE = ((-45, 165), 45, 37)  # klippevæggens skrå felt: midten (m), retningen
 FLADENET = (.12, .04)         # m mellem punkterne i det grove (983 m) og det fine (328 m) skrå felt
 BAR = (.036, .082)             # hvor ru HiRISE-fotoet er, hvor klippen begynder at stikke frem, og hvor den er helt bar
 LAG = 8                       # et tal, der vælger lagene i klippen
-LUKKER = .25                  # hvor stor en del af billedets tid lukkeren er åben
+LUKKER = .17                  # hvor stor en del af billedets tid lukkeren er åben
 
 
 # ---------- Banen ----------
 SEK = 11.0
 # Tiden (s) og det, kameraet gør på det tidspunkt. De første fire er fra prøve 3 (kanten er ved 3,5 s), resten er ned langs klippevæggen.
 TID = [0, 1.5, 3.0, 3.72, 4.8, 6.0, 7.2, 8.6, 9.8, 11.0]
-FART = [7.0, 7.3, 8.0, 9.3, 16, 28, 40, 47, 44, 36]                # m/s vandret
-KURS = [-7, -6, -2.5, 0, -4, -18, -32, -32, -18, -6]               # grader fra nord (+ er mod øst)
-BLIK = [1, 2, 5.5, 8, 2, -18, -42, -50, -34, -12]                  # hvor kameraet ser hen (kompas)
-VINKEL = [-4.5, -4.8, -6.8, -10, -19, -24, -22, -18, -13, -8]
-KRÆNG = [-1.5, 1.0, 3.2, 3.6, -1, -7, -10, -6, 1, 1]
-HØJDE = [1.5, 1.35, 1.25, 1.35, 3.6, 7.5, 11, 13, 17, 30]          # m over jorden, set over 5 m før kanten og over ca. 45 m nede på væggen
+FART = [7.0, 7.3, 8.0, 9.3, 15, 25, 33, 36, 32, 24]                # m/s vandret
+KURS = [-7, -6, -2.5, 0, 3, -5, -20, -28, -18, -5]                 # grader fra nord (+ er mod øst)
+BLIK = [1, 2, 5.5, 8, 3, -12, -32, -42, -28, -8]                   # hvor kameraet ser hen (kompas)
+VINKEL = [-4.5, -4.8, -6.8, -10, -20, -24, -19, -14, -11, -8]
+KRÆNG = [-1.5, 1.0, 3.2, 3.6, 0, -4, -5, -3, 1, 1]
+HØJDE = [1.5, 1.35, 1.25, 1.35, 3.6, 7.0, 8.5, 9.0, 12, 24]         # m over jorden, set over 5 m før kanten og over ca. 45 m nede på væggen
 
 
 def bane(sek=SEK, fps=24):
@@ -195,9 +195,13 @@ class Kant(Nær):
         s.sc = sc = bl.ryd(); pix = math.radians(s.kam[0][2]) / B; åb = math.cos(math.radians(s.kam[0][2]) * .60); brug = s.kam if kun is None else [s.kam[i] for i in kun]; alle = [(c[0], c[1][2]) for c in brug[::6] + brug[-1:]]; cam = np.array([c[0] for c in brug[::3] + brug[-1:]]); cam = np.column_stack([cam[:, :2], np.full(len(cam), 1.2)]); retn = np.array([b['kompas'][i] for i in (range(n) if kun is None else kun)]); retn = np.append(retn[::3], retn[-1])
         brug3 = brug[::3] + brug[-1:]; c3, f3 = [c[0] for c in brug3], [c[1][2] for c in brug3]; rng2 = np.random.default_rng(frø + 1); lagene = va.lag(np.random.default_rng(LAG)); s.flader, s.blok = [], []
         ude = lambda x, y: np.maximum(np.maximum(A.x0 - x, x - A.x0 - (N - 1) * A.d), np.maximum(A.y0 - y, y - A.y0 - (N - 1) * A.d)); grov = lambda yy, xx: s.jorden(xx, yy, 1)
+        fs = np.load(D + '/hirise/PSP_009317_1980_form.npz'); fk, fh = math.radians(float(fs['sol'])), math.atan(.9 / float(fs['styrke']))
+
+        def nøgen(x, y):  # bar klippe: hvor fotoet er ru, og hvor væggen vendte væk fra Solen i fotoet (der er skygge, så ruheden kan ikke måles, og trinene ligger der)
+            e = np.clip((ru(x.ravel(), y.ravel()) - BAR[0]) / (BAR[1] - BAR[0]), 0, 1); gy, gx = land.ev(y.ravel(), x.ravel(), dx=1), land.ev(y.ravel(), x.ravel(), dy=1); l = (math.sin(fh) - math.cos(fh) * (gx * math.sin(fk) + gy * math.cos(fk))) / np.sqrt(1 + gx * gx + gy * gy); return np.maximum(e, .8 * np.clip((.34 - l) / .14, 0, 1)).reshape(x.shape)
         for nr, dd in enumerate(FLADENET):
             hul = (N // 2) * FLADENET[1] if nr == 0 else 0.
-            fl = va.Flade(*FLADE, dd, præcis, None if nr else grov, lambda x, y: np.clip((ru(x.ravel(), y.ravel()).reshape(x.shape) - BAR[0]) / (BAR[1] - BAR[0]), 0, 1), lagene, ude); q = fl.blokke(rng2, c3, f3, s.kam[0][2], pix, hul=hul); i, j = ((q[:, 1] - fl.v0) / fl.d).astype(int), ((q[:, 0] - fl.u0) / fl.d).astype(int); P = fl.p(q[:, 0], q[:, 1], fl.H[i, j]); k = ude(P[:, 0], P[:, 1]) > 3; s.blok.append(np.column_stack([P, q[:, 2]])[k])
+            fl = va.Flade(*FLADE, dd, præcis, None if nr else grov, nøgen, lagene, ude); q = fl.blokke(rng2, c3, f3, s.kam[0][2], pix, hul=hul); i, j = ((q[:, 1] - fl.v0) / fl.d).astype(int), ((q[:, 0] - fl.u0) / fl.d).astype(int); P = fl.p(q[:, 0], q[:, 1], fl.H[i, j]); k = ude(P[:, 0], P[:, 1]) > 3; s.blok.append(np.column_stack([P, q[:, 2]])[k])
             fr = [float(w_ - fl.H[int((v_ - fl.v0) / fl.d), int((u_ - fl.u0) / fl.d)]) for u_, v_, w_ in (np.array([np.dot(c[0] - fl.O, e) for e in (fl.eu, fl.ev, fl.ew)]) for c in s.kam[1::12]) if max(abs(u_), abs(v_)) < (N // 2 - 2) * fl.d]; print('fra væggen: ' + ' '.join(f'{v:.0f}' for v in fr) + ' m')
             net = fl.net(alle, pix, grænse, åb, hul); del fl.H, fl.kl, fl.tone; s.flader.append((fl, net)); s.ur(f'klippevæg: {len(net[1]) / 1e6:.2f} mio. trekanter, {k.sum()} blokke, bar klippe {fl.e.mean():.0%}')
         z = np.load(D + '/farve.npz'); t = z['t']; w = np.asarray(Image.open(lf.farvekort(D)[0]))[int((STED[0] - t[2]) / -t[3]), int((STED[1] - t[0]) / t[1])] / 127.5

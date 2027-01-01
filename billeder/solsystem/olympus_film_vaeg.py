@@ -4,7 +4,7 @@
 # som resten, og der kan være udhæng. I et almindeligt højdekort bliver en klippe til udtværede striber.
 # 1. Væggen i stort kommer fra højdekortet og HiRISE-formerne (målt).
 # 2. Hvor fotoet fra HiRISE er ru i 1-8 m, er der bar klippe, og hvor det er glat, er der støv og ur (målt, `bar`).
-# 3. TILFØJET: lagene i klippen (vandrette, 0,7-9 m tykke), de lodrette revner, blokkene og al form under ca. 4 m.
+# 3. TILFØJET: lagene i klippen (vandrette, 0,6-15 m tykke), de lodrette revner, blokkene og al form under ca. 4 m. Trinene flytter kun klippen op til ca. 5 m ud eller ind, så væggen er lige så høj som i virkeligheden.
 import math
 import numpy as np
 from numba import njit, prange
@@ -31,9 +31,9 @@ def lag(rng, lo=-1600., hi=200.):
     """Lavalagene: hvor de begynder (m), hvor hårde de er (0-1) og hvor lyse. Tykke, hårde lag skiftes med bundter af tynde."""
     z, h, t = [lo], [], []; bundt = 0
     while z[-1] < hi:
-        if bundt <= 0: bundt = int(rng.integers(2, 9)); tyk = rng.random() < .36; m = rng.uniform(3.5, 8.5) if tyk else rng.uniform(.8, 2.4); bundt = 1 if tyk else bundt
-        d = m * rng.lognormal(0, .32); z.append(z[-1] + d); h.append(rng.uniform(.62, 1.) if tyk else (rng.uniform(.5, .95) if len(h) % 2 else rng.uniform(0., .42))); t.append(rng.uniform(.62, 1.38)); bundt -= 1
-        if tyk: z.append(z[-1] + rng.uniform(.5, 1.6)); h.append(rng.uniform(0, .25)); t.append(rng.uniform(.8, 1.3))  # en blød, løs bund mellem to strømme
+        if bundt <= 0: bundt = int(rng.integers(2, 9)); tyk = rng.random() < .45; m = rng.uniform(5.5, 12.) if tyk else rng.uniform(.9, 2.8); bundt = 1 if tyk else bundt
+        d = m * rng.lognormal(0, .22 if tyk else .32); z.append(z[-1] + d); h.append(rng.uniform(.85, 1.15) if tyk else (rng.uniform(.5, .95) if len(h) % 2 else rng.uniform(0., .42))); t.append(rng.uniform(.62, 1.38)); bundt -= 1
+        if tyk: z.append(z[-1] + rng.uniform(1., 3.2)); h.append(rng.uniform(0, .25)); t.append(rng.uniform(.8, 1.3))  # en blød, løs bund mellem to strømme
     return np.array(z), np.array(h), np.array(t)
 
 
@@ -69,7 +69,7 @@ def _klippe(W, tone, u0, v0, d, O, eu, ev, ew, w0, E, gd, zb, zh, zt, tab, zlo, 
         for j in range(n):
             u = u0 + j * d; b0 = _slå(w0, u0, v0, gd, u, v); e = _slå(E, u0, v0, gd, u, v); z0 = O[2] + u * eu[2] + v * ev[2] + b0 * ew[2]
             z0 += 3.2 * _støj(u / 120, v / 120, 3) + 1.0 * _støj(u / 31, v / 31, 4) + .30 * _støj(u / 6.1, v / 6.1, 5) + .10 * _støj(u / 1.3, v / 1.3, 8) + .018 * u; sk = u + .9 * _støj(u / 9, v / 9, 6) + .22 * _støj(u / 2.1, v / 2.1, 7)
-            kl = _støj(u / 16 + .5 * _støj(u / 40, v / 40, 15), v / 75, 16); fb = 1.0 * _støj(u / 19, v / 19, 10) + .60 * _støj(u / 7.5, v / 7.5, 11) + .28 * _støj(u / 2.9, v / 2.9, 12) + .13 * _støj(u / 1.1, v / 1.1, 13) + .06 * _støj(u / .46, v / .46, 14) * min(1., .2 / d) - 2.6 * max(0., 1 - abs(kl) / .22) ** 2  # smalle kløfter ned ad væggen
+            kl = _støj(u / 16 + .5 * _støj(u / 40, v / 40, 15), v / 75, 16); fb = .9 * _støj(u / 19, v / 19, 10) + .42 * _støj(u / 7.5, v / 7.5, 11) + .28 * _støj(u / 2.9, v / 2.9, 12) + .13 * _støj(u / 1.1, v / 1.1, 13) + .06 * _støj(u / .46, v / .46, 14) * min(1., .2 / d) - 2.6 * max(0., 1 - abs(kl) / .22) ** 2  # smalle kløfter ned ad væggen
             f1, k1 = _flise(u / 2.9 + .5 * fb, v / 1.9 + .3 * fb, 21); f2, k2 = _flise(u / .95, v / .7 + .4 * fb, 22); p = min(max(2.2 * _støj(u / 5.3, v / 5.3, 23) + .15, 0.), 1.); fl = .50 * f1 + .20 * f2 - .20 * p * max(0., 1 - k1 / .06) - .07 * p * max(0., 1 - k2 / .10)
             w = A; før = A; k = 0
             while w > -B:
@@ -94,7 +94,7 @@ def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant):
         v = v0 + i * d
         for j in range(n):
             u = u0 + j * d; e = _slå(E, u0, v0, gd, u, v); l = _slå(L, u0, v0, d * 8, u, v)
-            T = l - .10 - .75 * (e - .45) + .30 * _støj(u / 8.7, v / 15, 91) + .10 * _støj(u / 1.9, v / 3.3, 92) + .035 * _støj(u / .55, v / .7, 93) + .014 * _støj(u / .21, v / .23, 94) * min(1., .1 / d); T = max(T, -2.6 + .35 * _støj(u / 21, v / 70, 95))
+            T = l - .10 - .75 * (e - .45) + .30 * _støj(u / 8.7, v / 15, 91) + .10 * _støj(u / 1.9, v / 3.3, 92) + .035 * _støj(u / .55, v / .7, 93) + .014 * _støj(u / .21, v / .23, 94) * min(1., .1 / d); T = max(T, -4.2 + .35 * _støj(u / 21, v / 70, 95))
             r = W[i, j]; k = min(max((r - T + .03) / .12, 0.), 1.); kl[i, j] = k * k * (3 - 2 * k); h = .07; q = max(h - abs(r - T), 0.) / h; r = max(r, T) + q * q * h * .25
             m = min(min(j, n - 1 - j), min(i, n - 1 - i)) * d; m = min(m, _slå(ind, u0, v0, gd, u, v)); m = min(max(m / kant, 0.), 1.); m = m * m * (3 - 2 * m)  # mod kanten af feltet glider fladen over i det grove felt
             W[i, j] = _slå(w0, u0, v0, gd, u, v) * m + _slå(FW, u0, v0, gd, u, v) * (1 - m) + r * m - .25 * (1 - min(m * 6, 1.)); kl[i, j] *= m
@@ -105,7 +105,7 @@ class Flade:
     funktion af (y, x) i punkter, målt og i det grove felt (det, fladen går over i, None for et fint felt inde i et grovere
     med samme midte og retning: det er de samme former, så de passer sammen). E: bar klippe (0-1) som funktion af (x, y)."""
 
-    def __init__(s, midt, retn, hæld, d, land, grov, E, lagene, fri=None, A=5.5, B=8., kant=14.):
+    def __init__(s, midt, retn, hæld, d, land, grov, E, lagene, fri=None, A=8., B=11., kant=14.):
         s.d = d; a, t = math.radians(retn), math.radians(hæld); ud = np.array([math.sin(a), math.cos(a)]); s.ew = np.array([*(ud * math.sin(t)), math.cos(t)]); s.ev = np.array([*(-ud * math.cos(t)), math.sin(t)]); s.eu = np.cross(s.ev, s.ew)
         s.O = np.array([*midt, float(land(np.array([midt[1]]), np.array([midt[0]]))[0])]); s.u0 = s.v0 = -(N // 2) * d; gd = d * 16; g = N // 16 + 2; q = s.u0 + np.arange(g) * gd; U, V = np.meshgrid(q, q)
 
@@ -115,7 +115,7 @@ class Flade:
             return w
         w0 = løs(land); FW = w0 if grov is None else løs(grov); kant = kant if grov else 1e-3; P = s.p(U, V, w0); e = E(P[..., 0], P[..., 1]); ind = np.full_like(U, 1e3) if fri is None else fri(P[..., 0], P[..., 1]); zb, zh, zt = lagene; zlo = zb[0]; tab = np.searchsorted(zb, zlo + np.arange(int((zb[-1] - zlo) * 10)) / 10 + .05, side='right') - 1; tab = np.clip(tab, 1, len(zh) - 2)
         s.w0, s.e, s.gd = w0, e, gd; s.H = np.empty((N, N), np.float32); s.tone = np.empty((N, N), np.float32); s.kl = np.empty((N, N), np.float32)
-        _klippe(s.H, s.tone, s.u0, s.v0, d, s.O, s.eu, s.ev, s.ew, w0, e, gd, zb, zh, zt, tab.astype(np.int64), zlo, A, B, .16); m = N // 8; c = s.H[:m * 8, :m * 8].reshape(m, 8, m, 8).mean((1, 3)); L = nd.gaussian_filter(np.maximum(c, -3.), (3.4 / (8 * d), 2.2 / (8 * d)), mode='nearest')
+        _klippe(s.H, s.tone, s.u0, s.v0, d, s.O, s.eu, s.ev, s.ew, w0, e, gd, zb, zh, zt, tab.astype(np.int64), zlo, A, B, .16); m = N // 8; c = s.H[:m * 8, :m * 8].reshape(m, 8, m, 8).mean((1, 3)); L = nd.gaussian_filter(np.maximum(c, -4.5), (5.0 / (8 * d), 2.6 / (8 * d)), mode='nearest')
         s.L = L; _ur(s.H, s.kl, L, e, w0, FW, ind, s.u0, s.v0, d, gd, kant)
 
     def p(s, u, v, w): return s.O + np.asarray(u)[..., None] * s.eu + np.asarray(v)[..., None] * s.ev + np.asarray(w)[..., None] * s.ew
@@ -185,6 +185,6 @@ def materiale(farve):
         return q.outputs[0]
     g = n.new('ShaderNodeNewGeometry'); P = g.outputs['Position']; kl, tone = attr('klippe'), attr('tone'); støv = np.array((.385, .232, .142)) * farve; u = n.new('ShaderNodeUVMap'); u.uv_map = 'uv'; st = n.new('ShaderNodeVectorMath'); st.operation = 'MULTIPLY'; L(u.outputs[0], st.inputs[0]); st.inputs[1].default_value = (.34, .022, 1); striber = støj(st.outputs[0], 1, 6, .62)
     k1 = støj(P, .9, 7, .68); k2 = støj(P, 5.5, 6, .7); fin = bump(k2, .07, bump(k1, .22, None, mat('MULTIPLY', kl, .9)), mat('ADD', mat('MULTIPLY', kl, .75), .25)); fin = bump(støj(P, 31, 4, .65), .012, fin); s = n.new('ShaderNodeSeparateXYZ'); L(fin, s.inputs[0]); L(fin, d.inputs['Normal'])
-    sten = gange(bland(spænd(k2, .32, .68), (.108, .088, .077), (.190, .150, .124)), tone); sten = bland(spænd(k1, .52, .72, 0, .45), sten, støv * .62)  # rustrøde pletter
+    sten = gange(bland(spænd(k2, .32, .68), (.088, .064, .050), (.172, .124, .093)), tone); sten = bland(spænd(k1, .52, .72, 0, .45), sten, støv * .62)  # rustrøde pletter
     ur = bland(spænd(striber, .36, .66), støv * .70, støv * 1.04); ur = bland(spænd(støj(P, 3.2, 7, .72), .50, .68, 0, .42), ur, støv * .42)  # småsten, der er for små til at være former
     ren = mat('MULTIPLY', kl, spænd(mat('ADD', s.outputs[2], mat('MULTIPLY', mat('SUBTRACT', k1, .5), .5)), .80, .58, .10, 1)); L(bland(ren, ur, sten), d.inputs['Color']); bl.afstand_ud(m); return m
