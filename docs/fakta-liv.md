@@ -69,3 +69,9 @@ Læs kun den fil, du skal bruge. Før en tekst kommer med i programmet, skal den
 - "Perseverance har fundet liv" og "det bedste spor i hele rummet". Et muligt biospor, og kilderne siger "på Mars" (C).
 - "Alle seks CHNOPS er fundet på Enceladus." Svovl kun måske (C).
 - "Kromosomer ligner et X." Kun lige før cellen deler sig (Opus' opslag ovenfor).
+
+## Ribosomet og budbringerne (Liv PR 3b, 1. januar 2027)
+- **Formen:** Den lille del har hoved og krop, og kroppen har to fødder, skulder og platform. Hovedet har en spids, der minder om et fuglenæb. Den store del har midterknolden, L1-stilken og P-stilken. Kæden forlader ribosomet gennem en smal tunnel i den store del (Wikipedia "Eukaryotic ribosome", **Ret sikker**, kun én kilde). Tallet for proteiner er ikke slået op og står ikke i programmet.
+- **Størrelsen:** 250-300 Å i eukaryoter (Wikipedia "Ribosome"). Et ord på tre bogstaver er tegnet langt for stort i forhold til det, og det står i "Ærligt talt".
+- **Budbringeren** er RNA, og alle har en L-form, der passer i P- og A-pladsen (Wikipedia "Transfer RNA"). OpenStax 15-5: "The tRNAs are structural RNA molecules".
+- **Flere ribosomer på det samme RNA:** "Multiple ribosomes move along the coding region" (Wikipedia "Polysome"), og OpenStax 15-5 kalder det et polysom.
