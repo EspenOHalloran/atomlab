@@ -16,20 +16,27 @@ export const U = {
   uPaere: { value: new THREE.Vector3() }, // pærens lys (farve og styrke)
   uLampe: { value: new THREE.Vector3() }, // det, metal og glas spejler: rummet i pærens lys og lidt af natten
   uNat: { value: new THREE.Vector3(0.5, 0.78, 1.45).multiplyScalar(NAT) },
+  uStreg: { value: new THREE.Vector4(TRÅD.x, TRÅD.x, TRÅD.y, TRÅD.z) }, // der lyset kommer fra: fra x til x i højden z i dybden w (pæren er et punkt, varmetråden en streg)
+  uTraad: { value: 0 }, // 1: Varmetråden står på bordet i stedet for lampen (bordets bagte lys)
 };
-// skær: 0-1, så kraftigt lyser pæren. farve: glødetrådens
-export function sætLys(skær, [r, g, b]) {
-  U.uPaere.value.set(r, g, b).multiplyScalar(FULD * skær);
+// skær: 0-1, så kraftigt lyser pæren eller tråden. farve: dens. nat: så meget har øjet vænnet sig til mørket (med varmetråden er der næsten
+// intet lys). nær: så meget svagere er lyset på tingene, fordi tråden er tæt på dem
+export function sætLys(skær, [r, g, b], { nat = 1, nær = 1 } = {}) {
+  const N = NAT * nat;
+  U.uPaere.value.set(r, g, b).multiplyScalar(FULD * skær * nær);
   U.uLampe.value.set(r, g, b).multiplyScalar(0.95 * skær ** 0.8);
-  U.uLampe.value.x += 0.021 * NAT;
-  U.uLampe.value.y += 0.028 * NAT;
-  U.uLampe.value.z += 0.045 * NAT;
+  U.uLampe.value.x += 0.021 * N;
+  U.uLampe.value.y += 0.028 * N;
+  U.uLampe.value.z += 0.045 * N;
+  U.uNat.value.set(0.5, 0.78, 1.45).multiplyScalar(N);
 }
 
 // Pærens skær på ting: et punktlys, der passer med det bagte lys på bordet (80 / afstanden²), en smal og en bred spejling
 const SKÆR = (slags) => /* glsl */ `
   {
-    vec3 til = ( viewMatrix * vec4( ${TRÅD.toArray().map((q) => q.toFixed(2)).join(', ')}, 1.0 ) ).xyz - geometryPosition;
+    vec3 strA = ( viewMatrix * vec4( uStreg.x, uStreg.z, uStreg.w, 1.0 ) ).xyz;
+    vec3 strB = ( viewMatrix * vec4( uStreg.y, uStreg.z, uStreg.w, 1.0 ) ).xyz - strA;
+    vec3 til = strA + strB * clamp( dot( geometryPosition - strA, strB ) / max( dot( strB, strB ), 1e-4 ), 0.0, 1.0 ) - geometryPosition;
     float d2 = dot( til, til );
     til /= sqrt( max( d2, 1e-4 ) );
     vec3 lys = uPaere * ( 80.0 / ( d2 + 9.0 ) );
@@ -52,7 +59,7 @@ export function lavMateriale(p, slags, { mat = 0.5, glans = 0.8, selv = 0, bord 
   m.onBeforeCompile = (s) => {
     før(s);
     s.fragmentShader = s.fragmentShader
-      .replace('uniform float uLampe;', 'uniform vec3 uLampe;\n uniform vec3 uPaere;\n uniform vec3 uNat;')
+      .replace('uniform float uLampe;', 'uniform vec3 uLampe;\n uniform vec3 uPaere;\n uniform vec3 uNat;\n uniform vec4 uStreg;\n uniform float uTraad;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>\n${SKÆR(slags)}`);
   };
   return m;

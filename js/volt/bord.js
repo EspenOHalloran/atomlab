@@ -10,8 +10,10 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { glød } from '../kosmos/faelles.js';
 import { vej, bløde } from '../strom/faelles.js';
-import { BATTERIER, volt, lampeAmpere, lampeKelvin, lampeSkær, glødFarve, lysFarve, kuglerISekundet } from '../data/volt.js';
-import { TRÅD, sætLys, lavMateriale, medTone } from './lys.js';
+import { BATTERIER, volt, lampeAmpere, lampeKelvin, lampeSkær, ohmsLov, glødFarve, lysFarve, kuglerISekundet } from '../data/volt.js';
+import { TRÅD, U, sætLys, lavMateriale, medTone } from './lys.js';
+import { lavTråd, LÆNGDE } from './traad.js';
+import { lavFirkant } from './firkant.js';
 
 const AA = 5.05; // et AA-batteris længde
 export const RØR = { y: 1.75, z: 5 }; // rørets akse
@@ -19,11 +21,13 @@ export const PLADS = Array.from({ length: BATTERIER }, (_, i) => -7.575 + AA * i
 const LØS = [[11.6, 10.4, 0.10], [-5.8, 10.0, -0.13], [0, 10.5, 0.07], [5.8, 10.1, -0.06]]; // batteriernes pladser på bordet: x, z og drejning
 const RADIUS = 0.725;
 export const HØJDE = 3.4; // ledningens højde bagest
-export const RING = { x: 6.2, z: -4.5 };
+export const RING = { x: 6.2, z: -4.5, tråd: 10.5 }; // (tråd: ringenes x, når varmetråden står på bordet)
 const TYK = 0.17; // ledningens radius
 const AFSTAND = 1.25; // cm mellem kuglerne: Så kan de tælles, når de går gennem ringen
 const FLYV = ROLIG ? 0.05 : 0.7; // sekunder, et batteri er om turen
 const PIL = { y: 4.45, z: 5, x: -10.1 };
+const SKIFT = 1.8; // sekunder, lampen og varmetråden er om at bytte plads
+const OPPE = 18; // cm: så højt løftes det, der ikke er i brug
 const LUK = 9; // cm/s: kontaktens fart hen til batteriet
 
 export function lavBord() {
@@ -42,20 +46,27 @@ export function lavBord() {
   };
   const [MESSING, TRÆ, SORT, STÅL] = [0xb98a3c, 0x4a2616, 0x17171a, 0x9aa0a8];
   const cyl = (r, h, akse = 'y', r2 = r) => { const g = new THREE.CylinderGeometry(r, r2, h, 36); return akse === 'x' ? g.rotateZ(-Math.PI / 2) : g; };
+  // Lampen og varmetråden står på den samme plads. Den, der ikke er i brug, er løftet væk (skift)
+  const lampe = new THREE.Group();
+  rod.add(lampe);
   const faste = [
     net(new THREE.BoxGeometry(36, 1, 24), 0x3a2012, rod, 0, -0.5, 2),
     net(new THREE.BoxGeometry(25.4, 0.56, 3.6), TRÆ, rod, 0.45, 0.28, RØR.z),
     net(new THREE.BoxGeometry(0.42, 2.7, 2.4), MESSING, rod, -10.62, 1.7, RØR.z),
     net(new THREE.BoxGeometry(0.42, 2.7, 2.4), MESSING, rod, 11.75, 1.7, RØR.z),
     net(cyl(0.15, 22.6, 'x'), MESSING, rod, 0.5, 3.05, 3.85),
-    net(cyl(2.8, 0.97), TRÆ, rod, TRÅD.x, 0.48, TRÅD.z),
-    net(cyl(1.35, 3.5), MESSING, rod, TRÅD.x, 2.7, TRÅD.z),
-    ...[-1, 1].map((s) => net(cyl(0.16, HØJDE), MESSING, rod, s * 10.3, HØJDE / 2 - 0.2, RING.z)),
+    net(cyl(2.8, 0.97), TRÆ, lampe, TRÅD.x, 0.48, TRÅD.z),
+    net(cyl(1.35, 3.5), MESSING, lampe, TRÅD.x, 2.7, TRÅD.z),
+    ...[-1, 1].map((s) => net(cyl(0.16, HØJDE), MESSING, lampe, s * 10.3, HØJDE / 2 - 0.2, RING.z)),
   ];
   const kugle = new THREE.Mesh(new THREE.SphereGeometry(3.05, 32, 20), new THREE.MeshBasicMaterial({ color: 0x9fb4d0, transparent: true, opacity: 0.05, depthWrite: false }));
   kugle.position.copy(TRÅD);
-  rod.add(kugle);
-  faste.push(kugle);
+  lampe.add(kugle);
+  const varm = lavTråd({ net, cyl, MESSING, TRÆ, SORT, H: HØJDE, z: RING.z });
+  rod.add(varm.gruppe);
+  faste.push(kugle, ...varm.faste);
+  const firkant = lavFirkant();
+  rod.add(firkant.gruppe);
 
   // ---------- Batterierne og kontakten ----------
   const batterier = LØS.map(([x, z, v], i) => {
@@ -93,11 +104,9 @@ export function lavBord() {
 
   // ---------- Ledningen med elektronerne: et stykke fra minus til lampen og et fra lampen til plus ----------
   const P = (...p) => p.map((q) => new THREE.Vector3(...q));
-  const bagest = (s) => P([s * 10.95, RØR.y, RØR.z], [s * 12.9, RØR.y, RØR.z], [s * 12.9, HØJDE, RING.z], [s * 1.75, HØJDE, RING.z]);
-  const højre = bagest(1);
-  højre[0].x = 12.1;
+  const bagest = (s, ind) => P([s * (s > 0 ? 12.1 : 10.95), RØR.y, RØR.z], [s * 12.9, RØR.y, RØR.z], [s * 12.9, HØJDE, RING.z], [s * ind, HØJDE, RING.z]);
   const kobber = lavMateriale({ roughness: 0.34, metalness: 0.35, transparent: true, opacity: 0.42, depthWrite: false }, 'lak', { mat: 0.8, glans: 0.7, selv: 0.05 });
-  const stykker = [bagest(-1), højre.reverse()].map((p, nr) => {
+  const lavStykker = (ind, ringX) => [bagest(-1, ind), bagest(1, ind).reverse()].map((p, nr) => {
     const kurve = vej(p, 1.7);
     const længde = kurve.getLength();
     const mat = kobber.clone();
@@ -113,9 +122,11 @@ export function lavBord() {
     rod.add(rør, væv, kugler);
     // Stederne på ledningen slås op i en tabel (hvert stykke er lige langt)
     const tabel = kurve.getSpacedPoints(Math.ceil(længde / 0.1));
-    const ringSted = tabel.reduce((b, q, i) => (Math.abs(q.x - (nr ? 1 : -1) * RING.x) + Math.abs(q.z - RING.z) < b.d ? { d: Math.abs(q.x - (nr ? 1 : -1) * RING.x) + Math.abs(q.z - RING.z), s: (i / (tabel.length - 1)) * længde } : b), { d: Infinity, s: 0 }).s;
+    const ringSted = tabel.reduce((b, q, i) => (Math.abs(q.x - (nr ? 1 : -1) * ringX) + Math.abs(q.z - RING.z) < b.d ? { d: Math.abs(q.x - (nr ? 1 : -1) * ringX) + Math.abs(q.z - RING.z), s: (i / (tabel.length - 1)) * længde } : b), { d: Infinity, s: 0 }).s;
     return { rør, væv, kugler, antal, længde, tabel, ringSted, skjult: false, dæk: 0, lagt: null };
   });
+  const ledninger = { lampe: lavStykker(1.75, RING.x), tråd: lavStykker(8.3, RING.tråd) };
+  let stykker = ledninger.lampe; // dem, der er i brug
   const M4 = new THREE.Matrix4();
   let kæde = 0; // cm, rækken har flyttet sig
   function lægKugler() {
@@ -147,9 +158,9 @@ export function lavBord() {
   for (const [i, s] of [kerne, skær, sky].entries()) {
     s.position.copy(TRÅD);
     s.renderOrder = 8 + i;
-    rod.add(s);
+    lampe.add(s);
   }
-  rod.add(tråd);
+  lampe.add(tråd);
 
   // ---------- Pilen: et stykke for hvert batteri, og spidsen ved minus ----------
   const pil = new THREE.Group();
@@ -188,7 +199,15 @@ export function lavBord() {
   ramme.renderOrder = 12;
   felt.rotation.x = -0.7;
   felt.add(ramme);
-  rod.add(gulRing, gulOval, felt);
+  // Mærket for enden af tråden, som klemmen skal trækkes hen til: en stiplet gul ring
+  const mærket = new THREE.Mesh(new THREE.BufferGeometry(), gul.clone());
+  {
+    const buer = Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * Math.PI * 2; const f = new THREE.Shape(); f.absarc(0, 0, 1.3, a, a + 0.44, false); f.absarc(0, 0, 1.12, a + 0.44, a, true); return f; });
+    mærket.geometry = new THREE.ShapeGeometry(buer, 4);
+  }
+  mærket.position.set(LÆNGDE / 2, HØJDE + 1.1, RING.z);
+  mærket.renderOrder = 12;
+  rod.add(gulRing, gulOval, felt, mærket);
 
   // ---------- Tilstanden ----------
   let pynt = null;
@@ -202,6 +221,27 @@ export function lavBord() {
   let nær = 0; // 1: tæt på ringene. Pilen er væk, og sløret om pæren er mindre, så ringene og kuglerne står skarpt
   let nærMål = 0;
   let hændelse = () => {};
+  let element = 'lampe'; // det, der sidder i kredsen: 'lampe' eller 'tråd'
+  let skift = 1; // 0-1: så langt er de nået med at bytte plads. Imens er kredsen åben
+  const strøm = () => (lukket && skift >= 1 ? (element === 'lampe' ? lampeAmpere(volt(rør.length)) : ohmsLov(volt(rør.length), varm.ohm())) : 0);
+  // Lampen og stolperne løftes væk, ringene glider til side, og varmetråden sænkes ned (eller omvendt)
+  function stilSkift() {
+    const t = skift * SKIFT;
+    const glid = (fra, til) => bløde(THREE.MathUtils.clamp((t - fra) / (til - fra), 0, 1));
+    const [ud, ind] = element === 'tråd' ? [lampe, varm.gruppe] : [varm.gruppe, lampe];
+    ud.position.y = OPPE * glid(0, 0.8);
+    ind.position.y = OPPE * (1 - glid(0.65, 1.5));
+    ud.visible = ud.position.y < OPPE - 0.01;
+    ind.visible = ind.position.y < OPPE - 0.01;
+    const k = element === 'tråd' ? glid(0.4, 1.3) : 1 - glid(0.3, 1.2);
+    for (const [i, r] of ringe.entries()) r.g.position.x = (i ? 1 : -1) * THREE.MathUtils.lerp(RING.x, RING.tråd, k);
+    U.uTraad.value = k;
+    // Den gamle ledning toner ud først, og den nye kommer til sidst
+    for (const [navn, l] of Object.entries(ledninger)) {
+      const syn = navn === element ? glid(1.35, SKIFT) : 1 - glid(0, 0.3);
+      for (const s of l) { s.syn = syn; s.rør.material.opacity = 0.42 * syn; }
+    }
+  }
   const flyver = () => batterier.some((b) => b.sted === 'finger' || b.t < 1);
   const kontaktX = () => PLADS[0] + AA / 2 + AA * (rør.length - 1);
 
@@ -223,12 +263,17 @@ export function lavBord() {
     gruppe: rod,
     klæd(p) {
       pynt = p;
-      pynt.klæd({ rod, faste, ringe: ringe.map((r) => r.g), batterier: batterier.map((b) => b.g), kontakt });
+      pynt.klæd({ rod, faste, ringe: ringe.map((r) => r.g), batterier: batterier.map((b) => b.g), kontakt, lampe, holder: varm.gruppe, klemme: varm.klemme });
     },
     blender: () => (pynt ? { teksturer: pynt.teksturer() } : null),
     vedHændelse(f) { hændelse = f; },
     // Batterier i røret fra start (uden at de flyver derhen)
-    opstil(antal) {
+    opstil(antal, { som = element, ohm = null } = {}) {
+      element = som;
+      stykker = ledninger[element];
+      skift = 1;
+      stilSkift();
+      if (ohm !== null) varm.sætOhm(ohm);
       rør = [];
       for (const [i, b] of batterier.entries()) {
         b.plads = i < antal ? i : -1;
@@ -238,9 +283,22 @@ export function lavBord() {
       kontakt.position.x = antal ? kontaktX() : PLADS[0] + 1;
       lukket = antal > 0;
       kelvin = lampeKelvin(lukket ? volt(antal) : 0);
-      vist = lampeSkær(kelvin);
+      vist = element === 'lampe' ? lampeSkær(kelvin) : 0;
+      varm.straks(element === 'tråd' ? strøm() : 0);
       for (const [i, m] of led.entries()) m.scale.x = i < antal ? 1 : 0;
     },
+    // Lampen og varmetråden bytter plads
+    byt(til) {
+      if (til === element) return;
+      element = til;
+      stykker = ledninger[element];
+      skift = ROLIG ? 1 : 0;
+      stilSkift();
+    },
+    element: () => element,
+    bytter: () => skift < 1,
+    tråd: varm,
+    firkant,
     antal: () => rør.length,
     næste: () => batterier.findIndex((b) => b.plads < 0 && b.sted === 'bord'), // det næste batteri på bordet, eller −1
     // Batteriet lægger sig på den næste ledige plads i røret
@@ -293,13 +351,15 @@ export function lavBord() {
     tætPå(til, straks = false) { nærMål = til ? 1 : 0; if (straks) nær = nærMål; },
     punkt(id, v = new THREE.Vector3()) {
       if (id.startsWith('batteri')) return batterier[Number(id.slice(7))].g.getWorldPosition(v);
-      if (id === 'før' || id === 'efter') return v.set((id === 'før' ? -1 : 1) * RING.x, HØJDE, RING.z);
+      if (id === 'før' || id === 'efter') return v.copy(ringe[id === 'før' ? 0 : 1].g.position).setY(HØJDE);
+      if (id === 'klemme') return v.set(varm.klemmeX(), HØJDE + 1.1, RING.z);
+      if (id === 'mærket') return v.set(LÆNGDE / 2, HØJDE + 1.1, RING.z); // (hvor klemmen skal hen i turens trin 3)
       if (id === 'lampe') return v.copy(TRÅD);
       if (id === 'pil') return v.set(PIL.x + (AA * Math.max(1, rør.length)) / 2 - 0.4, PIL.y, PIL.z);
       return v.set(PLADS[Math.min(BATTERIER - 1, rør.length)], RØR.y, RØR.z); // 'plads': den næste ledige plads i røret
     },
     // Den gule ring om det, man skal trykke på (id eller null), og rammen om den plads, batteriet skal hen til
-    vink(id, tilPlads, kamera) {
+    vink(id, tilPlads, kamera, tilMærket = false) {
       const puls = 0.72 + 0.28 * Math.sin(ur * 4.2);
       const til = (m, x) => { m.opacity += (x - m.opacity) * 0.15; };
       til(gul, id ? puls : 0);
@@ -313,12 +373,15 @@ export function lavBord() {
         if (lang) m.rotateZ(batterier[Number(id.slice(7))].g.rotation.y);
         m.scale.setScalar((lang ? 1 : 1.75) * (1 + 0.03 * puls));
       }
+      mærket.material.opacity += ((tilMærket ? puls : 0) - mærket.material.opacity) * 0.15;
+      mærket.visible = mærket.material.opacity > 0.01;
+      mærket.quaternion.copy(kamera.quaternion);
       til(ramme.material, tilPlads ? puls : 0);
       felt.visible = ramme.material.opacity > 0.01;
       if (tilPlads) this.punkt('plads', felt.position);
     },
     // (et batteri i luften skubber ikke endnu)
-    tilstand: () => ({ antal: rør.length, lukket, volt: volt(rør.filter((i) => batterier[i].t >= 1).length), ampere: lukket ? lampeAmpere(volt(rør.length)) : 0, kelvin, skær: vist, kæde, flyver: flyver(), talt: ringe.map((r) => r.talt), tændt: ringe.map((r) => r.tændt), skjult: stykker[1].skjult, dæk: stykker[1].dæk, pil: led.map((m) => m.scale.x), sted: batterier.map((b) => b.sted) }),
+    tilstand: () => ({ antal: rør.length, lukket, volt: volt(rør.filter((i) => batterier[i].t >= 1).length), ampere: strøm(), watt: volt(rør.length) * strøm(), element, bytter: skift < 1, ohm: varm.ohm(), trådKelvin: varm.kelvin(), trådSkær: varm.vist(), firkant: firkant.mål(), kelvin, skær: vist, kæde, flyver: flyver(), talt: ringe.map((r) => r.talt), tændt: ringe.map((r) => r.tændt), skjult: stykker[1].skjult, dæk: stykker[1].dæk, pil: led.map((m) => m.scale.x), sted: batterier.map((b) => b.sted) }),
     opdater(dt) {
       ur += dt;
       // Batterierne på vej
@@ -345,29 +408,44 @@ export function lavBord() {
         lukket = nu;
         hændelse(nu ? 'lukket' : 'åben');
       }
+      if (skift < 1) {
+        skift = Math.min(1, skift + dt / SKIFT);
+        stilSkift();
+      }
+      const erLampe = element === 'lampe';
+      varm.opdater(dt, erLampe ? 0 : strøm());
       // Lampen: Tråden er lidt om at blive varm og lidt længere om at blive kold
-      const u = lukket ? volt(rør.length) : 0;
-      ampere = lampeAmpere(u);
+      const u = lukket && erLampe && skift >= 1 ? volt(rør.length) : 0;
+      ampere = strøm();
+      firkant.opdater(dt, lukket ? volt(rør.length) : 0, ampere);
       const til = lampeKelvin(u);
       kelvin += (til - kelvin) * (1 - Math.exp(-dt / (til > kelvin ? 0.16 : 0.22)));
       rystet = Math.max(0, rystet - dt * 1.1);
       const k = lampeSkær(kelvin) * (1 - 0.16 * rystet * (0.5 + 0.5 * Math.sin(ur * 17)));
       vist += (k - vist) * (1 - Math.exp(-dt / (ROLIG ? 0.9 : k > vist ? 0.42 : 0.12)));
       const farve = lysFarve(kelvin);
-      sætLys(vist, farve);
+      // Lyset kommer fra pæren eller fra den glødende tråd. Med tråden er der mørkt, så øjet vænner sig til natten (nat)
+      const k2 = U.uTraad.value;
+      if (k2 > 0.5) {
+        U.uStreg.value.set(-LÆNGDE / 2, varm.klemmeX(), HØJDE + varm.gruppe.position.y, RING.z);
+        sætLys(varm.vist(), varm.farve(), { nat: 1 + 1.5 * k2, nær: 0.3 });
+      } else {
+        U.uStreg.value.set(TRÅD.x, TRÅD.x, TRÅD.y, TRÅD.z);
+        sætLys(vist, farve, { nat: 1 + 1.5 * k2 });
+      }
       const rå = glødFarve(kelvin);
-      const varm = THREE.MathUtils.smoothstep(kelvin, 700, 1500);
+      const varmt = THREE.MathUtils.smoothstep(kelvin, 700, 1500);
       tråd.position.y = rystet * 0.05 * Math.sin(ur * 60);
       nær += (nærMål - nær) * (ROLIG ? 1 : 1 - Math.exp(-dt / 0.45));
       hvid.opacity = 0.94 * (1 - nær);
       pil.visible = hvid.opacity > 0.01;
       const blænd = 1 - 0.62 * nær; // (øjet vænner sig til lyset, når man går tæt på)
       const s = k * (1 - 0.55 * nær);
-      tråd.material.color.setRGB(0.012 + varm * (0.8 + 6 * s) * rå[0], 0.012 + varm * (0.25 + 5.2 * s) * (rå[1] + 0.35 * k), 0.013 + varm * 4.4 * s * (rå[2] + 0.42 * k));
+      tråd.material.color.setRGB(0.012 + varmt * (0.8 + 6 * s) * rå[0], 0.012 + varmt * (0.25 + 5.2 * s) * (rå[1] + 0.35 * k), 0.013 + varmt * 4.4 * s * (rå[2] + 0.42 * k));
       kerne.material.color.setRGB(farve[0], farve[1] * 0.92, farve[2] * 0.8);
-      kerne.material.opacity = (0.16 * varm + 0.7 * k) * blænd;
+      kerne.material.opacity = (0.16 * varmt + 0.7 * k) * blænd;
       skær.material.color.setRGB(farve[0], farve[1] * 0.85, farve[2] * 0.7);
-      skær.material.opacity = (0.05 * varm + 0.34 * k) * blænd;
+      skær.material.opacity = (0.05 * varmt + 0.34 * k) * blænd;
       sky.material.color.copy(skær.material.color);
       sky.material.opacity = 0.11 * k * blænd * blænd;
       // Elektronerne: Hver gang en kugle går gennem en ring, blinker den
@@ -390,7 +468,12 @@ export function lavBord() {
         if (s.dæk !== (s.skjult ? 1 : 0)) s.dæk = THREE.MathUtils.clamp(s.dæk + (s.skjult ? dt : -dt) / (ROLIG ? 0.01 : 0.6), 0, 1);
         s.væv.visible = s.dæk > 0;
         s.væv.material.opacity = s.dæk;
-        s.rør.visible = s.kugler.visible = s.dæk < 1;
+        s.rør.visible = s.dæk < 1 && s.syn > 0;
+        s.kugler.visible = s.dæk < 1 && s.syn > 0.5;
+      }
+      for (const s of ledninger[erLampe ? 'tråd' : 'lampe']) {
+        s.rør.visible = s.syn > 0;
+        s.kugler.visible = s.væv.visible = false;
       }
       lægKugler();
       // Pilen vokser et stykke for hvert batteri, der ligger på plads

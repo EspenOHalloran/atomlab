@@ -1,5 +1,13 @@
 # Historik: Strøm og magneter
 
+Flyttet 1. januar 2027 (efter Volt og ampere PR 2):
+
+**Senest lavet (Volt og ampere PR 1, 31. december 2026, status prøve, punkt V i [Ikke afprøvet](../../ikke-afproevet.md)):** Den nye del ligger først i Elektricitet.
+- **Bordet fra Blender:** Man lægger op til fire batterier i et rør, og lampen går fra svag glød til klart lys, der viser hele værelset.
+- **Turen "Skubbet og strømmen"** har to trin (volt og ampere), ét gæt og en foreløbig slutning. Bagefter er der et lille laboratorium med det samme bord.
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md).
+- **Næste skridt:** I ser den på Tab A11. **PR 2 (bremsen og watt) bygges først bagefter** med [prompten](../prompt-volt-2.md) i en ny session (Opus, xhigh).
+
 Flyttet 31. december 2026 (efter Volt og ampere PR 1):
 
 **Senest lavet (drejebogen til den nye del "Volt og ampere", 30. december 2026, kun dokumenter):** Jeres ord: "Start den nu" (en undtagelse fra lukningen for nye emner).

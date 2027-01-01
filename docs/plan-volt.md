@@ -7,8 +7,8 @@
 | PR | Indhold | Status |
 |---|---|---|
 | **1. Bordet, volt og ampere** | Delen, bordet i Blender, trin 1-2, en foreløbig slutning og et lille laboratorium | Lavet 31. december 2026 (status prøve) |
-| **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Først, når I har set PR 1 på Tab A11 ([prompten](prompt-volt-2.md)) |
-| **3. Derhjemme** | Elkedlen og cyklisterne, trin 5 og hele kernesætningen (kortet ned) | |
+| **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Lavet 1. januar 2027 (status prøve) |
+| **3. Derhjemme** | Elkedlen og cyklisterne, trin 5 og hele kernesætningen (kortet ned) | Næste ([prompten](prompt-volt-3.md)) |
 | **4. Laboratoriet** | De to borde, udfordringer, kort og ord | |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
 
@@ -25,3 +25,17 @@
 10. **Batteriets minus er en streg i et sort felt.** Først var det en lodret streg, og så lignede teksten "11,5 V".
 
 **Wow-runden (31. december 2026):** Ét og fire batterier er sammenlignet før og efter. Ændret: nattelyset, sløret, pilen, den gule oval, fuld bagning og batteriets ender. Tråden står nu som en tydelig bue i glasset, og reolen kommer frem ved det tredje batteri.
+
+## Valg i PR 2 (valgt af sessionen, kan ændres af jer)
+1. **Ringene flytter sig, når varmetråden kommer.** Den er 15 cm lang, og ringene stod midt i den. Lampens stolper løftes væk sammen med lampen.
+2. **Klemmen glider på en skinne bag tråden,** ligesom kontakten ved batterierne. Der er en streg på brættet for hver ohm.
+3. **Turen ind i ledningen tager ca. 8 sekunder** i stedet for 5, så der er tid til at se begge dele. Et tryk fører ud med det samme.
+4. **Kobberets rækker er tegnet enklere,** end de er, så ordenen er let at se. "Ærligt talt" siger, at der er tegnet luft imellem.
+5. **Ruden i firkanten er 2 volt høj og en halv ampere bred.** Så er 6 watt seks ruder i en kvadratisk firkant.
+6. **I trin 4 går kameraet tættere på firkanten,** når det sidste batteri er på plads, så man ser de fire gamle firkanter lægge sig ind i den nye.
+7. **Lampe eller varmetråd, firkanten og "Kig ind i tråden" er allerede i laboratoriet,** så man kan lege med det, man lige har lært (stilguiden B7). Udfordringerne og kortslutningen venter til PR 4.
+8. **Slutningen bruger drejebogens kernesætning uden den sidste del.** Den kortere kommer i PR 3.
+
+**Blender:** Holderen, klemmen, brættet og deres lys på bordet. **Koden:** tråden og gløden, firkanten, atomerne og elektronerne, fordi de følger tallene hele tiden.
+
+**Wow-runden (1. januar 2027):** Atomerne var først lyserøde og så store, at man ikke kunne se ordenen. Nu er de mindre og mørkere og står i rækker, og de ramte atomer lyser op. Firkanten er 25 % større, og kameraet går tættere på den.

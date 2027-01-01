@@ -642,6 +642,17 @@ export const ORDBOG = [
     former: ['spænding', 'spændingen', 'spændinger', 'volt'],
     tekst: 'Hvor hårdt elektronerne i en ledning bliver skubbet, fx af et batteri eller en generator. Den måles i volt (V). Mere præcist er det, hvor meget energi hver elektron får med sig på vejen rundt.',
   },
+  // Volt og ampere, turens trin 3 og 4 (docs/fakta-volt-og-ampere.md afsnit 1-3)
+  {
+    id: 'modstand', ord: 'Modstand',
+    former: ['modstand', 'modstanden', 'ohm'],
+    tekst: 'Hvor meget en ledning eller en ting bremser strømmen. Den måles i ohm. Er der dobbelt så mange ohm, løber der kun halvt så meget strøm, hvis der skubbes lige hårdt. Det er Ohms lov.',
+  },
+  {
+    id: 'watt', ord: 'Watt',
+    former: ['watt'],
+    tekst: 'Hvor meget energi en ting bruger eller giver hvert sekund. Ved strøm er det volt gange ampere. 1 watt er omtrent det, det koster at løfte 100 gram én meter op hvert sekund.',
+  },
   {
     id: 'lysaar', ord: 'Lysår',
     former: ['lysår', 'lysåret'],
