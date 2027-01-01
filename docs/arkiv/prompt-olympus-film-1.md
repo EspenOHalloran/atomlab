@@ -4,7 +4,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-1` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 1: klippevæggen". Ret kun `docs/` og `billeder/solsystem/`. Intet i programmet (`js/`, `index.html`, `style.css`).
 
-**Læs først:** [plan-olympus-film.md](plan-olympus-film.md): "Filmen, én session ad gangen", "Prøve 3", "Udkast til hele filmen" og "Sådan laves det igen". Koden i `olympus_film_kant.py` og `olympus_film_hirise.py`, og det, de bruger. [erfaringer/blender.md](erfaringer/blender.md) kun med `grep`.
+**Læs først:** [plan-olympus-film.md](../plan-olympus-film.md): "Filmen, én session ad gangen", "Prøve 3", "Udkast til hele filmen" og "Sådan laves det igen". Koden i `olympus_film_kant.py` og `olympus_film_hirise.py`, og det, de bruger. [erfaringer/blender.md](../erfaringer/blender.md) kun med `grep`.
 
 **Mål:** Filmens sidste klip (ca. 34-45 s, altså ca. 11 sekunder, 1920 × 1080, 24 billeder i sekundet) færdigt i den kvalitet, der skal med i filmen: lavt over stenene, ud over kanten og **ned langs klippevæggen, tæt på**, til turen ender nede i calderaen. Begyndelsen fra prøve 3 genbruges.
 

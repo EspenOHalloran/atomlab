@@ -113,7 +113,7 @@ def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant, yder):
             u = u0 + j * d; e = _slå(E, u0, v0, gd, u, v); l = _slå(L, u0, v0, d * 8, u, v)
             T = l - .38 - .75 * (e - .45) + .30 * _støj(u / 8.7, v / 15, 91) + .10 * _støj(u / 1.9, v / 3.3, 92) + .035 * _støj(u / .55, v / .7, 93) + .014 * _støj(u / .21, v / .23, 94) * min(1., .1 / d); T = max(T, -4.2 + .35 * _støj(u / 21, v / 70, 95))
             r = W[i, j]; k = min(max((r - T + .03) / .12, 0.), 1.); kl[i, j] = k * k * (3 - 2 * k); h = .07; q = max(h - abs(r - T), 0.) / h; r = max(r, T) + q * q * h * .25
-            m = min(min(j, n - 1 - j), min(i, n - 1 - i)) * d; m = min(max(min(m / yder, _slå(ind, u0, v0, gd, u, v) / kant), 0.), 1.); m = m * m * (3 - 2 * m)  # mod kanten af feltet glider fladen over i det grove felt
+            m = min(min(j, n - 1 - j), min(i, n - 1 - i)) * d / yder if yder > 0 else 1.; m = min(max(min(m, _slå(ind, u0, v0, gd, u, v) / kant), 0.), 1.); m = m * m * (3 - 2 * m)  # mod kanten af feltet glider fladen over i det grove felt
             W[i, j] = _slå(w0, u0, v0, gd, u, v) * m + _slå(FW, u0, v0, gd, u, v) * (1 - m) + r * m - .25 * (1 - min(m * 6, 1.)); kl[i, j] *= m
 
 
@@ -133,7 +133,7 @@ class Flade:
         w0, FW = løs(land), løs(grov); P = s.p(U, V, w0); e = E(P[..., 0], P[..., 1]); ind = np.full_like(U, 1e3) if fri is None else fri(P[..., 0], P[..., 1]); zb, zh, zt = lagene; zlo = zb[0]; tab = np.searchsorted(zb, zlo + np.arange(int((zb[-1] - zlo) * 10)) / 10 + .05, side='right') - 1; tab = np.clip(tab, 1, len(zh) - 2)
         s.w0, s.e, s.gd = w0, e, gd; s.H = np.empty((N, N), np.float32); s.tone = np.empty((N, N), np.float32); s.kl = np.empty((N, N), np.float32)
         _klippe(s.H, s.tone, s.u0, s.v0, d, s.O, s.eu, s.ev, s.ew, w0, e, gd, zb, zh, zt, tab.astype(np.int64), zlo, A, B, .16); _støt(s.H, s.u0, s.v0, d); m = N // 8; c = s.H[:m * 8, :m * 8].reshape(m, 8, m, 8).mean((1, 3)); L = nd.gaussian_filter(np.maximum(c, -4.5), (5.0 / (8 * d), 2.6 / (8 * d)), mode='nearest')
-        s.L = L; _ur(s.H, s.kl, L, e, w0, FW, ind, s.u0, s.v0, d, gd, kant, 1e-3 if indre else kant)
+        s.L = L; _ur(s.H, s.kl, L, e, w0, FW, ind, s.u0, s.v0, d, gd, kant, 0. if indre else kant)  # det fine felt ligger inde i det grove med de samme former og må ikke glide ned til den glatte flade: så stak kanten op som en grå stribe på et par meter
 
     def p(s, u, v, w): return s.O + np.asarray(u)[..., None] * s.eu + np.asarray(v)[..., None] * s.ev + np.asarray(w)[..., None] * s.ew
 

@@ -104,6 +104,9 @@
 - **Skiftes et højdekort, så flytter alt sig.** MOLA i stedet for HRSC flyttede kortet 64 m, og kameraet fløj gennem jorden. Mål forskydningen med krydskorrelation, og se på profilen ved stedet.
 - **Ret en fejl på det sted, den er.** Et mørkt, stribet hul blev først forklaret som et udhæng. Rettelsen hjalp ikke. Det var kanten af et felt, der faldt flere meter uden overgang. Tegn stedet igen, før en fejl kaldes rettet.
 - **Kør hele banen, før den lange regning.** Enkelte billeder bygger kun det, de selv ser, så antallet af trekanter og hukommelsen siger ikke nok. Slet højdekortene, når nettet er bygget.
+- **Et fint felt inde i et grovere med de samme former må ikke glide ned til en glat flade ved kanten** (session 1b): Den yderste række punkter lå på den glatte flade og stak op til 4,2 m op over klippen som en tynd, grå stribe. Den ligger over det grove felt 1 m og skal ellers bare fortsætte (så højst 0,3 m forskel). Blev ikke set i de små billeder, kun i fuld størrelse langs hele feltet.
+- **Regn kontrolbilleder spredt over hele klippet først** (`SE_FØRST` i `olympus_film_kant.py`): Fejlen blev set efter 17 minutter og ikke efter to timer, og billederne før kanten kunne beholdes.
+- **En regning over 2 timer startes løsrevet** (`setsid nohup ... &`), for et baggrundskald stoppes efter højst 2 timer. Et andet baggrundskald venter på en fil, som den skriver, når den slutter. Et script på siden gemmer billederne på deres egen gren fra et `git worktree`.
 
 ## Volt og ampere (31. december 2026)
 - **Lyset som hovedperson:** Ét bagt lag for pæren og ét for natten, som ganges med hver sin farve i browseren. Så kan lampen gå fra glød til klart lys uden en ny lampe eller nye skygger.
