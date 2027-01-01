@@ -7,7 +7,7 @@ Navngiv chatten "Orkestrator (59)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ved overtagelsen:** Kører der noget, så bestil et tjek og to sikkerhedstjek (ellers ingen). Send dit id til de kørende sessioner og til (58). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
 ## Lige nu (1. januar 2027 kl. 13.50)
-- **Kører (fra kl. 14.40):** Solsystemet · Olympus-filmen 2b: klippene regnes, session_01VDmQuB6b3oS9D4wrzA19vJ (gren `claude/olympus-film-2b`, [prompten](prompt-olympus-film-2b.md)). Skøn: ca. 6 timer. Klippet op over kanten regnes først, så sletten. Session 2 (sted, lys, terræn og baner) er merget (#1251), og dens to stillbilleder er sendt til brugeren kl. 14.40.
+- **Afløst:** Det nyeste står i [prompt-orkestrator-1jan-60.md](prompt-orkestrator-1jan-60.md).
 - **Session 1 er færdig** (#1247 og #1249): klippet på 11 sekunder er sendt til brugeren 1. januar kl. 13.50. Ikke besvaret endnu. Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." ([planen](plan-olympus-film.md)). Start session 3, når 2b er merget, og send brugeren hvert klip. Før session 4 spørges om pladsen og lyden. Billederne gemmes på grenen `claude/olympus-film-billeder`, som aldrig merges.
 - **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3 (derhjemme, [prompten](prompt-volt-3.md), ny session, Opus, xhigh) bygges først efter et nyt go.**
 - **Ild og kasserne er målt** (#1243): 509 ms (før 498) og 181 ms (før 220). Brugeren: "Jeg så ingen hak". Målesessionen er arkiveret.
