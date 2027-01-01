@@ -75,3 +75,10 @@ Læs kun den fil, du skal bruge. Før en tekst kommer med i programmet, skal den
 - **Størrelsen:** 250-300 Å i eukaryoter (Wikipedia "Ribosome"). Et ord på tre bogstaver er tegnet langt for stort i forhold til det, og det står i "Ærligt talt".
 - **Budbringeren** er RNA, og alle har en L-form, der passer i P- og A-pladsen (Wikipedia "Transfer RNA"). OpenStax 15-5: "The tRNAs are structural RNA molecules".
 - **Flere ribosomer på det samme RNA:** "Multiple ribosomes move along the coding region" (Wikipedia "Polysome"), og OpenStax 15-5 kalder det et polysom.
+
+## Proteinet (Liv PR 3a, 1. januar 2027)
+- **Strukturen:** 2DN2, menneskets hæmoglobin uden ilt, røntgen, 1,25 Å (Park, Yokoyama, Shibayama, Shiro og Tame 2006, J. Mol. Biol. 360:690, DOI 10.1016/j.jmb.2006.05.036, læst i filens hoved). Valgt frem for 1A3N (1,80 Å) og 2DN1 (med ilt, men kun to af de fire kæder i filen). Data er under CC0 1.0 ([RCSB](https://www.rcsb.org/pages/usage-policy)).
+- **"De fleste" gule er inde i midten** (regnet på 2DN2, β-kæden alene med sit hæm): 55 af 82 vandskyende har under 20 % af overfladen fri (i hele molekylet 63). Af de ladede er det 4 af 38. Sidegruppernes afstand til midten er i snit 12,8 Å (skyr vand), 15,9 (kan lide vand), 17,0 (plus) og 18,2 (minus).
+- **Det første M klippes af tidligt, mens kæden vokser:** "This methionine is removed during the early stages of chain growth" (Jackson og Hunter 1970, [Nature 227:672](https://www.nature.com/articles/227672a0), kaninens α og β). Hos mennesket sker det også undervejs, men lidt senere (Suzuki og Itano 1973). Begge kun læst som resumé.
+- **Kæden begynder nok at folde sig på ribosomet:** α-kædens første 86 aminosyrer kan binde hæm, mens de sidder på ribosomet (Komar m.fl. 1997, JBC 272:10646, [resumé](https://facultyprofile.csuohio.edu/en/publications/cotranslational-folding-of-globin-7/)). Målt uden for celler og på α-kæden, derfor "nok".
+- **Otte spiraler, hæm med jern, og ilten på jernet:** [PDB-101](https://pdb101.rcsb.org/motm/41) og [Proteopedia](https://proteopedia.org/w/Hemoglobin) (kun læst i søgeresultatet). Den tredje spiral (C) er en strammere slags i filen.

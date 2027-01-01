@@ -39,7 +39,7 @@ export const ORDENE = {
     {
       id: 'ordbog',
       fokus: 'start', // kameraet går tæt på de første fem ord, så bogstaverne kan læses (js/liv-ordene.js, FOKUS_ORD)
-      // ATG er start-ordet og giver methionin, den første byggesten (den klippes af senere, det står under "Vil du vide mere?")
+      // ATG er start-ordet og giver methionin, den første byggesten (den klippes af igen, det står under "Vil du vide mere?")
       spørg: 'Nu er du cellen. ATG betyder start og den første byggesten. Slå de næste ord op.',
       gør: 'Find ordet, der lyser hvidt, i ordbogen herunder.', // ordbogen er knapperne under teksten
       så: 'Ord for ord bliver bogstaverne til en kæde af byggesten.',
