@@ -247,8 +247,15 @@ export function lavBatteri() {
   // pc-prøve 4. december 2026), så kanten mod elektrolytten er tegnet: en lys streg og en svag flade (kantMærke), og
   // "Plads længere inde" står over de bageste pladser, så længe der er plads dér (valgt af orkestratoren, kan ændres af jer)
   køSkilt = lavSkilt('Kø ved kanten', '#ece4ff', 1.35);
+  const køKort = [køSkilt.material.map, lavSkilt('Kø ved kanten', '#ece4ff', 1.35, true).material.map]; // uden og med plade (telefon)
+  const vælgKøKort = () => {
+    køSkilt.material.map = køKort[TELEFON.matches ? 1 : 0];
+    skiltPr = 0; // (skilteStørrelse sætter skiltene igen)
+  };
+  vælgKøKort();
+  TELEFON.addEventListener('change', vælgKøKort); // (drejet eller større)
   pladsSkilte = { katode: lavSkilt('Plads længere inde →', '#c9d3f5', 0.9), anode: lavSkilt('← Plads længere inde', '#c9d3f5', 0.9) };
-  pladsSmå = { katode: lavSkilt('Plads længere\ninde →', '#c9d3f5', 0.9), anode: lavSkilt('Plads længere\n← inde', '#c9d3f5', 0.9) };
+  pladsSmå = { katode: lavSkilt('Plads længere\ninde →', '#c9d3f5', 0.9, true), anode: lavSkilt('Plads længere\n← inde', '#c9d3f5', 0.9, true) };
   for (const s of [køSkilt, pladsSkilte.katode, pladsSkilte.anode, pladsSmå.katode, pladsSmå.anode]) {
     s.material.depthTest = false;
     s.material.opacity = 0;
@@ -456,11 +463,10 @@ function skilteStørrelse() {
 
 // Skiltene om køen på telefonen: Der er ikke bredde til "Kø ved kanten" og "Plads længere inde →" ved siden af hinanden,
 // når skriften skal kunne læses (de dækkede hinanden, og det sidste gik ud over scenen, set 29. december 2026). Her står det
-// sidste i to linjer, begge har skriften KØ_PX, og de regnes i px hvert billede (kameraet kan drejes): "Plads længere inde"
+// sidste i to linjer, begge har en mørk plade og skriften KØ_PX, og de regnes i px hvert billede (kameraet kan drejes): "Plads længere inde"
 // over de bageste pladser og inden for scenen, og "Kø ved kanten" over stregen, men fri af det. Dækker turens graf
 // stregens top (telefon på langs), står det under grafen på elektrolyttens side af stregen.
 const TELEFON = matchMedia('(max-width: 560px), (max-height: 500px)');
-TELEFON.addEventListener('change', () => { skiltPr = 0; }); // (drejet eller større: skilteStørrelse sætter skiltene igen)
 const KØ_PX = 13.5;
 const KØ_LUFT = 7; // px mellem skiltene og til kanten
 const telefonA = new THREE.Vector3();
@@ -520,7 +526,7 @@ function telefonSkilte() {
 // testbrowseren. Det er et forsøg, ikke bekræftet på brugerens pc (docs/lige-nu/aabne-punkter.md)
 const SKILT_SKARP = 3;
 const LINJE = 36; // afstanden mellem to linjer på et skilt
-function lavSkilt(tekst, farve, højde = 1.2) {
+function lavSkilt(tekst, farve, højde = 1.2, plade = false) {
   const c = document.createElement('canvas');
   const font = '700 30px system-ui, sans-serif';
   const g = c.getContext('2d', { willReadFrequently: true });
@@ -535,6 +541,12 @@ function lavSkilt(tekst, farve, højde = 1.2) {
   g.font = font;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
+  if (plade) { // en mørk plade bag teksten, som turens skilte har
+    g.fillStyle = 'rgba(8, 13, 32, 0.78)';
+    g.beginPath();
+    g.roundRect((bredde - tekstB) / 2 - 9, 10, tekstB + 18, høj - 20, 12);
+    g.fill();
+  }
   g.fillStyle = farve;
   linjer.forEach((l, i) => g.fillText(l, bredde / 2, 34 + i * LINJE));
   const t = new THREE.CanvasTexture(c);
