@@ -1,6 +1,6 @@
 # Kode: Volt og ampere (`#volt`)
 
-Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og der er et lille laboratorium med bordet fra trin 1-4.
+Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og laboratoriet har to borde: "Kredsløbet" (trin 1-4) og "Derhjemme" (PR 4a).
 
 | Fil | Hvad |
 |---|---|
@@ -12,12 +12,13 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 | `js/volt/lys.js` | Lyset: `uPaere` (pærens farve og styrke), `uNat` (nattens kolde lys), `lavMateriale` og `medTone` |
 | `js/volt/bord-blender.js`, `hent-bord.js` | Formerne fra Blender, der byttes ind i de samme grupper. `?bord=gammel` viser de simple |
 | `js/volt/hjem.js` | Trin 5: det runde bord, elkedlen, tilstanden (lyset, farten, cyklisterne, varmen, dampen), tæppet, hentningen og de simple former |
+| `js/volt/ting.js` | De andre ting derhjemme: spilcomputeren (spillet på skærmen, blæserne) og telefonen med opladeren (batteriet), knappens plads (`KNAP`) og skyggen på cyklisterne (`SKYGGE`) for hver ting |
 | `js/volt/cyklist.js` | De 20 cyklister i ét tegnekald og deres skygge |
 | `js/volt/damp.js` | Dampen fra tuden: én flade med støj |
-| `js/volt/hjem-blender.js` | Formerne til trin 5 fra Blender og det runde bords lys |
+| `js/volt/hjem-blender.js` | Formerne til trin 5 fra Blender og det runde bords lys (`hentPynt`), og de andre ting (`hentTing`) |
 | `js/data/volt.js` | Fysikken (volt, ampere, trådens temperatur og farve, kugler i sekundet) og panelets tekster. Uden Three.js |
 | `js/data/forloeb/volt.js` | Turen "Skubbet, bremsen og watt" (`volt`) |
-| `billeder/volt/` | `lav_bord.py` og `lav_hjem.py` (elkedlen og cyklisten til trin 5) og det, der er bagt ([KILDER.md](../../billeder/volt/KILDER.md)) |
+| `billeder/volt/` | `lav_bord.py`, `lav_hjem.py` (elkedlen og cyklisten til trin 5) og `lav_ting.py` (spilcomputeren og telefonen) og det, der er bagt ([KILDER.md](../../billeder/volt/KILDER.md)) |
 
 ## Sådan hænger det sammen
 - **Målene** (1 = 1 cm) står både i `bord.js` og `lav_bord.py`: `RØR`, `PLADS`, `LØS`, `HØJDE`, `RING` og `TRÅD`, og i `traad.js` `LÆNGDE`. Ændres et af dem, skal bordet bages igen.
@@ -51,5 +52,15 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 - **Skyggen** er den samme form trykt flad ned i højden 0,13 fra lampen. `LessDepth` gør, at den er lige mørk, hvor delene ligger oven i hinanden. Elkedlens skygge på cyklisterne regnes som en keglestub i vertex-shaderen (`vSol`).
 - **Træet og rummet** deles med bordet (`hentFælles` i `bord-blender.js`).
 
+## Bordet "Derhjemme" (laboratoriet, PR 4a)
+- **Skiftet:** `vælgBord('hjem' | 'kreds')` i `js/volt.js` går gennem tæppet i `hjem.js` (`åbn({ iLab: true, id })` og `luk`). `tegnValg()` viser knapperne, kortene og stien, der hører til bordet (`data-volt-ved`). Starter turen, er det altid Kredsløbet.
+- **Tingene** står i `HJEMME` i `js/data/volt.js` (navn, watt og tekster). `cyklisterTil(id)` giver antallet og, hvor meget hver træder (`andel`): opladeren er én cyklist, der kører en tiendedel så hurtigt (watt er kraft gange fart). Skal et tal rettes, er det kun dér.
+- **En ny ting** kræver: en linje i `HJEMME`, en gruppe og `KNAP`/`SKYGGE` i `ting.js`, former og lys på bordet i `lav_ting.py` (`PLADS` står begge steder) og navnet i `hentTing`.
+- **Sluk** (`sluk()`): Cyklisterne ruller videre med 70 % af farten og forsvinder, når de er bag tingen set fra kameraet. Den første standser, når han er alene og foran. Med "reducer bevægelse" toner de væk, hvor de er. Strømmen (kuglerne) stopper med det samme.
+- **Skift af ting** (`vælg(id)`): Tæppet går op på 0,3 sekunder, tingen skiftes i mørket (`stilTing`), og så er alt forfra. Det bagte lys på bordet skiftes i `L.bord.tPaere`.
+- **Hentningen:** `ting.glb` og de to lys hentes først, når man vælger bordet i laboratoriet, ikke i turen. I alt under 0,5 MB på tabletten med elkedlen. Kommer de ikke inden 6 sekunder, bruges de simple former.
+- **Lampen** lyser med 65 % på tingen, mens den er slukket (`LYS_SLUKKET`). I turen er der mørkt, til man har svaret.
+- **Det, man selv finder:** Et tryk på skærmen får figuren i spillet til at hoppe.
+
 ## Tests
-`atomlabTest.volt`: `tilstand()`, `ting()`, `lægI()`, `tagUd()`, `trykRing('før' | 'efter')`, `antal(n)`, `tæt(til)`, `forfra()`, `plads(id)`, `rørPlads(i)`, `blender()`, `trin()`, `spol(sek)`, `vælgDel('lampe' | 'tråd')`, `glidTil(ohm)`, `kigInd()`, `udIgen()`, `inde()`, `hjem()` (trin 5) og `tændElkedlen()`. Testen er `tests/volt.mjs`, og billederne tages med `tests/vaerktoejer/volt.mjs`.
+`atomlabTest.volt`: `tilstand()`, `ting()`, `lægI()`, `tagUd()`, `trykRing('før' | 'efter')`, `antal(n)`, `forfra()`, `plads(id)`, `rørPlads(i)`, `blender()`, `trin()`, `spol(sek)`, `vælgDel('lampe' | 'tråd')`, `glidTil(ohm)`, `kigInd()`, `udIgen()`, `inde()`, `hjem()` (trin 5 og bordet derhjemme), `tændElkedlen()`, `vælgBord(id)`, `vælgTing(id)` og `skiftTændt()`. Testen er `tests/volt.mjs`, og billederne tages med `tests/vaerktoejer/volt.mjs`.

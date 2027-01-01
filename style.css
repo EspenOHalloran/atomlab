@@ -1510,21 +1510,22 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 /* Volt og ampere (#volt, js/volt.js): panelerne som Strøm og magneter, tallene og navnene i scenen */
 #volt { grid-template-columns: minmax(230px, 270px) minmax(0, 1fr) minmax(270px, 330px); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "top top top" "venstre vindue højre"; }
 #volt .vindue { grid-area: vindue; }
-#volt [hidden] { display: none; }
+#volt [hidden], #volt .venstre-panel > [hidden] { display: none; }
 #volt .venstre-panel > .knap { width: 100%; min-height: 44px; margin-bottom: 10px; color: var(--tekst); border-color: rgba(185, 205, 245, 0.25); }
 #volt .venstre-panel > .knap.til { border-color: var(--accent); }
 #volt .venstre-panel > .kontakt { justify-content: flex-start; }
-#volt .volt-antal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
-#volt .volt-del { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
-#volt .volt-del .knap { min-height: 44px; padding: 0 6px; color: var(--tekst); }
-#volt .volt-del .knap.valgt { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); }
+#volt .volt-antal:not([hidden]) { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+#volt .volt-del:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+#volt .volt-ting:not([hidden]) { display: grid; gap: 6px; margin-bottom: 12px; }
+#volt :is(.volt-del, .volt-ting) .knap { min-height: 44px; padding: 0 6px; color: var(--tekst); }
+#volt :is(.volt-del, .volt-ting) .knap.valgt { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); }
 #volt .volt-mærke.volt-ohm b { color: #ffd9a8; } #volt .volt-mærke.volt-side { font-size: 16px; } #volt .volt-mærke.volt-side b { color: #fff; } #volt .volt-mærke.volt-ampere b { color: #bdf3ff; }
 #volt .volt-mærke.volt-watt { background: none; } #volt .volt-mærke.volt-watt b { font-size: 24px; color: #fff; text-shadow: 0 0 8px #000, 0 0 3px #000; }
 #volt .volt-mærke.volt-inde { font-size: 19px; }
 #volt .volt-mærke.volt-tael { font-size: 19px; } #volt .volt-tael b { display: inline-block; min-width: 1.2em; text-align: right; color: #fff; } #volt .volt-tael b:last-of-type { min-width: 2.6em; margin-left: 0.35em; } #volt .volt-tael i { display: inline-block; margin: 0 0.4em 0 0.3em; font-style: normal; } #volt .volt-tael i:first-of-type { min-width: 4.3em; }
 #volt .volt-antal .knap { min-height: 44px; padding: 0; font-size: 16px; color: var(--tekst); }
 #volt .volt-antal .knap.valgt { border-color: var(--accent); background: rgba(95, 227, 255, 0.2); }
-#voltTal dd { white-space: nowrap; --lt-tal: 2.2em; --lt-enhed: 4.2em; }
+#voltTal dd { white-space: nowrap; --lt-tal: 2.8em; --lt-enhed: 4.2em; }
 #volt .volt-mærke { position: absolute; left: 0; top: 0; z-index: 1; margin: 0; padding: 3px 10px; border-radius: 9px; background: rgba(8, 12, 28, 0.78); color: #e8eefc; font-size: 14px; font-weight: 600; white-space: nowrap; pointer-events: none; font-variant-numeric: tabular-nums; }
 #volt .volt-mærke span { margin-left: 6px; color: #ffd34d; }
 #volt .volt-stort { width: 4.7em; box-sizing: border-box; text-align: center; font-size: 19px; color: #fff; }

@@ -105,3 +105,15 @@ Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt,
 | Stikkontakten skubber "over 150 gange så hårdt som ét AA-batteri", og det kan slå ihjel | Afsnit 4 (230 / 1,5 = 153) | S |
 | "Ledninger med mange tusinde volt på de høje master", og færre ampere giver mindre varme i ledningen | 400.000, 150.000 og 132.000 volt i Danmark (Energinet, søgeresultat). Resten er afsnit 3 | S |
 | "I stikkontakten går elektronerne frem og tilbage" | Almindelig viden: vekselstrøm | S |
+
+## Tilføjet 1. januar 2027 (PR 4a, bordet "Derhjemme", `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| En enkel telefonoplader giver 10 watt (5 V · 2 A). Hurtige opladere giver 20 watt eller mere | GSMArena, Anker og Belkin (søgeresultat) | RS |
+| En telefon er mindst en time om at blive ladet op | GSMArenas test af iPhone 12 Pro: 1 time 22 minutter med 20 watt og 1 time 51 minutter med 10 (søgeresultat) | RS |
+| En kraftig spilcomputer bruger ca. 400 watt i et tungt spil | Mezha målte 350-450 watt i tunge spil for hele computeren, Dot Esports siger 300-500 (søgeresultat). Kraftigere findes, derfor "ca." | RS |
+| Næsten alt det, computeren bruger, bliver til varme | Lærebog (energien bevares, kun lidt forlader den som lys og lyd) | S |
+| En lynlader kan give en elbil op til 150.000 watt | Mobilsiden om Clevers stationer: op til 150 kW pr. stik, Ingeniøren om den første 150 kW-lader i Danmark i 2018 (søgeresultat). Nyere ladere kan give mere, og bilen bestemmer, hvor meget den tager, derfor "op til" | RS |
+| Ti minutter med 150.000 watt giver over 100 kilometer | Regnet: 25 kWh, og en elbil bruger ca. 15-20 kWh pr. 100 km | S |
+| 10, 400 og 2.000 watt er 0,04, 1,7 og 8,7 ampere ved 230 volt | Regnet | S |
+| Ti telefoner er én cyklist, og elkedlen er 200 opladere | Regnet: 100 / 10 og 2.000 / 10 | S |
