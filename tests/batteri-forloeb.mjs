@@ -159,6 +159,44 @@ await page.waitForTimeout(1200);
 // ("▶ Tur" har stadig sin lyseblå prik: Turen er sprunget over, ikke taget)
 tjek('anden gang (efter "Udforsk selv") starter turen ikke af sig selv, og "▶ Tur" står i toplinjen', !(await T(() => atomlabTest.batteri.forløb.kører())) && (await T(() => Boolean(document.querySelector('#batteri .tur-knap')?.offsetParent))));
 
+// ---------- Telefonen: skiltene om køen (fejlen fra 29. december 2026: de lå oven i hinanden, og det ene gik ud over kanten) ----------
+await ctx.close();
+const fri = (a, c) => Math.min(a[2], c[2]) <= Math.max(a[0], c[0]) || Math.min(a[3], c[3]) <= Math.max(a[1], c[1]);
+for (const [width, height] of [[844, 390], [667, 375], [390, 844]]) {
+  const c2 = await b.newContext({ viewport: { width, height }, hasTouch: true, isMobile: true, deviceScaleFactor: 1 });
+  await c2.addInitScript(() => localStorage.setItem('atomlabFremgang', JSON.stringify({ opgaver: {}, opdaget: [1], forløb: { batteri: { taget: 1 } } })));
+  const p = await c2.newPage();
+  p.on('pageerror', (e) => fejl.push(`pageerror ${width}: ${e.message}`));
+  await p.goto(`${ADRESSE}/?test#batteri`);
+  await p.waitForFunction(() => atomlabTest.batteri?.blender()?.klar, null, { timeout: 60000, polling: 100 });
+  // Skiltene, når kameraet står stille: inden for scenen, fri af hinanden og af grafen, og med en skrift, der kan læses
+  const se = async () => {
+    await p.waitForFunction(() => { const nu = JSON.stringify(atomlabTest.batteri.køSkilte()), ens = window.førSkilte === nu; window.førSkilte = nu; return ens; }, null, { timeout: 20000, polling: 250 });
+    return p.evaluate(() => { const g = document.getElementById('batteriGraf').getBoundingClientRect(); return { skilte: atomlabTest.batteri.køSkilte(), hul: atomlabTest.batteri.plads().hul, graf: [g.left, g.top, g.right, g.bottom] }; });
+  };
+  const god = ({ skilte: [k, pl, ...flere], hul, graf }) => Boolean(k && pl && !flere.length) && k.tekst === 'kø' && pl.tekst === 'plads' && fri(k.kasse, pl.kasse)
+    && [k, pl].every((x) => x.skrift >= 12.5 && fri(x.kasse, graf) && x.kasse[0] >= hul[0] && x.kasse[1] >= hul[1] && x.kasse[2] <= hul[2] && x.kasse[3] <= hul[3]);
+  const lab = {};
+  for (const [navn, til] of [['oplad', 'oplad'], ['aflad', 'aflad']]) {
+    await p.evaluate((t) => { const B = atomlabTest.batteri; if (t === 'aflad') { B.tilstand('oplad'); B.kør(25); } B.hastighed(2); B.tilstand(t); B.kør(5); B.hastighed(0.001); }, til);
+    lab[navn] = await se();
+  }
+  // Turen: trin 1 og 2 uden skiltene, trin 3 med dem, og væk igen, når man går tilbage til trin 2
+  await p.evaluate(() => { atomlabTest.batteri.hastighed(1); atomlabTest.batteri.startTur(); });
+  const tur = {};
+  for (const [navn, i, knap] of [['lampe', 0, 'tænd'], ['haardt', 2, 'hurtig'], ['omvej', 1, null]]) {
+    await p.evaluate((i) => document.querySelectorAll('#batteri .fl-prik')[i].click(), i);
+    await p.waitForFunction((n) => atomlabTest.batteri.tur().trin === n, navn, { timeout: 20000, polling: 100 });
+    if (knap) await p.evaluate((k) => document.querySelector(`#batteri [data-knap="${k}"]`).click(), knap);
+    if (knap) await p.waitForFunction(() => atomlabTest.batteri.forløb.fase() === 'så' || (atomlabTest.batteri.kør(0.2), false), null, { timeout: 30000, polling: 100 });
+    if (navn === 'lampe') await p.evaluate(() => atomlabTest.batteri.kør(2));
+    tur[navn] = { ...(await se()), kø: await p.evaluate(() => atomlabTest.batteri.info().tæthed), streg: await p.evaluate(() => atomlabTest.batteri.info().kantStreg) };
+  }
+  tjek(`telefon ${width} × ${height}: "Kø ved kanten" og "Plads længere inde" står fri af hinanden, af grafen og inden for scenen i laboratoriet (begge veje) og i trin 3, og ikke i trin 1 og 2`,
+    god(lab.oplad) && god(lab.aflad) && god(tur.haardt) && tur.lampe.kø > 0.4 && [tur.lampe, tur.omvej].every((x) => !x.skilte.length && !x.streg), JSON.stringify({ lab, tur }));
+  await c2.close();
+}
+
 tjek('ingen fejl i konsollen', !fejl.length, fejl.join(' | '));
 console.log(`\n${ok} OK, ${dårlig} FEJL`);
 await b.close();
