@@ -74,6 +74,10 @@
 - **Farve på trøjerne gør tallet til mennesker:** I det samme messing ville 20 cyklister løbe sammen til ét mønster.
 - **Læsningen fyldte mest igen** (230.000 tokens, før der blev bygget). Prompten til 3b siger derfor præcist, hvad der skal læses, og gentager resten.
 - **Prøv formerne i browseren med programmets egne shadere, før de sendes videre** (et script på 60 linjer, ét minut). Første forsøg var hvidt, fordi rummet bagved og tingene delte `uPaere`. Lystallene står nu i prompten til 3b.
+- **Et fortegn i en afstandsfunktion skar det meste af formen væk** (ribosomet, 1. januar 2027): "Skær alt under y = 1,55" blev til "alt over". Scriptet skrev pæne tal for trekanter og kroge, så kun billedet viste det. Se modellen forfra og skråt, før farverne finpudses.
+- **Skal noget i koden passe ind i en model (en tunnel, en plads), så grav pladsen i scriptet med de samme punkter,** som koden bruger, og skriv i begge filer, at de hænger sammen. En test, der måler afstanden mellem to ting i koden, fanger det, hvis den ene ændres.
+- **Mange små knolde med den almindelige glans blinker som plastik.** Ribosomet har en femtedel af cellens glans.
+
 
 ## Volt og ampere: elkedlen og cyklisterne (1. januar 2027)
 - **Mange ens figurer, der bevæger sig, i ét tegnekald** (cyklisterne i Volt og ampere, 1. januar 2027): Saml delene til én form med delens nummer i hvert punkt, og drej dem om deres led i vertex-shaderen ud fra ét tal (vejen). Så koster 20 cyklister med ben, hjul og nøgle to tegnekald, skyggen medregnet. Skyggen er den samme form trykt flad ned på bordet fra lampen med `depthFunc: LessDepth` og en lille forskydning i dybden for hver del, og den blev jævn uden pletter.

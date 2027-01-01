@@ -19,6 +19,7 @@
 import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { hindeMateriale } from './celle.js';
+import { lavRibosom, lavBudbringer, vådtMateriale } from './ribosom.js';
 import { BASE_FARVE } from './stige.js';
 import { U_FARVE } from './kodehjul.js';
 import { KODE, STOP, AMINOSYRER, SLAGS, tilRNA, kodoner, aminosyre } from '../data/liv/kode.js';
@@ -38,12 +39,14 @@ const LYS = 0.72; // basernes farver dæmpes, så gløden ikke gør dem hvide
 const GRÅ = new THREE.Color(0.32, 0.35, 0.45); // DNA uden for den kodende del
 const RYG_DNA = new THREE.Color(0.25, 0.3, 0.55);
 const RYG_RNA = new THREE.Color(0.55, 0.3, 0.5);
-const TRNA_FARVE = new THREE.Color(0.75, 0.68, 0.95);
 const KÆDE_PIND = new THREE.Color(0.3, 0.28, 0.44); // pindene mellem byggestenene er mørke, ellers gør gløden dem hvide
-const A_TOP = new THREE.Vector3(1.35, 3.6, 0); // aminosyren på budbringeren i A-pladsen
-const P_TOP = new THREE.Vector3(-1.35, 3.6, 0);
-const STI_START = [[-1.3, 4.6, 0.15], [-1.0, 5.6, 0.3], [-0.7, 6.6, 0.4]]; // tunnelen op gennem ribosomet
-const KÆDE_MIDT = new THREE.Vector3(-3, 11.5, 0);
+// Budbringernes arme mødes inde i ribosomet, hvor kæden bliver bygget: TOP i ribosom.js, drejet BUD_DREJ til hver sin side.
+// Hænger sammen med TUNNEL i billeder/liv/lav_ribosom.py
+const BUD_DREJ = 0.4645;
+const A_TOP = new THREE.Vector3(0.45, 4.9, -1.8); // aminosyren på budbringeren i A-pladsen
+const P_TOP = new THREE.Vector3(-0.45, 4.9, -1.8);
+const STI_START = [[-0.35, 5.75, -1.65], [-0.5, 6.6, -1.4], [-0.6, 7.45, -1.2], [-0.6, 8.35, -1.1], [-0.6, 9.25, -1.0]]; // tunnelen op gennem ribosomet
+const KÆDE_MIDT = new THREE.Vector3(-1.5, 12.8, -0.6);
 const FOLD_MIDT = new THREE.Vector3(0, 7.5, 0);
 const FOLD_R = 3.6;
 // Forløbet ('ord'): DNA'ets to sider lige ud, bogstaverne over den side, man læser, og kæden over dem
@@ -129,7 +132,7 @@ function frø(s) {
   };
 }
 
-// Bogstaver som små skilte (kanvas). Én tekstur pr. tegn, to materialer (lys og svag). base: bogstavet har basens farve (A, T, G, C og U).
+// Bogstaver som små skilte (kanvas). Én tekstur pr. tegn, to materialer (lys og svag). base: bogstavet har basens farve (A, T, G, C og U), og 'rna' gør de svage lysere.
 // Aminosyrernes bogstaver er de samme tegn (A er også alanin) og er derfor grå. Ingen af dem er hvide: Hvidt gløder til en tåge.
 const SKRIFT = '#c4cee6';
 const skilte = {};
@@ -154,7 +157,7 @@ function skiltMat(tegn, lys, base = false) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false });
-  m.userData.fuld = lys ? 1 : 0.6;
+  m.userData.fuld = lys ? 1 : base === 'rna' ? 0.85 : 0.6;
   skilte[nøgle] = m;
   return m;
 }
@@ -190,40 +193,6 @@ function lavKopiSkilt(kort = false) {
   return m;
 }
 
-// En budbringer (tRNA): en stilk med en arm, tre baser i bunden og aminosyren på toppen
-function lavBudbringer() {
-  const g = new THREE.Group();
-  const mat = new THREE.MeshStandardMaterial({ color: TRNA_FARVE, roughness: 0.5, transparent: true });
-  const cyl = new THREE.CylinderGeometry(1, 1, 1, 10, 1);
-  const stilk = new THREE.Mesh(cyl, mat);
-  stilk.scale.set(0.34, 2.1, 0.34);
-  stilk.position.y = 2.15;
-  const arm = new THREE.Mesh(cyl, mat);
-  arm.scale.set(0.26, 1.7, 0.26);
-  arm.rotation.z = Math.PI / 2;
-  arm.position.set(0, 2.0, 0);
-  const bund = new THREE.Mesh(cyl, mat);
-  bund.scale.set(0.22, 2 * D + 0.4, 0.22);
-  bund.rotation.z = Math.PI / 2;
-  bund.position.y = 1.1;
-  const baser = [];
-  const baseMats = [];
-  for (let i = 0; i < 3; i++) {
-    const bm = new THREE.MeshStandardMaterial({ roughness: 0.45, transparent: true });
-    const b = new THREE.Mesh(cyl, bm);
-    b.scale.set(R_BASE, 0.62, R_BASE);
-    b.position.set((i - 1) * D, 0.72, 0);
-    baser.push(b);
-    baseMats.push(bm);
-  }
-  const perleMat = new THREE.MeshStandardMaterial({ roughness: 0.35, transparent: true });
-  const perle = new THREE.Mesh(new THREE.SphereGeometry(R_PERLE, 16, 12), perleMat);
-  perle.position.y = A_TOP.y;
-  g.add(stilk, arm, bund, ...baser, perle);
-  g.visible = false;
-  return { gruppe: g, mats: [mat, perleMat, ...baseMats], baseMats, perle, perleMat, alpha: 0 };
-}
-
 export class ProteinTegning {
   constructor() {
     this.gruppe = new THREE.Group();
@@ -235,8 +204,8 @@ export class ProteinTegning {
     const cyl = new THREE.CylinderGeometry(1, 1, 1, LAV_KVALITET ? 5 : 8, 1);
     const mat = () => new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.05, transparent: true });
     this.dnaMat = mat();
-    this.rnaMat = mat();
-    this.kædeMat = mat();
+    this.rnaMat = vådtMateriale();
+    this.kædeMat = vådtMateriale();
     this.dnaKugler = instanser(kugle, this.dnaMat, MAKS_DNA);
     this.dnaPinde = instanser(cyl, this.dnaMat, MAKS_DNA * 2);
     this.rnaKugler = instanser(kugle, this.rnaMat, MAKS_RNA);
@@ -249,11 +218,8 @@ export class ProteinTegning {
     this.polymerase = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), hindeMateriale(0xc59cff, 1.3));
     this.polymerase.scale.set(5.6, 3.1, 3.1);
     this.polymerase.position.set(-3.1, 0.4, 0);
-    this.lille = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), hindeMateriale(0x6fb6ff, 1.1));
-    this.lille.scale.set(5.4, 1.8, 3.8);
-    this.stor = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 20), hindeMateriale(0x9a8cff, 1.1));
-    this.stor.scale.set(6.4, 3.3, 4.8);
-    this.budbringere = [0, 1, 2].map(lavBudbringer); // P-pladsen (flyver væk fra E), A-pladsen og starten
+    this.ribosom = lavRibosom();
+    this.budbringere = [0, 1, 2].map(() => lavBudbringer(D, R_BASE, R_PERLE)); // P-pladsen (flyver væk fra E), A-pladsen og starten
     // Kopien: to ringe (hullet, hvor et bogstav skal sættes, og en fejl), lynlåsen og skiltet med fejlene
     const ringGeo = new THREE.TorusGeometry(1, 0.06, 8, LAV_KVALITET ? 32 : 48);
     this.kopiRinge = [0x5fe3ff, 0xff8a3d].map((f) => {
@@ -273,7 +239,7 @@ export class ProteinTegning {
     this.tid = 0;
     this.skiltPulje = [];
     this.indhold.add(this.dnaKugler, this.dnaPinde, this.rnaKugler, this.rnaPinde, this.perler, this.kædePinde,
-      this.polymerase, this.lille, this.stor, ...this.budbringere.map((b) => b.gruppe), ...this.kopiRinge, this.lynlås, this.kopiSkilt);
+      this.polymerase, this.ribosom.gruppe, ...this.budbringere.map((b) => b.gruppe), ...this.kopiRinge, this.lynlås, this.kopiSkilt);
     this.lavSti();
     this.fart = 1;
     this.påSkift = null; // kaldes, når tilstanden, ordet eller kæden skifter
@@ -307,6 +273,7 @@ export class ProteinTegning {
   startAflæs(dna) {
     this.tøm();
     this.sætGen(dna);
+    this.ribosom.hent(() => this.tilstand !== 'tom');
     this.tilstand = 'aflæs';
     this.tegn();
   }
@@ -316,6 +283,7 @@ export class ProteinTegning {
     this.tøm();
     this.sætGen(dna);
     this.manuel = manuel;
+    this.ribosom.hent(() => this.tilstand !== 'tom');
     this.tilstand = 'oversæt';
     this.k = 0;
     this.u = 0;
@@ -518,6 +486,7 @@ export class ProteinTegning {
     else if (this.tilstand === 'fold') this.kørFold(d);
     else if (this.tilstand === 'vokser') this.kørVokser(d);
     else if (this.tilstand === 'færdig') this.indhold.rotation.y += ROLIG ? 0 : d * 0.15;
+    this.ribosom.opdater(dt, ['ud', 'oversæt'].includes(this.tilstand), this.tilstand === 'oversæt' || this.tilstand === 'fold');
     if (this.tilstand !== 'tom') this.tegn();
   }
 
@@ -628,8 +597,8 @@ export class ProteinTegning {
       ret.y += (r() - 0.5) * 0.9;
       ret.z += (r() - 0.5) * 0.9;
       tD.subVectors(KÆDE_MIDT, p);
-      if (tD.length() > 5.5) ret.addScaledVector(tD.normalize(), 0.35);
-      if (p.y < 7.5) ret.y += 0.4;
+      if (tD.length() > 3.6) ret.addScaledVector(tD.normalize(), 0.4);
+      if (p.y < 10) ret.y += 0.4;
       ret.normalize();
       p.addScaledVector(ret, 0.88);
       sti.push(p.clone());
@@ -809,7 +778,7 @@ export class ProteinTegning {
           if (!ekstra) skilte.push([b, x, -1.6, 0.6, valgt || ændret, valgt ? 1.5 : 1.15, true]);
         } else if (Math.abs(x) < 9.5 && s === 'oversæt') {
           const læses = kodon === this.k || (this.k === 0 && kodon === 0);
-          skilte.push([b, x, -1.55, 0.6, læses, læses ? 1.25 : 1, true]);
+          skilte.push([b, x, -1.55, 0.6, læses, læses ? 1.25 : 1, 'rna']); // (lysere, så de kan læses foran ribosomet)
         }
       }
       if (iUd) rnaA = glat(this.t * 2 - 1);
@@ -949,12 +918,7 @@ export class ProteinTegning {
     this.polymerase.visible = polA * syn > 0.01;
     this.polymerase.material.uniforms.uOpacitet.value = polA * syn;
     const åbn = s === 'fold' ? glat(this.t * 1.6) * 4 : s === 'ud' ? (1 - riboA) * 5 : 0;
-    this.lille.position.set(0, -1.7 - åbn, 0);
-    this.stor.position.set(0, 2.9 + åbn, 0);
-    for (const r of [this.lille, this.stor]) {
-      r.visible = riboA * syn > 0.01;
-      r.material.uniforms.uOpacitet.value = riboA * syn * 0.9;
-    }
+    this.ribosom.sæt(riboA * syn, åbn);
     this.sætAlpha(this.dnaMat, enkel ? ordA : s === 'kopi' ? 1 : dnaA);
     this.sætAlpha(this.rnaMat, rnaA);
     this.sætAlpha(this.kædeMat, kædeA);
@@ -963,7 +927,7 @@ export class ProteinTegning {
     const k0 = ROLIG || s === 'tom' ? 1 : 1 - Math.exp(-(this.dt ?? 0.05) * 4);
     // Står kodehjulet fremme (øverst til højre), rykker tegningen lidt ned og til venstre
     this.indhold.position.x += (this.flyt.x - this.indhold.position.x) * k0;
-    const mål = this.flyt.y + (s === 'oversæt' ? -2 - 4.5 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
+    const mål = this.flyt.y + (s === 'oversæt' ? -2.6 - 4.2 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
     this.indhold.position.y += (mål - this.indhold.position.y) * k;
     if (s !== 'færdig') this.indhold.rotation.y = 0;
   }
@@ -1019,9 +983,11 @@ export class ProteinTegning {
     g.visible = alpha * this.synlighed > 0.01;
     const fraX = x + 7, fraY = 9, fraZ = 4;
     g.position.set(fraX + (x - fraX) * ankomst, fraY * (1 - ankomst) + op, fraZ * (1 - ankomst));
-    for (let i = 0; i < 3; i++) b.baseMats[i].color.copy(FARVE[PARTNER_RNA[kodon[i]]]);
+    // Armen peger ind mod midten fra begge pladser. På vej ind og ud drejer budbringeren om sig selv
+    b.drej(THREE.MathUtils.clamp((x / (1.5 * D)) * BUD_DREJ, -0.9, 0.9) + (1 - ankomst) * 1.6 - op * 0.2);
+    for (let i = 0; i < 3; i++) b.baseMats[i].uniforms.uFarve.value.copy(FARVE[PARTNER_RNA[kodon[i]]]);
     b.perle.visible = medPerle;
-    b.perleMat.color.copy(AA_FARVE[KODE[kodon]] ?? GRÅ);
+    b.perleMat.uniforms.uFarve.value.copy(AA_FARVE[KODE[kodon]] ?? GRÅ);
     for (const m of b.mats) this.sætAlpha(m, alpha);
   }
 
@@ -1051,6 +1017,11 @@ export class ProteinTegning {
 
   sætAlpha(m, a) {
     const v = a * this.synlighed;
+    if (m.uniforms) { // det våde lys (js/liv/ribosom.js) er altid transparent, ellers bliver shaderen lavet to gange
+      m.uniforms.uOpacitet.value = v;
+      m.depthWrite = v > 0.5;
+      return;
+    }
     m.opacity = v;
     m.transparent = v < 0.99;
     m.depthWrite = v > 0.5;
@@ -1075,6 +1046,6 @@ export class ProteinTegning {
     if (this.tilstand === 'kopi') return [7.5, 6.1]; // åben, med lynlåsen til venstre, bogstaverne og skiltet
     if (this.tilstand === 'vokser') return this.smal ? [9.2, 11] : [19.2, 9.5];
     if (this.tilstand === 'fold' || this.tilstand === 'færdig') return [6.5, 6.5];
-    return [11, 9.5];
+    return [11, 10.4];
   }
 }

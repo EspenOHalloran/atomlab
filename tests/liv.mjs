@@ -133,6 +133,22 @@ await page.click('[data-liv-protein="genet"]');
 tjek('"Se genet blive læst": aflæsningen, panelet og tidsknappen', (await Pr()).tegning === 'aflæs' && (await page.textContent('#livTitel')) === 'Aflæsningen' && await page.isVisible('#livTid') && !(await page.isVisible('#livByg')));
 tjek('aflæsningen: to tal fremme, og RNA-polymerase står øverst i "Vil du vide mere?"', (await page.$$('#livTal > div')).length === 2
   && (await page.textContent('#livNørdTrin')).includes('RNA-polymerase') && !(await page.evaluate(() => document.getElementById('livNørdTrin').hidden)));
+// Ribosomet (Liv PR 3b): modellen er hentet, den er åbnet, og de to budbringeres arme mødes der, hvor kæden bliver bygget
+await page.waitForFunction(() => window.atomlabTest.liv.ribosom() === 'blender', null, { timeout: 20000 }).catch(() => {});
+const før3b = await L('ribosomTal');
+const rib = await page.evaluate(() => {
+  const V = window.atomlabTest.liv;
+  for (let i = 0; i < 400 && V.tilstandProtein() !== 'oversæt'; i++) V.proteinSpol(0.5);
+  let nær = 99;
+  for (let i = 0; i < 120; i++) {
+    V.proteinSpol(0.05);
+    const b = V.ribosomTal().bud.filter((x) => x.synlig);
+    if (b.length === 2) nær = Math.min(nær, Math.hypot(...[0, 1, 2].map((k) => b[0].perle[k] - b[1].perle[k])));
+  }
+  return { ...V.ribosomTal(), nær };
+});
+tjek('ribosomet fra Blender er hentet, mens genet læses, og ses først ved oversættelsen', før3b.slags === 'blender' && !før3b.synlig && rib.slags === 'blender' && rib.synlig, JSON.stringify([før3b.slags, før3b.synlig, rib.synlig]));
+tjek('ribosomet er åbnet foran, og budbringernes arme mødes ved kæden (én byggesten fra hinanden)', rib.åbnet === 1 && rib.snit[0] < 0 && rib.snit[1] < 0 && rib.nær > 0.7 && rib.nær < 1.1, JSON.stringify([rib.åbnet, rib.snit, rib.nær]));
 await L('proteinSpol', 200);
 await page.waitForFunction(() => window.atomlabTest.liv.protein().tegning === 'færdig', null, { timeout: 20000 }).catch(() => {});
 const p1 = await Pr();

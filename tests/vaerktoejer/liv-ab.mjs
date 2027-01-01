@@ -1,7 +1,7 @@
 // Sammenligner farten i to udgaver af Liv uden grafikkort, skiftevis i samme kørsel, så en travl maskine rammer dem ens. Løkken er stoppet, så kun
 // den, der måles, tegner. Kun forholdet betyder noget.
 // Brug: FOER=http://localhost:8766 node tests/vaerktoejer/liv-ab.mjs [tablet|pc] [trin …]      (FOER: main i en anden mappe, git worktree)
-// plade-fuld er pladen fuld af bakterier. PLADE=gammel måler den gamle plade (?plade=gammel) mod den fra Blender.
+// ribosom er filmen om genet midt i ribosomet. plade-fuld er pladen fuld af bakterier. PLADE=gammel måler den gamle plade (?plade=gammel) mod den fra Blender.
 import { chromium, ADRESSE, ARGS } from '../hjaelp.mjs';
 const [størrelse = 'tablet', ...valgt] = process.argv.slice(2);
 const TRIN = valgt.length ? valgt : ['celle', 'kerne', 'kromosom', 'stige', 'atomer', 'ret', 'kopien', 'plade'];
@@ -26,7 +26,7 @@ for (const adresse of [process.env.FOER ?? 'http://localhost:8766', ADRESSE]) {
     V.renderer.setAnimationLoop(null);
     await (await import('/js/stjernehimmel.js')).hentMælkevej();
     window.skridt = (n) => { for (let i = 0; i < n; i++) { for (const f of V.opdateringer) f(0.05, 1); if (V.målAfstand != null) { V.kamera.position.sub(V.styring.target).setLength(V.målAfstand).add(V.styring.target); V.målAfstand = null; } } };
-    window.stil = (t) => { const L = atomlabTest.liv; if (t === 'ret') L.proteinStart('ret'); else if (t === 'kopien') { L.proteinStop(); L.gåTil('stige'); L.kopiLab(); } else if (t.startsWith('plade')) L.pladeLab(); else L.gåTil(t); skridt(70); };
+    window.stil = (t) => { const L = atomlabTest.liv; if (t === 'ret') L.proteinStart('ret'); else if (t === 'ribosom') L.proteinStart('genet'); else if (t === 'kopien') { L.proteinStop(); L.gåTil('stige'); L.kopiLab(); } else if (t.startsWith('plade')) L.pladeLab(); else L.gåTil(t); skridt(70); };
     window.tid = (hel, n = 8) => {
       const gl = V.renderer.getContext(), px = new Uint8Array(4);
       const t0 = performance.now();
@@ -42,6 +42,10 @@ for (const trin of TRIN) {
   for (const p of sider) {
     await p.evaluate((t) => stil(t), trin);
     if (trin.startsWith('plade')) await p.waitForFunction(() => atomlabTest.liv.plade?.()?.klar ?? true, null, { polling: 200 }); // (pladen fra Blender er hentet)
+    if (trin === 'ribosom') { // (modellen er hentet, og der er to budbringere og 13 aminosyrer)
+      await p.waitForFunction(() => (atomlabTest.liv.ribosom?.() ?? 'blender') === 'blender', null, { polling: 200 });
+      await p.evaluate(() => { const L = atomlabTest.liv; for (let i = 0; i < 400 && L.tilstandProtein() !== 'oversæt'; i++) L.proteinSpol(0.5); L.proteinSpol(19.3); });
+    }
     if (trin === 'plade-fuld') { // (fuld af bakterier)
       const q = await p.evaluate(() => { skridt(30); V.renderer.render(V.scene, V.kamera); return atomlabTest.liv.pladePunkt(5, 30); });
       await p.mouse.click(q.x, q.y);

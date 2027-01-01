@@ -1049,6 +1049,8 @@ export function testAdgang() {
       return { x: r.left + ((p.x + 1) / 2) * r.width, y: r.top + ((1 - p.y) / 2) * r.height };
     },
     tilstandProtein: () => protein.tilstand,
+    ribosom: () => protein.ribosom.slags(), // 'blender', 'æg' (reserven) eller null (ikke hentet endnu)
+    ribosomTal: () => ({ ...protein.ribosom.test(), bud: protein.budbringere.map((b) => ({ synlig: b.gruppe.visible, perle: b.perle.getWorldPosition(new THREE.Vector3()).toArray() })) }),
     fokusKører: () => fokusKører(), // kameraet glider endnu hen til trinets fokus (F3)
     // Turen "Kopien" og "Leg frit: Kopien" (L3)
     startKopien: () => startKopien(),
