@@ -159,7 +159,7 @@ export function lav() {
   $('voltErligt').innerHTML = ÆRLIGT.map((t) => `<p>${t}</p>`).join('');
   lavTræk();
 }
-const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.kig && { tekst: k.kig, handling: kigFraKort } });
+const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.kig ? { tekst: k.kig, handling: kigFraKort } : k.link });
 
 export function start() {
   aktiv = true;
