@@ -1,5 +1,5 @@
 // Volt og ampere (#volt, docs/drejebog-volt.md og docs/plan-volt.md): første del i verdenen Elektricitet. Turen "Skubbet, bremsen og
-// watt" (trin 1-4 ved bordet og trin 5 med elkedlen og cyklisterne, js/volt/hjem.js) og et laboratorium med to borde: kredsløbet og "Derhjemme" (elkedlen igen,
+// watt" (trin 1-4 ved bordet og trin 5 med elkedlen og cyklisterne, js/volt/hjem.js) og et laboratorium med to borde: kredsløbet (med tre udfordringer, UDFORDRINGER i js/data/volt.js) og "Derhjemme" (elkedlen igen,
 // en spilcomputer og en telefonoplader, js/volt/ting.js). Bordet i 3D står i js/volt/bord.js (de faste former fra
 // Blender i js/volt/bord-blender.js, varmetråden i js/volt/traad.js, firkanten i js/volt/firkant.js, turen ind i ledningen i js/volt/inde.js og
 // lyset i js/volt/lys.js), fysikken og panelets tekster i js/data/volt.js og turens tekster i
@@ -12,9 +12,10 @@ import { lyd } from './lyd.js';
 import { rydBeskeder, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
-import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbFase, forløbRørt, forløbTest, forløbFokus, tegnForløb, lavTurKnap } from './forloeb.js';
+import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbFase, forløbRørt, forløbTest, forløbFokus, tegnForløb, lavTurKnap, visFærdig, lukFærdig, færdigInfo } from './forloeb.js';
+import { løs, erLøst, antalLøste } from './fremgang.js';
 import { SKUBBET } from './data/forloeb/volt.js';
-import { BATTERIER, CYKLIST, HJEMME, STIKKONTAKT, OHM, SMELTER, SMELTET, PANEL, KORT, KORT_HJEM, MERE, ÆRLIGT, panelFor, volt, ohmsLov } from './data/volt.js';
+import { BATTERIER, CYKLIST, HJEMME, STIKKONTAKT, OHM, SMELTER, SMELTET, PANEL, KORT, KORT_HJEM, MERE, ÆRLIGT, UDFORDRINGER, panelFor, volt, ohmsLov, trådGrader } from './data/volt.js';
 import { lavRytme, fastTal, sætLevende } from './data/levende-tal.js';
 import { lavBord, RØR, PLADS, HØJDE, RING } from './volt/bord.js';
 import { TRÅD } from './volt/lys.js';
@@ -47,6 +48,7 @@ let hjem = null; // elkedlen og cyklisterne (trin 5)
 let ro = 0; // sekunder i ro i trin 4, før elkedlens shadere laves
 let kig = null; // { ur }: turen ind i ledningen starter af sig selv i trin 3, når varmetråden står der
 let drej = null; // kameraets sving
+let udf = null; // udfordringen, der er i gang: { u, tid, fundet, løst, ur, kort }
 let advaret = false; // advarslen om kortslutning er fremme (laboratoriet)
 let timere = [];
 let panelVist = '';
@@ -116,7 +118,15 @@ export function lav() {
     lyd.klik();
     vælgDel(b.dataset.voltDel);
   });
-  $('voltKig').addEventListener('click', () => { lyd.klik(); kigInd(); });
+  $('voltUdfListe').innerHTML = UDFORDRINGER.map((u) => `<button class="knap lille svag" data-volt-udf="${u.id}">${u.navn}</button>`).join('');
+  $('voltUdfListe').addEventListener('click', (h) => {
+    const b = h.target.closest('[data-volt-udf]');
+    if (!b) return;
+    lyd.klik();
+    if (udf?.u.id === b.dataset.voltUdf) slutUdf();
+    else startUdf(b.dataset.voltUdf);
+  });
+  $('voltUdfLuk').addEventListener('click', () => { lyd.klik(); slutUdf(); });
   $('voltAntal').innerHTML = Array.from({ length: BATTERIER + 1 }, (_, i) => `<button class="knap lille svag" data-volt-antal="${i}">${i}</button>`).join('');
   $('voltAntal').addEventListener('click', (h) => {
     const b = h.target.closest('[data-volt-antal]');
@@ -127,6 +137,7 @@ export function lav() {
   });
   $('voltForfra').addEventListener('click', () => {
     lyd.klik();
+    if (udf) return startUdf(udf.u.id);
     if (bordValg === 'kreds') return forfra();
     hjem.forfra();
     hjemRørt = false;
@@ -148,7 +159,7 @@ export function lav() {
   $('voltErligt').innerHTML = ÆRLIGT.map((t) => `<p>${t}</p>`).join('');
   lavTræk();
 }
-const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.link });
+const kort = (k) => ({ spørgsmål: k.spørgsmål, svar: k.svar, link: k.kig && { tekst: k.kig, handling: kigFraKort } });
 
 export function start() {
   aktiv = true;
@@ -166,6 +177,7 @@ export function start() {
 
 export function stop() {
   stopForløb(); // kalder DEL.slut
+  slutUdf();
   inde.stop({ stille: true });
   hjem.luk({ stille: true });
   bordValg = 'kreds';
@@ -225,14 +237,15 @@ function opdater(dt) {
     vedSted('firkant'); // (tættere på, så man ser de fire gamle firkanter lægge sig ind i den nye)
   }
   if (nået) nået.ur += dt;
-  // Trin 3: Når varmetråden står der, flyver kameraet ind i ledningen, hvis man ikke selv er gået i gang
-  if (kig && !t.bytter && forløbVenter()) {
+  // Trin 3: Når varmetråden står der, flyver kameraet ind i ledningen, hvis man ikke selv er gået i gang (og i laboratoriet fra kortet)
+  if (kig && !t.bytter && !bord.tråd.åben() && (forløbVenter() || !trin)) {
     kig.ur += dt;
     if (kig.ur > 0.9 && inde.klar()) kigInd();
   }
   if (trin === 'watt' && nået?.ur > 1.1) bord.firkant.fireGange(volt(2), ohmsLov(volt(2), OHM.start));
   const vink = vinkVed();
   bord.vink(vink, vink?.startsWith('batteri') || træk?.id.startsWith('batteri'), verden.kamera, trin === 'ohm' && forløbVenter() && !nået && !bord.bytter());
+  opdaterUdf(dt);
   tegnMærker();
   panel(dt);
 }
@@ -275,6 +288,13 @@ function sted(navn) {
     kasse[0] = (x1 - x0) / 2;
     kasse[1] = (y1 - y0) / 2;
     midt.addScaledVector(højre, (x0 + x1) / 2).addScaledVector(opad, (y0 + y1) / 2);
+  }
+  // Under en udfordring står opgaven øverst i scenen, så tingene får plads under den (som i js/strom.js)
+  const bjælke = udfBund();
+  if (bjælke) {
+    const h = kasse[1] / Math.max(0.5, 1 - bjælke / Math.max(1, verden.hul.height));
+    midt.addScaledVector(opad, h - kasse[1]);
+    kasse[1] = h;
   }
   return { ret: ret0, om, op, mål: midt, kasse: [kasse[0] * 1.03, kasse[1] * 1.04] };
 }
@@ -358,6 +378,7 @@ function vælgTing(id) {
 // De to borde i laboratoriet. Skiftet går gennem det mørke tæppe i js/volt/hjem.js
 function vælgBord(id) {
   if (id === bordValg || trin || !hentBord.klar()) return;
+  slutUdf();
   lukHvorfor();
   glemAdvarsel();
   slip();
@@ -380,7 +401,6 @@ function tegnValg() {
   for (const b of $('voltBord').children) vælg(b, b.dataset.voltBord === bordValg);
   for (const b of $('voltTing').children) vælg(b, b.dataset.voltTing === hjemmeTing);
   for (const e of document.querySelectorAll('#volt [data-volt-ved]')) e.hidden = e.dataset.voltVed !== bordValg;
-  $('voltKig').hidden = bordValg === 'hjem' || bord.element() !== 'tråd';
   tændt.sæt(hjem.tændt());
   $('voltHvorfor').innerHTML = (bordValg === 'hjem' ? KORT_HJEM : KORT).map((k) => `<button class="hvorfor" data-volt-kort="${k.id}">${k.spørgsmål}</button>`).join('');
   visSti('volt', [{ tekst: bordValg === 'hjem' ? 'Derhjemme' : 'Kredsløbet' }]);
@@ -396,6 +416,16 @@ function kigInd() {
   stopKamera();
   inde.start(new THREE.Vector3(-8.6, HØJDE, RING.z));
   tegnForløb();
+}
+// Linket i kortet om gløden: Sidder lampen der, eller er tråden smeltet, kommer der først en hel varmetråd i
+function kigFraKort() {
+  if (trin || bordValg !== 'kreds' || inde.kører()) return;
+  if (bord.element() !== 'tråd') vælgDel('tråd');
+  else if (bord.tilstand().smelter || bord.tråd.brudt()) {
+    glemAdvarsel();
+    bord.tråd.ny({ glid: true });
+  }
+  kig = { ur: 0 };
 }
 // Ud af ledningen igen, hvis man er derinde (et tryk i scenen eller på en af trinets knapper)
 function udIgen() {
@@ -461,6 +491,109 @@ function forfra() {
   panelVist = '';
   rytme.nulstil();
   panel();
+}
+
+// ---------- Udfordringerne ----------
+// Samme slags som i js/strom.js: Opgaven og det, der mangler, står øverst i scenen. Er den løst, kommer kortet med "✓", ★ og vejen videre
+function startUdf(id) {
+  if (trin || kørerForløb() || bordValg !== 'kreds') return;
+  slutUdf();
+  lukHvorfor();
+  const u = UDFORDRINGER.find((x) => x.id === id);
+  inde.stop({ stille: true });
+  bord.gruppe.visible = hentBord.klar();
+  forfra();
+  bord.opstil(u.antal, { som: 'tråd', ohm: u.ohm });
+  inde.forbered(() => aktiv);
+  if (u.firkant) {
+    flade.sæt(true);
+    bord.firkant.vis(true);
+  }
+  udf = { u, tid: 0, fundet: [], løst: false, ur: 0, kort: false };
+  tegnUdf();
+  $('voltUdfStatus').textContent = udfStatus()[0]; // (så kameraet kender opgavens højde)
+  $('voltUdfListe').closest('details').open = true;
+  bord.tætPå(false);
+  vedSted('hele');
+  $('volt').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' }); // (på telefonen er folden længere nede end scenen)
+}
+function slutUdf() {
+  if (!udf) return;
+  udf = null;
+  lukFærdig();
+  tegnUdf();
+}
+const udfKlaret = () => antalLøste(UDFORDRINGER.map((u) => u.nøgle));
+function tegnUdf() {
+  $('voltUdf').hidden = !udf;
+  $('voltUdfOpgave').textContent = udf?.u.opgave ?? '';
+  $('voltUdfAntal').textContent = udfKlaret() ? `${udfKlaret()} af ${UDFORDRINGER.length} ✓` : '';
+  for (const b of $('voltUdfListe').children) {
+    const u = UDFORDRINGER.find((x) => x.id === b.dataset.voltUdf);
+    b.classList.toggle('valgt', u === udf?.u);
+    b.setAttribute('aria-pressed', String(u === udf?.u));
+    b.textContent = `${u.navn}${erLøst(u.nøgle) ? ' ✓' : ''}`;
+  }
+}
+// Så langt når opgaven ned i scenen (px)
+function udfBund() {
+  const b = $('voltUdf');
+  return b.hidden ? 0 : b.offsetTop + b.offsetHeight;
+}
+// Hvor langt er man? Giver [teksten under opgaven, løst]. Tallene tæller først, når alt har været i ro i et halvt sekund
+function udfStatus(dt = 0) {
+  const { u, fundet } = udf;
+  const t = bord.tilstand();
+  const iRo = t.lukket && t.element === 'tråd' && !t.bytter && !t.flyver && !t.smelter && !t.brudt && mål === null && !træk && !bord.tråd.glider();
+  const holdt = (rigtig) => { udf.tid = iRo && rigtig ? udf.tid + dt : 0; return udf.tid > 0.5; };
+  if (t.element !== 'tråd') return ['Sæt varmetråden i igen', holdt(false)];
+  if (t.brudt) return ['Tråden smeltede. Sæt en ny i', holdt(false)];
+  if (u.måder) {
+    const ny = Math.abs(t.ampere - u.ampere) <= u.slør && !fundet.some((f) => f.antal === t.antal);
+    if (holdt(ny)) {
+      fundet.push({ antal: t.antal, ohm: Math.round(t.ohm * 2) / 2 });
+      udf.tid = 0;
+      if (fundet.length < u.måder) lyd.klik();
+    }
+    const [f] = fundet;
+    return [`${fundet.length} af ${u.måder}${fundet.length === 1 ? `: ${kort2(volt(f.antal), 1)} volt og ${kort2(f.ohm, 1)} ohm. Nu med et andet antal batterier` : ''}`, fundet.length >= u.måder];
+  }
+  if (u.watt) {
+    const løst = holdt(Math.abs(t.watt - u.watt) <= u.slør);
+    if (løst) fundet.push({ antal: t.antal, ohm: Math.round(t.ohm * 2) / 2 });
+    return [`Nu: ${kort2(t.watt, 1)} watt`, løst];
+  }
+  const grader = t.trådKelvin - 273;
+  // (den skal også blive ved med at være varm: Lige efter et batteri er taget ud, gløder den stadig)
+  const løst = holdt(t.antal <= u.højst && Math.min(grader, trådGrader(t.ampere)) > u.grader);
+  return [t.antal > u.højst ? 'Højst to batterier. Tag et ud' : `Tråden er ${Math.round(grader / 10) * 10} grader. Den skal over ${u.grader}`, løst];
+}
+function opdaterUdf(dt) {
+  if (!udf) return;
+  if (udf.kort) {
+    if (!færdigInfo()) slutUdf(); // (kortet er lukket ved siden af)
+    return;
+  }
+  if (!udf.løst) {
+    const [tekst, løst] = udfStatus(dt);
+    if ($('voltUdfStatus').textContent !== tekst) $('voltUdfStatus').textContent = tekst;
+    if (!løst) return;
+    udf.løst = true;
+    løs(udf.u.nøgle);
+    lyd.klaret();
+    tegnUdf();
+  }
+  udf.ur += dt;
+  if (udf.ur < 1.1 || træk) return; // man skal lige nå at se det
+  udf.kort = true;
+  const { u, fundet } = udf;
+  const videre = UDFORDRINGER.find((x) => !erLøst(x.nøgle));
+  const leg = { tekst: 'Leg videre', gør: () => slutUdf() };
+  visFærdig($('volt'), {
+    titel: u.titel, tekst: u.tekst(fundet),
+    stjerne: videre ? `★ ${udfKlaret()} af ${UDFORDRINGER.length} udfordringer klaret` : '★ Alle tre udfordringer er klaret',
+    veje: videre ? [{ tekst: 'Næste udfordring ›', primær: true, gør: () => startUdf(videre.id) }, leg] : [{ ...leg, primær: true }],
+  });
 }
 
 // ---------- Træk og tryk i 3D ----------
@@ -608,7 +741,7 @@ function vinkVed() {
   if (trin === 'volt' || trin === 'watt') return forløbVenter() && næste >= 0 && !bord.tilstand().flyver ? `batteri${næste}` : null;
   if (trin === 'ampere') return forløbVenter() && !nået ? 'efter' : null;
   if (!trin && bord.element() === 'tråd' && bord.tråd.brudt()) return bord.tråd.klarTilNy() ? 'ny' : null;
-  return !kørerForløb() && !prøvet && næste >= 0 ? `batteri${næste}` : null;
+  return !udf && !kørerForløb() && !prøvet && næste >= 0 ? `batteri${næste}` : null;
 }
 
 // ---------- Mærkerne i scenen ----------
@@ -627,6 +760,7 @@ function tegnMærker() {
   const fk = t.firkant.syn > 0.6 && t.firkant.h > 0.5 && t.firkant.b > 0.3;
   const fo = bord.firkant;
   const lab = !trin && !kørerForløb();
+  const øverst = udfBund() + 6; // (mærkerne står under udfordringens opgave)
   const brugt = [];
   const op = tV2.setFromMatrixColumn(verden.kamera.matrixWorld, 1); // (batteriets navn står under den gule oval)
   // [id, vises, sted, side (−1 over, 0 til højre, 1 under, 2 til venstre)]
@@ -662,7 +796,7 @@ function tegnMærker() {
   mi.hidden = !hvor;
   if (hvor) {
     skriv('inde', STEDNAVN[hvor]);
-    mi.style.transform = `translate(${Math.round((vindue.width - mi.offsetWidth) / 2)}px, 10px)`;
+    mi.style.transform = `translate(${Math.round((vindue.width - mi.offsetWidth) / 2)}px, ${øverst + 4}px)`;
   }
   // Ved elkedlen tæller skiltet cyklisterne (kun cifrene skifter, stilguiden A10)
   const mt = mærker.get('tael');
@@ -672,16 +806,20 @@ function tegnMærker() {
     [andel < 1 ? 'En tiendedel' : cyklister, cyklister === 1 ? 'cyklist' : 'cyklister', watt.toLocaleString('da-DK')].forEach((x, i) => { const e = mt.children[i]; if (e.textContent !== String(x)) e.textContent = x; });
     mt.style.transform = `translate(${Math.round((vindue.width - mt.offsetWidth) / 2)}px, 10px)`;
   }
-  mærker.get('batteri').querySelector('span').hidden = lab && prøvet;
+  mærker.get('batteri').querySelector('span').hidden = lab && (prøvet || Boolean(udf));
   for (const [id, vis, p3, side] of liste) {
     const m = mærker.get(id);
     if (m.hidden === vis) m.hidden = !vis;
     if (!vis) continue;
     const p = påSkærm(p3);
     const [b, h] = [m.offsetWidth, m.offsetHeight];
-    const x = THREE.MathUtils.clamp(p.x - vindue.left - (side === 2 ? b : side ? b / 2 : 0), 6, vindue.width - b - 6);
-    let y = THREE.MathUtils.clamp(p.y - vindue.top - (side < 0 ? h : side === 1 ? 0 : h / 2), 6, vindue.height - h - 6);
-    for (const q of brugt) if (x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + q.h + 3 && y + h + 3 > q.y) y = Math.max(6, q.y - h - 3); // aldrig oven i hinanden (stilguiden B18)
+    let x = THREE.MathUtils.clamp(p.x - vindue.left - (side === 2 ? b : side ? b / 2 : 0), 6, vindue.width - b - 6);
+    let y = THREE.MathUtils.clamp(p.y - vindue.top - (side < 0 ? h : side === 1 ? 0 : h / 2), øverst, vindue.height - h - 6);
+    const ovenI = (q) => x < q.x + q.b + 4 && x + b + 4 > q.x && y < q.y + q.h + 3 && y + h + 3 > q.y;
+    for (const q of brugt) {
+      if (ovenI(q)) y = Math.max(øverst, q.y - h - 3); // aldrig oven i hinanden (stilguiden B18)
+      if (ovenI(q)) x = x + b / 2 < q.x + q.b / 2 ? q.x - b - 4 : q.x + q.b + 4; // (ingen plads ovenover: ved siden af)
+    }
     brugt.push({ x, y, b, h });
     m.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
   }
@@ -723,7 +861,6 @@ function panel(dt = 0) {
     b.classList.toggle('valgt', b.dataset.voltDel === element);
     b.setAttribute('aria-pressed', String(b.dataset.voltDel === element));
   }
-  $('voltKig').hidden = element !== 'tråd';
   for (const b of $('voltAntal').children) {
     const valgt = Number(b.dataset.voltAntal) === antal;
     b.classList.toggle('valgt', valgt);
@@ -734,6 +871,7 @@ function panel(dt = 0) {
 // ---------- Turen ----------
 function startTur() {
   if (!aktiv) return;
+  slutUdf();
   lukHvorfor();
   bordValg = 'kreds';
   tegnValg();
@@ -871,6 +1009,8 @@ export function testAdgang() {
     antal: (n) => { mål = n; },
     vælgDel, kigInd, udIgen, glidTil, vælgBord, vælgTing, skiftTændt, nyTråd,
     hjem: () => hjem.tilstand(),
+    startUdf,
+    udf: () => ({ id: udf?.u.id ?? null, løst: udf?.løst ?? false, fundet: udf?.fundet.length ?? 0, klaret: udfKlaret(), kort: færdigInfo(), status: $('voltUdf').hidden ? '' : $('voltUdfStatus').textContent }),
     tændElkedlen,
     inde: () => ({ ...inde.tilstand(), kører: inde.kører(), hvor: inde.hvor() }),
     blender: () => bord.blender(), // teksturerne fra Blender, eller null, når det er de simple former
