@@ -156,6 +156,7 @@ export function lavLivProtein({ tegning, vindue, vis, forlad, stoppet, løs, pan
     if (tegning.tilstand === 'færdig' && !færdigVist) {
       færdigVist = true;
       færdig();
+      kamera(); // længere væk, så der er plads til de tre andre kæder
     }
     // Kodehjulet følger ordet, ribosomet læser (ikke i "Læs selv", hvor man selv skal finde det)
     if (tegning.tilstand === 'oversæt' && !tegning.manuel) hjul.fremhæv(tegning.ordNu);
