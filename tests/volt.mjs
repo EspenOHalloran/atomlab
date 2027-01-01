@@ -1,9 +1,9 @@
-// Volt og ampere (#volt, docs/plan-volt.md): fysikken og teksterne, turens trin 1 og 2 med musen og med en finger, at svaret på gættet ikke
+// Volt og ampere (#volt, docs/plan-volt.md): fysikken og teksterne, turens fire trin med musen og med en finger, at svaret på gættet ikke
 // kan ses, før man har gættet, slutkortet, laboratoriet, bordet med filen holdt tilbage, og at mærkerne står i scenen på telefonen.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { SKUBBET } from '../js/data/forloeb/volt.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { BATTERIER, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, PANEL, KORT, panelFor } from '../js/data/volt.js';
+import { BATTERIER, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor } from '../js/data/volt.js';
 import { fastTal } from '../js/data/levende-tal.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
@@ -17,12 +17,13 @@ tjek('tallene: 1,5 volt pr. batteri og 0,2-0,5 ampere, tråden er 2.700 K ved 6 
   n.map(volt).join() === '0,1.5,3,4.5,6' && ampere === '0,0 0,2 0,3 0,4 0,5' && lampeKelvin(6) === 2700 && lampeKelvin(1.5) > 1400 && lampeKelvin(1.5) < 1600
   && skær.every((s, i) => !i || s > skær[i - 1]) && skær[0] === 0 && skær[1] < 0.08 && skær[4] === 1, JSON.stringify([ampere, skær]));
 tjek('kuglerne kan tælles: tre i sekundet ved 0,5 ampere og lidt over seks ved 1 ampere', Math.abs(kuglerISekundet(0.5) - 3.12) < 0.01 && Math.abs(kuglerISekundet(1) - 6.24) < 0.01);
+tjek('varmetråden: Ohms lov, og gløden følger watt pr. centimeter (ca. 300 °C ved 0,2 og 700 °C ved 0,8)',
+  ohmsLov(6, 6) === 1 && ohmsLov(6, 12) === 0.5 && ohmsLov(3, 6) === 0.5 && Math.abs(trådKelvin(0.2) - 573) < 25 && Math.abs(trådKelvin(0.8) - 973) < 25 && trådKelvin(0) === 293, [trådKelvin(0.2), trådKelvin(0.8)].join());
 const antalOrd = (s) => (s ?? '').split(/\s+/).filter(Boolean).length;
 const ider = new Set(ORDBOG.map((o) => o.id));
 const forLange = SKUBBET.trin.filter((t) => antalOrd(t.så) > 26 || sætningerI(t.mere) > 3 || !t.ord.every((id) => ider.has(id)) || t.gæt?.valg.some((v) => !v.svar || antalOrd(v.tekst) > 2));
-const alt = JSON.stringify([SKUBBET, PANEL, KORT]);
-tjek('teksterne: to trin, ét gæt med korte svar, intet om ohm endnu, og volt og ampere peger på Spænding og Strøm i Ordbogen',
-  SKUBBET.trin.length === 2 && FORLØB.includes(SKUBBET) && !forLange.length && !/ohm|modstand/i.test(alt) && n.every((i) => PANEL[panelFor(i)])
+tjek('teksterne: fire trin, ét gæt med korte svar, og volt, ampere og ohm peger på Spænding, Strøm og Modstand i Ordbogen',
+  SKUBBET.trin.length === 4 && SKUBBET.trin.filter((t) => t.gæt).length === 1 && FORLØB.includes(SKUBBET) && !forLange.length && ORDBOG.find((o) => o.id === 'modstand').former.includes('ohm') && n.every((i) => PANEL[panelFor(i)])
   && ORDBOG.find((o) => o.id === 'spaending').former.includes('volt') && ORDBOG.find((o) => o.id === 'stroem').former.includes('ampere'), forLange.map((t) => t.id).join());
 
 // ---------- I browseren ----------
@@ -107,19 +108,54 @@ async function pc() {
   const e1 = await spol(p, 4);
   tjek('… efter gættet tændes ringen med et tryk, og begge tæller lige mange (ca. 12 kugler på 4 sekunder)',
     e1.tændt[1] && !e1.skjult && Math.abs((e1.talt[1] - e0.talt[1]) - (e1.talt[0] - e0.talt[0])) <= 1 && Math.abs(e1.talt[1] - e0.talt[1] - 12.5) <= 1.5 && await fase(p, 'så'), JSON.stringify([e0.talt, e1.talt]));
+  // Trin 3: Varmetråden kommer, kameraet flyver ind i ledningen, og et tryk i scenen fører ud igen
+  await p.click('#volt button:has-text("Næste")');
+  const bytter = await spol(p, 0.5);
+  const ind = (f) => vent(p, (x) => { atomlabTest.volt.spol(0.1); return atomlabTest.volt.inde().hvor === x; }, f);
+  const kobber = await ind(1), fremme = await p.evaluate(() => atomlabTest.volt.synlig());
+  const skilt1 = (await mærker(p)).map((x) => x.tekst).join();
+  const uorden = await ind(2);
+  await spol(p, 1.5);
+  const i2 = await p.evaluate(() => atomlabTest.volt.inde());
+  const skilt2 = (await mærker(p)).map((x) => x.tekst).join();
+  tjek('trin 3: Varmetråden tager lampens plads (kredsen er åben imens), og turen går gennem kobber og varmetråd uden bordet',
+    bytter.bytter && bytter.ampere === 0 && kobber && !fremme && uorden && skilt1.includes('1 Kobber') && skilt2.includes('2 Varmetråd') && i2.atomer > 1500 && i2.sammenstød > 30, JSON.stringify([bytter.bytter, kobber, fremme, uorden, skilt1, skilt2, i2]));
+  await p.mouse.click(640, 300);
+  await vent(p, () => { atomlabTest.volt.spol(0.2); return !atomlabTest.volt.inde().kører; });
+  await stille(p);
+  const o6 = await spol(p, 1);
+  const [kl, mk] = [await plads(p, 'klemme'), await plads(p, 'mærket')];
+  await p.mouse.move(kl.x, kl.y);
+  await p.mouse.down();
+  await p.mouse.move((kl.x + mk.x) / 2, kl.y + 8, { steps: 4 });
+  const midt = await spol(p, 0.2);
+  await p.mouse.move(mk.x - 12, mk.y + 10, { steps: 4 });
+  await p.mouse.up();
+  const o12 = await spol(p, 3);
+  tjek('… bordet er tilbage, klemmen trækkes til mærket: 6 ohm og 1 ampere bliver til 12 ohm og en halv, og gløden går ud',
+    o6.ampere === 1 && o6.trådSkær > 0.1 && await p.evaluate(() => atomlabTest.volt.synlig()) && midt.ohm > 8 && midt.ohm < 10 && o12.ohm === 12 && o12.ampere === 0.5 && o12.trådSkær < 0.01 && await fase(p, 'så'), JSON.stringify([o6.ampere, o6.trådSkær, midt.ohm, o12.ohm, o12.ampere, o12.trådSkær]));
+  await p.click('#volt button:has-text("Næste")');
+  await stille(p);
+  const w2 = await spol(p, 1), f2 = (await mærker(p)).map((x) => x.tekst);
+  for (let i = 0; i < 2; i++) { await p.click('#volt button:has-text("Læg et batteri i")'); await spol(p, 2); }
+  const w4 = await spol(p, 4), f4 = (await mærker(p)).map((x) => x.tekst);
+  const nær = (a, c) => Math.abs(a - c) < 0.02;
+  tjek('trin 4: Firkanten går fra 1,5 til 6 watt og bliver dobbelt så høj og dobbelt så bred, og tråden gløder igen',
+    w2.watt === 1.5 && w4.watt === 6 && nær(w4.firkant.b, 2 * w2.firkant.b) && nær(w4.firkant.h, 2 * w2.firkant.h) && ['3 volt', '0,5 ampere', '1,5 watt'].every((t) => f2.includes(t)) && ['6 volt', '1 ampere', '6 watt'].every((t) => f4.includes(t)) && w4.trådSkær > 0.1 && await fase(p, 'så'), JSON.stringify([w2.watt, w2.firkant, w4.watt, w4.firkant, f2, f4]));
   await p.click('#volt button:has-text("Næste")');
   const k = await læsSlutKort(p, 'volt');
-  tjek('slutkortet kommer med kernesætningen, tre veje og alt inden for kortet', k.side1?.inden && !k.side1.rulles && k.side1.tekst.includes('Volt er, hvor hårdt der skubbes') && k.side2.inden && !k.side2.rulles && k.side2.veje.length === 3 && k.side2.primære === 1, JSON.stringify(k)?.slice(0, 600));
+  tjek('slutkortet kommer med kernesætningen, tre veje og alt inden for kortet', k.side1?.inden && !k.side1.rulles && k.side1.tekst.includes('Volt skubber, ohm bremser') && k.side2.inden && !k.side2.rulles && k.side2.veje.length === 3 && k.side2.primære === 1, JSON.stringify(k)?.slice(0, 600));
   await p.click('#volt button:has-text("Leg med kredsløbet")');
   // Laboratoriet: antallet vælges, og et skærmskift midt i et træk rydder op
   await p.click('[data-volt-antal="0"]');
   const tom = await spol(p, 4);
   const titel = await p.textContent('#voltTitel');
+  await p.click('[data-volt-del="lampe"]');
   await p.click('[data-volt-antal="4"]');
   const fuld = await spol(p, 4);
   await stille(p);
   tjek('laboratoriet: Med 0 batterier er der hverken lys eller strøm, med 4 er der 6 volt, og panelet siger det samme',
-    tom.antal === 0 && !tom.lukket && tom.ampere === 0 && titel === PANEL.tom.titel && fuld.antal === 4 && (await p.textContent('#voltTal')).replace(/\s/g, '').includes('6,0volt'), JSON.stringify([tom.antal, titel, fuld.antal, await p.textContent('#voltTal')]));
+    tom.antal === 0 && !tom.lukket && tom.ampere === 0 && titel === PANEL.tom.titel && fuld.antal === 4 && fuld.element === 'lampe' && fuld.skær > 0.95 && (await p.textContent('#voltTal')).replace(/\s/g, '').includes('6,0volt'), JSON.stringify([tom.antal, titel, fuld.antal, await p.textContent('#voltTal')]));
   const f = await plads(p, 3);
   await p.mouse.move(f.x, f.y);
   await p.mouse.down();
@@ -156,6 +192,24 @@ async function telefon() {
   await t.touchscreen.tap(r.x, r.y);
   const e = await spol(t, 3);
   tjek('telefon: Begge ringe og skilte står i scenen, linjen rulles ikke, og ringen tændes med en finger', fri(m2) && m2.length === 2 && rulles <= 1 && e.tændt[1] && await fase(t, 'så'), JSON.stringify([m2, rulles, e.tændt]));
+  // Trin 3 og 4 med "reducer bevægelse": Kameraet toner i stedet for at flyve, en knap fører ud igen, og "Næste ›" gør resten
+  const rul = () => t.evaluate(() => { const k2 = document.querySelector('#volt .fl-tekst')?.parentElement; return k2 ? k2.scrollHeight - k2.clientHeight : 99; });
+  await t.click('#volt button:has-text("Næste")');
+  const inde = await vent(t, () => { atomlabTest.volt.spol(0.1); return atomlabTest.volt.inde().hvor === 2; });
+  const rul3 = await rul();
+  await t.click('#volt button:has-text("Gør tråden længere")');
+  await vent(t, () => { atomlabTest.volt.spol(0.2); return !atomlabTest.volt.inde().kører; });
+  await stille(t);
+  const m3 = await mærker(t), o = await spol(t, 3), så3 = await fase(t, 'så');
+  await t.click('#volt button:has-text("Næste")');
+  await stille(t);
+  const m4 = await mærker(t), rul4 = await rul();
+  await t.click('#volt button:has-text("Næste")');
+  const w = await spol(t, 8);
+  await stille(t);
+  const m5 = await mærker(t);
+  tjek('telefon: Trin 3 og 4 virker med "reducer bevægelse", mærkerne dækker ikke hinanden, og linjen rulles ikke',
+    inde && så3 && o.ohm === 12 && w.watt === 6 && [m3, m4, m5].every((x) => fri(x) && x.length >= 2) && rul3 <= 1 && rul4 <= 1 && await fase(t, 'så'), JSON.stringify([inde, så3, o.ohm, w.watt, rul3, rul4, m3, m4, m5]));
   await t.close();
 }
 

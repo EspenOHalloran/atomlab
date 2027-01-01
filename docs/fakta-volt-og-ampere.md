@@ -83,3 +83,13 @@ Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt,
 | Elektronerne kan være timer om en halv meter | HyperPhysics m.fl. (søgeresultat) og regnet: 2 mm kobber og 1 ampere giver ca. 8 cm i timen | S |
 | "V og A står på mange ting med et stik eller et batteri" | Skrevet forsigtigere end "næsten alt". Almindelige AA-batterier har kun V | S |
 | "Et stik til stikkontakten har mindst to ben" | Almindelig viden: Strømmen skal have en vej ud og en vej tilbage | S |
+
+## Tilføjet 1. januar 2027 (PR 2)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| Ohms lov med tallene 6/6 og 6/12, og firkanten 3 · 0,5 = 1,5 og 6 · 1 = 6 watt | Regnet (afsnit 1 og 3) | S |
+| Varmetråden er jern, chrom og aluminium, sidder i mange brødristere og bremser næsten det samme kold og varm | Afsnit 2 (Kanthal) | RS |
+| Lampens tråd bremser ca. 15 gange mere, når den lyser | Afsnit 2 | RS |
+| "Over ca. 500 grader kan man se den gløde rødt i mørke" | Draper-punktet er ca. 525 °C, lærebog. Ikke slået op igen | S |
+| Atomerne i et metal ligger helt tæt | Lærebog (tætpakkede kugler) | S |
+| Temperaturen på skærmen (0,2 watt pr. cm er ca. 300 °C, 0,8 ca. 700 °C) | Skønnet i afsnit 2. Tallene vises ikke | Skøn |

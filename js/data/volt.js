@@ -17,8 +17,27 @@ export const lampeAmpere = (u) => (u > 0 ? LAMPE.ampere * (u / LAMPE.volt) ** 0.
 export const lampeKelvin = (u) => (u > 0 ? LAMPE.kelvin * (u / LAMPE.volt) ** 0.42 : LAMPE.stue);
 export const watt = (u, i) => u * i;
 
-// Ohms lov til varmetråden (PR 2): ampere = volt / ohm
+// Ohms lov til varmetråden: ampere = volt / ohm
 export const ohmsLov = (u, ohm) => u / ohm;
+
+// Varmetråden (kanthal, 0,15 mm tyk, 15 cm = 12 ohm). Klemmen kan stå mellem mindst og fuld ohm (kortslutningen kommer i laboratoriet, PR 4)
+export const OHM = { fuld: 12, start: 6, mindst: 4 };
+const STUE = 293;
+// Trådens temperatur (kelvin), når hver centimeter får så mange watt: Varmen går til luften (stiger lidt hurtigere end temperaturen) og ud som
+// stråling (fjerde potens). Stemt af efter skønnet i faktafilens afsnit 2: 0,2 watt pr. cm er ca. 300 °C, og 0,8 er ca. 700 °C
+const tab = (k) => (6.42e-4 + 6.83e-7 * (k - 573)) * (k - STUE) + 1.87e-13 * k ** 4;
+export function trådKelvin(wattPrCm) {
+  if (!(wattPrCm > 0)) return STUE;
+  let [a, b] = [STUE, 2000];
+  for (let i = 0; i < 24; i++) {
+    const m = (a + b) / 2;
+    if (tab(m) < wattPrCm) a = m;
+    else b = m;
+  }
+  return (a + b) / 2;
+}
+// Så kraftigt lyser tråden på skærmen (0-1): Først ved ca. 550 °C kan man se den gløde i et mørkt rum
+export const trådSkær = (kelvin) => Math.max(0, (kelvin - 820) / (1500 - 820)) ** 1.15;
 
 // Så kraftigt lyser lampen på skærmen (0-1). I virkeligheden er forskellen meget større: Lyset vokser ca. som volt i 3,4, så ét batteri giver
 // under 1 % af lyset fra fire. Øjet vænner sig til mørke, og det efterligner tallet her
@@ -45,8 +64,11 @@ export const PANEL = {
   svag: { titel: 'Et lille skub', tekst: 'Lampens tråd gløder kun svagt. Læg flere batterier i, og hold øje med lampen og ringene.' },
   mere: { titel: 'Et større skub', tekst: 'Flere batterier skubber hårdere, og der kommer flere elektroner forbi hvert sekund.' },
   fuld: { titel: 'Fire batterier', tekst: 'Fire batterier skubber sammen, og lampen lyser klart. De to ringe viser det samme.' },
+  mørk: { titel: 'Varmetråden er mørk', tekst: 'Jo længere et stykke tråd elektronerne skal igennem, jo mere bremser det. Træk i klemmen, og hold øje med ampere.' },
+  gløder: { titel: 'Varmetråden gløder', tekst: 'Der løber mange elektroner gennem et kort stykke tråd. De støder ind i atomerne, og tråden bliver glohed.' },
 };
-export const panelFor = (antal) => (antal === 0 ? 'tom' : antal === 1 ? 'svag' : antal < BATTERIER ? 'mere' : 'fuld');
+// element: 'lampe' eller 'tråd' (varmetråden)
+export const panelFor = (antal, element = 'lampe', ampere = 0) => (antal > 0 && element === 'tråd' ? (ampere > 0.9 ? 'gløder' : 'mørk') : antal === 0 ? 'tom' : antal === 1 ? 'svag' : antal < BATTERIER ? 'mere' : 'fuld');
 
 // Kortene i højre panel (js/lag.js)
 export const KORT = [
@@ -60,14 +82,22 @@ export const KORT = [
     spørgsmål: 'Hvorfor viser ringene det samme?',
     svar: 'Elektronerne løber rundt i én ring og bliver ikke brugt op. Derfor kommer der lige mange forbi hvert sekund, uanset hvor på ledningen du måler. Det, lampen bruger, er energi fra batterierne.',
   },
+  {
+    id: 'gloed',
+    spørgsmål: 'Hvorfor gløder varmetråden, men ikke ledningen?',
+    svar: 'I ledningen ligger kobberets atomer i orden, så elektronerne kommer let igennem. I varmetråden støder de ind i atomer hele tiden, og så ryster atomerne mere og mere. Det er varme, og er tråden over ca. 500 grader, kan man se den gløde rødt i mørke.',
+  },
 ];
 
 export const MERE = [
   'Én kugle i ledningen er en milliard milliarder elektroner. Ved 1 ampere kommer der lidt over seks kugler forbi hvert sekund.',
+  'Varmetråden er en blanding af jern, chrom og aluminium. Den slags sidder i mange brødristere, fordi den bremser næsten det samme, når den er kold, og når den gløder.',
   'Volt er opkaldt efter italieneren Alessandro Volta, der i 1800 fortalte om det første rigtige batteri. Ampere er opkaldt efter franskmanden André-Marie Ampère.',
 ];
 export const ÆRLIGT = [
   'Elektronerne er tegnet alt for store og alt for hurtige. I en rigtig ledning flytter de sig så langsomt, at det kan tage timer at komme en halv meter.',
+  'Inde i ledningen er der tegnet luft mellem atomerne, så man kan se elektronerne. I virkeligheden ligger atomerne helt tæt. "Støder ind i atomerne" er også forenklet: Det, der bremser, er atomernes uorden og rysten.',
+  'Lampen følger ikke Ohms lov så pænt som varmetråden. Dens tråd bremser ca. 15 gange mere, når den lyser, end når den er kold.',
   'Pilen og kuglerne viser elektronernes vej: ud af batteriets minus og ind i plus. På tegninger i skolen går strømmen den anden vej. Det er en aftale fra før, nogen kendte elektronen.',
   'Rigtige batterier bliver lidt trætte, når de arbejder, og giver så lidt mindre end 1,5 volt hver.',
 ];

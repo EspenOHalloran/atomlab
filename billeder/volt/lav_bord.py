@@ -6,13 +6,14 @@
 #   python3 -m venv <mappe>/bl && <mappe>/bl/bin/pip install bpy==5.3.1 OpenEXR pillow
 #   <mappe>/bl/bin/python lav_bord.py alt               (alt i fuld kvalitet)
 #   <mappe>/bl/bin/python lav_bord.py model lys --hurtig   (få samples, til formen er rigtig)
-# Dele: tegn (batteriets papir), lys (pærens lys, nattens lys og skyggerne på bordet), rum (værelset bagved), model (formerne).
+# Dele: tegn (batteriets papir), lys (pærens lys, nattens lys og skyggerne på bordet), traad (de to lys med varmetråden), rum (værelset bagved), model (formerne).
 #
 # Målene er de samme som i js/volt/bord.js: 1 er 1 cm, x mod højre, y op, z mod kameraet. Træet og det, metallet spejler, er Ørsteds bords.
 #
 # Sådan er lyset delt: Pæren er scenens eneste stærke lys. Dens lys på bordet (paere.webp) ganges i browseren med lampens styrke og farve.
 # Batteriernes skygger ligger i hver sit lag (skygger-loese: på bordet, skygger-roer: i røret), så de følger med, når et batteri flyttes.
 # nat.webp er det svage, kolde lys fra vinduet, som altid er der. På tingene regnes pærens skær i browseren.
+# Varmetråden (PR 2) bytter plads med lampen: traad.webp er lyset fra den glødende halvdel, og nat-traad.webp er natten med holderen på bordet.
 import math
 import os
 import sys
@@ -43,11 +44,15 @@ TRAAD = 9.0  # glødetrådens højde
 H = 3.4  # ledningens højde bagest
 RING = 6.2
 STOLPE = 10.3
+TR = 7.5  # varmetråden er spændt ud fra -TR til TR i højden H ved lampens z. Den er 15 cm lang og har 12 ohm
+RING_TR = 10.5  # ringenes plads, når varmetråden står på bordet
+SKINNE_TR = (2.2, -5.65)  # skinnen, klemmen glider på (y, z)
 LYS_BORD = 1.0  # lysets tal er delt med det
 LYS_NAT = 0.12
 
 SORT = (0.012, 0.012, 0.014)
 MAHOGNI = (0.20, 0.062, 0.026)
+PORCELAEN = (0.62, 0.60, 0.55)
 
 
 def lav_dele():
@@ -111,6 +116,9 @@ def lav_dele():
     O['roer_glas'] = gl.mesh('roer_glas', M['lak'])
 
     # ---------- Lampens stel: fod, fatning, klemmer og stilken inde i glasset ----------
+    O['fast_lak'] = la.mesh('fast_lak', M['lak'])
+    O['fast_metal'] = me_.mesh('fast_metal', M['metal'])
+    la, me_ = Form(), Form()  # (lampen og stolperne for sig: De løftes væk, når varmetråden kommer)
     lx, lz = LAMPE
     la.drejet(rund([(0, 0), (3.1, 0, 0.04), (3.1, 0.42, 0.12), (2.85, 0.55, 0.05), (2.7, 0.95, 0.2), (0, 0.97)], 4), 72, (lx, 0, lz), 'y', MAHOGNI)
     me_.drejet(rund([(0, 0.96), (1.75, 0.96, 0.03), (1.75, 1.08, 0.05), (1.4, 1.14, 0.05), (1.3, 1.5, 0.1), (1.3, 1.7, 0.03), (1.42, 1.76, 0.03), (1.42, 1.96, 0.03), (1.3, 2.02, 0.03)]
@@ -142,8 +150,9 @@ def lav_dele():
         ind = [(0.24 * math.cos(a), H + 0.24 * math.sin(a)) for a in np.linspace(math.pi * 0.12, -math.pi * 1.12, 15)]
         me_.plade(bue + ind, 0.34, (x, 0, lz), MESSING, 0.02)
     me_.t = [STANG if abs(abs(p[0]) - STOLPE) < 0.16 and abs(p[2] - lz) < 0.16 and 0.55 < p[1] < H - 0.5 else t for p, t in zip(me_.v, me_.t)]
-    O['fast_metal'] = me_.mesh('fast_metal', M['metal'])
-    O['fast_lak'] = la.mesh('fast_lak', M['lak'])
+    O['lampe_metal'] = me_.mesh('lampe_metal', M['metal'])
+    O['lampe_lak'] = la.mesh('lampe_lak', M['lak'])
+    O.update(lav_traad(M))
 
     # ---------- Ringen, der tæller (om (0, 0, 0): foden på bordet, ledningen gennem midten i højden H) ----------
     ri = Form()
@@ -177,6 +186,46 @@ def lav_dele():
     return O
 
 
+def lav_traad(M):
+    """Holderen til varmetråden: et bræt med en streg for hver ohm, to stolper af messing med porcelæn og en skinne. Og klemmen, der glider på
+    skinnen (om (0, 0, 0) = det sted, den holder om tråden)."""
+    lz = LAMPE[1]
+    sy, sz = SKINNE_TR
+    la, me_ = Form(), Form()
+    la.kasse((18.6, 0.34, 5.0), (0, 0.17, lz - 0.1), 0.08, 2, tone=MAHOGNI)
+    la.kasse((18.0, 0.26, 4.4), (0, 0.43, lz - 0.1), 0.1, 2, tone=MAHOGNI)
+    for i in range(13):  # en streg for hver ohm, længst ved 0, 6 og 12
+        lang = i % 6 == 0
+        me_.kasse((0.13 if lang else 0.07, 0.05, 1.0 if lang else 0.55), (-TR + 2 * TR * i / 12, 0.565, lz + (1.3 if lang else 1.52)), 0, tone=MESSING)
+    for s in (-1, 1):
+        x = s * (TR + 0.42)
+        la.drejet(rund([(0, 0.55), (0.95, 0.55, 0.05), (0.95, 0.8, 0.1), (0.7, 0.88, 0.05), (0.62, 1.15, 0.12), (0, 1.2)], 2), 30, (x, 0, lz), 'y', PORCELAEN)
+        me_.drejet(rund([(0, 1.15), (0.42, 1.15, 0.03), (0.42, 1.3, 0.05), (0.24, 1.42, 0.06), (0.2, 1.6, 0.03), (0.2, H - 0.5, 0.03), (0.34, H - 0.42, 0.05), (0, H - 0.34)], 2), 24, (x, 0, lz), 'y', MESSING)
+        me_.kasse((0.78, 0.66, 0.7), (x, H, lz), 0.08, 2, tone=MESSING)
+        rillet(me_, 0.33, 0.42, (x, H + 0.33, lz), 'y', MESSING, 12)
+        for z in (1.8,):
+            skrue(me_, (s * 8.55, 0.56, lz - 0.1 + z), 'y', 0.17)
+    me_.t = [STANG if abs(abs(p[0]) - TR - 0.42) < 0.22 and abs(p[2] - lz) < 0.22 and 1.6 <= p[1] < H - 0.45 else t for p, t in zip(me_.v, me_.t)]
+    # Skinnen er skruet på den højre stolpe. Den venstre ende hviler i porcelæn, så strømmen skal gennem tråden
+    me_.drejet([(0.0, -TR + 0.1), (0.15, -TR + 0.1), (0.15, 0), (0.15, TR + 0.72), (0.0, TR + 0.72)], 18, (0, sy, sz), 'x', MESSING)
+    me_.kasse((0.44, 0.44, lz - sz + 0.3), (TR + 0.42, sy, (lz + sz) / 2), 0.06, 2, tone=MESSING)
+    la.drejet(rund([(0, 0.55), (0.55, 0.55, 0.04), (0.55, 0.75, 0.08), (0.34, 0.9, 0.08), (0.3, sy - 0.4, 0.05), (0.42, sy - 0.3, 0.06), (0.42, sy + 0.26, 0.1), (0, sy + 0.34)], 2), 22, (-TR + 0.1, 0, sz), 'y', PORCELAEN)
+    ud = {'holder_metal': me_.mesh('holder_metal', M['metal']), 'holder_lak': la.mesh('holder_lak', M['lak'])}
+    # ---------- Klemmen ----------
+    km, kl = Form(), Form()
+    dy, dz = sy - H, sz - lz
+    km.kasse((1.0, 0.66, 0.66), (0, dy, dz), 0.09, 2, tone=MESSING)
+    km.kasse((0.62, -dy + 0.1, 0.13), (0, dy / 2 + 0.16, dz + 0.2), 0.03, 1, tone=KOBBER)
+    km.kasse((0.62, 0.13, -dz + 0.1), (0, 0.27, dz / 2 + 0.18), 0.03, 1, tone=KOBBER)
+    km.kasse((0.5, 0.2, 0.52), (0, 0.13, 0.02), 0.04, 2, tone=MESSING)
+    km.kasse((0.5, 0.2, 0.52), (0, -0.14, 0.02), 0.04, 2, tone=MESSING)
+    km.drejet(rund([(0, 0.3), (0.34, 0.3, 0.03), (0.34, 0.42, 0.04), (0.17, 0.46, 0.03), (0.17, 0.7)], 2), 20, (0, 0, 0.02), 'y', MESSING)
+    kl.drejet(rund([(0.15, 0.62), (0.3, 0.66, 0.05), (0.36, 0.85, 0.08), (0.62, 1.05, 0.14), (0.68, 1.34, 0.18), (0.5, 1.62, 0.16), (0, 1.68)], 4), 40, (0, 0, 0.02), 'y', SORT)
+    ud['klemme_metal'] = km.mesh('klemme_metal', M['metal'])
+    ud['klemme_lak'] = kl.mesh('klemme_lak', M['lak'])
+    return ud
+
+
 def kopi(o, pos, drej=0):
     k = o.copy()
     bpy.context.scene.collection.objects.link(k)
@@ -186,6 +235,8 @@ def kopi(o, pos, drej=0):
 
 
 GLAS = ('roer_glas', 'paere_glas', 'stilk_glas')
+LAMPENS = ('lampe_metal', 'lampe_lak', 'baerer_metal')
+TRAADENS = ('holder_metal', 'holder_lak', 'klemme_metal', 'klemme_lak')
 
 
 def stil(O):
@@ -194,16 +245,16 @@ def stil(O):
     bat = [O['batteri_papir'], O['batteri_metal']]
     loese = [[kopi(q, (x, R, z), v) for q in bat] for x, z, v in LOES]
     roer = [[kopi(q, (x, *AKSE)) for q in bat] for x in PLADS]
-    for n in ('ring_metal', 'batteri_papir', 'batteri_metal', 'kontakt_metal', 'kontakt_lak', *GLAS):
+    for n in ('ring_metal', 'batteri_papir', 'batteri_metal', 'kontakt_metal', 'kontakt_lak', *GLAS, *TRAADENS):
         O[n].hide_render = True
     return ringe, loese, roer
 
 
-def ledning():
+def ledning(ind=1.9):
     """Ledningen findes kun i browseren. Her er den med, så den kaster skygge."""
     f = Form()
     for s in (-1, 1):
-        p = [np.array(q) for q in ((s * 1.9, H, LAMPE[1]), (s * 11.4, H, LAMPE[1]), (s * 12.6, H - 0.1, LAMPE[1] + 1.2), (s * 12.9, 1.8, 3.8), (s * 12.2, AKSE[0], AKSE[1]), (s * 11.6, AKSE[0], AKSE[1]))]
+        p = [np.array(q) for q in ((s * ind, H, LAMPE[1]), (s * 11.4, H, LAMPE[1]), (s * 12.6, H - 0.1, LAMPE[1] + 1.2), (s * 12.9, 1.8, 3.8), (s * 12.2, AKSE[0], AKSE[1]), (s * 11.6, AKSE[0], AKSE[1]))]
         for a, b in zip(p, p[1:]):
             l = np.linalg.norm(b - a)
             u = (b - a) / l
@@ -310,6 +361,54 @@ def del_lys():
         gem(HER, navn, a, 90, (480, 320), (240, 160))
 
 
+def del_traad():
+    """Bordets lys, når varmetråden har taget lampens plads: natten med holderen på bordet (nat-traad) og lyset fra den halvdel af tråden, der
+    gløder ved 6 ohm (traad). De fire batterier ligger i røret, for ellers gløder den ikke så stærkt."""
+    B, Hh = (384, 256) if HURTIG else (960, 640)
+    tom()
+    O = lav_dele()
+    ringe, loese, roer = stil(O)
+    for n in LAMPENS:
+        O[n].hide_render = True
+    for n in ('holder_metal', 'holder_lak'):
+        O[n].hide_render = False
+    for o, s in zip(ringe, (-1, 1)):
+        o.location = P(s * RING_TR, 0, LAMPE[1])
+    klemme = [kopi(O[n], (0, H, LAMPE[1])) for n in ('klemme_metal', 'klemme_lak')]
+    for q in klemme:
+        q.hide_render = False
+    traad = ledning(TR + 0.8)
+    sc = bpy.context.scene
+    sæt_rum({'pos': (-26.0, 34.0, 30.0), 'mod': (0, 0, 2), 'vinkel': 0.6, 'r': 4.0, 'styrke': 0.0}, skala=1.1)
+    alle = [q for x in loese + roer for q in x]
+    ting = set(O.values()) | set(ringe) | set(alle) | {traad} | set(klemme)
+    rum = [q for q in sc.objects if q.type == 'MESH' and q not in ting]
+    for q in sc.objects:
+        if q.type == 'MESH' and q is not O['bord']:
+            q.visible_camera = False
+    sc.view_settings.view_transform = 'Raw'
+    ovenfra(BORD[0], MIDT, 24)
+    sc.camera.data.clip_end = 90
+    for q in alle:
+        q.hide_render = True
+    a = np.maximum(udjævn(gengiv('nat-traad', B // 2, Hh // 2, 256, 4), 2.0), 1e-4)
+    gem(HER, 'nat-traad', srgb(a / LYS_NAT), 90, (256, 170), (128, 85))
+    for q in rum:
+        if 'rude' in q.name or q.name.startswith('ild'):
+            q.hide_render = True
+    sc.world.node_tree.nodes['Background'].inputs[1].default_value = 0
+    for x in roer:
+        for q in x:
+            q.hide_render = False
+    n = 14
+    for i in range(n):
+        po = pæren(700 / n, 0.12)
+        po.location = P(-TR + TR * (i + 0.5) / n, H, LAMPE[1])
+    a = np.maximum(udjævn(gengiv('traad', B, Hh, 384, 4), 1.4), 1e-4)
+    print(f'  tråden: middel {a.reshape(-1, 3).mean(0).round(3)}, 99 % {np.percentile(a, 99):.3f}, 99,7 % {np.percentile(a, 99.7):.3f}')
+    gem(HER, 'traad', srgb(a / np.percentile(a, 99.7)), 92, (768, 512), (384, 256))
+
+
 def del_rum():
     """Værelset bag bordet, set fra bordet: pærens lys på væggene (rum-paere) og vinduets nattelys (rum-nat). Kun et bånd om vandret er med."""
     tom()
@@ -388,6 +487,8 @@ def del_model():
             if n == 'bord' or n in GLAS:
                 continue
             slags = n.split('_')[0]
+            for m in LAMPENS + TRAADENS:  # (lampen og varmetråden står der aldrig på samme tid)
+                O[m].hide_render = (m in LAMPENS) == (slags in ('holder', 'klemme')) or m.startswith('klemme')
             for q in alle + ringe:
                 q.hide_render = q in alle or slags == 'ring'
             skjult = {q: q.hide_render for q in O.values()}
@@ -399,6 +500,9 @@ def del_model():
                     O[m].location, O[m].hide_render = P(PLADS[1], *AKSE), False
             if slags == 'kontakt':
                 o.location = P(5.05, *AKSE)
+            if slags == 'klemme':
+                for m in ('klemme_metal', 'klemme_lak'):
+                    O[m].location, O[m].hide_render = P(0, H, LAMPE[1]), False
             if slags == 'ring':
                 o.location = P(RING, 0, LAMPE[1])
             ao = bag_punkter(o, 'AO', 128).mean(-1)
@@ -409,4 +513,4 @@ def del_model():
 
 
 if __name__ == '__main__':
-    kør({n: globals()[f'del_{n}'] for n in ('tegn', 'lys', 'rum', 'model')}, ('tegn', 'lys', 'rum', 'model'))
+    kør({n: globals()[f'del_{n}'] for n in ('tegn', 'lys', 'traad', 'rum', 'model')}, ('tegn', 'lys', 'traad', 'rum', 'model'))
