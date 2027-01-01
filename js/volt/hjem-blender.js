@@ -24,7 +24,7 @@ export async function hentPynt() {
     former(MAPPE, 'hjem'), hentFælles(), tekstur(MAPPE, 'hjem-lampe', true), tekstur(MAPPE, 'hjem-nat', true), tekstur(MAPPE, 'hjem-skive', true),
   ]);
   return {
-    // dele: { rod, faste: [net], viser, laag, knap: grupper, cyklister, lys, lysBord, selv: { value } }
+    // dele: { rod, faste: [net], viser, laag, knap: grupper, cyklister, lys, lysBord, uSelv }
     klæd({ rod, faste, viser, laag, knap, cyklister, lys, lysBord, uSelv }) {
       fjern(faste);
       const M = {
