@@ -104,7 +104,7 @@ def _støt(W, u0, v0, d):
 
 
 @njit(parallel=True, fastmath=True)
-def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant):
+def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant, yder):
     """Støv og ur lægger sig i hylderne og kløfterne. W: klippen (bliver til den færdige flade), L: klippen glattet over nogle meter."""
     n = W.shape[0]
     for i in prange(n):
@@ -113,16 +113,16 @@ def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant):
             u = u0 + j * d; e = _slå(E, u0, v0, gd, u, v); l = _slå(L, u0, v0, d * 8, u, v)
             T = l - .38 - .75 * (e - .45) + .30 * _støj(u / 8.7, v / 15, 91) + .10 * _støj(u / 1.9, v / 3.3, 92) + .035 * _støj(u / .55, v / .7, 93) + .014 * _støj(u / .21, v / .23, 94) * min(1., .1 / d); T = max(T, -4.2 + .35 * _støj(u / 21, v / 70, 95))
             r = W[i, j]; k = min(max((r - T + .03) / .12, 0.), 1.); kl[i, j] = k * k * (3 - 2 * k); h = .07; q = max(h - abs(r - T), 0.) / h; r = max(r, T) + q * q * h * .25
-            m = min(min(j, n - 1 - j), min(i, n - 1 - i)) * d; m = min(m, _slå(ind, u0, v0, gd, u, v)); m = min(max(m / kant, 0.), 1.); m = m * m * (3 - 2 * m)  # mod kanten af feltet glider fladen over i det grove felt
+            m = min(min(j, n - 1 - j), min(i, n - 1 - i)) * d; m = min(max(min(m / yder, _slå(ind, u0, v0, gd, u, v) / kant), 0.), 1.); m = m * m * (3 - 2 * m)  # mod kanten af feltet glider fladen over i det grove felt
             W[i, j] = _slå(w0, u0, v0, gd, u, v) * m + _slå(FW, u0, v0, gd, u, v) * (1 - m) + r * m - .25 * (1 - min(m * 6, 1.)); kl[i, j] *= m
 
 
 class Flade:
     """Et skråt felt med N × N punkter. midt: x, y (m). retn: kompasretningen, væggen vender mod. hæld: grader. land og grov: højden (m) som
-    funktion af (y, x) i punkter, målt og i det grove felt (det, fladen går over i, None for et fint felt inde i et grovere
-    med samme midte og retning: det er de samme former, så de passer sammen). E: bar klippe (0-1) som funktion af (x, y)."""
+    funktion af (y, x) i punkter, målt og i det grove felt (det, fladen går over i). indre: et fint felt inde i et grovere
+    med samme midte og retning (de samme former, så yderkanten passer). fri(x, y): afstanden til det felt, kameraet flyver over først, hvor fladen skal gå blødt over. E: bar klippe (0-1) som funktion af (x, y)."""
 
-    def __init__(s, midt, retn, hæld, d, land, grov, E, lagene, fri=None, A=8., B=11., kant=14.):
+    def __init__(s, midt, retn, hæld, d, land, grov, E, lagene, fri=None, A=8., B=11., kant=14., indre=False):
         s.d = d; a, t = math.radians(retn), math.radians(hæld); ud = np.array([math.sin(a), math.cos(a)]); s.ew = np.array([*(ud * math.sin(t)), math.cos(t)]); s.ev = np.array([*(-ud * math.cos(t)), math.sin(t)]); s.eu = np.cross(s.ev, s.ew)
         s.O = np.array([*midt, float(land(np.array([midt[1]]), np.array([midt[0]]))[0])]); s.u0 = s.v0 = -(N // 2) * d; gd = d * 16; g = N // 16 + 2; q = s.u0 + np.arange(g) * gd; U, V = np.meshgrid(q, q)
 
@@ -130,10 +130,10 @@ class Flade:
             w = np.zeros_like(U)
             for _ in range(14): P = s.p(U, V, w); w = np.clip(w + .8 * (f(P[..., 1].ravel(), P[..., 0].ravel()).reshape(w.shape) - P[..., 2]) * math.cos(t), -160, 160)
             return w
-        w0 = løs(land); FW = w0 if grov is None else løs(grov); kant = kant if grov else 1e-3; P = s.p(U, V, w0); e = E(P[..., 0], P[..., 1]); ind = np.full_like(U, 1e3) if fri is None else fri(P[..., 0], P[..., 1]); zb, zh, zt = lagene; zlo = zb[0]; tab = np.searchsorted(zb, zlo + np.arange(int((zb[-1] - zlo) * 10)) / 10 + .05, side='right') - 1; tab = np.clip(tab, 1, len(zh) - 2)
+        w0, FW = løs(land), løs(grov); P = s.p(U, V, w0); e = E(P[..., 0], P[..., 1]); ind = np.full_like(U, 1e3) if fri is None else fri(P[..., 0], P[..., 1]); zb, zh, zt = lagene; zlo = zb[0]; tab = np.searchsorted(zb, zlo + np.arange(int((zb[-1] - zlo) * 10)) / 10 + .05, side='right') - 1; tab = np.clip(tab, 1, len(zh) - 2)
         s.w0, s.e, s.gd = w0, e, gd; s.H = np.empty((N, N), np.float32); s.tone = np.empty((N, N), np.float32); s.kl = np.empty((N, N), np.float32)
         _klippe(s.H, s.tone, s.u0, s.v0, d, s.O, s.eu, s.ev, s.ew, w0, e, gd, zb, zh, zt, tab.astype(np.int64), zlo, A, B, .16); _støt(s.H, s.u0, s.v0, d); m = N // 8; c = s.H[:m * 8, :m * 8].reshape(m, 8, m, 8).mean((1, 3)); L = nd.gaussian_filter(np.maximum(c, -4.5), (5.0 / (8 * d), 2.6 / (8 * d)), mode='nearest')
-        s.L = L; _ur(s.H, s.kl, L, e, w0, FW, ind, s.u0, s.v0, d, gd, kant)
+        s.L = L; _ur(s.H, s.kl, L, e, w0, FW, ind, s.u0, s.v0, d, gd, kant, 1e-3 if indre else kant)
 
     def p(s, u, v, w): return s.O + np.asarray(u)[..., None] * s.eu + np.asarray(v)[..., None] * s.ev + np.asarray(w)[..., None] * s.ew
 
