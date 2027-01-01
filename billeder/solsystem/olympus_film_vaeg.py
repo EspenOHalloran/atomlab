@@ -143,7 +143,7 @@ class Flade:
         from olympus_film_sten import antal_over
         ud = []; h = (N // 2 - 40) * s.d; t = math.tan(math.radians(fov) / 2) * 1.1; bånd = [.06, .1, .16, .28, .5, .9, 1.5, størst]
         for a, b in zip(bånd[:-1], bånd[1:]):
-            m = rng.poisson(float(antal_over(a) - antal_over(b)) * (2 * h) ** 2 * tæt * (1. if a < .28 else 1.7)); u, v = rng.uniform(-h, h, m), rng.uniform(-h, h, m); D = a * (b / a) ** rng.random(m); i, j = ((v - s.v0) / s.d).astype(int), ((u - s.u0) / s.d).astype(int)
+            m = rng.poisson(float(antal_over(a) - antal_over(b)) * (2 * h) ** 2 * tæt * (1.3 if a < .28 else 1.7)); u, v = rng.uniform(-h, h, m), rng.uniform(-h, h, m); D = a * (b / a) ** rng.random(m); i, j = ((v - s.v0) / s.d).astype(int), ((u - s.u0) / s.d).astype(int)
             P = s.p(u, v, s.H[i, j]); q = np.full(m, 1e9)
             for c, f in zip(cam, cf): w = P - c; l = np.linalg.norm(w, axis=1); z = w @ f; x = np.sqrt(np.maximum(l * l - z * z, 0)); q = np.where((z > 0) & (x < z * t * 1.15 + 2 + 3 * D), np.minimum(q, l), q)
             k = s.kl[i, j]; op = s.H[np.clip(i + int(2.5 / s.d), 0, N - 1), j] - s.H[i, j]  # stikker klippen ud lige ovenover?
@@ -187,4 +187,5 @@ def materiale(farve):
     k1 = støj(P, .9, 7, .68); k2 = støj(P, 5.5, 6, .7); fin = bump(k2, .07, bump(k1, .22, None, mat('MULTIPLY', kl, .9)), mat('ADD', mat('MULTIPLY', kl, .75), .25)); fin = bump(støj(P, 31, 4, .65), .012, fin); s = n.new('ShaderNodeSeparateXYZ'); L(fin, s.inputs[0]); L(fin, d.inputs['Normal'])
     sten = gange(bland(spænd(k2, .32, .68), (.088, .064, .050), (.172, .124, .093)), tone); sten = bland(spænd(k1, .52, .72, 0, .45), sten, støv * .62)  # rustrøde pletter
     ur = bland(spænd(striber, .36, .66), støv * .70, støv * 1.04); ur = bland(spænd(støj(P, 3.2, 7, .72), .50, .68, 0, .42), ur, støv * .42)  # småsten, der er for små til at være former
+    gs = n.new('ShaderNodeSeparateXYZ'); L(g.outputs['Normal'], gs.inputs[0]); kl = mat('MAXIMUM', kl, spænd(gs.outputs[2], .70, .56))  # støv kan ikke ligge, hvor det er stejlere end ca. 45-55 grader
     ren = mat('MULTIPLY', kl, spænd(mat('ADD', s.outputs[2], mat('MULTIPLY', mat('SUBTRACT', k1, .5), .5)), .89, .66, .08, 1)); L(bland(ren, ur, sten), d.inputs['Color']); bl.afstand_ud(m); return m

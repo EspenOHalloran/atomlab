@@ -162,6 +162,12 @@ def punktsky(bpy, former, mat, p, form, rot, D, farve):
     o.modifiers.new('sten', 'NODES').node_group = g; return o
 
 
+def stenfarve(m, w):
+    """Stenene får hver sin farve fra punktskyen (farve: lys eller mørk, hvor meget støv, 1 = blok på klippevæggen, der skal ligne klippen)."""
+    n, L = m.node_tree.nodes, m.node_tree.links.new; o = next(q for q in n if q.type == 'SEPARATE_COLOR'); a = n.new('ShaderNodeAttribute'); a.attribute_type = 'INSTANCER'; a.attribute_name = 'farve'; L(a.outputs['Color'], o.inputs[0])
+    d = next(q for q in n if q.type == 'BSDF_DIFFUSE'); sidst = d.inputs['Color'].links[0].from_node; c = sidst.inputs[6].links[0].from_socket; x = n.new('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = 'MULTIPLY'; L(o.outputs[2], x.inputs[0]); L(c, x.inputs[6]); x.inputs[7].default_value = (1.05, .78, .60, 1); L(x.outputs[2], sidst.inputs[6])
+
+
 # Sten lagt med hånden: meter før (-) eller efter kanten, til højre for banen, bredde (m), form, drejning
 HÅND = [(-15.5, 1.9, .85, 0, .6), (-12.4, -1.7, .62, 3, 2.1), (-9.2, 3.4, 1.15, 13, .3), (-7.4, -1.25, .40, 1, 1.2), (-5.2, 1.35, .46, 2, 5.1), (-3.0, -3.1, .95, 0, 3.6), (-1.6, 2.5, .72, 8, 4.4), (.3, -1.5, .55, 12, 2.7), (1.3, 1.0, .33, 6, 3.3), (-18.5, -3.2, 1.0, 1, 5.5)]
 
@@ -210,7 +216,7 @@ class Kant(Nær):
         o = np.argsort(-q[:, 2], kind='stable'); hånd = np.where(o < len(hv), o, -1); q = q[o]; ok = _fri(q) | (hånd >= 0); _, nær = _set(q[:, 0], q[:, 1], np.column_stack([xy, np.ones(n)]), np.ones((n, 2)), 1., 1.); ok &= (nær > .30 + q[:, 2] * .6) | (q[:, 2] < .35); q, hånd = q[ok], hånd[ok]  # intet stort lige på banen
         for fl, _ in s.flader: m = (hånd >= 0) | (ude(*q[:, :2].T) < 2) | (fl.dyb(np.column_stack([q[:, :2], s.jorden(*q[:, :2].T)])) < 4); q, hånd = q[m], hånd[m]  # fladerne har deres egne
         bl3 = np.concatenate([np.zeros((0, 4)), *s.blok]); zf = np.concatenate([np.full(len(q), np.nan), bl3[:, 2]]); q = np.concatenate([q, bl3[:, [0, 1, 3]]]); hånd = np.concatenate([hånd, np.full(len(bl3), -1)])
-        jord, stenmat = st.materialer(w, None); s.fjernjord(bl, jord, w); s.læg(rng, q, hånd, hv, stenmat, sf, zf); s.ur(f'{s.sten} sten')
+        jord, stenmat = st.materialer(w, None); s.fjernjord(bl, jord, w); stenfarve(stenmat, w); s.læg(rng, q, hånd, hv, stenmat, sf, zf); s.ur(f'{s.sten} sten')
         for fe in (M, F):  # de grove felter sænkes, hvor klippevæggen ligger
             fe.H0 = fe.H.copy(); xg = fe.x0 + np.arange(N) * fe.d
             for a in range(0, N if s.flader else 0, 512):
@@ -251,7 +257,7 @@ class Kant(Nær):
         for i, p in enumerate(pkt):
             for a in np.array_split(np.flatnonzero(form == i), 1 + n // 200000): v = R3[a] @ p.T; lav[a], høj[a] = v.min(1, initial=9) * D[a], v.max(1, initial=-9) * D[a]
         hø = høj - lav; ned = hø * (.16 + .28 * rng.random(n)); z = np.where(np.isfinite(zf), zf, s.jorden(x, y))
-        punktsky(s.bpy, former, mat, np.stack([x, y, z - lav - ned], 1), form, np.stack([*tilt.T, drej], 1), D, np.stack([rng.random(n), rng.random(n) ** 1.5, np.zeros(n)], 1)); d = (D > .05) & s.F[0].inde(x, y, .1) & ~np.isfinite(zf)
+        punktsky(s.bpy, former, mat, np.stack([x, y, z - lav - ned], 1), form, np.stack([*tilt.T, drej], 1), D, np.stack([rng.random(n), rng.random(n) ** 1.5, np.isfinite(zf) * 1.], 1)); d = (D > .05) & s.F[0].inde(x, y, .1) & ~np.isfinite(zf)
         A = s.F[0]; _driver(A.H, A.x0, A.y0, A.d, np.stack([x, y, D * .5, hø - ned], 1)[d], math.sin(VIND), math.cos(VIND)); s.sten = n
 
     def fjernjord(s, bl, jord, w):
