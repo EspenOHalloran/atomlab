@@ -7,7 +7,7 @@
 - **Stoppet på 218 ms** kom, fordi alle pladens shadere blev lavet i ét billede, sandsynligvis mens stigen tonede ud. Nu venter de, til overgangen er slut, og laves én ad gangen. **Ikke målt på Tab A11 endnu** (punkt R i [ikke-afproevet.md](../ikke-afproevet.md)), så farten er ikke løst, før den er målt.
 - "Ærligt talt" i Liv siger, at den rigtige plades gelé var sort, og at bakterierne så hvide ud. Blæk er ikke nævnt, for det står ikke i kilden (Baym m.fl. 2016).
 
-**Næste i Liv:** PR 3 (proteinet og ribosomet) har ikke et go.
+**I gang i Liv:** PR 3 (proteinet og ribosomet), [prompten](../prompt-liv-3.md). Jeres go 1. januar 2027.
 
 **Næste i Miller:** Prøven (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)). Turen venter ikke på hentningen, så første gang viser den stadig det enkle bord.
 
