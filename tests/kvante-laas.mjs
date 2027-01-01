@@ -36,7 +36,7 @@ const fælder = [/universet/i, /umulig/i, /kan ikke brydes/i, /kun en kvantecomp
 const tilbage = LÅSEN.trin[2], skift = LÅSEN.trin[4];
 tjek('teksterne: korte og uden de kendte fælder, 617 cifre står med "offentligt kendt", og rekorden på 270 cifre har en dato',
   !lange.length && !fælder.length && sætningerI(LÅSEN.opsamling.hvorfor) <= 2 && sætningerI(LÅSEN.opsamling.betydning) <= 3 && !/RSA er brudt|kan ikke brydes|ikke kan brydes/i.test(html + JSON.stringify([HVORFOR, ORDBOG])) && /617 cifre/.test(tilbage.så) && /mange millioner år/.test(tilbage.så) && /offentligt kendt/.test(tilbage.så) && /270 cifre \(september 2026\)/.test(tilbage.mere) && /billede/.test(ærligt) && /stor nok kvantecomputer/.test(LÅSEN.trin[3].så) && /2012.*med hjælp/.test(L.MÆRKER.rekord)
-  && /ingen kender en genvej til/.test(skift.så) && /Cloudflare/.test(skift.mere) && /slutningen af 2026/.test(skift.mere) && /Ingen ved/.test(L.SKIFTET.år.skilt) && /ingen har bevist/.test(L.PANEL.skiftÅben.tekst), JSON.stringify({ lange, fælder }));
+  && /ingen kender en brugbar genvej til/.test(skift.så) && /Cloudflare/.test(skift.mere) && /slutningen af 2026/.test(skift.mere) && /Ingen ved/.test(L.SKIFTET.år.skilt) && /ingen har bevist/.test(L.PANEL.skiftÅben.tekst), JSON.stringify({ lange, fælder }));
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
