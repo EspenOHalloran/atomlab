@@ -1,0 +1,4 @@
+Åbningen, 216 billeder i 1920 × 1080, 16 samples, regnet 1. januar 2027 af session 3 (skyen, 4 kerner):
+26,3 s pr. billede i snit (21,7 s i de sidste 50, hvor intet andet kørte), 1,6 timer i alt.
+Lyset vokser jævnt fra 7,5 til 78,5 (af 255). Det skifter 0,18-0,37 pr. billede, så der er ingen spring.
+Flimmer er ikke målt. Klippet er ikke samlet. Kun billede 0, 54, 108, 162 og 215 er set.
