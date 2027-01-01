@@ -23,6 +23,7 @@ FELTER = (.01, .06, .6)       # m mellem punkterne: 82 m, 490 m og 4,9 km
 SOL = (73, 13)                # kompas og højde. 4 grader højere end i prøve 2, for jorden hælder væk fra Solen før kanten
 FLADE = ((-45, 165), 45, 37)  # klippevæggens skrå felt: midten (m), retningen, den vender mod, og hældningen
 FLADENET = (.12, .04)         # m mellem punkterne i det grove (983 m) og det fine (328 m) skrå felt
+SE_FØRST = (0, 84, 140, 175, 205, 262)  # regnes før resten, så en fejl sent i klippet ses med det samme og ikke efter tre timer
 FLADEFEJL = 1.15              # hvor mange pixel trekanterne må være ved siden af i de skrå felter (.65 i de andre). Ved .55 blev det 19,7 mio. trekanter og over 14 GB
 BAR = (.036, .082)             # hvor ru HiRISE-fotoet er, hvor klippen begynder at stikke frem, og hvor den er helt bar
 LAG = 8                       # et tal, der vælger lagene i klippen
@@ -315,7 +316,7 @@ def billede(D, nr, B=1920, samples=64, navn='kant', **ekstra):
 def klip(D, B=1920, samples=9, hver=1, mappe='kant_klip', stop=None, **ekstra):
     """Hele klippet, ét billede ad gangen. Færdige billeder springes over, så det kan fortsætte. stop: sekunder, før kørslen slutter af sig selv."""
     from PIL import Image
-    t0 = time.time(); ud = f'{D}/{mappe}'; os.makedirs(ud, exist_ok=True); n = len(bane()['s']) - 2; mangler = [i for i in range(0, n, hver) if not os.path.exists(f'{ud}/{i:04d}.png')]
+    t0 = time.time(); ud = f'{D}/{mappe}'; os.makedirs(ud, exist_ok=True); n = len(bane()['s']) - 2; mangler = sorted((i for i in range(0, n, hver) if not os.path.exists(f'{ud}/{i:04d}.png')), key=lambda i: (i not in SE_FØRST, i))
     if not mangler: print('alle billeder er der'); return
     s = Kant(D, B, B * 9 // 16, samples, **ekstra); tid = []; np.savez(f'{ud}/kam.npz', p=np.array([s.km(k[0]) for k in s.kam[1:-1]]), a=np.array([k[1] for k in s.kam[1:-1]]), fov=66)
     for i in mangler:
