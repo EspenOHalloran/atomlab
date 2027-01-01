@@ -291,6 +291,11 @@ export const ORDBOG = [
     tekst: 'En lang kæde af aminosyrer, der har foldet sig til en bestemt form. Formen bestemmer, hvad proteinet kan: Hæmoglobin bærer ilt, enzymer får kemiske reaktioner til at ske, og keratin er dit hår og dine negle.',
   },
   {
+    id: 'haem', ord: 'Hæm',
+    former: ['hæm'],
+    tekst: 'En flad ring af atomer med et jernatom i midten. I hæmoglobin sidder der én i hver af de fire kæder, og det er jernet, ilten sætter sig på. Det er også hæm, der gør dit blod rødt.',
+  },
+  {
     id: 'aminosyre', ord: 'Aminosyre',
     former: ['aminosyre', 'aminosyren', 'aminosyrer', 'aminosyrerne'],
     tekst: 'Byggestenene i et protein. Der er 20 almindelige aminosyrer, og hver har sit eget bogstav, fx V for valin. Nogle skyr vand, andre kan lide vand, og nogle er plus- eller minusladede.',
