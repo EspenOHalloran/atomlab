@@ -94,7 +94,7 @@ def _ur(W, kl, L, E, w0, FW, ind, u0, v0, d, gd, kant):
         v = v0 + i * d
         for j in range(n):
             u = u0 + j * d; e = _slå(E, u0, v0, gd, u, v); l = _slå(L, u0, v0, d * 8, u, v)
-            T = l - .10 - .75 * (e - .45) + .30 * _støj(u / 8.7, v / 15, 91) + .10 * _støj(u / 1.9, v / 3.3, 92) + .035 * _støj(u / .55, v / .7, 93) + .014 * _støj(u / .21, v / .23, 94) * min(1., .1 / d); T = max(T, -4.2 + .35 * _støj(u / 21, v / 70, 95))
+            T = l - .38 - .75 * (e - .45) + .30 * _støj(u / 8.7, v / 15, 91) + .10 * _støj(u / 1.9, v / 3.3, 92) + .035 * _støj(u / .55, v / .7, 93) + .014 * _støj(u / .21, v / .23, 94) * min(1., .1 / d); T = max(T, -4.2 + .35 * _støj(u / 21, v / 70, 95))
             r = W[i, j]; k = min(max((r - T + .03) / .12, 0.), 1.); kl[i, j] = k * k * (3 - 2 * k); h = .07; q = max(h - abs(r - T), 0.) / h; r = max(r, T) + q * q * h * .25
             m = min(min(j, n - 1 - j), min(i, n - 1 - i)) * d; m = min(m, _slå(ind, u0, v0, gd, u, v)); m = min(max(m / kant, 0.), 1.); m = m * m * (3 - 2 * m)  # mod kanten af feltet glider fladen over i det grove felt
             W[i, j] = _slå(w0, u0, v0, gd, u, v) * m + _slå(FW, u0, v0, gd, u, v) * (1 - m) + r * m - .25 * (1 - min(m * 6, 1.)); kl[i, j] *= m
@@ -138,7 +138,7 @@ class Flade:
         n = (h(r, c - 1) - h(r, c + 1))[:, None] * s.eu + (h(r - 1, c) - h(r + 1, c))[:, None] * s.ev + 2 * s.d * s.ew; n /= np.linalg.norm(n, axis=1, keepdims=True); o = np.cross(P[t[:, 1]] - P[t[:, 0]], P[t[:, 2]] - P[t[:, 0]]) @ s.ew < 0; t[o] = t[o][:, [0, 2, 1]]
         return P.astype(np.float32), t, n, np.stack([q[c], q[r]], 1), s.kl[r, c], s.tone[r, c]
 
-    def blokke(s, rng, cam, cf, fov, pix, mindst=1.7, tæt=1., størst=2.6, langt=260., hul=0.):
+    def blokke(s, rng, cam, cf, fov, pix, mindst=1.7, tæt=2.2, størst=3.2, langt=260., hul=0.):
         """Sten og blokke i uren: flest under klipperne og i hylderne, få på selve klippen. Returnerer plads (på fladen), bredde og fladens retning."""
         from olympus_film_sten import antal_over
         ud = []; h = (N // 2 - 40) * s.d; t = math.tan(math.radians(fov) / 2) * 1.1; bånd = [.06, .1, .16, .28, .5, .9, 1.5, størst]
@@ -187,4 +187,4 @@ def materiale(farve):
     k1 = støj(P, .9, 7, .68); k2 = støj(P, 5.5, 6, .7); fin = bump(k2, .07, bump(k1, .22, None, mat('MULTIPLY', kl, .9)), mat('ADD', mat('MULTIPLY', kl, .75), .25)); fin = bump(støj(P, 31, 4, .65), .012, fin); s = n.new('ShaderNodeSeparateXYZ'); L(fin, s.inputs[0]); L(fin, d.inputs['Normal'])
     sten = gange(bland(spænd(k2, .32, .68), (.088, .064, .050), (.172, .124, .093)), tone); sten = bland(spænd(k1, .52, .72, 0, .45), sten, støv * .62)  # rustrøde pletter
     ur = bland(spænd(striber, .36, .66), støv * .70, støv * 1.04); ur = bland(spænd(støj(P, 3.2, 7, .72), .50, .68, 0, .42), ur, støv * .42)  # småsten, der er for små til at være former
-    ren = mat('MULTIPLY', kl, spænd(mat('ADD', s.outputs[2], mat('MULTIPLY', mat('SUBTRACT', k1, .5), .5)), .80, .58, .10, 1)); L(bland(ren, ur, sten), d.inputs['Color']); bl.afstand_ud(m); return m
+    ren = mat('MULTIPLY', kl, spænd(mat('ADD', s.outputs[2], mat('MULTIPLY', mat('SUBTRACT', k1, .5), .5)), .89, .66, .08, 1)); L(bland(ren, ur, sten), d.inputs['Color']); bl.afstand_ud(m); return m

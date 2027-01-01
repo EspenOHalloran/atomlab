@@ -34,10 +34,10 @@ SEK = 11.0
 TID = [0, 1.5, 3.0, 3.72, 4.8, 6.0, 7.2, 8.6, 9.8, 11.0]
 FART = [7.0, 7.3, 8.0, 9.3, 15, 25, 33, 36, 32, 24]                # m/s vandret
 KURS = [-7, -6, -2.5, 0, 3, -5, -20, -28, -18, -5]                 # grader fra nord (+ er mod øst)
-BLIK = [1, 2, 5.5, 8, 3, -12, -32, -42, -28, -8]                   # hvor kameraet ser hen (kompas)
-VINKEL = [-4.5, -4.8, -6.8, -10, -20, -24, -19, -14, -11, -8]
+BLIK = [1, 2, 5.5, 8, 2, -18, -44, -58, -40, -12]                  # hvor kameraet ser hen (kompas)
+VINKEL = [-4.5, -4.8, -6.8, -10, -20, -22, -15, -9, -8, -7]
 KRÆNG = [-1.5, 1.0, 3.2, 3.6, 0, -4, -5, -3, 1, 1]
-HØJDE = [1.5, 1.35, 1.25, 1.35, 3.6, 7.0, 8.5, 9.0, 12, 24]         # m over jorden, set over 5 m før kanten og over ca. 45 m nede på væggen
+HØJDE = [1.5, 1.35, 1.25, 1.35, 3.4, 6.2, 7.2, 7.6, 10, 22]         # m over jorden, set over 5 m før kanten og over ca. 45 m nede på væggen
 
 
 def bane(sek=SEK, fps=24):
