@@ -111,6 +111,14 @@ Som prøven, men to ting er ændret (valgt af sessionen, kan ændres af jer): **
 
 **Underteksten til åbningen er rettet i udkastet:** Solen ses ikke i klippet, og det blå er en tynd dis af is, ikke støvet om Solen.
 
+![Åbningen til sidst](blender-proeve/olympus-aabningen-2.jpg)
+
+**Klippet:** [1920 × 1080 (3,0 MB)](blender-proeve/olympus-aabningen-klip-1920x1080.mp4)
+
+**Dommen: Ja, den er klar til filmen, og den er bedre end prøven.** Kameraets vip giver mere bjerg til sidst, calderaens kant lyser op som det sidste, og det blå bånd ligner ikke længere Jorden. **Det, der ikke er helt godt:** Mens lyset når siden under calderaen (ca. 6 sekunder inde), ses en kort, lodret og lige kant mellem lys og skygge i omkring et sekund. Den er ca. 40 pixel høj og kommer sandsynligvis fra en grænse mellem to striber i fotokortet (ikke undersøgt). Den er lille, og den kan rettes, men så skal klippet regnes igen (ca. 1,6 timer).
+
+**Målt:** 26,3 s pr. billede (21,7 s, når intet andet kørte), 1,6 timer i alt med 16 samples. Lyset vokser jævnt fra 7 til 78 (af 255) og skifter højst 0,4 pr. billede. Flimmer: i snit 0,2-0,3 af 255 (billedet mod gennemsnittet af naboerne, 10 steder), og næsten ingen punkter (højst 0,0001 %) skifter mere end 20.
+
 ### Målt og tilføjet (siden)
 **Målt:** højderne (CTX 20 m, ellers MOLA) og formerne under 250 m fra HiRISE ("skygge til form", 1 m i nettet og 0,5 m i lyset). Skalaen er tjekket: Former på 70-180 m, som CTX måler, findes i HiRISE-formerne med 83-96 % af højden, så intet er gjort større. De to kort lå ca. 57 m forskudt, og det er rettet. CTX glattes, hvor fotoet giver formerne, så intet tælles to gange. Uden for HiRISE-strimlen (6,6 km bred) kommer formerne fra CTX-fotoet, målt op mod HiRISE (r = 0,92).
 
