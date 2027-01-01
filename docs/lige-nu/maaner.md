@@ -9,12 +9,12 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**29. december 2026: Iapetus ved Saturn** (jeres ønske samme dag, status **prøve**, punkt T i [Ikke afprøvet](../ikke-afproevet.md)).
-- **Klode og flyby:** Saturns tredjestørste måne har sit eget sted, sin egen side og det tiende og sidste stop på flybyen. Man ser den lyse og den mørke side og bjergryggen på kanten.
-- **Afstanden er den rigtige** (3,56 mio. km), og banen hælder ca. 15°. Overblikket står, som det gjorde. På pc er Iapetus i billedet, og på højkant vælges den i listen.
-- **Kortet** er Cassinis farvekort fra 2014. Kontrasten er sat, så forskellen på mørkt og lyst er som målt (ca. 1:10).
-- **Formen er delvis tegnet:** ellipsoiden og ryggens største højde er målt, højderne imellem ikke. Der er ikke fundet en åben formmodel (`sbnarchive.psi.edu` er lukket). Det står i "Ærligt talt".
-- **Ikke afprøvet:** på en rigtig skærm.
+**1. januar 2027: Cassini kommer frem uden et hak i "Under isen"** (fundet i koden 25. december, valgt af orkestratoren).
+- **Før:** Sondens egen lampe kom frem sammen med den, så "Flyv gennem fontænen" i laboratoriet lavede 2 shaderprogrammer i samme billede. **Nu** er lampen altid med og har styrke 0, når Cassini ikke ses: 0 nye.
+- **Målt i testbrowseren** (en shader efterlignet til 250 ms): længste pause ca. 320 → 130 ms. I selve turen var der næsten intet hak ved Cassini, for shaderen var allerede lavet i trin 2.
+- **Udseendet er uændret:** [før til venstre, efter til højre](../skitser/cassini-lampe-1jan.jpg), ens pixel for pixel i scenen på pc og tablet.
+- **Set, ikke rettet:** Galileos lampe har samme fejl, når magnetfeltet vises ([Åbne punkter](aabne-punkter.md)).
+- **Ikke afprøvet:** på en rigtig tablet.
 
 ## Næste
 - **Jeres målinger:** Punkt 1 (målingen), detaljerne længere ud på Normal (Iris Xe) og 3 (skyggekanten, stenene og lyset) i [arkivet over det, der ikke er afprøvet](../arkiv/ikke-afproevet-25-dec-2026.md) (de gamle linjer står i [arkivet](../arkiv/ikke-afproevet-maaner-dec-2026.md)). Jeres tal afgør, om spejlingen får færre skridt eller detaljerne kortere ud på Tablet.
