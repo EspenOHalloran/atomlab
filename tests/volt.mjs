@@ -282,7 +282,8 @@ async function derhjemme() {
   const prøv = async (ting) => {
     await d.evaluate((x) => document.querySelector(`[data-volt-ting="${x}"]`).click(), ting);
     await vent(d, (x) => { atomlabTest.volt.spol(0.1); const h = atomlabTest.volt.hjem(); return h.valgt === x && h.tæppe === 0; }, ting);
-    const før = await hjemme(d);
+    await spol(d, 0.5);
+    const før = { ...await hjemme(d), kontakt: await d.getAttribute('#voltTænd', 'aria-pressed') ?? await d.getAttribute('#voltTænd', 'aria-checked') };
     await d.evaluate(() => document.getElementById('voltTænd').click());
     await spol(d, 9);
     await stille(d);
@@ -293,7 +294,7 @@ async function derhjemme() {
   await d.touchscreen.tap(sk.x, sk.y);
   const op = await prøv('oplader');
   tjek('… spilcomputeren får 4 cyklister og 400 watt, og opladeren en tiendedel cyklist, der triller langsomt, mens telefonen lades',
-    !sp.før.tændt && sp.h.cyklister === 4 && sp.h.watt === 400 && sp.h.grader === 20 && /4 ?cyklister/.test(sp.t) && sp.fri && !op.før.tændt && op.h.cyklister === 1 && Math.abs(op.h.watt - 10) < 1e-6 && op.h.fart > 0.5 && op.h.fart < 1 && op.h.procent > 40 && /En tiendedel ?cyklist ?· ?10 ?watt/.test(op.t) && op.fri, JSON.stringify([sp, op]));
+    !sp.før.tændt && sp.h.cyklister === 4 && sp.h.watt === 400 && sp.h.grader === 20 && /4 ?cyklister/.test(sp.t) && sp.fri && !op.før.tændt && op.før.kontakt === 'false' && op.h.cyklister === 1 && Math.abs(op.h.watt - 10) < 1e-6 && op.h.fart > 0.5 && op.h.fart < 1 && op.h.procent > 40 && /En tiendedel ?cyklist ?· ?10 ?watt/.test(op.t) && op.fri, JSON.stringify([sp, op]));
   await d.click('[data-volt-bord="kreds"]');
   const igen = await vent(d, () => { atomlabTest.volt.spol(0.1); const h = atomlabTest.volt.hjem(); return atomlabTest.volt.synlig() && h.tilst === 'lukket' && h.tæppe === 0 && !h.vist; });
   await stille(d);

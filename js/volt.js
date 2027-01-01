@@ -666,6 +666,7 @@ function panel(dt = 0) {
     const id = hjem.valgt(), til = hjem.tændt(), h = HJEMME[id];
     if (panelVist === `${id}${til}`) return;
     panelVist = `${id}${til}`;
+    tændt.sæt(til);
     $('voltTitel').textContent = h.titel;
     $('voltTekst').textContent = til ? h.tekst : h.slukket;
     const w = til ? h.watt : 0, a = w / STIKKONTAKT;

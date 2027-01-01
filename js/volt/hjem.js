@@ -306,6 +306,7 @@ export function lavHjem({ bord, aktiv, fremme }) {
     // En anden ting på bordet: Lyset går et øjeblik, og så står den der
     vælg(id) {
       if (id === (skift ?? valgt) || tilst === 'lukket') return false;
+      tændt = snart = false;
       skift = id;
       return true;
     },
