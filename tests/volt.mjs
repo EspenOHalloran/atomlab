@@ -3,7 +3,7 @@
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { SKUBBET } from '../js/data/forloeb/volt.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { BATTERIER, CYKLIST, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor, HJEMME, cyklisterTil } from '../js/data/volt.js';
+import { BATTERIER, CYKLIST, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor, HJEMME, cyklisterTil, OHM, SMELTER, SMELTET, KORT_HJEM } from '../js/data/volt.js';
 import { fastTal } from '../js/data/levende-tal.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
@@ -28,6 +28,13 @@ tjek('teksterne: fem trin, to gæt med korte svar, 20 cyklister er elkedlens 2.0
 
 tjek('derhjemme: Opladeren er en tiendedel cyklist, spilcomputeren 4 og elkedlen 20, og tekstens "ti telefoner" og "200 telefonopladere" passer',
   JSON.stringify(Object.keys(HJEMME).map(cyklisterTil)) === '[{"antal":1,"andel":0.1},{"antal":4,"andel":1},{"antal":20,"andel":1}]' && CYKLIST.watt / HJEMME.oplader.watt === 10 && HJEMME.elkedel.watt / HJEMME.oplader.watt === 200 && 150000 / CYKLIST.watt === 1500);
+
+// (kanthal smelter ved ca. 1.425-1.500 °C, og en omgang på 15 cm er 12 ohm, altså 0,8 ohm pr. cm)
+const smelteGrader = trådKelvin(SMELTER ** 2 * 0.8) - 273;
+tjek('kortslutningen: Tråden smelter mellem 1.425 og 1.500 °C. Den kan gløde med to batterier uden at smelte, og i turen kan den ikke smelte',
+  smelteGrader > 1425 && smelteGrader < 1500 && ohmsLov(volt(2), 3) === 1 && ohmsLov(volt(2), 1.5) < SMELTER && ohmsLov(volt(4), OHM.tur) < SMELTER && ohmsLov(volt(1), OHM.mindst) > SMELTER, String(smelteGrader));
+tjek('… advarslen siger hvorfor, "kortslutning" står i Ordbogen, og bordene har fire og tre kort (fem cyklister døgnet rundt er 4.500 kilowatt-timer om året)',
+  /brænder dig/.test(SMELTET.tekst) && /brand/.test(SMELTET.tekst) && ider.has('kortslutning') && KORT.length === 4 && KORT_HJEM.length === 3 && Math.round(4.5e6 / 8760 / CYKLIST.watt) === 5);
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -305,6 +312,38 @@ async function derhjemme() {
   await d.close();
 }
 
+// Kortslutningen i laboratoriet: Klemmen trækkes helt ned, tråden smelter over, og en ny sættes i
+async function smelter() {
+  const { side: k } = await åbn(PC, { tur: false });
+  await k.evaluate(() => { const l = atomlabTest.volt; l.antal(4); l.spol(4); l.vælgDel('tråd'); l.spol(3); });
+  await stille(k);
+  const [fra, til] = [await plads(k, 'klemme'), await plads(k, 'før')];
+  await k.mouse.move(fra.x, fra.y);
+  await k.mouse.down();
+  await k.mouse.move(til.x, fra.y, { steps: 6 });
+  const s1 = await spol(k, 0.1), holder = await k.evaluate(() => atomlabTest.volt.trækker());
+  await k.mouse.up();
+  const s2 = await spol(k, 1);
+  tjek('kortslutningen: Trækkes klemmen helt ned med musen, bliver tråden hvid, den slipper fingeren og smelter over, og strømmen stopper',
+    s1.smelter && s1.ampere > 2.2 && s1.ampere < 2.5 && holder === null && s2.brudt && s2.ampere === 0, JSON.stringify([s1.smelter, s1.ampere, holder, s2.brudt, s2.ampere]));
+  const besked = await vent(k, () => { const e = document.querySelector('#voltVindue .undertekst, .undertekst'); return e && e.offsetParent !== null && /brand/.test(e.textContent); });
+  await spol(k, 1);
+  await stille(k);
+  const m = await mærker(k), titel = await k.textContent('#voltTitel'), ny = await plads(k, 'ny');
+  tjek('… advarslen kommer, panelet forklarer, og "Ny tråd" står ved hullet', besked && titel === PANEL.smeltet.titel && m.some((x) => x.tekst.startsWith('Ny tråd')) && !m.some((x) => x.tekst.includes('ohm')) && fri(m), JSON.stringify([besked, titel, m.map((x) => x.tekst)]));
+  await k.mouse.click(ny.x, ny.y);
+  const s3 = await spol(k, 2.5);
+  const væk = await vent(k, () => ![...document.querySelectorAll('.undertekst')].some((e) => e.offsetParent !== null && /brand/.test(e.textContent)));
+  tjek('… et tryk sætter en ny tråd i: 6 ohm og 1 ampere igen, og advarslen er væk', !s3.brudt && s3.ohm === 6 && Math.abs(s3.ampere - 1) < 1e-6 && væk, JSON.stringify([s3.brudt, s3.ohm, s3.ampere, væk]));
+  // Med to batterier kan den gløde, men et batteri mere ved 1,5 ohm er for meget
+  const to = await k.evaluate(() => { const l = atomlabTest.volt; l.antal(2); l.spol(4); l.glidTil(1.5); l.spol(4); const a = l.tilstand(); l.antal(3); l.spol(4); const b = l.tilstand(); l.forfra(); l.spol(0.2); return [a.brudt, a.trådSkær, b.brudt, l.tilstand().brudt]; });
+  tjek('… to batterier og 1,5 ohm gløder uden at smelte, et tredje batteri smelter tråden, og "Forfra" giver en hel', !to[0] && to[1] > 0.5 && to[2] && !to[3], JSON.stringify(to));
+  await k.evaluate(() => { const l = atomlabTest.volt; l.vælgDel('tråd'); l.spol(3); l.glidTil(0.5); l.spol(5); l.startTur(); document.querySelectorAll('#volt .fl-prik')[2]?.click(); l.spol(3); l.udIgen(); l.glidTil(0.5); l.spol(4); });
+  const tur = await spol(k, 0.1);
+  tjek('… i turen er tråden hel, og klemmen stopper ved 4 ohm', !tur.brudt && !tur.smelter && tur.ohm === 4, JSON.stringify([tur.brudt, tur.ohm]));
+  await k.close();
+}
+
 async function nødløsning() {
   // (den langsomme først og alene: Efter 6 sekunder kommer de simple former)
   const { side: la, giv } = await åbn(PC, { langsom: '**/billeder/volt/bord.glb', tur: false });
@@ -333,7 +372,7 @@ async function udenElkedel() {
 
 const kør = (dele) => Promise.all(Object.entries(dele).map(([navn, f]) => f().catch((e) => tjek(`${navn} kørte til ende`, false, e.message.slice(0, 700)))));
 await kør({ pc, telefon, nødløsning });
-await kør({ udenElkedel, derhjemme }); // (for sig, så der højst er fire sider i gang)
+await kør({ udenElkedel, derhjemme, smelter }); // (for sig, så der højst er fire sider i gang)
 tjek('ingen fejl i konsollen', fejl.length === 0, [...new Set(fejl)].join('\n').slice(0, 1500));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

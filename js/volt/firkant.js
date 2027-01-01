@@ -8,7 +8,7 @@ import { ROLIG } from '../scene3d.js';
 
 export const PR_VOLT = 1.25, PR_AMPERE = 7.5; // cm på skærmen
 const RUDE = [0.5 * PR_AMPERE, 2 * PR_VOLT];
-const MAKS = [3, 3]; // ruder i bredden og højden (1,5 ampere og 6 volt)
+const MAKS = [5, 3]; // ruder i bredden og højden (2,5 ampere og 6 volt)
 export const HJØRNE = [-3.75, 5.3, -4.5];
 
 export function lavFirkant() {
@@ -27,7 +27,7 @@ export function lavFirkant() {
     gruppe.add(m);
     return Object.assign(m, { styrke, nr: 0, kvad(x0, y0, x1, y1) { geo.attributes.position.array.set([x0, y0, 0, x1, y0, 0, x1, y1, 0, x0, y1, 0], this.nr++ * 12); }, slut() { geo.setDrawRange(0, this.nr * 6); geo.attributes.position.needsUpdate = true; this.nr = 0; } });
   };
-  const ruder = lag(9, 0xff8a2e, 0.42, 13);
+  const ruder = lag(MAKS[0] * MAKS[1], 0xff8a2e, 0.42, 13);
   const kant = lag(4, 0xc8803f, 0.9, 14);
   const høj = lag(1, 0xc3cadb, 0.95, 15);
   const bred = lag(1, 0x86ecff, 0.95, 15);

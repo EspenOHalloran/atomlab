@@ -11,7 +11,8 @@
 | **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 |
 | **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-3b.md)) |
 | **4a. De to borde** | "Kredsløbet" og "Derhjemme" med elkedel, spilcomputer og oplader, og "sluk" | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4.md)) |
-| **4b. Udfordringerne** | Tre udfordringer, kortslutningen, to kort og ordet i Ordbogen | Næste ([prompten](prompt-volt-4b.md)) |
+| **4b. Kortslutningen** | Tråden, der smelter over, advarslen, to kort og ordet i Ordbogen | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4b.md)) |
+| **4c. Udfordringerne** | Tre udfordringer med ★ | Næste ([prompten](prompt-volt-4c.md)) |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
 
 ## Valg i PR 1 (valgt af sessionerne, 1-7 godkendt af orkestratoren, kan ændres af jer)
@@ -79,3 +80,16 @@
 **Blender:** Computeren, skærmen, tastaturet, stikdåsen, opladeren, telefonen og deres skygger på bordet. **Koden:** spillet, blæsernes lys og telefonens batteri, fordi de følger strømmen.
 
 **Wow-runden (1. januar 2027):** Wow'et er, når den røde knap går fra én cyklist til 4 eller 20, og blæserne og spillet tænder i mørket. Ændret: Gløden fra blæserne og telefonen var så kraftig, at man hverken kunne se bladene eller procenterne, så den er næsten halveret, og lampen lyser mere på den slukkede ting.
+
+## Valg i PR 4b (valgt af sessionen, kan ændres af jer)
+*Udfordringerne blev til PR 4c, fordi sessionen nåede grænsen for tokens.*
+1. **Tråden smelter over, før klemmen når helt hen til stolpen.** Det ville den også i virkeligheden: Ved ca. 2,2 ampere er den over 1.450 grader. Det er den samme grænse for alle antal batterier, ligesom på en sikring.
+2. **Advarslen hedder "Pas på kortslutning"** og begynder med hvorfor (man kan brænde sig, og nogle typer kan gå i brand), for på telefonen vises kun de første to linjer. Panelet forklarer, hvad der skete, og hvad en sikring gør.
+3. **En ny tråd sættes i med et tryk på hullet** ("Ny tråd"), så man bliver i scenen. "Forfra" gør det også.
+4. **Klemmen falder i hak ved hver halve ohm** i laboratoriet, så 4,5 volt og 4,5 ohm kan give 1 ampere.
+5. **I turen stopper klemmen stadig ved 4 ohm,** så kortslutningen kun er noget, man selv finder.
+6. **Kortet om Georg Ohm spørger "Hvordan ved vi, at en lang tråd bremser mere?"** i stedet for "Hvordan ved vi det?", så spørgsmålet kan forstås alene.
+
+**Koden, ikke Blender:** tråden, glimtet og gnisterne, fordi de følger strømmen.
+
+**Wow-runden (1. januar 2027):** Wow'et er sekundet, hvor tråden går fra orange til hvid, lyser hele bordet op og går over i et glimt med gnister, og de to ender hænger og køler af i mørket. Ændret: Den gule ring kom med det samme og dækkede glimtet, så den venter nu 1,3 sekunder.

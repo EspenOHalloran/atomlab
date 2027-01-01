@@ -1,5 +1,12 @@
 # Historik: Strøm og magneter
 
+## Volt og ampere PR 4a (flyttet 1. januar 2027)
+**Senest lavet (Volt og ampere PR 4a, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har to borde.
+- **"Derhjemme":** Man vælger en telefonoplader (en tiendedel cyklist), en spilcomputer (4) eller en elkedel (20) og trykker på den røde knap. Spilcomputeren har et lille spil på skærmen.
+- **Sluk:** Cyklisterne kører om bag tingen én ad gangen, den første standser, og vandet køler af.
+- **Ud af panelerne:** "Tæt på", volt og ohm (de står ved tingene i scenen). Lynladeren til elbilen er et spørgsmål i højre panel.
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md). PR 3b står i [historikken](strom.md).
+
 ## Volt og ampere PR 3b (flyttet 1. januar 2027)
 **Senest lavet (Volt og ampere PR 3b, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Turen "Skubbet, bremsen og watt" er hel med fem trin.
 - **Trin 5 (derhjemme):** Én cyklist af messing står i mørket på 100 watt. Man gætter, hvor mange der skal til en elkedel, og trykker på den røde knap. Så kommer de andre frem bag elkedlen, til der er 20 og 2.000 watt, viseren går mod 100, og tuden damper.
