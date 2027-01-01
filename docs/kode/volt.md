@@ -1,6 +1,6 @@
 # Kode: Volt og ampere (`#volt`)
 
-Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og laboratoriet har to borde: "Kredsløbet" (trin 1-4) og "Derhjemme" (PR 4a).
+Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og laboratoriet har to borde: "Kredsløbet" (trin 1-4, kortslutningen er fra PR 4b) og "Derhjemme" (PR 4a).
 
 | Fil | Hvad |
 |---|---|
@@ -36,13 +36,19 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 
 ## Varmetråden, turen ind i ledningen og firkanten (PR 2)
 - **Lampen og varmetråden bytter plads** (`byt`, 1,8 sekunder): Det, der ikke er i brug, er løftet 18 cm op og skjult. Ringene glider fra 6,2 til 10,5, og der er en ledning til hver. Kredsen er åben imens. `opstil(antal, { som, ohm })` gør det med det samme.
-- **Strømmen løber** fra den venstre stolpe gennem tråden til klemmen og ad skinnen til den højre. Kun stykket til venstre for klemmen bremser og gløder. `OHM` er fuld 12, start 6 og mindst 4. Kortslutningen (under 4) kommer i PR 4.
+- **Strømmen løber** fra den venstre stolpe gennem tråden til klemmen og ad skinnen til den højre. Kun stykket til venstre for klemmen bremser og gløder. `OHM` er fuld 12, start 6, mindst 0,5 og i turen 4 (`lås`). I laboratoriet falder klemmen i hak ved hver halve ohm (`hvil`).
 - **Gløden følger watt pr. centimeter** (`trådKelvin`), ikke watt. Det bagte lys (`traad.webp`) er fra halvdelen ved 6 ohm og bruges ved alle længder.
 - **Lyset kommer fra en streg** (`uStreg`) i stedet for et punkt: Pæren er en streg uden længde. `uTraad` toner mellem de to bagte lys. Det gav ingen nye shadere. Med varmetråden er nattelyset 2,5 gange stærkere (øjet vænner sig til mørket).
-- **Firkanten:** 1 volt er 1,25 cm, og 1 ampere er 7,5 cm. En rude er 2 volt høj og en halv ampere bred, altså 1 watt. Hjørnet nederst til venstre står fast.
+- **Firkanten:** 1 volt er 1,25 cm, og 1 ampere er 7,5 cm. En rude er 2 volt høj og en halv ampere bred, altså 1 watt. Der er plads til 5 gange 3 ruder (2,5 ampere og 6 volt). Hjørnet nederst til venstre står fast.
 - **Turen ind i ledningen** (ca. 8 sekunder) starter af sig selv i trin 3, hvis man ikke selv er gået i gang, og kan tages igen med "Kig ind i tråden". Et tryk i scenen eller en af knapperne fører ud. Bordet er skjult imens, og et tæppe foran kameraet toner imellem. `opdater` i `js/volt.js` standser bordet.
 - **Alle atomer og elektroner er runde skiver i to tegnekald** med én shader. Den laves i trin 2 (`forbered`), mens scenen er i ro, så der er lige så mange shadere ved indlæsningen som før PR 2 (34). Elektronerne i varmetråden flyver fra atom til atom (`sigt`), og et ramt atom lyser op.
 - **En varm tråd hænger i en bue,** fordi den bliver længere. Det står ingen steder i programmet.
+
+## Kortslutningen (laboratoriet, PR 4b)
+- **Grænsen er ampere:** `SMELTER` (2,2) i `js/data/volt.js`, for watt pr. centimeter følger kun ampere. Det er 2,7 ohm med fire batterier, 2 med tre, 1,4 med to og 0,7 med ét. `bord.js` ser efter i hvert billede, så et ekstra batteri kan også smelte tråden.
+- **Forløbet** (`brud` i `traad.js`): `smelt()` gør tråden hvid på 0,8 sekunder (`smelter()`), så går den over (`brudt()`), og kredsen er åben (`åben()`). Et glimt, 28 gnister (16 på tabletten, ingen med "reducer bevægelse"), og enderne falder og køler af. Gnisterne har samme slags materiale som elektronerne, så der kommer ingen ny shader.
+- **Fingeren slipper klemmen,** når tråden smelter, og `sætOhm(x, volt)` standser klemmen lige ved grænsen, så ringene aldrig viser 12 ampere.
+- **Advarslen** er `SMELTET` (en fast besked, `glemAdvarsel` fjerner den), og panelet viser `PANEL.smeltet`. "Ny tråd" ved hullet kommer efter 1,3 sekunder (`klarTilNy`). `ny({ glid: true })` lader klemmen glide til 6 ohm, før strømmen løber igen.
 
 ## Elkedlen og cyklisterne (trin 5, PR 3b)
 - **Hentningen:** `hjem.hent()` kaldes, når trin 3 starter, `forbered()` i trin 4, når intet har bevæget sig i et sekund (formerne på og shaderne lavet), og `åbn()` i trin 5. Hoppes der direkte til trin 5, hentes det dér med bjælken "Henter elkedlen …". Mangler filen, kommer de simple former.
@@ -63,4 +69,4 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 - **Det, man selv finder:** Et tryk på skærmen får figuren i spillet til at hoppe.
 
 ## Tests
-`atomlabTest.volt`: `tilstand()`, `ting()`, `lægI()`, `tagUd()`, `trykRing('før' | 'efter')`, `antal(n)`, `forfra()`, `plads(id)`, `rørPlads(i)`, `blender()`, `trin()`, `spol(sek)`, `vælgDel('lampe' | 'tråd')`, `glidTil(ohm)`, `kigInd()`, `udIgen()`, `inde()`, `hjem()` (trin 5 og bordet derhjemme), `tændElkedlen()`, `vælgBord(id)`, `vælgTing(id)` og `skiftTændt()`. Testen er `tests/volt.mjs`, og billederne tages med `tests/vaerktoejer/volt.mjs`.
+`atomlabTest.volt`: `tilstand()`, `ting()`, `lægI()`, `tagUd()`, `trykRing('før' | 'efter')`, `antal(n)`, `forfra()`, `plads(id)`, `rørPlads(i)`, `blender()`, `trin()`, `spol(sek)`, `vælgDel('lampe' | 'tråd')`, `glidTil(ohm)`, `kigInd()`, `udIgen()`, `inde()`, `hjem()` (trin 5 og bordet derhjemme), `tændElkedlen()`, `vælgBord(id)`, `vælgTing(id)`, `skiftTændt()` og `nyTråd()`. `tilstand()` har også `smelter` og `brudt`. Testen er `tests/volt.mjs`, og billederne tages med `tests/vaerktoejer/volt.mjs`.

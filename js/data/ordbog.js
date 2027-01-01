@@ -654,6 +654,11 @@ export const ORDBOG = [
     tekst: 'Hvor meget en ledning eller en ting bremser strømmen. Den måles i ohm. Er der dobbelt så mange ohm, løber der kun halvt så meget strøm, hvis der skubbes lige hårdt. Det er Ohms lov.',
   },
   {
+    id: 'kortslutning', ord: 'Kortslutning',
+    former: ['kortslutning', 'kortslutningen', 'kortslutninger'],
+    tekst: 'Når strømmen får en vej, hvor næsten intet bremser, fx hvis et stykke metal forbinder de to ender af et batteri. Så løber der alt for meget strøm, og det bliver meget varmt. I huset bryder en sikring kredsen, før det går galt.',
+  },
+  {
     id: 'watt', ord: 'Watt',
     former: ['watt'],
     tekst: 'Hvor meget energi en ting bruger eller giver hvert sekund. Ved strøm er det volt gange ampere. 1 watt er omtrent det, det koster at løfte 100 gram én meter op hvert sekund.',

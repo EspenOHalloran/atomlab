@@ -117,3 +117,15 @@ Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt,
 | Ti minutter med 150.000 watt giver over 100 kilometer | Regnet: 25 kWh, og en elbil bruger ca. 15-20 kWh pr. 100 km | S |
 | 10, 400 og 2.000 watt er 0,04, 1,7 og 8,7 ampere ved 230 volt | Regnet | S |
 | Ti telefoner er én cyklist, og elkedlen er 200 opladere | Regnet: 100 / 10 og 2.000 / 10 | S |
+
+## Tilføjet 1. januar 2027 (PR 4b, kortslutningen og to kort, `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| Rigtige batterier kan ved en kortslutning blive så varme, at man brænder sig | Sikkerhedsblad for alkaliske batterier fra Ascent ([pdf](https://www.batteriesplus.com/493427/globalassets/pdfs/sds-sheets/battery/sds20001-8---ascent-sds-for-alkaline-batteries.pdf)) og den engelske skoletjeneste CLEAPSS om netop fire AA-batterier ([siden](https://science.cleapss.org.uk/Resource-Info/Four-AA-Batteries-Short-circuit-Danger.aspx)). Begge som søgeresultat. En målt temperatur er ikke fundet, så der står ingen grader | SR |
+| Nogle typer kan gå i brand | Beredskabsstyrelsen: Brande i lithium-ion-batterier kan opstå ved bl.a. kortslutning ([brs.dk](https://www.brs.dk/link/8628d7fcfcb34a71aad46a47be34afd3.aspx), søgeresultat) | SR |
+| Kortslutning: en vej, hvor næsten intet bremser, og som en sikring bryder | [lex.dk/kortslutning](https://lex.dk/kortslutning) (søgeresultat) | SR |
+| En sikring har en tråd, der smelter med vilje | Wikipedia "Fuse (electrical)" (søgeresultat). Der findes også automatsikringer uden tråd. Derfor siger Ordbogen kun "en sikring bryder kredsen" | SR |
+| Tråden smelter ved 2,2 ampere | Regnet med skønnet i afsnit 2: ca. 1.480 °C. Kanthal smelter ved ca. 1.425-1.500 °C. "Ærligt talt" siger, at tallet er regnet og ikke målt | Skøn |
+| Georg Ohm prøvede tråde med forskellig længde, tykkelse og metal (1825-1826), målte med en kompasnål ved ledningen og skrev reglen i en bog i 1827 | [Linda Hall Library](https://www.lindahall.org/about/news/scientist-of-the-day/georg-ohm/) og [MacTutor](https://mathshistory.st-andrews.ac.uk/Biographies/Ohm/) (søgeresultat) | SR |
+| En kilowatt-time er 1.000 watt i en time, og en familie i et hus bruger typisk 4.500 om året | [Bolius](https://www.bolius.dk/saa-meget-el-vand-og-varme-bruger-en-gennemsnitsfamilie-279) med Energistyrelsens tal: to voksne og to børn i 150 m² (søgeresultat) | SR |
+| Det er fem cyklister dag og nat hele året | Regnet: 4.500 kWh / 8.760 timer = 514 watt | S |
