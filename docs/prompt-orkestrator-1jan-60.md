@@ -10,7 +10,7 @@ Navngiv chatten "Orkestrator (60)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Kører:** Solsystemet · Olympus-filmen 3b: siden regnes, session_01VDmQuAfHXNiLEGK1C4HPRA (gren `claude/olympus-film-3b`, [prompten](prompt-olympus-film-3b.md)). Siden er tidligst færdig ca. kl. 1 i nat. Session 3 (session_01VDmQuAvGvp7XnnUoQboVq7, #1255 merget) regner åbningen færdig ca. kl. 22.35: arkivér den bagefter. Send brugeren begge klip.
 - **Færdige klip, sendt til brugeren 1. januar, ingen af dem er besvaret endnu:** klippevæggen (kl. 13.50, #1247 og #1249), op over kanten (kl. 17.30) og sletten (kl. 20.40, begge #1253). Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." ([planen](plan-olympus-film.md)). Billederne gemmes på grenen `claude/olympus-film-billeder`, som aldrig merges.
 - **Session 4 (samlingen):** Pladsen er besvaret 1. januar: "Ja, læg den ved Olympus Mons på Mars" (med en knap, man selv trykker på). Lyden er også besvaret: "Ja, rolig lyd med svag vind og dybe toner" (følger lydindstillingen i AtomLab). **Start session 4, så snart 3b er merget** (også om natten).
-- **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3 (derhjemme, [prompten](prompt-volt-3.md), ny session, Opus, xhigh) bygges først efter et nyt go.**
+- **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3 (derhjemme, [prompten](prompt-volt-3.md)) kører:** session_01VDmQuBYZVQwz2VdepDoAFh (Opus xhigh), startet kl. 22.30 efter brugerens "Start også forløbet med watt eller hvad der var". Kommer der fund om PR 2, så send dem dertil.
 - **Ild og kasserne er målt** (#1243): 509 ms (før 498) og 181 ms (før 220). Brugeren: "Jeg så ingen hak". Målesessionen er arkiveret.
 
 ## Status
@@ -34,7 +34,7 @@ Navngiv chatten "Orkestrator (60)". Læs [prompt-orkestrator.md](prompt-orkestra
 2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
 
 ## Køen
-1. Volt og ampere PR 3, når brugeren har set PR 2 og siger go. Olympus-filmen, session 3-4.
+1. Volt og ampere PR 4, efter et nyt go. Olympus-filmen, session 3-4.
 2. Rettelser fra prøven.
 3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
 4. Hele testsamlingen, før version 1 kaldes færdig.
