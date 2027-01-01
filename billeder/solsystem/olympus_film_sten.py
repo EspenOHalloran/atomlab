@@ -299,11 +299,11 @@ def klip(D, B=1920, samples=16, fps=24, sek=2, hvor='n', fart=1.9):
     if len(tid) > 1: t = np.array(tid); json.dump(dict(bredde=B, samples=samples, billeder=len(t), cycles=t[1:, 0].mean(), luft=t[1:, 1].mean(), foerste=t[0].sum()), open(f'{ud}/tid.json', 'w')); s.ur(f'færdig: {len(t)} billeder, i snit {t[1:].sum(1).mean():.1f} s')
 
 
-def flimmer(D, par=range(4, 46, 4)):
+def flimmer(D, par=range(4, 46, 4), mappe='sten_klip', kam=None):
     """Hvor meget en sten eller et sandkorn blinker: Naboerne lægges oven på billedet ud fra afstanden og kameraet, og det, der er tilbage, er flimmer."""
     from PIL import Image
     from scipy import ndimage as nd
-    u = f'{D}/sten_klip'; læs = lambda i: (np.asarray(Image.open(f'{u}/{i:04d}.png')).astype(np.float32) @ np.array([.3, .59, .11], np.float32), np.load(f'{u}/{i:04d}_d.npy'), np.load(f'{u}/{i:04d}_k.npz')); ud = []
+    u = f'{D}/{mappe}'; kam = kam or (lambda i: np.load(f'{u}/{i:04d}_k.npz')); læs = lambda i: (np.asarray(Image.open(f'{u}/{i:04d}.png')).astype(np.float32) @ np.array([.3, .59, .11], np.float32), np.load(f'{u}/{i:04d}_d.npy'), kam(i)); ud = []
     for i in par:
         a, q, k = læs(i); H, W = a.shape; d, _ = stråler(k['a'], float(k['fov']), W, H); m = q > 0; P = k['p'] + d * np.where(m, q, 1)[..., None]; rest = np.zeros_like(a)
         for j in (i - 1, i + 1):

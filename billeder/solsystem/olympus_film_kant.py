@@ -17,7 +17,7 @@ import olympus_film_sten as st
 from olympus_film_scene import K, R as R_, Luft, Ramme, Skygge, færdig, kamera_akser, læg_sammen, stråler
 from olympus_film_sten import N, VIND, Felt, Nær, _driver, _kant, _slå, _støj, _trin, antal_over
 
-STED = (17.72596, -133.38620)  # kanten. Jorden stiger ca. 5 grader op mod den, så dybet er skjult, til der er ca. 15 m tilbage, og falder ca. 37 grader lige efter (CTX og HiRISE)
+STED = (17.72596, -133.38620)  # kanten. Jorden stiger ca. 5 grader op mod den, så dybet er skjult, til der er ca. 15 m tilbage, og falder 28 grader de første 30 m og 37 grader over 60 m (CTX og HiRISE)
 KOMPAS = 0
 FELTER = (.01, .06, .6)       # m mellem punkterne: 82 m, 490 m og 4,9 km
 SOL = (73, 13)                # kompas og højde. 4 grader højere end i prøve 2, for jorden hælder væk fra Solen før kanten
@@ -262,3 +262,11 @@ def klip(D, B=1920, samples=16, hver=1, mappe='kant_klip', stop=None, **ekstra):
         if B > 1000: np.save(f'{ud}/{i:04d}_d.npy', s.dist.astype(np.float32))
         if i % 6 == 0: s.ur(f'billede {i}: Cycles {a:.1f} s, luften {b:.1f} s')
     t = np.array(tid); json.dump(dict(bredde=B, samples=samples, billeder=len(t), cycles=t[1:, 0].mean(), luft=t[1:, 1].mean(), foerste=t[0].sum()) if len(t) > 1 else {}, open(f'{ud}/tid-{int(t0)}.json', 'w')); s.ur(f'{len(t)} billeder, i snit {t[1:].sum(1).mean():.1f} s. Mangler {n // hver - len([x for x in os.listdir(ud) if x.endswith(".png")])}')
+
+
+def måling(D, mappe='kant_klip'):
+    """Flimmer før, ved og efter kanten (som st.flimmer), og om banen er blød: hvor meget farten og drejningen skifter fra billede til billede."""
+    k = np.load(f'{D}/{mappe}/kam.npz'); kam = lambda i: dict(p=k['p'][i], a=k['a'][i], fov=k['fov'])
+    for navn, par in (('før', range(6, 60, 9)), ('kanten', range(64, 100, 7)), ('efter', range(104, 142, 7))): print(navn, end=': '); st.flimmer(D, par, mappe, kam)
+    v = np.linalg.norm(np.diff(k['p'] * 1000, axis=0), axis=1) * 24; f = k['a'][:, 2]; w = np.degrees(np.arccos(np.clip((f[1:] * f[:-1]).sum(1), -1, 1))) * 24
+    print(f'farten {v.min():.1f}-{v.max():.1f} m/s, skifter højst {np.abs(np.diff(v)).max():.2f} m/s pr. billede. Drejningen højst {w.max():.1f} grader/s, skifter højst {np.abs(np.diff(w)).max():.2f} pr. billede')
