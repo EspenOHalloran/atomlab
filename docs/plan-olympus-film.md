@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: session 1 og 2 af 4 er færdige.** **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Næste: session 3**, siden og åbningen ([prompten](prompt-olympus-film-3.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
+**Status: session 1 og 2 af 4 er færdige, og session 3 er halvvejs** (stedet, lyset og banerne er lavet, klippene skal regnes, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Næste: session 3b**, regningen af siden ([prompten](prompt-olympus-film-3b.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -11,7 +11,7 @@
 |---|---|---|
 | 1. Klippevæggen: **færdig** ([klippet](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4), prompterne [1](arkiv/prompt-olympus-film-1.md) og [1b](arkiv/prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | målt: 2,4 timer |
 | 2. Skrænten: **færdig** ([sletten](blender-proeve/olympus-sletten-klip-1920x1080.mp4), [op over kanten](blender-proeve/olympus-skraent-op-klip-1920x1080.mp4)), prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](arkiv/prompt-olympus-film-2b.md) | 8-26 s: sletten, skrænten og op over kanten | målt: 5,2 timer |
-| 3. Siden og åbningen ([prompten](prompt-olympus-film-3.md)) | 26-34 s og 0-8 s | ca. 3 timer |
+| 3. Siden og åbningen: stedet, lyset og banerne er lavet ([prompt 3](arkiv/prompt-olympus-film-3.md)), regningen er [prompt 3b](prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | ca. 4 timer |
 | 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Før session 4 mangler jeres svar** på, hvor filmen skal bo, og om der skal være lyd.
@@ -95,6 +95,28 @@ Skrænten fra prøve 1 vender mod vest og ligger i skygge om morgenen. Den er m�
 Ingen punkter skifter mere end 20 i de målte billeder (hvert 15.), og lyset springer ikke. Farten skifter højst 1,5 m/s (`slette`) og 11,6 m/s (`op`) fra billede til billede. Hukommelsen var ca. 7-9 GB. To scener på én gang blev stoppet af hukommelsen. Billederne ligger på grenen `claude/olympus-film-billeder` i `skraent_klip/`.
 
 **Filmene er samlet med crf 16 og ikke 20,** fordi 20 gav striber i himlen. Farvestandarden (bt709) skrives nu i filen. **Til session 4:** Klippene fra session 1 og prøverne mangler den, så saml dem igen fra billederne.
+
+## Session 3: siden og åbningen (1. januar 2027, banerne er færdige, klippene regnes)
+
+*Stedet, lyset, terrænet og banerne er lavet af Opus xhigh. Klippene regnes i session 3b (dommen, målingerne og billederne skrives ind dér).*
+
+### Siden: stedet
+**19,85° N, 133,49° V, på nordsiden, 14-15 km oppe** (valgt af sessionen, kan ændres af jer). Her løber størknede lavastrømme mod nord med tydelige kanter, kanaler og volde. Morgensolen (kompas 73°, 13° oppe) rammer dem fra siden og giver lange skygger. HiRISE-fotoet ESP_076834_2000 ("Olympus Mons lava flow", 0,5 m) og CTX-højder i 20 m dækker hele turen. 94 HiRISE-fotos mellem skrænten og calderaen blev set igennem. Nummer to var 20,8° N, 133,2° V (ESP_034028_2010), men der er kun lidt CTX-højdekort.
+
+### Siden: banen (`side` i `BANER`, 9 sekunder, 216 billeder)
+Mod syd op ad siden, først 970 m over jorden ved et lille krater og så lavere og lavere, til 360 m over jorden ved en bugtet lavakanal. Kameraet krænger 6° til hver side som en fugl. Farten er 1.719-1.794 m/s (6.200-6.500 km/t), turen er 15,7 km lang, og jorden stiger fra 13,85 til 15,30 km (ca. 5°). **Underteksten passer** (lavaen kom op det samme sted igen og igen).
+
+### Åbningen (9 sekunder, 216 billeder)
+Som prøven, men to ting er ændret (valgt af sessionen, kan ændres af jer): **Det blå bånd er svagere** (`ISDIS` 0,005 i stedet for 0,008), og **kameraet vipper langsomt fra 0,8 til 3 grader længere ned**. Så er der god plads til en titel på den sorte himmel først og mere bjerg til sidst. Tiden går nu ca. 250 gange for hurtigt (600 i prøven), fordi de samme 38 minutter varer 9 sekunder.
+
+**Underteksten til åbningen er rettet i udkastet:** Solen ses ikke i klippet, og det blå er en tynd dis af is, ikke støvet om Solen.
+
+### Målt og tilføjet (siden)
+**Målt:** højderne (CTX 20 m, ellers MOLA) og formerne under 250 m fra HiRISE ("skygge til form", 1 m i nettet og 0,5 m i lyset). Skalaen er tjekket: Former på 70-180 m, som CTX måler, findes i HiRISE-formerne med 83-96 % af højden, så intet er gjort større. De to kort lå ca. 57 m forskudt, og det er rettet. CTX glattes, hvor fotoet giver formerne, så intet tælles to gange. Uden for HiRISE-strimlen (6,6 km bred) kommer formerne fra CTX-fotoet, målt op mod HiRISE (r = 0,92).
+
+**Tilføjet af os, altså opdigtet:** uden for strimlen ujævn jord under 80 m, lige så ru som den målte ved siden af (fotoet dér er for groft til at vise den), farverne og støvet i luften. Der er **ingen** opdigtede sten eller kratere på siden. Formerne på 125-250 m fra CTX-fotoet er ganget med 1,26, så de er lige så høje som i HiRISE.
+
+**Ikke godt nok endnu:** Skråninger, der vender mod nord eller syd, er svagere end i virkeligheden, fordi Solen stod i vest i fotoet.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
@@ -297,7 +319,7 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 
 | Tid | Ruten | Undertekst | Det lærer man |
 |---|---|---|---|
-| 0-8 s | Mørkt. Himlen bliver blålig, hvor Solen er på vej op, og bjergets lange, flade linje kommer frem | "Morgen på Mars. Himlen er blålig omkring Solen, fordi støvet i luften er så fint." | Himlen på Mars |
+| 0-8 s | Mørkt. Lyset kommer fra venstre, og hele bjerget dukker op | "Morgen på Mars. Solen er ved at stå op over Olympus Mons. Det blå øverst er en tynd dis af is, højt oppe i luften." (rettet i session 3: Før handlede den om det blå om Solen, men Solen ses ikke i klippet) | Skyer af is på Mars |
 | 8-17 s | Lavt over sletten. Skrænten vokser frem af disen | "Drøm, at du er en fugl. I virkeligheden kunne du ikke flyve her: Luften er ca. 100 gange tyndere end på Jorden." | Den tynde luft |
 | 17-26 s | Langs skrænten og op over kanten | "Olympus Mons ender i en skrænt. Her er den ca. 7 km høj." (rettet i session 2, fordi stedet er flyttet. Før stod der 8 km og Mount Everest) | Hvor stor den er |
 | 26-34 s | Hurtigt op ad den lange side, hen over størknet lava | "Skorpen på Mars flytter sig ikke som Jordens plader. Så lavaen kom op det samme sted igen og igen, og bjerget blev kæmpestort." | Hvorfor den blev så stor |
@@ -331,6 +353,8 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
+**Siden (session 3):** data med `olympus_film_data.alt('<mappe>', 'side')` (ca. 7 minutter), så `skraent-billede <mappe> side 0,108,162` og `skraent <mappe> side`. HiRISE hentes og laves af sig selv første gang (ca. 6 minutter, op til 9 GB hukommelse). Stederne står i `STEDER` i `olympus_film_skraent.py`. `olympus_film_gem.sh` gemmer billederne på en gren undervejs.
+
 **Skrænten (session 2):** data med `olympus_film_data.alt('<mappe>', 'nord')` (10 minutter), så `skraent-billede <mappe> <slette|op> 20,130,230` og `skraent <mappe> <slette|op>`. HiRISE hentes og laves af sig selv første gang (ca. 4 minutter). Saml med `film <mappe> 24 skraent_op 16`. Kræver også `scikit-image` (stenformerne). Koden er i `olympus_film_skraent.py`.
 
 **Væggen (session 1):** som kanten herunder, men `kant <mappe> 1920 9` giver nu hele turen på 11 sekunder (264 billeder), og `film <mappe> 24 kant_klip 20` samler den (20 er kompressionen, 17 gav 20,6 MB). Koden til væggen er i `olympus_film_vaeg.py`. Prøve 3 kan laves igen med koden fra PR #1240.

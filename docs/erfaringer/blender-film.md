@@ -69,3 +69,13 @@
 - **Solens skive i et billede med disen regnet for sig var en lille, grå prik.** Et skær om den, regnet ud fra vinklen til Solen (`solskær`), ligner et kamera. Det skal også regnes, når Solen er uden for billedet, ellers springer lyset.
 - **Bløde himle får striber i filmen, ikke i billederne:** crf 20 gav lyserøde felter, 16 var fint og fyldte ca. 8 MB for 10 sekunder (1080p).
 - **Skriv farvestandarden i filen** (`bt709`, sker nu i `film`). Uden den gætter afspilleren, og farverne kan blive lidt forkerte. De ældre klip har den ikke.
+
+## Op ad den lange side (Olympus-filmen, session 3, 1. januar 2027)
+- **Læs titlerne på fotoene, før du leder med øjnene:** Beskrivelserne (`RATIONALE_DESC` i LBL-filen) af 458 HiRISE-fotos blev hentet på 3 sekunder. "Lava flow" gav stedet med det samme. Arkivet har også målte HiRISE-højdekort (`hirise/controlled/dtm`), men ingen på nordsiden af Olympus Mons ud over skrænten.
+- **Mål, om højderne fra et foto har den rigtige størrelse,** ved at sammenligne dem med det målte kort i bånd (70-180 m, 130-220 m osv.). Her passede de (83-96 %), men kortene lå 57 m forskudt, så sammenhængen så dårlig ud (r = 0,1), til forskydningen var fundet.
+- **CTX-højdekortet i 20 m mister former under ca. 250 m.** Tag dem fra fotoet, og glat kortet lige så meget, ellers tælles de to gange.
+- **Et groft foto ved siden af et fint giver en synlig grænse.** Mål ruheden i bånd begge steder, og læg det, der mangler, på det grove. Før var der kun en fjerdedel af skråningerne.
+- **Læg kanten af et felt uden for billedet.** En kant tæt på kameraet, der vender mod det, ses som en tynd, mørk streg, også når den er bøjet ned.
+- **HiRISE i 0,5 m som hældninger i lyset** (`fine_hældninger`) gør jorden skarp tæt på uden flere trekanter. Det koster ca. 15 % mere pr. billede (47 mod 54 s, målt mens en anden regning kørte).
+- **Prikker langs horisonten** kommer, når farven er renset for korn, men andelen af land i pixlen ikke er. Bland de rene naboer i stedet (`horisont`).
+- **En flyvetur over mønstre (lavastrømme, kanaler) skal begynde højt og slutte lavt:** Fra 900 m ses mønstret, fra 400 m mærkes farten.
