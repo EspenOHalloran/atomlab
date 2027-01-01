@@ -4,7 +4,8 @@
 #   HiRISE, ca. 0,5 m pr. pixel, hentet i 1 m    USGS Astrogeology, "Analysis Ready Data" på AWS (astrogeo-ard, uncontrolled), CC0.
 #       Kameraet er NASA/JPL-Caltech/UArizona. Billederne ligger op til ca. 100 m forkert, så de rettes ind efter CTX-fotoet i små felter.
 # 1. Hent.  2. Find, hvor langt hvert felt på 1,5 km skal flyttes for at passe på CTX-fotoet.  3. Find Solens retning i billedet ud fra CTX-højderne.
-# 4. Lav lyset om til hældninger og højder ("skygge til form", som fotoform). Kun former under 120 m, for de større er i højdekortet.
+# 4. Lav lyset om til hældninger og højder ("skygge til form", som fotoform). Kun former under 120 m, for de større er i højdekortet. Hvor CTX
+#    mangler, er højdekortet kun 200 m fint og har falske, bløde buler. Der tages formerne op til 400 m fra HiRISE, og højdekortet glattes lige så meget.
 import concurrent.futures as cf, json, math, os, time
 import numpy as np
 from scipy import ndimage as nd
@@ -15,6 +16,38 @@ URL = '/vsicurl/https://astrogeo-ard.s3.us-west-2.amazonaws.com/mars/mro/hirise/
 NAVNE = ['PSP_009317_1980', 'ESP_059663_1980', 'ESP_056432_1985', 'PSP_009884_1980', 'PSP_007669_1980', 'PSP_005098_1980']
 M = 16384                                                   # kortet: 16,4 × 16,4 km med 1 m pr. pixel
 HJØRNE = (17.7236 * K + 14000, -133.3840 * K - M / 2 + 3500)  # nord og vest (m): 14 km nord for stedet og 2,4 km syd for, og mest mod øst, hvor kameraet ser hen
+
+
+BRED = 400
+
+
+def uden_ctx(D):
+    """Hvor CTX-højdekortet mangler (1) eller findes (0), i felter på 160 m i det store kort over calderaen (caldera_g.npy)."""
+    import rasterio
+    from olympus_film_data import PLETTER
+    f = D + '/uden_ctx.npy'
+    if os.path.exists(f): return np.load(f)
+    (N_, S_, V, O), *_ = OMR['caldera']; W, H = int((O - V) * K / PX), int((N_ - S_) * K / PX); c = np.zeros((H // 8 + 1, W // 8 + 1), bool)
+
+    def en(k):
+        n, (dy, dx) = k
+        with rasterio.open(f'{D}/dem/{n}.tif') as d:
+            t = d.transform; a = d.read(1, out_shape=(d.height // 8, d.width // 8), resampling=rasterio.enums.Resampling.nearest); return nd.binary_erosion((a != d.nodata) & (a > -9000), iterations=1), round(((N_ * K - t.f) / PX + dy / PX) / 8), round(((t.c - V * K) / PX + dx / PX) / 8)
+    with cf.ThreadPoolExecutor(8) as ex:
+        for m, r, k in ex.map(en, json.load(open(f'{D}/caldera_flyt.json')).items()):
+            r0, r1, c0, c1 = max(0, r), min(c.shape[0], r + m.shape[0]), max(0, k), min(c.shape[1], k + m.shape[1])
+            if r1 > r0 and c1 > c0: c[r0:r1, c0:c1] |= m[r0 - r:r1 - r, c0 - k:c1 - k]
+    for r, k, R in PLETTER['caldera']: y, x = np.ogrid[:c.shape[0], :c.shape[1]]; c &= np.hypot(y - .75 * r, x - .75 * k) > 9 * R / 8
+    ud = np.clip(nd.gaussian_filter((~c).astype(np.float32), 1.5) * 1.6 - .1, 0, 1); np.save(f, ud); return ud
+
+
+def _uden(D, r, c):  # uden_ctx slået op i punkter i HiRISE-kortet (rækker og søjler i m)
+    u = uden_ctx(D); (N_, _, V, _), *_ = OMR['caldera']; return nd.map_coordinates(u, np.meshgrid((N_ * K - HJØRNE[0] + r) / (8 * PX) - .5, (HJØRNE[1] + c - V * K) / (8 * PX) - .5, indexing='ij'), order=1, mode='nearest')
+
+
+def glat(D, h, x0, y0, px):
+    """Højdekortet (m, px i m, hjørne i m) uden de falske buler: glattet, hvor CTX mangler, og HiRISE giver formerne."""
+    a = np.load(D + '/hirise_dæk.npy'); i = np.arange(h.shape[0]); r, c = HJØRNE[0] - (y0 - (i + .5) * px), x0 + (i + .5) * px - HJØRNE[1]; m = nd.map_coordinates(a, np.meshgrid(r / 16 - .5, c / 16 - .5, indexing='ij'), order=1, cval=0) * _uden(D, r, c); return h * (1 - m) + G(h, BRED / (2 * math.pi) * math.sqrt(2) / px) * m
 
 
 def hent(D, navn):
@@ -83,9 +116,11 @@ def form(D, navn):
     b2 = lambda q: G(q, 1.5) - G(q, 7); gy, gx = np.gradient(b2(h), PX); gy = -gy; J = b2(J); k = nd.binary_erosion(mm, iterations=20) & (np.abs(J) < .2) & (np.hypot(gx, gy) < .3) & (np.hypot(gx, gy) > .004); r = float(np.corrcoef(-gx[k] * math.sin(ret) - gy[k] * math.cos(ret), J[k])[0, 1]) if k.sum() > 500 else 0.
     print(f'{navn}: {len(P)} felter, flyttet {med[0] * 6:.0f} og {med[1] * 6:.0f} m (spredning {P[:, 2].std() * 6:.0f} og {P[:, 3].std() * 6:.0f}), Solen i kompas {math.degrees(ret) % 360:.0f}, {90 - math.degrees(inc):.0f} grader oppe, styrke {styrke:.2f}, r = {r:.2f}', flush=True); del h, gx, gy, J, k
     p = [sf.next_fast_len(v + 200, real=True) for v in I.shape]; w = sf.rfft2(I, p, workers=2); ky, kx = np.fft.fftfreq(p[0])[:, None].astype(np.float32) * 2 * np.pi, np.fft.rfftfreq(p[1])[None].astype(np.float32) * 2 * np.pi; k2 = kx * kx + ky * ky
-    q = kx * math.sin(ret) - ky * math.cos(ret); w *= (1j * q / (styrke * (q * q + .15 * k2 + 1e-12))).astype(np.complex64); w *= 1 - np.exp(-k2 / (2 * np.pi / 120) ** 2); w *= np.exp(-k2 * .5 * .6 ** 2); S = I.shape; del I, q, k2
+    q = kx * math.sin(ret) - ky * math.cos(ret); w *= (1j * q / (styrke * (q * q + .15 * k2 + 1e-12))).astype(np.complex64); w *= np.exp(-k2 * .5 * .6 ** 2); S = I.shape; del I, q
     ud = {}
-    for navn2, a in (('ost', 1j * kx), ('nord', -1j * ky), ('hojde', 1)): ud[navn2] = sf.irfft2(w * a, p, workers=2)[:S[0], :S[1]].astype(np.float16)
+    for bredt, L_ in (('', 120), ('2', BRED)):
+        v = w * (1 - np.exp(-k2 / (2 * np.pi / L_) ** 2))
+        for navn2, a in (('ost', 1j * kx), ('nord', -1j * ky), ('hojde', 1)): ud[navn2 + bredt] = sf.irfft2(v * a, p, workers=2)[:S[0], :S[1]].astype(np.float16)
     print('  hældning: spredning %.1f og %.1f grader, højde %.2f m' % (*(np.degrees(np.arctan(ud[q][::9, ::9].astype(np.float32).std())) for q in ('ost', 'nord')), ud['hojde'][::9, ::9].astype(np.float32).std()), flush=True)
     np.savez(f + '.tmp.npz', r0=r0, c0=c0, m=m, sol=math.degrees(ret) % 360, styrke=styrke, r=r, **ud); os.replace(f + '.tmp.npz', f); return f
 
@@ -101,9 +136,10 @@ def kort(D):
     for g in F:
         z = np.load(g); m = z['m']; r, c = int(z['r0']), int(z['c0']); u = (slice(r, r + m.shape[0]), slice(c, c + m.shape[1])); e = nd.distance_transform_edt(np.pad(m[::8, ::8], 1))[1:-1, 1:-1] * 8; e = np.clip(np.repeat(np.repeat(e, 8, 0), 8, 1)[:m.shape[0], :m.shape[1]] / 150, 0, 1).astype(np.float32); e = e * e * (3 - 2 * e) * m
         fri = np.clip(1 - W[u], 0, 1) * e; W[u] += fri
-        for k in S: S[k][u] += z[k].astype(np.float32) * fri
+        b = np.repeat(np.repeat(_uden(D, r + np.arange(0, m.shape[0], 8) + 4., c + np.arange(0, m.shape[1], 8) + 4.).astype(np.float32), 8, 0), 8, 1)[:m.shape[0], :m.shape[1]]
+        for k in S: S[k][u] += (z[k].astype(np.float32) * (1 - b) + z[k + '2'].astype(np.float32) * b) * fri
     ud = np.empty((M, M, 4), np.uint8); rng = np.random.default_rng(2)
     for i in range(0, M, 1024):
         q = slice(i, i + 1024); ud[q, :, 2] = 128; ud[q, :, 3] = np.clip(W[q] * 255, 0, 255)
         for k, a in enumerate(('ost', 'nord')): ud[q, :, k] = np.clip((S[a][q] / np.maximum(W[q], 1e-3) / 1.2 + .5) * 255 + rng.random((min(1024, M - i), M), np.float32), 0, 255)
-    Image.fromarray(ud).save(f, compress_level=1); np.save(D + '/hirise_z.npy', S['hojde'].astype(np.float16)); print(f'HiRISE dækker {(W > .5).mean():.0%} af 16,4 × 16,4 km', flush=True); return f
+    Image.fromarray(ud).save(f, compress_level=1); np.save(D + '/hirise_z.npy', S['hojde'].astype(np.float16)); np.save(D + '/hirise_dæk.npy', W[8::16, 8::16]); print(f'HiRISE dækker {(W > .5).mean():.0%} af 16,4 × 16,4 km', flush=True); return f

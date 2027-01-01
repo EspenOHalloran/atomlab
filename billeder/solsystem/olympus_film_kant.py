@@ -17,11 +17,11 @@ import olympus_film_sten as st
 from olympus_film_scene import K, R as R_, Luft, Ramme, Skygge, færdig, kamera_akser, læg_sammen, stråler
 from olympus_film_sten import N, VIND, Felt, Nær, _driver, _kant, _slå, _støj, _trin, antal_over
 
-STED = (17.7263, -133.3867)   # kanten: 1 grad ned før og 41 grader ned lige efter (CTX)
-KOMPAS = 20
+STED = (17.72596, -133.38620)  # kanten. Jorden stiger ca. 5 grader op mod den, så dybet er skjult, til der er ca. 15 m tilbage, og falder ca. 37 grader lige efter (CTX og HiRISE)
+KOMPAS = 0
 FELTER = (.01, .06, .6)       # m mellem punkterne: 82 m, 490 m og 4,9 km
-SOL = (72, 9)
-LUKKER = .35                  # hvor stor en del af billedets tid lukkeren er åben
+SOL = (73, 13)                # kompas og højde. 4 grader højere end i prøve 2, for jorden hælder væk fra Solen før kanten
+LUKKER = .25                  # hvor stor en del af billedets tid lukkeren er åben
 
 
 # ---------- Banen ----------
@@ -30,8 +30,9 @@ def bane(sek=6.0, fps=24):
     billede i hver ende (til bevægelsen). Alt er bløde kurver gennem få punkter."""
     t = (np.arange(-1, round(sek * fps) + 1)) / fps; T = np.array([0, .25, .5, .62, .8, 1.]) * sek
     k = lambda v: CubicSpline(T, v, bc_type='natural')(t)
-    fart = k([6.2, 6.6, 7.6, 8.6, 10.5, 12.0]); s = np.cumsum(fart) / fps; s -= np.interp(.56 * sek, t, s)
-    return dict(t=t, s=s, fart=fart, kompas=KOMPAS + k([-9, -7, -3, -.5, 3, 5]), vinkel=k([-7, -6.2, -6.5, -10, -19, -23]), kræng=k([-1.5, 1.0, 3.2, 3.6, 2.4, .8]), højde=k([1.5, 1.35, 1.2, 1.2, 1.2, 1.2]))
+    fart = k([7.0, 7.3, 8.0, 9.3, 14.0, 19.0]); s = np.cumsum(fart) / fps; s -= np.interp(.58 * sek, t, s)
+    kurs = k([-7, -6, -2.5, 0, 6, 10])  # blikket er lidt til højre for kursen: der er HiRISE-billeder af hele bunden
+    return dict(t=t, s=s, fart=fart, kurs=kurs, kompas=KOMPAS + kurs + 8, vinkel=k([-4.5, -4.8, -6.8, -10, -17, -22]), kræng=k([-1.5, 1.0, 3.2, 3.6, 2.4, .8]), højde=k([1.5, 1.35, 1.25, 1.35, 1.8, 2.1]))
 
 
 # ---------- Jorden ----------
@@ -50,12 +51,13 @@ def _form(H, st, x0, y0, d, mål, klip):
             z = H[i, j] + a; u = min(max((_støj(x / 58, y / 58, 51) + .55 * _støj(x / 19, y / 19, 52) + klip) / .30, 0.), 1.); s *= .10 + .90 * u * u * (3 - 2 * u); st[i, j] = s
             if s > .2:
                 g = min((s - .2) / .35, 1.); g = g * g * (3 - 2 * g); q = z + 1.1 * _støj(x / 17, y / 17, 41) + .35 * _støj(x / 3.1, y / 3.1, 42); w1, w2 = min(max(1.7 / (2.5 * d) - .6, 0.), 1.), min(max(.46 / (2.5 * d) - .6, 0.), 1.)
-                z += g * s * .85 * (w1 * .6 * (_trin(q, 1.7, .34) - q) + w2 * .4 * (_trin(q + .4, .46, .4) - q - .4))
+                q2 = q + .4 + .5 * _støj(x / 1.3, y / 1.3, 43) + .9 * _støj(x / 7.3, y / 7.3, 44); w2 *= min(max(_støj(x / 5.1, y / 5.1, 45) * 2.2 + .25, 0.), 1.)  # de små trin kun i pletter og brudt op, ellers ligner de et fingeraftryk
+                z += g * s * .85 * (w1 * .6 * (_trin(q, 1.7, .34) - q) + w2 * .4 * (_trin(q2, .46, .4) - q2))
             H[i, j] = z
 
 
 class Jord(Felt):  # et felt med land fra CTX og HiRISE
-    def __init__(s, midt, d, land, hr, mål=.35, klip=.10):
+    def __init__(s, midt, d, land, hr, mål=.35, klip=.28):
         s.d, s.x0, s.y0 = d, round(midt[0] / d) * d - (N // 2) * d, round(midt[1] / d) * d - (N // 2) * d; i = np.arange(N) * d
         s.H = (land(s.y0 + i, s.x0 + i) + hr(s.y0 + i, s.x0 + i)).astype(np.float32); s.st = np.empty_like(s.H); q = max(1, round(.6 / d))  # hældningen måles over mindst 1,2 m, så den er ens i felterne
         st._skrænt(s.H[::q, ::q].copy(), d * q, t := np.empty((len(i[::q]),) * 2, np.float32))
@@ -148,25 +150,26 @@ class Kant(Nær):
         import bpy
         import lav_olympus_film as lf, olympus_film_blender as bl, olympus_film_data as da, olympus_film_hirise as hi, olympus_film_stenform as sf
         from PIL import Image
-        Image.MAX_IMAGE_PIXELS = None; s.bpy, s.bl, s.D, s.B, s.H = bpy, bl, D, B, H; s.t0 = time.time(); navn = 'caldera'; S = lf.SCENER[navn]; y, f = lf.ydre(D), lf.fint(D, navn, *S['midt']); s.fin = f; s.ramme = ra = Ramme(*STED); fil = lambda x: os.path.join(D, x)
+        Image.MAX_IMAGE_PIXELS = None; s.bpy, s.bl, s.D, s.B, s.H = bpy, bl, D, B, H; s.t0 = time.time(); navn = 'caldera'; S = lf.SCENER[navn]; y, f = lf.ydre(D), lf.fint(D, navn, *S['midt']); s.ramme = ra = Ramme(*STED); fil = lambda x: os.path.join(D, x); hk = hi.kort(D); f.h = hi.glat(D, f.h, f.x0 * 1000, f.y0 * 1000, f.px * 1000); s.fin = f
         k, v = map(math.radians, SOL); s.sol = np.array([math.sin(k) * math.cos(v), math.cos(k) * math.cos(v), math.sin(v)]); s.luft = Luft(tau=tau); s.skygge = Skygge(ra, y.slå, s.sol); s.g = float(f.slå(*STED))
         # Landet i meter: CTX (kubisk mellem punkterne) og oven på det formerne fra HiRISE
         i0, j0 = int((f.y0 - STED[0] * K) / f.px), int((STED[1] * K - f.x0) / f.px); q = 250; u = f.h[i0 - q:i0 + q + 1, j0 - q:j0 + q + 1].astype(float); glat = RectBivariateSpline(np.arange(2 * q + 1), np.arange(2 * q + 1), u, kx=3, ky=3, s=0)
         a = np.arange(-4400., 4401, 10.); X, Y = np.meshgrid(a, a); bb, l, _ = ra.tilbage(X / 1000, Y / 1000, s.g); h = glat.ev((f.y0 - bb * K) / f.px - .5 - i0 + q, (l * K - f.x0) / f.px - .5 - j0 + q) / 1000
-        land = RectBivariateSpline(a, a, (np.sqrt((R_ + h) ** 2 - (X / 1000) ** 2 - (Y / 1000) ** 2) - R_ - s.g) * 1000, kx=3, ky=3, s=0); hk = hi.kort(D); Z = np.load(fil('hirise_z.npy'), mmap_mode='r'); cb = math.cos(math.radians(STED[0])); ry, rx = hi.HJØRNE[0] - STED[0] * hi.K, STED[1] * hi.K - hi.HJØRNE[1]
+        land = RectBivariateSpline(a, a, (np.sqrt((R_ + h) ** 2 - (X / 1000) ** 2 - (Y / 1000) ** 2) - R_ - s.g) * 1000, kx=3, ky=3, s=0); Z = np.load(fil('hirise_z.npy'), mmap_mode='r'); cb = math.cos(math.radians(STED[0])); ry, rx = hi.HJØRNE[0] - STED[0] * hi.K, STED[1] * hi.K - hi.HJØRNE[1]
 
         def hr(yy, xx):  # HiRISE-højden i et net (m fra stedet); rækkerne går mod syd
             r, c = ry - yy - .5, rx + xx / cb - .5; r0, r1, c0, c1 = max(0, int(r.min()) - 3), min(Z.shape[0], int(r.max()) + 4), max(0, int(c.min()) - 3), min(Z.shape[1], int(c.max()) + 4); w = np.asarray(Z[r0:r1, c0:c1]).astype(np.float32)[::-1]; return RectBivariateSpline(-(np.arange(r0, r1)[::-1]).astype(float), np.arange(c0, c1).astype(float), w, kx=3 if w.shape[0] < 1500 else 1, ky=3 if w.shape[0] < 1500 else 1, s=0)(-r, c)
-        b = b or bane(); n = len(b['s']); s.b = b; r = math.radians(KOMPAS); frem, højre = np.array([math.sin(r), math.cos(r)]), np.array([math.cos(r), -math.sin(r)]); side = np.cumsum(b['fart'] * np.sin(np.radians(b['kompas'] - KOMPAS))) * (b['s'][1] - b['s'][0]) / b['fart'][1]; side -= np.interp(0, b['s'], side); xy = b['s'][:, None] * frem + side[:, None] * højre
+        b = b or bane(); n = len(b['s']); s.b = b; r = math.radians(KOMPAS); frem, højre = np.array([math.sin(r), math.cos(r)]), np.array([math.cos(r), -math.sin(r)]); side = np.cumsum(b['fart'] * np.sin(np.radians(b['kurs']))) * (b['s'][1] - b['s'][0]) / b['fart'][1]; side -= np.interp(0, b['s'], side); xy = b['s'][:, None] * frem + side[:, None] * højre
         s.F = [Jord(frem * m, d, land, hr) for d, m in zip(FELTER, (8, 130, 1500))]; A = s.F[0]; s.ur('jorden')
-        # Højden: jorden set over ca. 5 m (ikke hver lille bule), og efter kanten glider kameraet ud i luften i stedet for at følge væggen ned
+        # Højden: jorden set over ca. 5 m (ikke hver lille bule), og efter kanten dykker kameraet blødt (til 23 grader), så væggen (ca. 37 grader) falder væk under det
         ss = np.arange(b['s'][0] - 12, b['s'][-1] + 12, .25); pp = ss[:, None] * frem + np.interp(ss, b['s'], side)[:, None] * højre; g0 = _hent(A.H, A.x0, A.y0, A.d, pp[:, 0], pp[:, 1]); from scipy import ndimage as nd
-        g = nd.gaussian_filter1d(g0, 2.6 / .25); w = np.clip((ss + 5) / 13, 0, 1); w = w * w * (3 - 2 * w); hæld = np.gradient(g, .25) * (1 - w) + w * -math.tan(math.radians(9)); z = g[0] + np.concatenate([[0], np.cumsum(.5 * (hæld[1:] + hæld[:-1]) * .25)]); z = nd.gaussian_filter1d(z, 1.5 / .25); z = np.interp(b['s'], ss, z) + b['højde']
+        g = nd.gaussian_filter1d(g0, 2.6 / .25); w = np.clip((ss + 5) / 22, 0, 1); w = w * w * (3 - 2 * w); hæld = np.gradient(g, .25) * (1 - w) + w * -math.tan(math.radians(23)); z = g[0] + np.concatenate([[0], np.cumsum(.5 * (hæld[1:] + hæld[:-1]) * .25)]); z = nd.gaussian_filter1d(z, 1.5 / .25); z = np.interp(b['s'], ss, z) + b['højde']
         s.kam = [(np.array([*xy[i], z[i]]), kamera_akser(b['kompas'][i], b['vinkel'][i], b['kræng'][i]), b.get('fov', 66)) for i in range(n)]; fri = z - np.interp(b['s'], ss, g0); print('over jorden: %s m' % ' '.join(f'{v:.1f}' for v in fri[::12]), f'mindst {fri.min():.2f}'); s.fri = fri
         s.sc = sc = bl.ryd(); pix = math.radians(s.kam[0][2]) / B; åb = math.cos(math.radians(s.kam[0][2]) * .60); brug = s.kam if kun is None else [s.kam[i] for i in kun]; alle = [(c[0], c[1][2]) for c in brug[::6] + brug[-1:]]; cam = np.array([c[0] for c in brug[::3] + brug[-1:]]); cam = np.column_stack([cam[:, :2], np.full(len(cam), 1.2)]); retn = np.array([b['kompas'][i] for i in (range(n) if kun is None else kun)]); retn = np.append(retn[::3], retn[-1])
         z = np.load(D + '/farve.npz'); t = z['t']; w = np.asarray(Image.open(lf.farvekort(D)[0]))[int((STED[0] - t[2]) / -t[3]), int((STED[1] - t[0]) / t[1])] / 127.5
-        rng = np.random.default_rng(frø); hv = np.array([(*(p * frem + (h_ + np.interp(p, b['s'], side)) * højre), d, nr, dr) for p, h_, d, nr, dr in HÅND]); q = np.concatenate([hv[:, :3], fordel(rng, cam, retn, s.kam[0][2], pix)]); o = np.argsort(-q[:, 2], kind='stable'); hånd = np.where(o < len(hv), o, -1); q = q[o]; ok = _fri(q) | (hånd >= 0); _, nær = _set(q[:, 0], q[:, 1], np.column_stack([xy, np.ones(n)]), np.ones((n, 2)), 1., 1.); ok &= (nær > .30 + q[:, 2] * .6) | (q[:, 2] < .35); q, hånd = q[ok], hånd[ok]  # intet stort lige på banen
-        jord, stenmat = st.materialer(w, None); s.fjernjord(bl, jord); s.læg(rng, q, hånd, hv, stenmat, sf); s.ur(f'{s.sten} sten'); M, F = s.F[1:]
+        rng = np.random.default_rng(frø); hv = np.array([(*(p * frem + (h_ + np.interp(p, b['s'], side)) * højre), d, nr, dr) for p, h_, d, nr, dr in HÅND]); q = np.concatenate([hv[:, :3], fordel(rng, cam, retn, s.kam[0][2], pix)]); e = np.concatenate([fordel(rng, cam, retn, s.kam[0][2], pix, 2., 330., 1.8) for _ in range(4)]); e = e[(e[:, 2] > .10) & (np.hypot(*(e[:, :2] - xy[-1]).T) > 14)]; M = s.F[1]; e = e[M.inde(e[:, 0], e[:, 1], 1)]; e = e[_hent(M.st, M.x0, M.y0, M.d, e[:, 0], e[:, 1]) > .30 + .5 * rng.random(len(e))]; q = np.concatenate([q, e])  # blokke, hvor klippen stikker frem
+        o = np.argsort(-q[:, 2], kind='stable'); hånd = np.where(o < len(hv), o, -1); q = q[o]; ok = _fri(q) | (hånd >= 0); _, nær = _set(q[:, 0], q[:, 1], np.column_stack([xy, np.ones(n)]), np.ones((n, 2)), 1., 1.); ok &= (nær > .30 + q[:, 2] * .6) | (q[:, 2] < .35); q, hånd = q[ok], hånd[ok]  # intet stort lige på banen
+        jord, stenmat = st.materialer(w, None); s.fjernjord(bl, jord, w); s.læg(rng, q, hånd, hv, stenmat, sf); s.ur(f'{s.sten} sten'); M, F = s.F[1:]
         for lille, stor, br, ned in ((A, M, 2.5, .3), (M, F, 14., 1.6)):
             _kant(lille.H, lille.x0, lille.y0, lille.d, stor.H, stor.x0, stor.y0, stor.d, br); gg = np.arange(N) * stor.d; i_ = lambda o, p: (o + gg > p + 2 * stor.d) & (o + gg < p + (N - 1) * lille.d - 2 * stor.d); stor.H0 = stor.H.copy(); stor.H[np.ix_(i_(stor.y0, lille.y0), i_(stor.x0, lille.x0))] -= ned
         s.antal = 0
@@ -194,14 +197,25 @@ class Kant(Nær):
         punktsky(s.bpy, former, mat, np.stack([x, y, z - lav - ned], 1), form, np.stack([*tilt.T, drej], 1), D, np.stack([rng.random(n), rng.random(n) ** 1.5, np.zeros(n)], 1)); d = (D > .05) & s.F[0].inde(x, y, .1)
         A = s.F[0]; _driver(A.H, A.x0, A.y0, A.d, np.stack([x, y, D * .5, hø - ned], 1)[d], math.sin(VIND), math.cos(VIND)); s.sten = n
 
-    def fjernjord(s, bl, jord):
+    def fjernjord(s, bl, jord, w):
         """Jordens materiale til de to grove felter: uden de mindste korn (de ville blive til støj på afstand), med fladens retning fra et billede."""
+        for q in jord.node_tree.nodes:  # mere bar klippe på de stejle steder end i prøve 2 (HiRISE viser klippe og lag lige under kanten)
+            if q.type == 'MAP_RANGE' and abs(q.inputs[1].default_value - .93) < .001: q.inputs[1].default_value, q.inputs[2].default_value = .955, .82
+            if q.type == 'MAP_RANGE' and abs(q.inputs[3].default_value - .25) < .001: q.inputs[3].default_value, q.inputs[4].default_value = .45, 1.
         s.midtmat, s.vaegmat = jord.copy(), jord.copy(); s.nb = []
-        for m, fin, grov in ((s.midtmat, 1.2, .05), (s.vaegmat, .25, .25)):
-            n, L = m.node_tree.nodes, m.node_tree.links.new; d = next(q for q in n if q.type == 'BSDF_DIFFUSE'); bump = [q for q in n if q.type == 'BUMP']; korn = [q for q in n if q.type == 'TEX_NOISE' and q.inputs['Scale'].default_value > 200][0]; korn.inputs['Scale'].default_value = fin; korn.inputs['Detail'].default_value = 5; gr = [q for q in n if q.type == 'TEX_NOISE' and abs(q.inputs['Scale'].default_value - 48) < 1][0]; gr.inputs['Scale'].default_value = fin * 1.7
+        for m, fin, grov, del_ in ((s.midtmat, 1.2, .05, .5), (s.vaegmat, .25, .12, 1.)):
+            n, L = m.node_tree.nodes, m.node_tree.links.new; støv = np.array((.385, .232, .142)) * w; langt = np.array((.42, .232, .128)) * w  # farven glider over i den, resten af calderaen har, så felternes kanter ikke ses
+            for q in n:
+                if q.type == 'MIX' and q.data_type == 'RGBA' and not q.inputs[6].is_linked:
+                    for i, a in ((6, .80), (7, 1.08)): q.inputs[i].default_value = (*(støv * a * (1 - del_) + langt * (.985 + .03 * (i - 6)) * del_), 1)
+                if q.type == 'MAP_RANGE' and abs(q.inputs[1].default_value - .60) < .001: q.inputs[4].default_value = .55 * (1 - del_)
+            d = next(q for q in n if q.type == 'BSDF_DIFFUSE'); bump = [q for q in n if q.type == 'BUMP']; korn = [q for q in n if q.type == 'TEX_NOISE' and q.inputs['Scale'].default_value > 200][0]; korn.inputs['Scale'].default_value = fin; korn.inputs['Detail'].default_value = 5; gr = [q for q in n if q.type == 'TEX_NOISE' and abs(q.inputs['Scale'].default_value - 48) < 1][0]; gr.inputs['Scale'].default_value = fin * 1.7
             for q in bump: q.inputs['Distance'].default_value = grov * (.5 if q.inputs['Normal'].is_linked else 1)
             t = n.new('ShaderNodeTexImage'); t.interpolation = 'Linear'; t.extension = 'EXTEND'; u = n.new('ShaderNodeUVMap'); u.uv_map = 'uv'; L(u.outputs[0], t.inputs[0]); v = n.new('ShaderNodeVectorMath'); v.operation = 'MULTIPLY_ADD'; L(t.outputs[0], v.inputs[0]); v.inputs[1].default_value, v.inputs[2].default_value = (2, 2, 2), (-1, -1, -1); r = n.new('ShaderNodeVectorMath'); r.operation = 'NORMALIZE'; L(v.outputs[0], r.inputs[0])
             L(r.outputs[0], next(q for q in bump if not q.inputs['Normal'].is_linked).inputs['Normal']); x = next(q for q in n if q.type == 'SEPXYZ'); L(r.outputs[0], x.inputs[0]); s.nb.append(t)
+        for m in (jord, s.midtmat, s.vaegmat):  # lyse og mørke lag i klippen (ca. 2-20 m tykke), der følger højden. Valgt af os
+            n, L = m.node_tree.nodes, m.node_tree.links.new; d = next(q for q in n if q.type == 'BSDF_DIFFUSE'); c = d.inputs['Color'].links[0].from_socket; kl = c.node.inputs[0].links[0].from_socket; g = n.new('ShaderNodeNewGeometry'); v = n.new('ShaderNodeVectorMath'); v.operation = 'MULTIPLY'; L(g.outputs['Position'], v.inputs[0]); v.inputs[1].default_value = (.006, .006, .16); u = n.new('ShaderNodeTexNoise'); u.inputs['Scale'].default_value = 1; u.inputs['Detail'].default_value = 5; u.inputs['Roughness'].default_value = .7; L(v.outputs[0], u.inputs['Vector'])
+            r = n.new('ShaderNodeMapRange'); L(u.outputs[0], r.inputs[0]); r.inputs[1].default_value, r.inputs[2].default_value, r.inputs[3].default_value, r.inputs[4].default_value = .36, .64, .55, 1.35; x = n.new('ShaderNodeMix'); x.data_type = 'FLOAT'; L(kl, x.inputs[0]); x.inputs[2].default_value = 1; L(r.outputs[0], x.inputs[3]); w = n.new('ShaderNodeVectorMath'); w.operation = 'SCALE'; L(c, w.inputs[0]); L(x.outputs[0], w.inputs[3]); L(w.outputs[0], d.inputs['Color'])
 
     def billeder(s):
         for t, f in zip(s.nb, ('n_midt_k.exr', 'n_vaeg_k.exr')): i = s.bpy.data.images.load(os.path.join(s.D, f)); i.colorspace_settings.name = 'Non-Color'; i.alpha_mode = 'CHANNEL_PACKED'; t.image = i
@@ -219,17 +233,19 @@ class Kant(Nær):
 
 
 # ---------- Billeder og klip ----------
-def eksponering(D, c, land, ny=False):
+def eksponering(D, i, c=None, land=None):
+    """Lysstyrken følger blødt med, som i et kamera: 35 % lysere, mens man flyver i den mørke forgrund, end når calderaen er åben. Målt i billede 100."""
     f = D + '/kant_e.json'
-    if ny or not os.path.exists(f): json.dump(.29 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75)), open(f, 'w'))
-    return json.load(open(f))
+    if c is not None: json.dump(.27 / float(np.percentile((c @ np.array([.2126, .7152, .0722]))[land], 75)), open(f, 'w'))
+    u = min(max((i - 30) / 55, 0), 1); return json.load(open(f)) * (1.35 - .35 * u * u * (3 - 2 * u))
 
 
 def billede(D, nr, B=1920, samples=64, navn='kant', **ekstra):
     """Enkelte billeder af klippet (nr: liste). Kun det, de billeder ser, bygges."""
     from PIL import Image
     s = Kant(D, B, B * 9 // 16, samples, kun=[i + 1 for i in nr], **ekstra)
-    for i in nr: c, land, a, b = s.tegn(i); Image.fromarray(færdig(c, land, e=eksponering(D, c, land))).save(f'{D}/{navn}-{i:03d}.png'); s.ur(f'billede {i}: {B} × {s.H}, {samples} samples, Cycles {a:.1f} s, luften {b:.1f} s')
+    if not os.path.exists(D + '/kant_e.json'): c, land, _, _ = s.tegn(100); eksponering(D, 100, c, land)
+    for i in nr: c, land, a, b = s.tegn(i); Image.fromarray(færdig(c, land, e=eksponering(D, i))).save(f'{D}/{navn}-{i:03d}.png'); s.ur(f'billede {i}: {B} × {s.H}, {samples} samples, Cycles {a:.1f} s, luften {b:.1f} s')
     return s
 
 
@@ -238,10 +254,11 @@ def klip(D, B=1920, samples=16, hver=1, mappe='kant_klip', stop=None, **ekstra):
     from PIL import Image
     t0 = time.time(); ud = f'{D}/{mappe}'; os.makedirs(ud, exist_ok=True); n = len(bane()['s']) - 2; mangler = [i for i in range(0, n, hver) if not os.path.exists(f'{ud}/{i:04d}.png')]
     if not mangler: print('alle billeder er der'); return
-    s = Kant(D, B, B * 9 // 16, samples, **ekstra); tid = []
+    s = Kant(D, B, B * 9 // 16, samples, **ekstra); tid = []; np.savez(f'{ud}/kam.npz', p=np.array([s.km(k[0]) for k in s.kam[1:-1]]), a=np.array([k[1] for k in s.kam[1:-1]]), fov=66)
     for i in mangler:
+        if not os.path.exists(D + '/kant_e.json'): c, land, _, _ = s.tegn(100); eksponering(D, 100, c, land)
         if stop and time.time() - t0 > stop: break
-        c, land, a, b = s.tegn(i); f = f'{ud}/{i:04d}.png'; Image.fromarray(færdig(c, land, e=eksponering(D, c, land))).save(f + '.tmp', 'PNG', compress_level=2); os.replace(f + '.tmp', f); tid.append((a, b))
+        c, land, a, b = s.tegn(i); f = f'{ud}/{i:04d}.png'; Image.fromarray(færdig(c, land, e=eksponering(D, i))).save(f + '.tmp', 'PNG', compress_level=2); os.replace(f + '.tmp', f); tid.append((a, b))
         if B > 1000: np.save(f'{ud}/{i:04d}_d.npy', s.dist.astype(np.float32))
         if i % 6 == 0: s.ur(f'billede {i}: Cycles {a:.1f} s, luften {b:.1f} s')
     t = np.array(tid); json.dump(dict(bredde=B, samples=samples, billeder=len(t), cycles=t[1:, 0].mean(), luft=t[1:, 1].mean(), foerste=t[0].sum()) if len(t) > 1 else {}, open(f'{ud}/tid-{int(t0)}.json', 'w')); s.ur(f'{len(t)} billeder, i snit {t[1:].sum(1).mean():.1f} s. Mangler {n // hver - len([x for x in os.listdir(ud) if x.endswith(".png")])}')
