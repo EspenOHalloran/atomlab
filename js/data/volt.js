@@ -17,8 +17,27 @@ export const lampeAmpere = (u) => (u > 0 ? LAMPE.ampere * (u / LAMPE.volt) ** 0.
 export const lampeKelvin = (u) => (u > 0 ? LAMPE.kelvin * (u / LAMPE.volt) ** 0.42 : LAMPE.stue);
 export const watt = (u, i) => u * i;
 
-// Ohms lov til varmetråden (PR 2): ampere = volt / ohm
+// Ohms lov til varmetråden: ampere = volt / ohm
 export const ohmsLov = (u, ohm) => u / ohm;
+
+// Varmetråden (kanthal, 0,15 mm tyk, 15 cm = 12 ohm). Klemmen kan stå mellem mindst og fuld ohm (kortslutningen kommer i laboratoriet, PR 4)
+export const OHM = { fuld: 12, start: 6, mindst: 4 };
+const STUE = 293;
+// Trådens temperatur (kelvin), når hver centimeter får så mange watt: Varmen går til luften (stiger lidt hurtigere end temperaturen) og ud som
+// stråling (fjerde potens). Stemt af efter skønnet i faktafilens afsnit 2: 0,2 watt pr. cm er ca. 300 °C, og 0,8 er ca. 700 °C
+const tab = (k) => (6.42e-4 + 6.83e-7 * (k - 573)) * (k - STUE) + 1.87e-13 * k ** 4;
+export function trådKelvin(wattPrCm) {
+  if (!(wattPrCm > 0)) return STUE;
+  let [a, b] = [STUE, 2000];
+  for (let i = 0; i < 24; i++) {
+    const m = (a + b) / 2;
+    if (tab(m) < wattPrCm) a = m;
+    else b = m;
+  }
+  return (a + b) / 2;
+}
+// Så kraftigt lyser tråden på skærmen (0-1): Først ved ca. 550 °C kan man se den gløde i et mørkt rum
+export const trådSkær = (kelvin) => Math.max(0, (kelvin - 820) / (1500 - 820)) ** 1.15;
 
 // Så kraftigt lyser lampen på skærmen (0-1). I virkeligheden er forskellen meget større: Lyset vokser ca. som volt i 3,4, så ét batteri giver
 // under 1 % af lyset fra fire. Øjet vænner sig til mørke, og det efterligner tallet her
@@ -45,8 +64,11 @@ export const PANEL = {
   svag: { titel: 'Et lille skub', tekst: 'Lampens tråd gløder kun svagt. Læg flere batterier i, og hold øje med lampen og ringene.' },
   mere: { titel: 'Et større skub', tekst: 'Flere batterier skubber hårdere, og der kommer flere elektroner forbi hvert sekund.' },
   fuld: { titel: 'Fire batterier', tekst: 'Fire batterier skubber sammen, og lampen lyser klart. De to ringe viser det samme.' },
+  mørk: { titel: 'Varmetråden er mørk', tekst: 'Jo længere et stykke tråd elektronerne skal igennem, jo mere bremser det. Træk i klemmen, og hold øje med ampere.' },
+  gløder: { titel: 'Varmetråden gløder', tekst: 'Der løber mange elektroner gennem et kort stykke tråd. De støder ind i atomerne, og tråden bliver glohed.' },
 };
-export const panelFor = (antal) => (antal === 0 ? 'tom' : antal === 1 ? 'svag' : antal < BATTERIER ? 'mere' : 'fuld');
+// element: 'lampe' eller 'tråd' (varmetråden)
+export const panelFor = (antal, element = 'lampe', ampere = 0) => (antal > 0 && element === 'tråd' ? (ampere > 0.9 ? 'gløder' : 'mørk') : antal === 0 ? 'tom' : antal === 1 ? 'svag' : antal < BATTERIER ? 'mere' : 'fuld');
 
 // Kortene i højre panel (js/lag.js)
 export const KORT = [

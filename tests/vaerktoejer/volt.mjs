@@ -14,6 +14,16 @@ const SCENER = {
   flyver: { trin: 1, gør: 'l.lægI();', s: 0.35, vent: 0 },
   gaet: { trin: 2, gør: '', s: 3 },
   tryk: { trin: 2, gør: 'l.spol(3); l.trykRing("efter");', s: 3 },
+  // trin 3 og 4: l.spol(2) er tiden, til varmetråden står der. ind1 og ind2 er inde i ledningen
+  bytter: { trin: 3, gør: '', s: 0.75, vent: 0 },
+  ohm6: { trin: 3, gør: 'l.spol(2); l.udIgen();', s: 2 },
+  dyk: { trin: 3, gør: 'l.spol(2); l.kigInd();', s: 0.7, vent: 0 },
+  ind1: { trin: 3, gør: 'l.spol(2); l.kigInd();', s: 2.6, vent: 0 },
+  ind2: { trin: 3, gør: 'l.spol(2); l.kigInd();', s: 5.6, vent: 0 },
+  ohm12: { trin: 3, gør: 'l.spol(2); l.udIgen(); l.glidTil(12);', s: 5 },
+  watt2: { trin: 4, gør: '', s: 2 },
+  watt4: { trin: 4, gør: 'l.spol(1); l.antal(4);', s: 7 },
+  labtraad: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(4);', s: 4 },
   lab: { gør: 'l.antal(3);', s: 5 },
   labtaet: { gør: 'l.antal(4); l.spol(4); l.tæt(true);', s: 4 },
 };
