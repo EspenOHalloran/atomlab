@@ -54,7 +54,7 @@ export const SKUBBET = {
       fokus: 'watt',
       spørg: 'To batterier skubber med 3 volt, og der løber en halv ampere. Firkanten viser begge dele: højden er volt, og bredden er ampere.',
       gør: 'Læg de to sidste batterier i. Hold øje med firkanten og tråden.',
-      så: 'Dobbelt så mange volt gav også dobbelt så mange ampere. Firkanten blev fire gange så stor. Volt gange ampere er watt: 6 · 1 = 6 watt.',
+      så: 'Dobbelt så mange volt gav dobbelt så mange ampere. Firkanten blev fire gange så stor. Volt gange ampere er watt: 6 · 1 = 6 watt.',
       mereSpørg: 'Hvad er en watt?',
       mere: 'Det er, hvor meget energi tråden får hvert sekund. 1 watt er omtrent det, det koster at løfte 100 gram én meter op hvert sekund. Hver rude i firkanten er 1 watt.',
       ord: ['watt'],

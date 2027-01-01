@@ -11,8 +11,8 @@ import { lavShadereFørst } from '../solsystem/shadere.js';
 
 export const IND = 1.05, KOBBER = 2.7, TRÅD = 3.5, UD = 0.5; // sekunder: dykket, kobberet, varmetråden og toningen tilbage
 const SLUT = IND + KOBBER + TRÅD;
-const BRED = LAV_KVALITET ? 4.6 : 7; // så langt ud fra kameraet er der atomer
-const [START, ENDE] = [-20, 32];
+const BRED = LAV_KVALITET ? 4.6 : 6.2; // så langt ud fra kameraet er der atomer
+const [START, ENDE] = [-24, 32];
 const ANTAL = LAV_KVALITET ? 30 : 52; // elektroner
 const HALE = 7; // prikker i hver elektrons hale
 const KANAL = 0.5; // kameraet flyver midt mellem fire rækker
@@ -53,7 +53,7 @@ const FRAGMENT = /* glsl */ `
     if ( r2 > 1.0 ) discard;
     vec3 n = vec3( vP, sqrt( 1.0 - r2 ) );
     vec3 c;
-    if ( vSlags > 3.5 ) c = mix( vec3( 0.02, 0.30, 0.55 ), vec3( 0.9, 2.3, 2.7 ), n.z * n.z * n.z );
+    if ( vSlags > 3.5 ) c = mix( vec3( 0.02, 0.30, 0.55 ), vec3( 0.55, 1.35, 1.6 ), n.z * n.z );
     else {
       vec3 l = normalize( vec3( -0.45, 0.72, 0.55 ) );
       float d = max( 0.0, dot( n, l ) );
@@ -90,13 +90,13 @@ export function lavInde({ bord, tilbage }) {
     return { ...f, m, ny: (...navne) => { for (const n of navne) g.attributes[n].needsUpdate = true; } };
   };
 
-  // Atomerne: I kobberet ligger de tæt i hver række, og naborækken er forskudt en halv (som kobbers gitter set langs de tætte rækker)
+  // Atomerne: I kobberet ligger de i snorlige rækker (et enklere gitter end kobbers eget, så ordenen er let at se)
   const liste = [];
   for (let y = -8; y <= 8; y++) {
     for (let z = -8; z <= 8; z++) {
       const fra = Math.hypot(y - KANAL, z - KANAL);
       if (fra > BRED) continue;
-      for (let x = START + 0.5 * ((y + z) & 1); x < -0.4; x++) liste.push([x, y, z, 0.24, 0.01, 0]);
+      for (let x = START; x < -0.4; x++) liste.push([x, y, z, 0.2, 0.008, 0]);
       for (let x = (y + z) & 1; x < ENDE; x += 2) {
         {
           // Varmetråden: jern, chrom og lidt aluminium blandet, skubbet ud af rækkerne. Der er fri bane, lige hvor kameraet flyver
@@ -159,7 +159,7 @@ export function lavInde({ bord, tilbage }) {
   function nyElektron(e, x) {
     const r = BRED * 0.62 * Math.sqrt(tal()), a = tal() * 6.28;
     e.p.set(x, Math.floor(r * Math.cos(a)) + 0.5, Math.floor(r * Math.sin(a)) + 0.5);
-    if (Math.abs(e.p.y - KANAL) + Math.abs(e.p.z - KANAL) < 0.5) e.p.y += 1; // (ikke lige ind i kameraet)
+    if (Math.abs(e.p.y - KANAL) + Math.abs(e.p.z - KANAL) < 1.5) e.p.y += e.p.y < KANAL ? -1 : 1; // (ikke lige ind i kameraet)
     e.atom = -1;
     if (x > 0) sigt(e);
     for (const h of e.hale) h.copy(e.p);
@@ -211,7 +211,7 @@ export function lavInde({ bord, tilbage }) {
     const { styring } = verden;
     Object.assign(styring, { minAzimuthAngle: -Infinity, maxAzimuthAngle: Infinity, minPolarAngle: 0, maxPolarAngle: Math.PI, minDistance: til ? 0.5 : 4 });
     if (til) {
-      const x = ROLIG ? -12 : -17;
+      const x = ROLIG ? -14 : -21;
       for (const e of elektroner) nyElektron(e, x - 2 + 20 * tal() * 0.9);
       atomer.slag.fill(0);
       sammenstød = 0;
@@ -221,7 +221,7 @@ export function lavInde({ bord, tilbage }) {
     kører: () => tid >= 0,
     inde: () => inde,
     // 0: på vej, 1: i kobberet, 2: i varmetråden
-    hvor: () => (!inde ? 0 : tid < IND + KOBBER ? 1 : 2),
+    hvor: () => (!inde ? 0 : tid < IND + KOBBER + (ROLIG ? 0 : 0.6) ? 1 : 2),
     tilstand: () => ({ tid, inde, sammenstød, shadere, tæppe: tæppe.visible ? tæppe.material.opacity : 0, atomer: liste.length }),
     // Shaderen laves, mens scenen er i ro, så det ikke hakker under dykket
     forbered(aktiv) {
@@ -267,9 +267,9 @@ export function lavInde({ bord, tilbage }) {
       } else if (!inde && tid < SLUT) skiftInde(true);
       if (inde) {
         const t = tid - IND;
-        const x = ROLIG ? (t < KOBBER ? -12 : 5) : t < KOBBER ? -17 + (17.5 * t) / KOBBER : 0.5 + 3.4 * (t - KOBBER) + 1.1 * (1 - Math.exp(-(t - KOBBER) * 2));
+        const x = ROLIG ? (t < KOBBER ? -14 : 5) : t < KOBBER ? -21 + (16.5 * t) / KOBBER : -4.5 + 3.4 * (t - KOBBER) + 1.3 * (1 - Math.exp(-(t - KOBBER) * 2));
         kameraVed(x, ROLIG ? 0 : 0.1 * Math.sin(t * 1.3));
-        const varm = blød(x, -5, 2);
+        const varm = blød(x, -7, 1);
         U.uDis.value.lerpColors(kol[0], kol[1], varm);
         bag.material.color.copy(U.uDis.value);
         bag.position.copy(kamera.position);

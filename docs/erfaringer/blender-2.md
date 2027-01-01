@@ -101,3 +101,9 @@
 - **"Næsten sort" skal stadig have former.** Med for lidt nattelys så ét batteri ud som en fejl. Et svagt, koldt lys gør forskellen til fire batterier større, ikke mindre.
 - **En minusstreg ved siden af et tal bliver læst med tallet** ("11,5 V" eller "−1,5 V"). Giv den sit eget felt.
 - **Bag i en kopi af mappen** (scratchpad), og kopiér filerne ind bagefter. Så kan tests og billeder køre imens uden halve filer.
+
+## To ting på den samme plads (Volt og ampere PR 2, 1. januar 2027)
+- **Skift mellem to bagte lys uden nye shadere:** Lampen er en streg uden længde, og varmetråden er en streg på op til 15 cm. Så kunne den samme shader bruges til begge (`uStreg` og `uTraad`), og der er lige så mange shadere ved indlæsningen som før (34, talt i testbrowseren i tabletstørrelse). Turen ind i ledningen har én ny, og den laves i trin 2, mens scenen er i ro.
+- **Mål filen, før formen er færdig:** Den nye holder gjorde tablettens fil 102 KB større. Uden runde kanter på de 13 små streger og med færre punkter i porcelænet blev det 79 KB, uden at det kan ses.
+- **Mange atomer er runde skiver, ikke kugler:** To trekanter pr. atom, og lyset regnes i shaderen. Farten på tabletten er ikke målt endnu.
+- **Orden ses kun, hvis der er luft:** Kobberets atomer lignede en bunke, til de var små, stod uden forskydning og uden varmetråden i baggrunden.

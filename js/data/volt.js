@@ -82,14 +82,22 @@ export const KORT = [
     spørgsmål: 'Hvorfor viser ringene det samme?',
     svar: 'Elektronerne løber rundt i én ring og bliver ikke brugt op. Derfor kommer der lige mange forbi hvert sekund, uanset hvor på ledningen du måler. Det, lampen bruger, er energi fra batterierne.',
   },
+  {
+    id: 'gloed',
+    spørgsmål: 'Hvorfor gløder varmetråden, men ikke ledningen?',
+    svar: 'I ledningen ligger kobberets atomer i orden, så elektronerne kommer let igennem. I varmetråden støder de ind i atomer hele tiden, og så ryster atomerne mere og mere. Det er varme, og er tråden over ca. 500 grader, kan man se den gløde rødt i mørke.',
+  },
 ];
 
 export const MERE = [
   'Én kugle i ledningen er en milliard milliarder elektroner. Ved 1 ampere kommer der lidt over seks kugler forbi hvert sekund.',
+  'Varmetråden er en blanding af jern, chrom og aluminium. Den slags sidder i mange brødristere, fordi den bremser næsten det samme, når den er kold, og når den gløder.',
   'Volt er opkaldt efter italieneren Alessandro Volta, der i 1800 fortalte om det første rigtige batteri. Ampere er opkaldt efter franskmanden André-Marie Ampère.',
 ];
 export const ÆRLIGT = [
   'Elektronerne er tegnet alt for store og alt for hurtige. I en rigtig ledning flytter de sig så langsomt, at det kan tage timer at komme en halv meter.',
+  'Inde i ledningen er der tegnet luft mellem atomerne, så man kan se elektronerne. I virkeligheden ligger atomerne helt tæt. "Støder ind i atomerne" er også forenklet: Det, der bremser, er atomernes uorden og rysten.',
+  'Lampen følger ikke Ohms lov så pænt som varmetråden. Dens tråd bremser ca. 15 gange mere, når den lyser, end når den er kold.',
   'Pilen og kuglerne viser elektronernes vej: ud af batteriets minus og ind i plus. På tegninger i skolen går strømmen den anden vej. Det er en aftale fra før, nogen kendte elektronen.',
   'Rigtige batterier bliver lidt trætte, når de arbejder, og giver så lidt mindre end 1,5 volt hver.',
 ];
