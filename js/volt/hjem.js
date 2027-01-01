@@ -73,7 +73,7 @@ export function lavHjem({ bord, aktiv, fremme }) {
   const damp = lavDamp(TUD);
   // Elektronerne på strimlerne: ind til elkedlen ad den ene og ud ad den anden
   const prStrimmel = Math.floor((UDE - INDE) / AFSTAND);
-  const kugler = new THREE.InstancedMesh(new THREE.SphereGeometry(0.2, 12, 8), new THREE.MeshBasicMaterial({ color: 0x86ecff }), prStrimmel * 2);
+  const kugler = new THREE.InstancedMesh(new THREE.SphereGeometry(0.26, 12, 8), new THREE.MeshBasicMaterial({ color: 0x86ecff }), prStrimmel * 2);
   kugler.frustumCulled = false;
   kugler.name = 'elektroner';
   const gul = new THREE.Mesh(new THREE.RingGeometry(0.88, 1, 64), new THREE.MeshBasicMaterial({ color: 0xffd34d, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false, depthTest: false }));
@@ -117,6 +117,7 @@ export function lavHjem({ bord, aktiv, fremme }) {
   let tilst = 'lukket'; // 'lukket', 'ind' (tæppet går op), 'venter' (på filerne) eller 'åben'
   let tæt = 0; // tæppet (0-1)
   let tændt = false;
+  let snart = false; // trykket på, før elkedlen var fremme: Den tændes, så snart den er
   let ur = 0; // sekunder, siden elkedlen blev tændt
   let puls = 0;
   let vej = 0, fart = 0, grader = 20, dampen = 0, lys = 0, løb = 0;
@@ -127,7 +128,7 @@ export function lavHjem({ bord, aktiv, fremme }) {
   const vinkel = (j) => START + vej / BANE + j * MELLEM;
 
   function forfra() {
-    tændt = false;
+    tændt = snart = false;
     ur = vej = fart = dampen = lys = løb = 0;
     grader = 20;
     pladser = [0];
@@ -222,10 +223,11 @@ export function lavHjem({ bord, aktiv, fremme }) {
     },
     åben: () => tilst !== 'lukket',
     klar: () => tilst === 'åben', // elkedlen er fremme
-    tændt: () => tændt,
+    tændt: () => tændt || snart,
     tænd() {
-      if (tændt || tilst !== 'åben') return false;
-      tændt = true;
+      if (tændt || snart || tilst === 'lukket') return false;
+      if (tilst === 'åben') tændt = true;
+      else snart = true;
       return true;
     },
     færdig: () => grader >= 100 && dampen > 0.6,
@@ -258,6 +260,7 @@ export function lavHjem({ bord, aktiv, fremme }) {
           fremme();
         }
       } else tæt = Math.max(0, tæt - dt / 0.6);
+      if (snart && tilst === 'åben' && tæt < 0.3) { tændt = true; snart = false; }
       if (tilst === 'åben') kør(dt);
       tæppe.visible = tæt > 0;
       tæppe.material.opacity = THREE.MathUtils.smoothstep(tæt, 0, 1);

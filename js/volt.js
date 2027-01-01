@@ -709,7 +709,7 @@ const DEL = {
     },
     hverdag: {
       start: () => trinStart('hverdag', () => hjem.åbn()),
-      knapper: [{ id: 'taend', tekst: 'Tænd elkedlen', gør: () => tændElkedlen(), aktiv: () => hjem.klar() && !hjem.tændt() }],
+      knapper: [{ id: 'taend', tekst: 'Tænd elkedlen', gør: () => tændElkedlen(), aktiv: () => !hjem.tændt() }],
       mærke: '2.000 watt',
       færdig: () => Boolean(nået) && nået.ur > 0.6,
       visMig: () => tændElkedlen(),
