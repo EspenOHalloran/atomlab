@@ -4,7 +4,7 @@
 
 **Spor:** Småting. Navngiv chatten "Prøven · Målinger 3 (Tab A11)". **Brugeren skriver selv i denne chat.** Du samler tal og skriver dem ind. Du retter ikke kode og starter ikke noget byggeri.
 
-**Læs først, kun dette:** punkt V og W i [ikke-afproevet.md](ikke-afproevet.md) (med `grep -A5`), tabellens hoved og de sidste fem rækker i [maalinger/version-1-2026-12.md](maalinger/version-1-2026-12.md). Filen er lang, så læs den ikke hele.
+**Læs først, kun dette:** punkt V og W i [ikke-afproevet.md](../ikke-afproevet.md) (med `grep -A5`), tabellens hoved og de sidste fem rækker i [maalinger/version-1-2026-12.md](../maalinger/version-1-2026-12.md). Filen er lang, så læs den ikke hele.
 
 **Den første besked til brugeren:** kort, på dansk, med kun den første måling (V, Volt og ampere), det fulde link og trinene. De fulde links er:
 - V: https://espenohalloran.github.io/atomlab/?maal#volt
