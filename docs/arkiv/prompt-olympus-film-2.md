@@ -4,7 +4,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-2` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 2: skrænten". Ret kun `docs/` og `billeder/solsystem/`. Intet i programmet (`js/`, `index.html`, `style.css`).
 
-**Læs først:** [plan-olympus-film.md](plan-olympus-film.md): "Filmen, én session ad gangen", "Session 1" og "Udkast til hele filmen". [Prøve 1](arkiv/plan-olympus-film-proeve-1.md) (skrænten: dommen og "målt og tilføjet"). I koden: `SCENER`, `HJØRNE` og `BILLEDER` i `lav_olympus_film.py` og så `olympus_film_kant.py` (felterne, stenene, `bane`, `klip`, `måling`) og `olympus_film_vaeg.py`. [erfaringer/blender.md](erfaringer/blender.md) kun med `grep`.
+**Læs først:** [plan-olympus-film.md](../plan-olympus-film.md): "Filmen, én session ad gangen", "Session 1" og "Udkast til hele filmen". [Prøve 1](plan-olympus-film-proeve-1.md) (skrænten: dommen og "målt og tilføjet"). I koden: `SCENER`, `HJØRNE` og `BILLEDER` i `lav_olympus_film.py` og så `olympus_film_kant.py` (felterne, stenene, `bane`, `klip`, `måling`) og `olympus_film_vaeg.py`. [erfaringer/blender.md](../erfaringer/blender.md) kun med `grep`.
 
 **Mål:** Filmens klip fra ca. 8 til 26 sekunder (18 sekunder, 432 billeder, 1920 × 1080, 24 i sekundet): lavt over sletten, mens skrænten vokser frem af disen (8-17 s), og så langs skrænten og op over kanten (17-26 s). Det må gerne blive to klip med hver sin scene. Kvaliteten skal passe til klippet fra session 1 (`blender-proeve/olympus-vaeggen-klip-1920x1080.mp4`).
 

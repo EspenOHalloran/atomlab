@@ -10,6 +10,8 @@
 #       python lav_olympus_film.py sten <mappe> [bredde] [samples] [fps] [sekunder]   klippet forbi stenene (i <mappe>/sten_klip)
 #       python lav_olympus_film.py kant-billede <mappe> <nr,nr> [bredde] [samples]    billeder af turen ud over kanten og ned langs væggen, nr 0-263 (olympus_film_kant.py)
 #       python lav_olympus_film.py kant <mappe> [bredde] [samples] [hver n'te] [mappe] [stop efter sekunder]    hele turen (fortsætter, hvor den slap)
+#       python lav_olympus_film.py skraent-billede <mappe> <slette|op> <nr,nr> [bredde] [samples]    billeder af sletten og skrænten, nr 0-239 (olympus_film_skraent.py)
+#       python lav_olympus_film.py skraent <mappe> <slette|op> [bredde] [samples]    klippet, 10 sekunder (i <mappe>/skraent_slette og skraent_op, fortsætter, hvor den slap)
 #       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip] [crf]     samler klippet (ffmpeg, crf 17, højere giver en mindre fil)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
 #
@@ -26,7 +28,7 @@ HER = os.path.dirname(os.path.abspath(__file__))
 G = 8192            # det fine kort: 8193 × 8193 punkter med 20 m (164 × 164 km)
 FOTO = 16384 * .006  # fotoets side i km (6 m pr. pixel)
 # Hvor de sammenlagte kort begynder (nord, vest), se OMR i olympus_film_data.py
-HJØRNE = {'skraent': (23.55, -139.0), 'caldera': (19.45, -134.55), 'flanke': (19.1, -139.7)}
+HJØRNE = {'skraent': (23.55, -139.0), 'caldera': (19.45, -134.55), 'flanke': (19.1, -139.7), 'nord': (24.3, -137.5)}
 
 # sol: kompas og højde over jorden i grader. luft: støvets dybde (0,16 = en meget klar dag).
 # kamera: bredde, længde, km over jorden under kameraet, kompas, vinkel op/ned, synsfelt (vandret), krængning
@@ -35,6 +37,7 @@ SCENER = {
     'caldera': dict(midt=(18.3, -133.25), foto=(18.25, -133.3), sol=(282, 8), tau=.30),
     'caldera_morgen': dict(kort='caldera', midt=(18.3, -133.25), foto=(18.25, -133.3), sol=(72, 8), tau=.30),
     'flanke': dict(midt=(18.1, -137.9), foto=(18.2, -137.9), sol=(250, 9), tau=.18),
+    'nord': dict(midt=(23.4, -136.25), foto=(23.28, -136.2), sol=(73, 13), tau=.14),  # sletten og skrænten i filmen (olympus_film_skraent.py)
 }
 BILLEDER = {
     'skraenten': ('skraent', (21.86, -137.86, 1.0, 165, 7, 72, 0)),
@@ -219,6 +222,10 @@ def main():
         import olympus_film_kant as ka; ka.billede(D, [int(v) for v in arg[0].split(',')], *map(int, arg[1:3]))
     elif hvad == 'kant':
         import olympus_film_kant as ka; ka.klip(D, *(int(v) if v.isdigit() else v for v in arg))
+    elif hvad == 'skraent-billede':
+        import olympus_film_skraent as sk; sk.ctx_højde(D); sk.kort(D); sk.klip(D, arg[0], *map(int, arg[2:4] or (1920,)), kun=[int(v) for v in arg[1].split(',')])
+    elif hvad == 'skraent':
+        import olympus_film_skraent as sk; sk.ctx_højde(D); sk.kort(D); sk.klip(D, arg[0], *map(int, arg[1:]))
     elif hvad == 'film':
         fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning, sten_klip eller kant_klip
         for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')) if mappe == 'klip' else (('1920x1080', 'scale=1920:1080:flags=lanczos'),):

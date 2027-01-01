@@ -108,6 +108,14 @@
 - **Regn kontrolbilleder spredt over hele klippet først** (`SE_FØRST` i `olympus_film_kant.py`): Fejlen blev set efter 17 minutter og ikke efter to timer, og billederne før kanten kunne beholdes.
 - **En regning over 2 timer startes løsrevet** (`setsid nohup ... &`), for et baggrundskald stoppes efter højst 2 timer. Et andet baggrundskald venter på en fil, som den skriver, når den slutter. Et script på siden gemmer billederne på deres egen gren fra et `git worktree`.
 
+## Skrænten set fra luften (Olympus-filmen, session 2, 1. januar 2027, `olympus_film_skraent.py`)
+- **Passer lyset ikke, så flyt stedet, ikke Solen.** Skrænten blev målt hele vejen rundt (højde, retning, dækning) på få minutter. Nordsiden havde både sidelys og de fleste HiRISE-fotos.
+- **Et groft felt under et fint skal dække hele det fine og sænkes langt ned (600 m).** Ligger to felter i samme højde, kommer der lyse og mørke flager. Først fik trekanternes størrelse skylden.
+- **CTX-kortet har huller og pukler på glat støv** (op til 440 m). Sammenlign formen med fotoet, og fyld dem, fotoet ikke viser.
+- **Regelmæssige klippetrin ligner et fingeraftryk, også på afstand.** Bryd dem op, og brug dem kun på de stejleste sider.
+- **Disen er gratis at ændre fra billede til billede,** for luften regnes efter Blender. Det gav et fladt klip en udvikling.
+- **Kør aldrig to store scener samtidig:** Den ene blev stoppet af hukommelsen.
+
 ## Volt og ampere (31. december 2026)
 - **Lyset som hovedperson:** Ét bagt lag for pæren og ét for natten, som ganges med hver sin farve i browseren. Så kan lampen gå fra glød til klart lys uden en ny lampe eller nye skygger.
 - **"Næsten sort" skal stadig have former.** Med for lidt nattelys så ét batteri ud som en fejl. Et svagt, koldt lys gør forskellen til fire batterier større, ikke mindre.

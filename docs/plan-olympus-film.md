@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: session 1 af 4 er færdig** (turen ned langs klippevæggen, se "Session 1"). Næste er session 2, skrænten ([prompten](prompt-olympus-film-2.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
+**Status: session 1 af 4 er færdig** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er halvt færdig:** stedet, lyset, banerne og stillbillederne er klar, og klippene mangler at blive regnet ([prompten 2b](prompt-olympus-film-2b.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -10,7 +10,7 @@
 | Session | Klip i udkastet | Regnetid (skøn) |
 |---|---|---|
 | 1. Klippevæggen: **færdig** ([klippet](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4), prompterne [1](arkiv/prompt-olympus-film-1.md) og [1b](arkiv/prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | målt: 2,4 timer |
-| 2. Skrænten ([prompt](prompt-olympus-film-2.md)) | 8-26 s: sletten, skrænten og op over kanten | ca. 5 timer |
+| 2. Skrænten: klar til at blive regnet (prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](prompt-olympus-film-2b.md)) | 8-26 s: sletten, skrænten og op over kanten | ca. 5,5-6 timer |
 | 3. Siden og åbningen | 26-34 s og 0-8 s | ca. 3 timer |
 | 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
@@ -55,6 +55,40 @@ De to billeder er nr. 126 og 210 af 264 fra klippet (5,2 og 8,8 sekunder inde).
 **En fejl blev fundet og rettet undervejs:** En grå stribe langs klippen i billede 140, 175, 205 og 262. Den yderste række i det fine net stod op til 4,2 m for højt som en tynd mur. Efter rettelsen er det højst 0,3 m, og de fire billeder er regnet igen.
 
 Scenen har 12,2 mio. trekanter og 201.000 sten (ca. 10 GB hukommelse). **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter.
+
+## Session 2: sletten og skrænten (1. januar 2027, klar til at blive regnet)
+
+*Stedet, lyset, terrænet og banerne er lavet af Opus xhigh. Klippene regnes i session 2b.*
+
+| Sletten (klip 1, billede 228 af 240) | Langs skrænten (klip 2, billede 150 af 240) |
+|---|---|
+| ![Sletten](blender-proeve/olympus-sletten.jpg) | ![Skrænten](blender-proeve/olympus-skraenten-op.jpg) |
+
+**Dommen over stillbillederne:** Klip 2 er stærkest: modlys, riller i væggen og kanten, der åbner sig. Klip 1 er roligere. Væggen vokser frem af disen, men den bliver kun lidt større, for der er 22-31 km hen til dens top. Støvet gør landet blødt og ensfarvet. Det er rigtigt her (HiRISE viser næsten glat støv), men det er mindre spændende end stenene i session 1. Bevægelsen er ikke set endnu.
+
+### Stedet er flyttet til den nordlige skrænt
+Skrænten fra prøve 1 vender mod vest og ligger i skygge om morgenen. Den er målt hele vejen rundt om bjerget i MOLA. Ved **23,1° N, 136,1° V** vender den mod nord, går **7,2 km op over 20 km** (fra -1,3 til 5,9 km), og morgensolen (kompas 73°, 13° oppe) rammer den fra siden. Over 20 HiRISE-fotos ligger netop her.
+
+### Banerne (to klip på 10 sekunder, et halvt sekund ekstra i hver ende til overgangene)
+| | Hvad | Fart | Over jorden |
+|---|---|---|---|
+| `slette` | Mod syd ind i bugten, mod den rillede væg. Disen letter (støvdybde 0,50 til 0,15) | 875-986 m/s (3.200-3.500 km/t) | 160-260 m |
+| `op` | Mod øst langs væggen, skråt op og over kanten | 1.040-1.785 m/s (3.700-6.400 km/t) | 620-1.330 m |
+
+**Ærligt om farten:** Det er ca. 20-45 gange så hurtigt som i session 1 (højst 39 m/s). Set fra kameraet glider jorden forbi i et lignende eller roligere tempo, fordi det flyver meget højere, men ingen fugl kan flyve sådan.
+
+### Målt og tilføjet
+**Målt:** højderne (CTX 20 m, 46 % af området, ellers MOLA) og formerne under ca. 120 m fra 15 HiRISE-fotos i 2 m ("skygge til form", 69 % af 43 × 30 km). Solhøjden i fotoene passer med beskrivelserne inden for 0,2°. Højderne er ikke gjort større.
+
+**Tilføjet af os, altså opdigtet:** små kratere (8-160 m), blokke (4-16 m), ujævn jord under 40 m, brudte klippetrin på de stejleste sider, farverne og disen, der letter meget hurtigere end i virkeligheden. **Rettet:** 96 huller og pukler i CTX-kortet, som fotoet ikke viste (det største var 440 m dybt), er glattet væk. En ægte bakke kan være forsvundet med dem.
+
+### Målingerne (1920 × 1080, 9 samples, tre stillbilleder af hvert klip)
+| | Trekanter | Pr. billede | 240 billeder (skøn) |
+|---|---|---|---|
+| `slette` | 6,2 mio. | 48,5 s | ca. 3,2 timer |
+| `op` | 7,8 mio. | 37,0 s | ca. 2,5 timer |
+
+Hukommelsen var højst 8,9 GB (målt ved `op`). To scener på én gang blev stoppet af hukommelsen.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
@@ -259,7 +293,7 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 |---|---|---|---|
 | 0-8 s | Mørkt. Himlen bliver blålig, hvor Solen er på vej op, og bjergets lange, flade linje kommer frem | "Morgen på Mars. Himlen er blålig omkring Solen, fordi støvet i luften er så fint." | Himlen på Mars |
 | 8-17 s | Lavt over sletten. Skrænten vokser frem af disen | "Drøm, at du er en fugl. I virkeligheden kunne du ikke flyve her: Luften er ca. 100 gange tyndere end på Jorden." | Den tynde luft |
-| 17-26 s | Langs skrænten og op over kanten | "Olympus Mons ender i en skrænt. Her er den ca. 8 km høj, næsten som Mount Everest over havet." | Hvor stor den er |
+| 17-26 s | Langs skrænten og op over kanten | "Olympus Mons ender i en skrænt. Her er den ca. 7 km høj." (rettet i session 2, fordi stedet er flyttet. Før stod der 8 km og Mount Everest) | Hvor stor den er |
 | 26-34 s | Hurtigt op ad den lange side, hen over størknet lava | "Skorpen på Mars flytter sig ikke som Jordens plader. Så lavaen kom op det samme sted igen og igen, og bjerget blev kæmpestort." | Hvorfor den blev så stor |
 | 34-45 s | Ind over kanten og ned i calderaen (klippet i prøven, men længere og roligere) | "Hullet er ikke lavet af et nedslag. Taget sank ned over et tømt kammer med smeltet sten, mindst seks gange." | Hvorfor der er hul i toppen |
 
@@ -270,7 +304,7 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 |---|---|---|
 | Luften er ca. 100 gange tyndere | OK ("less than 1 percent as dense as Earth's"; en anden NASA-artikel siger ca. 1,5 %, derfor "ca."). Læst som søgeuddrag | [NASA, Ingenuity](https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/) |
 | En fugl kunne ikke flyve der | Egen slutning: Opdriften følger luftens tæthed, og Mars' tyngdekraft er kun ca. 2,6 gange mindre. Ingenuity skulle have meget store og hurtige rotorer | Samme |
-| Væggen er ca. 8 km høj her | OK: 8,3 km op over 20 km, målt i kortet. Mount Everest er ca. 8,85 km over havet | Kortet og [faktafilen](fakta-solsystemet/del3a-mars-kloden.md) |
+| Væggen er ca. 8 km høj her (prøve 1's sted. Det nye sted: 7,2 km over 20 km, målt i MOLA) | OK: 8,3 km op over 20 km, målt i kortet. Mount Everest er ca. 8,85 km over havet | Kortet og [faktafilen](fakta-solsystemet/del3a-mars-kloden.md) |
 | Lava løb ud over skrænten nogle steder (billedet Siden) | OK ("In some places, it has been partially overflown by lava emanating from the upper shield"). Gælder sydøst i kilden; ved vores sted i vest ses det i kortet, men uden en kilde. Læst som søgeuddrag | [DLR 2013](https://www.dlr.de/en/latest/news/2013/20130705_lava-flows-at-the-foot-of-olympus-mons_7520/@@download/file) |
 | Skorpen flytter sig ikke, så lavaen hobede sig op ét sted | OK (USGS: Mars menes ikke at have aktiv pladetektonik; NASA: skorpen bliver, hvor den er, og lavaen hober sig op). Den lave tyngdekraft hjælper også. Læst som søgeuddrag | [USGS](https://www.usgs.gov/news/volcano-watch-volcanism-other-planets), [NASA](https://mars.nasa.gov/gallery/atlas/olympus-mons.html) |
 | Mindst seks indsynkninger over et tømt kammer | OK, tjekket 30. oktober 2026 | [Faktafilen](fakta-solsystemet/del3a-mars-kloden.md), afsnit 2 |
@@ -291,6 +325,8 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
+**Skrænten (session 2):** data med `olympus_film_data.alt('<mappe>', 'nord')` (10 minutter), så `skraent-billede <mappe> <slette|op> 20,130,230` og `skraent <mappe> <slette|op>`. HiRISE hentes og laves af sig selv første gang (ca. 4 minutter). Koden er i `olympus_film_skraent.py`.
+
 **Væggen (session 1):** som kanten herunder, men `kant <mappe> 1920 9` giver nu hele turen på 11 sekunder (264 billeder), og `film <mappe> 24 kant_klip 20` samler den (20 er kompressionen, 17 gav 20,6 MB). Koden til væggen er i `olympus_film_vaeg.py`. Prøve 3 kan laves igen med koden fra PR #1240.
 
 **Kanten (prøve 3):** data til calderaen som ved stenene (13 minutter), så `lav_olympus_film.py kant-billede <mappe> 62,106` og `kant <mappe>` (kan stoppes og fortsætte), og `film <mappe> 24 kant_klip`. Koden er i `olympus_film_kant.py` (banen, felterne, stenene, `måling`) og `olympus_film_hirise.py` (henter HiRISE og laver former af dem, sker af sig selv). Kræver ca. 10 GB hukommelse, så kør kun én ad gangen.
