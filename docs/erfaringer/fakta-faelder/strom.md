@@ -19,4 +19,5 @@
 - "Du kan lave 100 watt på en cykel." Tallet gælder en voksen i god form i en time. Det er ikke fundet for en 13-årig. Skriv "en voksen".
 - "Elektronerne støder ind i atomerne." En forenkling: Det er atomernes rysten og uorden, der bremser. I helt ens og rolige rækker ville de slippe næsten frit igennem. Sig det i "Ærligt talt".
 - "Watt er, hvor meget strøm den har brugt." Watt er pr. sekund. Det, man betaler for, er watt gange tid (kilowatt-timer).
+- "Tråden smeltede, det var en kortslutning." En kortslutning er en vej, hvor næsten intet bremser. At en kort, tynd tråd smelter, er for mange ampere, og det er sådan, en sikring virker. Hold de to fra hinanden (PR 4b).
 - "Fire AA-batterier giver 6 volt" gælder kun, når der løber lidt strøm. Ved 1 ampere falder spændingen (se Batteriet).

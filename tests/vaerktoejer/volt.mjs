@@ -30,6 +30,11 @@ const SCENER = {
   slut: { trin: 5, gør: 'l.spol(1); l.tændElkedlen(); l.spol(12); setTimeout(() => l.forløb.tilSlutNu(), 300);', s: 1 },
   labtraad: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(4);', s: 4 },
   lab: { gør: 'l.antal(3);', s: 5 },
+  // kortslutningen: lige før tråden går over, glimtet, gnisterne, og advarslen med "Ny tråd"
+  smelt1: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(2.5); while (!l.tilstand().smelter) l.spol(0.05);', s: 0.7, vent: 0 },
+  smelt2: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(2.5); while (!l.tilstand().brudt) l.spol(0.05);', s: 0.05, vent: 0 },
+  smelt3: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(2.5); while (!l.tilstand().brudt) l.spol(0.05);', s: 0.35, vent: 0 },
+  smelt4: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(2.5); while (!l.tilstand().brudt) l.spol(0.05);', s: 3, vent: 2200 },
   // laboratoriets andet bord: slukket, tændt, og midt i at blive slukket (åben venter på tæppet og filerne)
   labkedel: { gør: 'l.vælgBord("hjem");', åben: 'l.spol(1); l.skiftTændt(); l.spol(12); l.skiftTændt();', s: 2, vent: 0 },
   labspil0: { gør: 'l.vælgTing("spil"); l.vælgBord("hjem");', åben: '', s: 2 },

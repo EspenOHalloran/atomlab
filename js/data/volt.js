@@ -37,8 +37,11 @@ export const watt = (u, i) => u * i;
 // Ohms lov til varmetråden: ampere = volt / ohm
 export const ohmsLov = (u, ohm) => u / ohm;
 
-// Varmetråden (kanthal, 0,15 mm tyk, 15 cm = 12 ohm). Klemmen kan stå mellem mindst og fuld ohm (kortslutningen kommer i laboratoriet, PR 4)
-export const OHM = { fuld: 12, start: 6, mindst: 4 };
+// Varmetråden (kanthal, 0,15 mm tyk, 15 cm = 12 ohm). Klemmen kan stå mellem mindst og fuld ohm, og i turen stopper den ved tur
+export const OHM = { fuld: 12, start: 6, tur: 4, mindst: 0.5 };
+// Ved så mange ampere når tråden sit smeltepunkt (ca. 1.450-1.500 °C, trådKelvin nedenfor). Det er det samme for alle antal batterier, for
+// watt pr. centimeter følger kun ampere. Grænsen er 2,7 ohm med fire batterier, 2 med tre, 1,4 med to og 0,7 med ét. Den gløder fra ca. 0,9 ampere
+export const SMELTER = 2.2;
 const STUE = 293;
 // Trådens temperatur (kelvin), når hver centimeter får så mange watt: Varmen går til luften (stiger lidt hurtigere end temperaturen) og ud som
 // stråling (fjerde potens). Stemt af efter skønnet i faktafilens afsnit 2: 0,2 watt pr. cm er ca. 300 °C, og 0,8 er ca. 700 °C
@@ -82,7 +85,14 @@ export const PANEL = {
   mere: { titel: 'Et større skub', tekst: 'Flere batterier skubber hårdere, og der kommer flere elektroner forbi hvert sekund.' },
   fuld: { titel: 'Fire batterier', tekst: 'Fire batterier skubber sammen, og lampen lyser klart. De to ringe viser det samme.' },
   mørk: { titel: 'Varmetråden er mørk', tekst: 'Jo længere et stykke tråd elektronerne skal igennem, jo mere bremser det. Træk i klemmen, og hold øje med ampere.' },
+  smeltet: { titel: 'Tråden smeltede', tekst: 'Et så kort stykke bremser for lidt, så der løb for mange ampere. Nu er der hul i tråden, og strømmen er stoppet. En sikring virker på samme måde: Dens tråd smelter med vilje, før ledningerne bliver for varme.' },
   gløder: { titel: 'Varmetråden gløder', tekst: 'Der løber mange elektroner gennem et kort stykke tråd. De støder ind i atomerne, og tråden bliver glohed.' },
+};
+// Advarslen, når varmetråden er smeltet over (laboratoriet). Den siger også hvorfor (jeres svar nr. 5 i docs/drejebog-volt.md), og det står
+// først, for på telefonen vises kun to linjer. Det, der skete, forklarer panelet (PANEL.smeltet)
+export const SMELTET = {
+  titel: 'Pas på kortslutning',
+  tekst: 'Rigtige batterier kan blive så varme, at du brænder dig, og nogle typer kan gå i brand. Forbind aldrig deres to ender med metal.',
 };
 // element: 'lampe' eller 'tråd' (varmetråden)
 export const panelFor = (antal, element = 'lampe', ampere = 0) => (antal > 0 && element === 'tråd' ? (ampere > 0.9 ? 'gløder' : 'mørk') : antal === 0 ? 'tom' : antal === 1 ? 'svag' : antal < BATTERIER ? 'mere' : 'fuld');
@@ -104,6 +114,11 @@ export const KORT = [
     spørgsmål: 'Hvorfor gløder varmetråden, men ikke ledningen?',
     svar: 'I ledningen ligger kobberets atomer i orden, så elektronerne kommer let igennem. I varmetråden støder de ind i atomer hele tiden, og så ryster atomerne mere og mere. Det er varme, og er tråden over ca. 500 grader, kan man se den gløde rødt i mørke.',
   },
+  {
+    id: 'ohm',
+    spørgsmål: 'Hvordan ved vi, at en lang tråd bremser mere?',
+    svar: 'Tyskeren Georg Ohm prøvede tråde med forskellig længde, tykkelse og metal. En kompasnål ved ledningen drejede mere, når der løb mere strøm. I 1827 skrev han reglen i en bog, og ohm er opkaldt efter ham.',
+  },
 ];
 
 // Kortene ved bordet "Derhjemme". Det om stikkontakten er turens (trin 5)
@@ -113,6 +128,11 @@ export const KORT_HJEM = [
     id: 'elbil',
     spørgsmål: 'Hvor mange cyklister skal der til en elbil?',
     svar: 'En kraftig lynlader ved motorvejen kan give en elbil op til 150.000 watt. Det er 1.500 cyklister på én gang. Lader bilen så hurtigt i ti minutter, har den strøm til over 100 kilometer mere.',
+  },
+  {
+    id: 'kwh',
+    spørgsmål: 'Hvad er en kilowatt-time?',
+    svar: 'Det er 1.000 watt i en time, altså ti cyklister, der træder i en time. En familie i et hus bruger typisk ca. 4.500 kilowatt-timer om året. Så skulle fem cyklister træde dag og nat hele året.',
   },
 ];
 
@@ -126,6 +146,7 @@ export const ÆRLIGT = [
   'Elektronerne er tegnet alt for store og alt for hurtige. I en rigtig ledning flytter de sig så langsomt, at det kan tage timer at komme en halv meter.',
   'Inde i ledningen er der tegnet luft mellem atomerne, så man kan se elektronerne. I virkeligheden ligger atomerne helt tæt. "Støder ind i atomerne" er også forenklet: Det, der bremser, er atomernes uorden og rysten.',
   'Lampen følger ikke Ohms lov så pænt som varmetråden. Dens tråd bremser ca. 15 gange mere, når den lyser, end når den er kold.',
+  'Varmetråden smelter her ved 2,2 ampere. Det tal er regnet ud og ikke målt.',
   'Pilen og kuglerne viser elektronernes vej: ud af batteriets minus og ind i plus. På tegninger i skolen går strømmen den anden vej. Det er en aftale fra før, nogen kendte elektronen.',
   'Derhjemme går tiden for hurtigt: En rigtig elkedel er ca. 3 minutter om en kande, og en telefon er mindst en time om at blive ladet op. En rigtig generator spilder også lidt af det, cyklisterne træder, så der skulle nogle flere til.',
   'I stikkontakten går elektronerne frem og tilbage hele tiden. Ved elkedlen er de tegnet, som om de kun løber den ene vej.',

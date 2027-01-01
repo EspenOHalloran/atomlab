@@ -10,7 +10,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { glød } from '../kosmos/faelles.js';
 import { vej, bløde } from '../strom/faelles.js';
-import { BATTERIER, volt, lampeAmpere, lampeKelvin, lampeSkær, ohmsLov, glødFarve, lysFarve, kuglerISekundet } from '../data/volt.js';
+import { BATTERIER, volt, lampeAmpere, lampeKelvin, lampeSkær, ohmsLov, SMELTER, glødFarve, lysFarve, kuglerISekundet } from '../data/volt.js';
 import { TRÅD, U, sætLys, lavMateriale, medTone } from './lys.js';
 import { lavTråd, LÆNGDE } from './traad.js';
 import { lavFirkant } from './firkant.js';
@@ -223,7 +223,7 @@ export function lavBord() {
   let hændelse = () => {};
   let element = 'lampe'; // det, der sidder i kredsen: 'lampe' eller 'tråd'
   let skift = 1; // 0-1: så langt er de nået med at bytte plads. Imens er kredsen åben
-  const strøm = () => (lukket && skift >= 1 ? (element === 'lampe' ? lampeAmpere(volt(rør.length)) : ohmsLov(volt(rør.length), varm.ohm())) : 0);
+  const strøm = () => (lukket && skift >= 1 && !(element === 'tråd' && varm.åben()) ? (element === 'lampe' ? lampeAmpere(volt(rør.length)) : ohmsLov(volt(rør.length), varm.ohm())) : 0);
   // Lampen og stolperne løftes væk, ringene glider til side, og varmetråden sænkes ned (eller omvendt)
   function stilSkift() {
     const t = skift * SKIFT;
@@ -273,6 +273,7 @@ export function lavBord() {
       stykker = ledninger[element];
       skift = 1;
       stilSkift();
+      varm.ny();
       if (ohm !== null) varm.sætOhm(ohm);
       rør = [];
       for (const [i, b] of batterier.entries()) {
@@ -290,6 +291,7 @@ export function lavBord() {
     // Lampen og varmetråden bytter plads
     byt(til) {
       if (til === element) return;
+      if (til === 'tråd') varm.ny();
       element = til;
       stykker = ledninger[element];
       skift = ROLIG ? 1 : 0;
@@ -353,6 +355,7 @@ export function lavBord() {
       if (id.startsWith('batteri')) return batterier[Number(id.slice(7))].g.getWorldPosition(v);
       if (id === 'før' || id === 'efter') return v.copy(ringe[id === 'før' ? 0 : 1].g.position).setY(HØJDE);
       if (id === 'klemme') return v.set(varm.klemmeX(), HØJDE + 1.1, RING.z);
+      if (id === 'ny') return v.set(varm.brudX(), HØJDE, RING.z); // (hullet i tråden, når den er smeltet over)
       if (id === 'mærket') return v.set(LÆNGDE / 2, HØJDE + 1.1, RING.z); // (hvor klemmen skal hen i turens trin 3)
       if (id === 'lampe') return v.copy(TRÅD);
       if (id === 'pil') return v.set(PIL.x + (AA * Math.max(1, rør.length)) / 2 - 0.4, PIL.y, PIL.z);
@@ -381,7 +384,7 @@ export function lavBord() {
       if (tilPlads) this.punkt('plads', felt.position);
     },
     // (et batteri i luften skubber ikke endnu)
-    tilstand: () => ({ antal: rør.length, lukket, volt: volt(rør.filter((i) => batterier[i].t >= 1).length), ampere: strøm(), watt: volt(rør.length) * strøm(), element, bytter: skift < 1, ohm: varm.ohm(), trådKelvin: varm.kelvin(), trådSkær: varm.vist(), firkant: firkant.mål(), kelvin, skær: vist, kæde, flyver: flyver(), talt: ringe.map((r) => r.talt), tændt: ringe.map((r) => r.tændt), skjult: stykker[1].skjult, dæk: stykker[1].dæk, pil: led.map((m) => m.scale.x), sted: batterier.map((b) => b.sted) }),
+    tilstand: () => ({ antal: rør.length, lukket, volt: volt(rør.filter((i) => batterier[i].t >= 1).length), ampere: strøm(), watt: volt(rør.length) * strøm(), element, bytter: skift < 1, ohm: varm.ohm(), trådKelvin: varm.kelvin(), trådSkær: varm.vist(), smelter: varm.smelter(), brudt: varm.brudt(), firkant: firkant.mål(), kelvin, skær: vist, kæde, flyver: flyver(), talt: ringe.map((r) => r.talt), tændt: ringe.map((r) => r.tændt), skjult: stykker[1].skjult, dæk: stykker[1].dæk, pil: led.map((m) => m.scale.x), sted: batterier.map((b) => b.sted) }),
     opdater(dt) {
       ur += dt;
       // Batterierne på vej
@@ -413,7 +416,8 @@ export function lavBord() {
         stilSkift();
       }
       const erLampe = element === 'lampe';
-      varm.opdater(dt, erLampe ? 0 : strøm());
+      if (!erLampe && strøm() > SMELTER && varm.smelt()) hændelse('smelter');
+      if (varm.opdater(dt, erLampe ? 0 : strøm())) hændelse('smeltet');
       // Lampen: Tråden er lidt om at blive varm og lidt længere om at blive kold
       const u = lukket && erLampe && skift >= 1 ? volt(rør.length) : 0;
       ampere = strøm();
