@@ -132,7 +132,7 @@ function frø(s) {
   };
 }
 
-// Bogstaver som små skilte (kanvas). Én tekstur pr. tegn, to materialer (lys og svag). base: bogstavet har basens farve (A, T, G, C og U).
+// Bogstaver som små skilte (kanvas). Én tekstur pr. tegn, to materialer (lys og svag). base: bogstavet har basens farve (A, T, G, C og U), og 'rna' gør de svage lysere.
 // Aminosyrernes bogstaver er de samme tegn (A er også alanin) og er derfor grå. Ingen af dem er hvide: Hvidt gløder til en tåge.
 const SKRIFT = '#c4cee6';
 const skilte = {};
@@ -157,7 +157,7 @@ function skiltMat(tegn, lys, base = false) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false });
-  m.userData.fuld = lys ? 1 : base ? 0.85 : 0.6; // bogstaverne i RNA'et skal kunne læses foran ribosomet
+  m.userData.fuld = lys ? 1 : base === 'rna' ? 0.85 : 0.6;
   skilte[nøgle] = m;
   return m;
 }
@@ -778,7 +778,7 @@ export class ProteinTegning {
           if (!ekstra) skilte.push([b, x, -1.6, 0.6, valgt || ændret, valgt ? 1.5 : 1.15, true]);
         } else if (Math.abs(x) < 9.5 && s === 'oversæt') {
           const læses = kodon === this.k || (this.k === 0 && kodon === 0);
-          skilte.push([b, x, -1.55, 0.6, læses, læses ? 1.25 : 1, true]);
+          skilte.push([b, x, -1.55, 0.6, læses, læses ? 1.25 : 1, 'rna']); // (lysere, så de kan læses foran ribosomet)
         }
       }
       if (iUd) rnaA = glat(this.t * 2 - 1);

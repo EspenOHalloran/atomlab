@@ -27,6 +27,9 @@
 ![Begyndelsen i dag](review-liv/3-i-dag-begyndelsen.jpg)
 ![Telefon og tablet i dag](review-liv/4-i-dag-telefon.jpg)
 
+**Ribosomet før og efter** (1. januar 2027, pc øverst og tablet nederst):
+![Ribosomet før og efter](review-liv/9-ribosomet-foer-og-efter.jpg)
+
 | # | Skærm | Dom | Hvorfor |
 |---|---|---|---|
 | 1 | **Cellen** | **Stort løft** | Glat kugle, 11 ens kapsler, næsten tom, stjerner bagved. En kapsel kan ligge oven på kernen, som man skal trykke på (set på pc, tablet og telefon) |

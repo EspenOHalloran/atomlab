@@ -226,8 +226,8 @@ function stil(o) {
 
 // ---------- Budbringerne ----------
 // Budbringerens egne koordinater: y op fra RNA'et, x = 0 midt over ordet, knæet fremme (z > 0) og armen bagud mod det sted, kæden bygges
-export const KNÆ = new THREE.Vector3(0, 3.75, 0.85);
-export const TOP = new THREE.Vector3(0, 4.9, -2.01); // byggestenen
+const KNÆ = new THREE.Vector3(0, 3.75, 0.85);
+const TOP = new THREE.Vector3(0, 4.9, -2.01); // byggestenen
 const TRÅD = new THREE.Color('#9d86d8').multiplyScalar(0.85); // den ene side af snoningen
 const TRÅD2 = new THREE.Color('#6f7fd0').multiplyScalar(0.85); // den anden
 const TRIN_FARVE = new THREE.Color('#5a5294').multiplyScalar(0.8);
