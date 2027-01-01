@@ -23,3 +23,12 @@ Lavet af `lav_hjem.py` på samme måde: ingen færdige modeller, billeder eller 
 | `hjem-skive.webp` | Termometerets skive fra 20 til 100 grader |
 | `hjem-skitse.webp` | Et prøvebillede af formerne i browseren. Det bruges ikke i programmet, men viser, hvordan trin 5 skal se ud |
 | `hjem-lille.glb`, `hjem-*-lille.webp` | Mindre udgaver til tablet og telefon |
+
+## Spilcomputeren og telefonen (1. januar 2027, til bordet "Derhjemme" i laboratoriet)
+Lavet af `lav_ting.py` på samme måde: ingen færdige modeller, billeder eller teksturer. Spillet på skærmen og telefonens billede tegnes af programmet selv (`js/volt/ting.js`).
+
+| Fil | Hvad |
+|---|---|
+| `ting.glb` | Formerne (12 dele): foden, tårnet, viften, skærmen, tastaturet med musen, stikdåsen med opladeren, ledningen, telefonen og dens holder |
+| `hjem-lampe-spil.webp`, `hjem-lampe-oplader.webp` | Lampens lys på det runde bord med skyggen fra hver af de to ting |
+| `ting-lille.glb`, `hjem-lampe-*-lille.webp` | Mindre udgaver til tablet og telefon |

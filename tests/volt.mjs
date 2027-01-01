@@ -1,9 +1,9 @@
 // Volt og ampere (#volt, docs/plan-volt.md): fysikken og teksterne, turens fem trin med musen og med en finger, at svaret på gættet ikke
-// kan ses, før man har gættet, slutkortet, laboratoriet, bordet med filen holdt tilbage, og at mærkerne står i scenen på telefonen.
+// kan ses, før man har gættet, slutkortet, laboratoriet med begge borde, bordet med filen holdt tilbage, og at mærkerne står i scenen på telefonen.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { SKUBBET } from '../js/data/forloeb/volt.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { BATTERIER, CYKLIST, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor } from '../js/data/volt.js';
+import { BATTERIER, CYKLIST, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor, HJEMME, cyklisterTil } from '../js/data/volt.js';
 import { fastTal } from '../js/data/levende-tal.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
@@ -26,6 +26,9 @@ tjek('teksterne: fem trin, to gæt med korte svar, 20 cyklister er elkedlens 2.0
   SKUBBET.trin.length === 5 && SKUBBET.trin.filter((t) => t.gæt).length === 2 && CYKLIST.antal * CYKLIST.watt === 2000 && Math.round(2000 / 230 * 10) === 87 && FORLØB.includes(SKUBBET) && !forLange.length && ORDBOG.find((o) => o.id === 'modstand').former.includes('ohm') && n.every((i) => PANEL[panelFor(i)])
   && ORDBOG.find((o) => o.id === 'spaending').former.includes('volt') && ORDBOG.find((o) => o.id === 'stroem').former.includes('ampere'), forLange.map((t) => t.id).join());
 
+tjek('derhjemme: Opladeren er en tiendedel cyklist, spilcomputeren 4 og elkedlen 20, og tekstens "ti telefoner" og "200 telefonopladere" passer',
+  JSON.stringify(Object.keys(HJEMME).map(cyklisterTil)) === '[{"antal":1,"andel":0.1},{"antal":4,"andel":1},{"antal":20,"andel":1}]' && CYKLIST.watt / HJEMME.oplader.watt === 10 && HJEMME.elkedel.watt / HJEMME.oplader.watt === 200 && 150000 / CYKLIST.watt === 1500);
+
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
 const fejl = [];
@@ -33,7 +36,7 @@ async function åbn(valg, { sti = '', bryd = null, langsom = null, tur = true } 
   const side = await (await b.newContext({ deviceScaleFactor: 1, ...valg })).newPage();
   side.setDefaultTimeout(15000);
   let bytes = 0, hjem = 0, giv; // (elkedlens filer til trin 5 tælles for sig)
-  side.on('response', (r) => { const fylder = Number(r.headers()['content-length'] ?? 0); if (/billeder\/volt\/hjem/.test(r.url())) hjem += fylder; else if (/billeder\/(volt|strom)\//.test(r.url())) bytes += fylder; });
+  side.on('response', (r) => { const fylder = Number(r.headers()['content-length'] ?? 0); if (/billeder\/volt\/(hjem|ting)/.test(r.url())) hjem += fylder; else if (/billeder\/(volt|strom)\//.test(r.url())) bytes += fylder; });
   side.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   if (!bryd) side.on('console', (m) => { if (['error', 'warning'].includes(m.type())) fejl.push(m.type() + ': ' + m.text()); });
   if (bryd) await side.route(bryd, (r) => r.abort());
@@ -180,8 +183,8 @@ async function pc() {
   await p.click('[data-volt-antal="4"]');
   const fuld = await spol(p, 4);
   await stille(p);
-  tjek('laboratoriet: Med 0 batterier er der hverken lys eller strøm, med 4 er der 6 volt, og panelet siger det samme',
-    tom.antal === 0 && !tom.lukket && tom.ampere === 0 && titel === PANEL.tom.titel && fuld.antal === 4 && fuld.element === 'lampe' && fuld.skær > 0.95 && (await p.textContent('#voltTal')).replace(/\s/g, '').includes('6,0volt'), JSON.stringify([tom.antal, titel, fuld.antal, await p.textContent('#voltTal')]));
+  tjek('laboratoriet: Med 0 batterier er der hverken lys eller strøm, med 4 er der en halv ampere, og panelet siger det samme',
+    tom.antal === 0 && !tom.lukket && tom.ampere === 0 && titel === PANEL.tom.titel && fuld.antal === 4 && fuld.element === 'lampe' && fuld.skær > 0.95 && (await p.textContent('#voltTal')).replace(/\s/g, '').includes('0,5ampere'), JSON.stringify([tom.antal, titel, fuld.antal, await p.textContent('#voltTal')]));
   const f = await plads(p, 3);
   await p.mouse.move(f.x, f.y);
   await p.mouse.down();
@@ -250,6 +253,58 @@ async function telefon() {
   await t.close();
 }
 
+// Laboratoriets andet bord, på telefonen: tingene tændes og slukkes, og man kan gå tilbage til kredsløbet
+async function derhjemme() {
+  const { side: d, hjem } = await åbn(TELEFON, { tur: false });
+  const klar = () => vent(d, () => { atomlabTest.volt.spol(0.1); const h = atomlabTest.volt.hjem(); return h.tilst === 'åben' && h.tæppe === 0 && !['mangler', 'hentes'].includes(h.tingene); });
+  const skjult = (v) => d.evaluate((q) => [...document.querySelectorAll(`#volt [data-volt-ved="${q}"]`)].every((e) => e.offsetParent === null), v);
+  const tekster = async () => (await mærker(d)).map((x) => x.tekst).join(' ').replace(/\s+/g, ' ');
+  const s0 = [await skjult('hjem'), await skjult('kreds')];
+  await d.click('[data-volt-bord="hjem"]');
+  const ude = await klar();
+  await stille(d);
+  const [h0, m0, s1] = [await hjemme(d), await mærker(d), [await skjult('hjem'), await skjult('kreds')]];
+  tjek('derhjemme: Bordet skifter gennem tæppet, elkedlen er slukket med én cyklist, kun dens knapper ses, og filerne fylder højst 0,6 MB i alt',
+    ude && h0.valgt === 'elkedel' && h0.blender && h0.tingene === 'klar' && !h0.tændt && h0.cyklister === 1 && !(await d.evaluate(() => atomlabTest.volt.synlig())) && s0.join() === 'true,false' && s1.join() === 'false,true' && fri(m0) && m0.length === 2 && hjem() > 3e5 && hjem() < 6e5, JSON.stringify([ude, h0, m0, s0, s1, hjem()]));
+  const kn = await plads(d, 'taend');
+  await d.touchscreen.tap(kn.x, kn.y);
+  await spol(d, 12);
+  const h1 = await hjemme(d), t1 = await d.textContent('#voltTal');
+  await stille(d);
+  const kn2 = await plads(d, 'taend');
+  await d.touchscreen.tap(kn2.x, kn2.y);
+  await spol(d, 2.5);
+  const h2 = await hjemme(d);
+  await spol(d, 20);
+  const h3 = await hjemme(d), t3 = await d.textContent('#voltTal');
+  tjek('… knappen tænder og slukker: 20 cyklister og 8,7 ampere, så kører de hjem én ad gangen, den første standser, og vandet køler af',
+    h1.cyklister === 20 && h1.grader === 100 && t1.includes('8,7') && t1.includes('2.000') && !h2.tændt && h2.cyklister > 2 && h2.cyklister < 19 && h2.grader < 95 && h3.cyklister === 1 && h3.fart === 0 && h3.grader === 20 && h3.damp < 0.05 && !/[1-9]/.test(t3), JSON.stringify([h1, t1, h2, h3, t3]));
+  const prøv = async (ting) => {
+    await d.evaluate((x) => document.querySelector(`[data-volt-ting="${x}"]`).click(), ting);
+    await vent(d, (x) => { atomlabTest.volt.spol(0.1); const h = atomlabTest.volt.hjem(); return h.valgt === x && h.tæppe === 0; }, ting);
+    await spol(d, 0.5);
+    const før = { ...await hjemme(d), kontakt: await d.getAttribute('#voltTænd', 'aria-pressed') ?? await d.getAttribute('#voltTænd', 'aria-checked') };
+    await d.evaluate(() => document.getElementById('voltTænd').click());
+    await spol(d, 9);
+    await stille(d);
+    const m = await mærker(d);
+    return { før, h: await hjemme(d), t: await tekster(), fri: fri(m) };
+  };
+  const sp = await prøv('spil'), sk = await plads(d, 'skaerm');
+  await d.touchscreen.tap(sk.x, sk.y);
+  const op = await prøv('oplader');
+  tjek('… spilcomputeren får 4 cyklister og 400 watt, og opladeren en tiendedel cyklist, der triller langsomt, mens telefonen lades',
+    !sp.før.tændt && sp.h.cyklister === 4 && sp.h.watt === 400 && sp.h.grader === 20 && /4 ?cyklister/.test(sp.t) && sp.fri && !op.før.tændt && op.før.kontakt === 'false' && op.h.cyklister === 1 && Math.abs(op.h.watt - 10) < 1e-6 && op.h.fart > 0.5 && op.h.fart < 1 && op.h.procent > 40 && /En tiendedel ?cyklist ?· ?10 ?watt/.test(op.t) && op.fri, JSON.stringify([sp, op]));
+  await d.click('[data-volt-bord="kreds"]');
+  const igen = await vent(d, () => { atomlabTest.volt.spol(0.1); const h = atomlabTest.volt.hjem(); return atomlabTest.volt.synlig() && h.tilst === 'lukket' && h.tæppe === 0 && !h.vist; });
+  await stille(d);
+  await d.evaluate(() => { atomlabTest.volt.vælgBord('hjem'); atomlabTest.volt.startTur(); });
+  await spol(d, 1);
+  const tur = await d.evaluate(() => atomlabTest.volt.synlig() && atomlabTest.volt.trin() === 'volt' && !atomlabTest.volt.hjem().vist);
+  tjek('… tilbage til kredsløbet står bordet der igen, og turen kan startes fra bordet derhjemme', igen && tur, JSON.stringify([igen, tur]));
+  await d.close();
+}
+
 async function nødløsning() {
   // (den langsomme først og alene: Efter 6 sekunder kommer de simple former)
   const { side: la, giv } = await åbn(PC, { langsom: '**/billeder/volt/bord.glb', tur: false });
@@ -278,7 +333,7 @@ async function udenElkedel() {
 
 const kør = (dele) => Promise.all(Object.entries(dele).map(([navn, f]) => f().catch((e) => tjek(`${navn} kørte til ende`, false, e.message.slice(0, 700)))));
 await kør({ pc, telefon, nødløsning });
-await kør({ udenElkedel }); // (for sig, så der højst er fire sider i gang)
+await kør({ udenElkedel, derhjemme }); // (for sig, så der højst er fire sider i gang)
 tjek('ingen fejl i konsollen', fejl.length === 0, [...new Set(fejl)].join('\n').slice(0, 1500));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

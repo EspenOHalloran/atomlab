@@ -10,7 +10,8 @@
 | **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Lavet 1. januar 2027 (status prøve) |
 | **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 |
 | **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-3b.md)) |
-| **4. Laboratoriet** | De to borde, udfordringer, kort og ord | Næste ([prompten](prompt-volt-4.md)). Venter på jeres go |
+| **4a. De to borde** | "Kredsløbet" og "Derhjemme" med elkedel, spilcomputer og oplader, og "sluk" | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4.md)) |
+| **4b. Udfordringerne** | Tre udfordringer, kortslutningen, to kort og ordet i Ordbogen | Næste ([prompten](prompt-volt-4b.md)) |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
 
 ## Valg i PR 1 (valgt af sessionerne, 1-7 godkendt af orkestratoren, kan ændres af jer)
@@ -65,3 +66,16 @@
 7. **Det, man selv finder:** Låget hopper en anelse, når vandet koger.
 
 **Wow-runden (1. januar 2027):** Det første wow er lyset, der vokser frem, mens rækken af cyklister kommer til syne. Ændret undervejs: elektronerne på kobberstrimlerne er en fjerdedel større, skiltet er større, og kameraet starter lidt længere væk og glider ind.
+
+## Valg i PR 4a (valgt af sessionen, kan ændres af jer)
+*PR 4 er delt i to fra starten (orkestratoren 1. januar 2027), fordi PR 3b blev meget stor.*
+1. **Opladeren vises som én cyklist, der triller en tiendedel så hurtigt.** En tiendedel af en figur ville se mærkeligt ud, og det passer med fysikken: samme tryk og en tiendedel af farten er en tiendedel så mange watt.
+2. **Lyset går et øjeblik, når man skifter ting,** i stedet for at tingene løftes væk. Skyggen på bordet er bagt for hver ting, så den kan skiftes i mørket.
+3. **Spilcomputeren har et rigtigt lille spil på skærmen,** der kun kører, når den er tændt.
+4. **Lynladeren til elbilen er et spørgsmål i højre panel** ("Hvor mange cyklister skal der til en elbil?"), ikke en ting på bordet.
+5. **Ud af panelerne:** "Tæt på" er væk (man zoomer med to fingre eller hjulet), og højre panel har to tal (ampere og watt). Volt og ohm står ved tingene i scenen.
+6. **Når man kommer til bordet igen, er tingen slukket,** og vandet er koldt.
+
+**Blender:** Computeren, skærmen, tastaturet, stikdåsen, opladeren, telefonen og deres skygger på bordet. **Koden:** spillet, blæsernes lys og telefonens batteri, fordi de følger strømmen.
+
+**Wow-runden (1. januar 2027):** Wow'et er, når den røde knap går fra én cyklist til 4 eller 20, og blæserne og spillet tænder i mørket. Ændret: Gløden fra blæserne og telefonen var så kraftig, at man hverken kunne se bladene eller procenterne, så den er næsten halveret, og lampen lyser mere på den slukkede ting.

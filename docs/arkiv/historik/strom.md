@@ -1,5 +1,11 @@
 # Historik: Strøm og magneter
 
+## Volt og ampere PR 3b (flyttet 1. januar 2027)
+**Senest lavet (Volt og ampere PR 3b, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Turen "Skubbet, bremsen og watt" er hel med fem trin.
+- **Trin 5 (derhjemme):** Én cyklist af messing står i mørket på 100 watt. Man gætter, hvor mange der skal til en elkedel, og trykker på den røde knap. Så kommer de andre frem bag elkedlen, til der er 20 og 2.000 watt, viseren går mod 100, og tuden damper.
+- **Kernesætningen** er kortet ned: "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." (valgt af orkestratoren, kan ændres af jer). "Hvad betød det?" handler nu om de høje master.
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md). PR 2 og 3a står i [historikken](strom.md).
+
 ## Volt og ampere PR 2 og 3a (flyttet 1. januar 2027)
 **Senest lavet (Volt og ampere PR 3a, 1. januar 2027):** Elkedlen, cyklisten som optrækkeligt legetøj og det runde bord er lavet i Blender (`billeder/volt/lav_hjem.py`). De kan ikke ses i programmet endnu: Koden og trin 5 er PR 3b. Jeres go til PR 3: "Start også forløbet med watt eller hvad der var" (1. januar 2027).
 

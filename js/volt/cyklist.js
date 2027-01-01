@@ -139,16 +139,16 @@ export function lavCyklister({ antal, lys, lampe }) {
       m.onBeforeCompile = (s) => {
         før(s);
         s.vertexShader = s.vertexShader
-          .replace('void main() {', `${LED}\n varying float vSol;\n uniform vec4 uStreg;\n void main() {\n vec3 ledP = position, ledN = normal;\n cyklist( ledP, ledN );`)
+          .replace('void main() {', `${LED}\n varying float vSol;\n uniform vec4 uStreg;\n uniform vec3 uSkygge;\n void main() {\n vec3 ledP = position, ledN = normal;\n cyklist( ledP, ledN );`)
           .replace('#include <color_vertex>', '#include <color_vertex>\n if ( aDel > 0.5 && aDel < 1.5 ) vColor.rgb *= iFarve;')
           .replace('#include <beginnormal_vertex>', 'vec3 objectNormal = ledN;')
-          // Elkedlens skygge: Går linjen til lampen gennem elkedlen? (en keglestub, 6,7 cm bred forneden og 5 foroven)
+          // Elkedlens skygge: Går linjen til lampen gennem elkedlen? (en keglestub, uSkygge i js/volt/ting.js)
           .replace('#include <begin_vertex>', /* glsl */ `vec3 transformed = ledP;
             vec3 pv = ( instanceMatrix * vec4( ledP, 1.0 ) ).xyz, tl = vec3( uStreg.x, uStreg.z, uStreg.w ) - pv;
             float kt = clamp( - dot( pv.xz, tl.xz ) / dot( tl.xz, tl.xz ), 0.0, 1.0 );
             vec3 kq = pv + tl * kt;
-            float kr = mix( 6.9, 5.2, clamp( kq.y / 13.0, 0.0, 1.0 ) );
-            vSol = max( smoothstep( kr - 0.9, kr + 0.9, length( kq.xz ) ), smoothstep( 12.5, 15.0, kq.y ) );`);
+            float kr = mix( uSkygge.x, uSkygge.y, clamp( kq.y / uSkygge.z, 0.0, 1.0 ) );
+            vSol = max( smoothstep( kr - 0.9, kr + 0.9, length( kq.xz ) ), smoothstep( uSkygge.z - 0.5, uSkygge.z + 2.0, kq.y ) );`);
         s.fragmentShader = s.fragmentShader
           .replace('void main() {', `varying float vSyn, vSol;\n void main() {\n ${SYN}`)
           .replace('vec3 lys = uPaere *', 'vec3 lys = mix( 0.06, 1.0, vSol ) * uPaere *');
