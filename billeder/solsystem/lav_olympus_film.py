@@ -13,12 +13,13 @@
 #       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip]     samler klippet (ffmpeg)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
 #
-# Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers HRSC+MOLA (200 m, CC BY-SA 3.0 IGO), og MOLA (463 m, CC0) længst væk.
+# Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers MOLA (463 m, CC0). Prøverne brugte HRSC+MOLA (200 m, CC BY-SA 3.0 IGO) i stedet: OLYMPUS_STOR=hrsc.
 # Højderne er ikke gjort større. Mars' krumning er med. Det, der er tilføjet, står i planen under "Målt og tilføjet".
 import json, math, os, subprocess, sys, time
 import numpy as np
 from scipy import ndimage as nd
 from scipy.interpolate import CubicSpline, RectBivariateSpline
+from olympus_film_data import STOR
 from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, bevægelse, færdig, kamera_akser, læg_sammen, stråler
 
 HER = os.path.dirname(os.path.abspath(__file__))
@@ -51,12 +52,12 @@ RUTE = ('caldera_morgen', 72, [
 ])
 
 
-def ydre(D):  # HRSC+MOLA i midten og MOLA udenom, 400 m mellem punkterne, 1.640 × 1.640 km
+def ydre(D):  # MOLA (og HRSC+MOLA i midten, hvis STOR er 'hrsc'), 400 m mellem punkterne, 1.640 × 1.640 km
     f = D + '/ydre.npy'; n = 4097; px = .4
     x0, y0 = -134.0 * K - n * px / 2, 18.4 * K + n * px / 2
     if not os.path.exists(f):
         b, l = Kort(None, x0, y0, px).grader(np.arange(n), np.arange(n)); ud = None
-        for navn in ('mola', 'hrsc'):
+        for navn in ('mola', 'hrsc') if STOR == 'hrsc' else ('mola',):
             z = np.load(f'{D}/{navn}.npz'); a = z['a'][0].astype(np.float32); t = z['t']
             if navn == 'hrsc':
                 a = nd.gaussian_filter(a, .8)
@@ -71,11 +72,11 @@ def ydre(D):  # HRSC+MOLA i midten og MOLA udenom, 400 m mellem punkterne, 1.640
     return Kort(np.load(f), x0, y0, px)
 
 
-def fint(D, navn, b, l):  # 20 m: HRSC+MOLA nederst og CTX-kortet oven på (blød kant på 3 km)
+def fint(D, navn, b, l):  # 20 m: MOLA (STOR) nederst og CTX-kortet oven på (blød kant på 3 km)
     f = f'{D}/fint_{navn}.npy'; px = .02
     x0, y0 = round(l * K / px) * px - (G / 2 + .5) * px, round(b * K / px) * px + (G / 2 + .5) * px
     if not os.path.exists(f):
-        z = np.load(D + '/hrsc.npz'); a = z['a'][0].astype(np.float32); t = z['t']; i = np.arange(G + 1)
+        z = np.load(f'{D}/{STOR}.npz'); a = z['a'][0].astype(np.float32); t = z['t']; i = np.arange(G + 1)
         bb, ll = Kort(None, x0, y0, px).grader(i, i); r = (bb - t[2]) / t[3] - .5; c = (ll - t[0]) / t[1] - .5
         r0, c0 = int(r.min()) - 4, int(c.min()) - 4; q = a[r0:int(r.max()) + 6, c0:int(c.max()) + 6]
         h = RectBivariateSpline(np.arange(q.shape[0]), np.arange(q.shape[1]), q, kx=3, ky=3, s=0)(r - r0, c - c0).astype(np.float32)
