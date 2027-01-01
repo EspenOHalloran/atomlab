@@ -70,7 +70,7 @@ const skilte = await s.evaluate(() => {
   });
   return ud;
 });
-tjek('de ti skilte er tegnet skarpt (192 punkter høje), er ikke trukket skæve, og al teksten er inden for lærredet', skilte.length === 10 && skilte.every((x) => x.høj === 192 && x.skæv < 0.01 && x.kant === 0 && x.inde > 3000), JSON.stringify(skilte));
+tjek('de tolv skilte er tegnet skarpt (192 punkter høje, 300 med to linjer), er ikke trukket skæve, og al teksten er inden for lærredet', skilte.length === 12 && skilte.filter((x) => x.høj === 300).length === 2 && skilte.every((x) => [192, 300].includes(x.høj) && x.skæv < 0.01 && x.kant === 0 && x.inde > 3000), JSON.stringify(skilte));
 tjek('tabletten henter kun de små udgaver, og de fylder højst 0,6 MB', har(await navne(tablet.side)) && tablet.hentet.includes('batteri-lille.glb') && tablet.hentet.every((n) => n === 'bord-blender.js' || /-lille\./.test(n)) && tablet.bytes() <= 6e5, JSON.stringify([tablet.hentet, tablet.bytes()]));
 await Promise.all([gammel.luk(), tablet.luk()]);
 

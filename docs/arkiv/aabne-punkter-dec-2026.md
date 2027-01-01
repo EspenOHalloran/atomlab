@@ -2,6 +2,13 @@
 
 *Flyttet ordret fra [lige-nu/aabne-punkter.md](../lige-nu/aabne-punkter.md) 26. december 2026. Links er skrevet, som de stod dér. Ældre punkter står i [aabne-punkter-nov-2026.md](aabne-punkter-nov-2026.md).*
 
+## Løst 2. januar 2027 (Batteriet · Skiltene om køen på telefonen)
+*Punkterne er flyttet ordret, med løsningen først.*
+- **Løst:** Genskabt i normal fart i trin 1, trin 2 (390×844) og laboratoriet. Skiltene voksede om deres midte, så der ikke var bredde til begge. På telefonen står "Plads længere inde" nu i to linjer, og skiltene holdes fri af hinanden, af grafen og af kanten (`telefonSkilte` i `js/batteri.js`). I trin 1 og 2 står de ikke på telefonen. Testen `batteri-forloeb` fejler uden rettelsen.
+- **Skiltene om køen ligger oven i hinanden på telefonen** (Batteriet, trin 1, set 29. december 2026 på 844×390, 667×375 og 390×844): "Kø ved kanten" og "Plads længere inde →" dækker hinanden, og på 390×844 går det sidste ud over kanten. Set, mens testen spolede tiden, ikke tjekket i normal fart.
+- **Løst, testens svaghed:** Nødløsningens ur får 60 s i de prøver, der handler om bordet fra Blender (`godTid`, som i `batteri-blender`). Med en model, der er 8 s undervejs, fejler den gamle test, og den nye består. Mangler modellen, fejler den nye, som den skal.
+- **`strom-blender`** (23. december 2026): fejlede én gang sammen med tre andre tests, fordi fire sider startede på én gang og modellen var over 6 sekunder om at komme frem (så kommer det gamle bord, som det skal). Alene består alle 12 tjek, og ventetiden er ca. 1 sekund. Sker det igen, så åbn siderne to ad gangen. *Skete igen samme dag (Ørsted Ø6), da den kørte samtidig med `--ændret`: siden gik ned med en fejl. Alene bestod alle 12 lige efter.*
+
 ## Løst 29. december 2026 (Småting · Kendte fejl)
 *Punkterne er flyttet ordret, med løsningen først.*
 - **Løst:** Var allerede rettet 26. december (PR #1154, se nedenfor), og linjen kom tilbage. Set efter i trin 1 og 2 på 1440×900, 1920×1080, 1280×800, 800×1280, 844×390, 667×375 og 390×844: Skiltet er frit i alle.
