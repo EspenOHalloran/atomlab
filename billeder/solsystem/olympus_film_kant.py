@@ -17,7 +17,7 @@ import olympus_film_sten as st
 from olympus_film_scene import K, R as R_, Luft, Ramme, Skygge, færdig, kamera_akser, læg_sammen, stråler
 from olympus_film_sten import N, VIND, Felt, Nær, _driver, _kant, _slå, _støj, _trin, antal_over
 
-STED = (17.72596, -133.38620)  # kanten. Jorden stiger ca. 5 grader op mod den, så dybet er skjult, til der er ca. 15 m tilbage, og falder 28 grader de første 30 m og 37 grader over 60 m (CTX og HiRISE)
+STED = (17.72596, -133.38620)  # kanten. Jorden stiger ca. 5 grader op mod den, så dybet er skjult, til der er ca. 15 m tilbage, og falder ca. 28 grader de første 30 m og i snit 38 grader over 60 m (CTX og HiRISE)
 KOMPAS = 0
 FELTER = (.01, .06, .6)       # m mellem punkterne: 82 m, 490 m og 4,9 km
 SOL = (73, 13)                # kompas og højde. 4 grader højere end i prøve 2, for jorden hælder væk fra Solen før kanten
@@ -161,7 +161,7 @@ class Kant(Nær):
             r, c = ry - yy - .5, rx + xx / cb - .5; r0, r1, c0, c1 = max(0, int(r.min()) - 3), min(Z.shape[0], int(r.max()) + 4), max(0, int(c.min()) - 3), min(Z.shape[1], int(c.max()) + 4); w = np.asarray(Z[r0:r1, c0:c1]).astype(np.float32)[::-1]; return RectBivariateSpline(-(np.arange(r0, r1)[::-1]).astype(float), np.arange(c0, c1).astype(float), w, kx=3 if w.shape[0] < 1500 else 1, ky=3 if w.shape[0] < 1500 else 1, s=0)(-r, c)
         b = b or bane(); n = len(b['s']); s.b = b; r = math.radians(KOMPAS); frem, højre = np.array([math.sin(r), math.cos(r)]), np.array([math.cos(r), -math.sin(r)]); side = np.cumsum(b['fart'] * np.sin(np.radians(b['kurs']))) * (b['s'][1] - b['s'][0]) / b['fart'][1]; side -= np.interp(0, b['s'], side); xy = b['s'][:, None] * frem + side[:, None] * højre
         s.F = [Jord(frem * m, d, land, hr) for d, m in zip(FELTER, (8, 130, 1500))]; A = s.F[0]; s.ur('jorden')
-        # Højden: jorden set over ca. 5 m (ikke hver lille bule), og efter kanten dykker kameraet blødt (til 23 grader), så væggen (ca. 37 grader) falder væk under det
+        # Højden: jorden set over ca. 5 m (ikke hver lille bule), og efter kanten dykker kameraet blødt (til 23 grader), så væggen (ca. 38 grader) falder væk under det
         ss = np.arange(b['s'][0] - 12, b['s'][-1] + 12, .25); pp = ss[:, None] * frem + np.interp(ss, b['s'], side)[:, None] * højre; g0 = _hent(A.H, A.x0, A.y0, A.d, pp[:, 0], pp[:, 1]); from scipy import ndimage as nd
         g = nd.gaussian_filter1d(g0, 2.6 / .25); w = np.clip((ss + 5) / 22, 0, 1); w = w * w * (3 - 2 * w); hæld = np.gradient(g, .25) * (1 - w) + w * -math.tan(math.radians(23)); z = g[0] + np.concatenate([[0], np.cumsum(.5 * (hæld[1:] + hæld[:-1]) * .25)]); z = nd.gaussian_filter1d(z, 1.5 / .25); z = np.interp(b['s'], ss, z) + b['højde']
         s.kam = [(np.array([*xy[i], z[i]]), kamera_akser(b['kompas'][i], b['vinkel'][i], b['kræng'][i]), b.get('fov', 66)) for i in range(n)]; fri = z - np.interp(b['s'], ss, g0); print('over jorden: %s m' % ' '.join(f'{v:.1f}' for v in fri[::12]), f'mindst {fri.min():.2f}'); s.fri = fri

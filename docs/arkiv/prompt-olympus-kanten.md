@@ -4,7 +4,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-kanten` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus Mons: ud over kanten". Ret kun `docs/`, `billeder/solsystem/` og prøvefilerne.
 
-**Læs først:** "Prøve 2, del B" og "Sådan laves det igen" i [plan-olympus-film.md](plan-olympus-film.md), koden i `olympus_film_sten.py` og det, den bruger i `olympus_film_scene.py` og `olympus_film_blender.py`. [erfaringer/blender.md](erfaringer/blender.md) kun med `grep`.
+**Læs først:** "Prøve 2, del B" og "Sådan laves det igen" i [plan-olympus-film.md](../plan-olympus-film.md), koden i `olympus_film_sten.py` og det, den bruger i `olympus_film_scene.py` og `olympus_film_blender.py`. [erfaringer/blender.md](../erfaringer/blender.md) kun med `grep`.
 
 **Lav ét klip på ca. 6 sekunder (1920 × 1080, 24 billeder i sekundet):** Kameraet flyver lavt (1-2 m) over stenene mod calderaens kant, passerer kanten, og dybet åbner sig nedenunder. Morgenlys som i prøve 2. Det skal føles som en fugl: en rolig, blød bane uden ryk, og kanten skal komme som en overraskelse.
 

@@ -85,6 +85,17 @@
 - **Kanter mellem land og land:** Skriv afstanden ud som en AOV (så blandes den over pixlen ligesom farven), og bland luften for den nærmeste og den fjerneste nabo efter den. Det er gratis i forhold til dobbelt opløsning.
 - **Ændres en fælles funktion (`læs_pas`, `læg_sammen`, `materiale`), så regn ét billede af hver scene, der bruger den.** Åbningen var gået i stykker, og det ses ikke i de automatiske tests.
 
+## Flyvetur over jord og kant (Olympus Mons, prøve 3, 1. januar 2027, `olympus_film_kant.py` og `olympus_film_hirise.py`)
+- **Led altid efter finere data i det arkiv, der allerede er åbent, før du finder på detaljer.** HiRISE (0,25-0,5 m) lå ved siden af CTX i `astrogeo-ard` som CC0. Syv strimler i 1 m blev hentet på 16 sekunder, fordi filerne har færdige, små udgaver (`out_shape` i rasterio).
+- **Solens retning i et foto skal regnes ud fra årstid (Ls) og klokkeslæt i beskrivelsen,** ikke gættes ud fra højdekortet. Gættet var forkert med op til 29° i de dårlige strimler.
+- **Hvor det fine højdekort mangler, har det grove kort falske, bløde buler.** Glat dem væk, og lad fotoet give formerne.
+- **Lad landet lave overraskelsen:** Søg i højdekortet efter et sted, hvor jorden stiger mod kanten. 30 m til siden gjorde hele forskellen.
+- **Ét stort, fast felt langs banen** (1 cm, 82 m) er enklere end et, der følger med, og intet kan hoppe. Vælg stenene efter det nærmeste kamera på hele banen.
+- **Mange sten som én punktsky** (geometri-noder, `Instance on Points`), og slå bevægelse fra for alt undtagen kameraet. Så koster Blenders sløring højst ca. 20 %.
+- **En kort lukker (0,25) og rolig drejning** holder det fjerne skarpt. 10° i sekundet med lukker 0,35 gav ca. 4 pixel sløring på hele bunden (regnet ud).
+- **Giv et fint felt den samme farve som det grove i kanten,** ellers ses et lige hjørne på bunden.
+- **Mål lysstyrken i det billede, der skal se rigtigt ud** (her billede 100), ikke i det første. Det var mørkt og gjorde resten for lyst.
+
 ## Volt og ampere (31. december 2026)
 - **Lyset som hovedperson:** Ét bagt lag for pæren og ét for natten, som ganges med hver sin farve i browseren. Så kan lampen gå fra glød til klart lys uden en ny lampe eller nye skygger.
 - **"Næsten sort" skal stadig have former.** Med for lidt nattelys så ét batteri ud som en fejl. Et svagt, koldt lys gør forskellen til fire batterier større, ikke mindre.
