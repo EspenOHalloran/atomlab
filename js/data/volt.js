@@ -10,6 +10,9 @@ const ELEKTRON = 1.602177e-19; // elektronens ladning (coulomb)
 export const volt = (antal) => antal * PR_BATTERI;
 export const kuglerISekundet = (ampere) => ampere / (ELEKTRON * KUGLE);
 
+// Trin 5: En voksen i god form kan træde ca. 100 watt i en time, og elkedlen er på 2.000 watt (faktafilens afsnit 3)
+export const CYKLIST = { watt: 100, antal: 20 };
+
 // Lampen: en pære til 6 volt og 0,5 ampere. Glødetråden bremser mere, jo varmere den er, så strømmen følger ikke Ohms lov med ét fast
 // tal: Den vokser ca. som volt i 0,55, og temperaturen (kelvin) som volt i 0,42 (skøn, tabellen i faktafilens afsnit 2)
 export const LAMPE = { volt: 6, ampere: 0.5, kelvin: 2700, stue: 293 };
@@ -92,6 +95,7 @@ export const KORT = [
 export const MERE = [
   'Én kugle i ledningen er en milliard milliarder elektroner. Ved 1 ampere kommer der lidt over seks kugler forbi hvert sekund.',
   'Varmetråden er en blanding af jern, chrom og aluminium. Den slags sidder i mange brødristere, fordi den bremser næsten det samme, når den er kold, og når den gløder.',
+  'Elektronerne skal have en vej ud og en vej tilbage. Derfor har et batteri to ender, og et stik til stikkontakten har mindst to ben. Er ledningen klippet over ét sted, stopper det hele, som en cykelkæde, der er knækket.',
   'Volt er opkaldt efter italieneren Alessandro Volta, der i 1800 fortalte om det første rigtige batteri. Ampere er opkaldt efter franskmanden André-Marie Ampère.',
 ];
 export const ÆRLIGT = [
@@ -99,5 +103,7 @@ export const ÆRLIGT = [
   'Inde i ledningen er der tegnet luft mellem atomerne, så man kan se elektronerne. I virkeligheden ligger atomerne helt tæt. "Støder ind i atomerne" er også forenklet: Det, der bremser, er atomernes uorden og rysten.',
   'Lampen følger ikke Ohms lov så pænt som varmetråden. Dens tråd bremser ca. 15 gange mere, når den lyser, end når den er kold.',
   'Pilen og kuglerne viser elektronernes vej: ud af batteriets minus og ind i plus. På tegninger i skolen går strømmen den anden vej. Det er en aftale fra før, nogen kendte elektronen.',
+  'I turens sidste trin koger vandet på få sekunder. En rigtig elkedel er ca. 3 minutter om en kande. En rigtig generator spilder også lidt af det, cyklisterne træder, så der skulle nogle flere til.',
+  'I stikkontakten går elektronerne frem og tilbage hele tiden. Ved elkedlen er de tegnet, som om de kun løber den ene vej.',
   'Rigtige batterier bliver lidt trætte, når de arbejder, og giver så lidt mindre end 1,5 volt hver.',
 ];

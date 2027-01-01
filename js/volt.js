@@ -1,5 +1,5 @@
 // Volt og ampere (#volt, docs/drejebog-volt.md og docs/plan-volt.md): første del i verdenen Elektricitet. Turen "Skubbet, bremsen og
-// watt" (trin 1-4, trin 5 kommer i PR 3) og et lille laboratorium med det samme bord. Bordet i 3D står i js/volt/bord.js (de faste former fra
+// watt" (trin 1-4 ved bordet og trin 5 med elkedlen og cyklisterne, js/volt/hjem.js) og et lille laboratorium med bordet. Bordet i 3D står i js/volt/bord.js (de faste former fra
 // Blender i js/volt/bord-blender.js, varmetråden i js/volt/traad.js, firkanten i js/volt/firkant.js, turen ind i ledningen i js/volt/inde.js og
 // lyset i js/volt/lys.js), fysikken og panelets tekster i js/data/volt.js og turens tekster i
 // js/data/forloeb/volt.js. Man trykker på et batteri eller trækker det hen i røret, og man trykker på ringene for at tænde og slukke dem.
@@ -13,12 +13,13 @@ import { lukHvorfor, visHvorfor } from './lag.js';
 import { tagVentForløb } from './gaa.js';
 import { startForløb, stopForløb, starterSelv, kørerForløb, forløbVenter, forløbFase, forløbRørt, forløbTest, forløbFokus, tegnForløb, lavTurKnap } from './forloeb.js';
 import { SKUBBET } from './data/forloeb/volt.js';
-import { BATTERIER, OHM, PANEL, KORT, MERE, ÆRLIGT, panelFor, volt, ohmsLov } from './data/volt.js';
+import { BATTERIER, CYKLIST, OHM, PANEL, KORT, MERE, ÆRLIGT, panelFor, volt, ohmsLov } from './data/volt.js';
 import { lavRytme, fastTal, sætLevende } from './data/levende-tal.js';
 import { lavBord, RØR, PLADS, HØJDE, RING } from './volt/bord.js';
 import { TRÅD } from './volt/lys.js';
 import { lavInde } from './volt/inde.js';
 import { lavHentBord } from './volt/hent-bord.js';
+import { lavHjem } from './volt/hjem.js';
 import { lavKontakt } from './kontakt.js';
 import { visSti } from './sti.js';
 
@@ -38,6 +39,8 @@ let prøvet = false; // man har rørt et batteri i laboratoriet: Så er den gule
 let tæt = null; // kontakten "Tæt på ringene"
 let flade = null; // kontakten "Firkanten"
 let inde = null; // turen ind i ledningen
+let hjem = null; // elkedlen og cyklisterne (trin 5)
+let ro = 0; // sekunder i ro i trin 4, før elkedlens shadere laves
 let kig = null; // { ur }: turen ind i ledningen starter af sig selv i trin 3, når varmetråden står der
 let drej = null; // kameraets sving
 let timere = [];
@@ -64,6 +67,7 @@ export function lav() {
   verden.scene.add(bord.gruppe);
   hentBord = lavHentBord({ gruppe: bord.gruppe, aktiv: () => aktiv, klæd: (pynt) => bord.klæd(pynt), vis: () => { bord.gruppe.visible = true; } });
   inde = lavInde({ bord: bord.gruppe, tilbage: vedBordet });
+  hjem = lavHjem({ bord: bord.gruppe, aktiv: () => aktiv, fremme: vedElkedlen });
   const mærke = (id, klasse, html) => {
     const m = Object.assign(document.createElement('p'), { className: `volt-mærke ${klasse}`, innerHTML: html, hidden: true });
     $('voltVindue').append(m);
@@ -79,6 +83,9 @@ export function lav() {
   mærke('fa', 'volt-side volt-ampere', '<b></b>');
   mærke('fw', 'volt-watt', '<b></b>');
   mærke('inde', 'volt-inde', '<b></b>');
+  mærke('cyklist', 'volt-side', `<b>${CYKLIST.watt} watt</b>`);
+  mærke('taend', '', 'Elkedel <span>tryk</span>');
+  mærke('tael', 'volt-tael', '<b></b><i></i>·<b></b><i>watt</i>');
   tæt = lavKontakt($('voltTæt'));
   $('voltTæt').addEventListener('click', () => { lyd.klik(); tæt.sæt(!tæt.til); tilSted(labSted()); });
   flade = lavKontakt($('voltFlade'));
@@ -134,6 +141,7 @@ export function start() {
 export function stop() {
   stopForløb(); // kalder DEL.slut
   inde.stop({ stille: true });
+  hjem.luk({ stille: true });
   kig = null;
   aktiv = false;
   hentBord.luk();
@@ -158,6 +166,17 @@ function opdater(dt) {
     return tegnMærker();
   }
   drejKamera(dt);
+  hjem.opdater(dt);
+  if (hjem.åben()) {
+    // Bordet står stille, mens man er ved elkedlen
+    if (!nået && hjem.færdig()) nået = { ur: 0 };
+    if (nået) nået.ur += dt;
+    hjem.vink(hjem.klar() && !hjem.tændt() && forløbVenter());
+    return tegnMærker();
+  }
+  // Trin 4: Elkedlen gøres klar, mens intet bevæger sig
+  ro = trin === 'watt' && !drej && !bord.tilstand().flyver ? ro + dt : 0;
+  if (ro > 1) hjem.forbered();
   // Batterierne lægger sig ét ad gangen, til der er så mange, som man har valgt
   if (mål !== null && !træk) {
     målUr -= dt;
@@ -192,11 +211,12 @@ function opdater(dt) {
 
 // ---------- Kameraet ----------
 // Bordet ses forfra og lidt oppefra. "Ringe" går tættere på ledningen og lampen. På en høj og smal skærm står kameraet højere oppe
-const VINKEL = { hele: [0.04, 0.4], ringe: [0.02, 0.2], traad: [0.03, 0.3], firkant: [0.03, 0.26], watt: [0.04, 0.36] };
+const VINKEL = { hele: [0.04, 0.4], ringe: [0.02, 0.2], traad: [0.03, 0.3], firkant: [0.03, 0.26], watt: [0.04, 0.36], hjem: [0.03, 0.36] };
 const STEDER = {
   hele: [[-13.3, 0, 5], [13.3, 0, 5], [-13.3, HØJDE, RING.z], [13.3, HØJDE, RING.z], [0, 12.2, RING.z], [-8.4, 0, 11.4], [9, 0, 11.4]],
   traad: [[-12.4, 0.6, RING.z + 3], [12.4, 0.6, RING.z + 3], [-12, 7.6, RING.z], [12, 7.6, RING.z]],
   watt: [[-13.3, 0, 5], [13.3, 0, 5], [0, 13, RING.z], [-8.4, 0, 11.4], [9, 0, 11.4]],
+  hjem: [[-14.6, 0, 0], [14.6, 0, 0], [0, 0, 15], [-9, 0, 12.6], [9, 0, 12.6], [0, 17.2, 0], [9.5, 18, 0]],
   firkant: [[-9.5, 1.6, RING.z], [9.5, 1.6, RING.z], [-6, 13.2, RING.z], [6, 13.2, RING.z]],
   ringe: [[-RING.x - 2.4, 1.4, RING.z], [RING.x + 2.4, 1.4, RING.z], [-RING.x - 2, 6.6, RING.z], [RING.x + 2, 6.6, RING.z], [0, 11.6, RING.z]],
 };
@@ -283,7 +303,24 @@ function vedBordet() {
   fokusPå({ mål: s.mål, kasse: s.kasse });
 }
 
+// Tæppet er gået op, og elkedlen er fremme: Kameraet stiller sig lidt længere væk og glider ind
+function vedElkedlen() {
+  if (!aktiv) return;
+  const s = sted('hjem');
+  verden.styring.target.copy(s.mål);
+  ret(s);
+  fokusPå({ mål: s.mål, kasse: s.kasse, blødt: false });
+  if (!ROLIG) {
+    verden.kamera.position.lerp(s.mål, -0.14);
+    fokusPå({ mål: s.mål, kasse: s.kasse });
+  }
+  tegnForløb();
+}
+
 // ---------- Handlingerne ----------
+function tændElkedlen() {
+  if (hjem.tænd()) lyd.tændes();
+}
 function kigInd() {
   kig = null;
   if (inde.kører() || bord.element() !== 'tråd' || bord.bytter()) return;
@@ -349,6 +386,7 @@ function forfra() {
 // ---------- Træk og tryk i 3D ----------
 // Det, man kan tage fat i lige nu
 function ting() {
+  if (trin === 'hverdag') return hjem.klar() && !hjem.tændt() ? ['taend'] : [];
   if (!hentBord.klar() || mål !== null || inde.kører() || bord.bytter()) return [];
   const { sted: st } = bord.tilstand();
   const løse = st.map((s, i) => (s === 'bord' ? `batteri${i}` : null)).filter(Boolean);
@@ -373,7 +411,7 @@ function påFladen(x, y) {
   return [THREE.MathUtils.clamp(o.x + d.x * k, -15, 15), THREE.MathUtils.clamp(o.z + d.z * k, -3, 13)];
 }
 function afstandTil(id, x, y) {
-  const c = bord.punkt(id, tV).clone();
+  const c = (id === 'taend' ? hjem : bord).punkt(id, tV).clone();
   let bedst = Infinity;
   for (const k of id.startsWith('batteri') ? [-2.2, -1.1, 0, 1.1, 2.2] : [0]) {
     const p = påSkærm(tV2.copy(c).setX(c.x + k));
@@ -404,7 +442,7 @@ function lavTræk() {
       if (a < FANG && (!bedst || a < bedst.a)) bedst = { id, a };
     }
     // Et tryk på ringens tal eller på batteriets navn tæller som et tryk på tingen
-    for (const id of ['før', 'efter', 'klemme']) if (ting().includes(id) && iMærke(mærker.get(id), h)) bedst = { id, a: 0 };
+    for (const id of ['før', 'efter', 'klemme', 'taend']) if (ting().includes(id) && iMærke(mærker.get(id), h)) bedst = { id, a: 0 };
     if (bord.næste() >= 0 && ting().includes(`batteri${bord.næste()}`) && iMærke(mærker.get('batteri'), h)) bedst = { id: `batteri${bord.næste()}`, a: 0 };
     if (!bedst) return;
     h.stopPropagation(); // (kameraet må ikke dreje med)
@@ -451,6 +489,7 @@ function lavTræk() {
       slip(slags === 'pointerup');
       if (slags === 'pointercancel' || flyttet) return;
       if (kørerForløb()) forløbRørt();
+      if (id === 'taend') return tændElkedlen();
       if (id === 'lampe') { bord.ryst(); lyd.tik(); return; }
       if (id === 'før' || id === 'efter') return trykRing(id);
       prøvet = true;
@@ -482,7 +521,7 @@ function vinkVed() {
 }
 
 // ---------- Mærkerne i scenen ----------
-const [mPil, mFør, mEfter, mBat, mLampe, mKlem, mFv, mFa, mFw] = Array.from({ length: 9 }, () => new THREE.Vector3()); // mærkernes steder (genbruges hvert billede)
+const [mPil, mFør, mEfter, mBat, mLampe, mKlem, mFv, mFa, mFw, mCyk, mTænd] = Array.from({ length: 11 }, () => new THREE.Vector3()); // mærkernes steder (genbruges hvert billede)
 const kort2 = (x, d) => String(Number(x.toFixed(d))).replace('.', ',');
 const STEDNAVN = ['', '1 Kobber: atomer i orden', '2 Varmetråd: atomer i uorden'];
 const voltTekst = (v) => `${String(v).replace('.', ',')} volt`;
@@ -491,7 +530,8 @@ function tegnMærker() {
   const slut = $('volt').classList.contains('fl-slut-kort');
   const t = bord.tilstand();
   const iLedning = inde.kører();
-  const klar = hentBord.klar() && !slut && !iLedning;
+  const klar = hentBord.klar() && !slut && !iLedning && !hjem.åben();
+  const ved = hjem.klar() && !slut && hjem.tilstand().tæppe < 0.5; // (ved elkedlen)
   const tråd = t.element === 'tråd' && !t.bytter;
   const fk = t.firkant.syn > 0.6 && t.firkant.h > 0.5 && t.firkant.b > 0.3;
   const fo = bord.firkant;
@@ -508,6 +548,8 @@ function tegnMærker() {
     ['fa', klar && fk, fo.punkt(0.5, 0, mFa).setY(mFa.y - 0.35), 1],
     ['fw', klar && fk, fo.punkt(0.5, 1, mFw).setY(mFw.y + 0.25), -1],
     ['batteri', klar && !træk && !(lab && tæt.til) && (trin === 'volt' || trin === 'watt' || lab) && bord.næste() >= 0 && !t.flyver, bord.næste() >= 0 ? bord.punkt(`batteri${bord.næste()}`, mBat).addScaledVector(op, -1.62) : mBat, 1],
+    ['cyklist', ved && !hjem.tændt(), hjem.punkt('cyklist', mCyk), -1],
+    ['taend', ved && !hjem.tændt() && forløbVenter(), hjem.punkt('taend', mTænd).setY(mTænd.y + 2.3), -1],
     ['lampe', klar && trin === 'volt', mLampe.set(TRÅD.x + 3.4, TRÅD.y + 1.6, TRÅD.z), 0],
   ];
   const skriv = (id, tekst) => { const b = mærker.get(id).querySelector('b'); if (b.textContent !== tekst) b.textContent = tekst; };
@@ -528,6 +570,14 @@ function tegnMærker() {
   if (hvor) {
     skriv('inde', STEDNAVN[hvor]);
     mi.style.transform = `translate(${Math.round((vindue.width - mi.offsetWidth) / 2)}px, 10px)`;
+  }
+  // Ved elkedlen tæller skiltet cyklisterne (kun cifrene skifter, stilguiden A10)
+  const mt = mærker.get('tael');
+  mt.hidden = !(ved && hjem.tændt());
+  if (!mt.hidden) {
+    const { cyklister, watt } = hjem.tilstand();
+    [cyklister, cyklister === 1 ? 'cyklist' : 'cyklister', watt.toLocaleString('da-DK')].forEach((x, i) => { const e = mt.children[i]; if (e.textContent !== String(x)) e.textContent = x; });
+    mt.style.transform = `translate(${Math.round((vindue.width - mt.offsetWidth) / 2)}px, 10px)`;
   }
   mærker.get('batteri').querySelector('span').hidden = lab && prøvet;
   for (const [id, vis, p3, side] of liste) {
@@ -588,7 +638,8 @@ function trinStart(id, opsæt) {
   rydBeskeder();
   slip();
   inde.stop({ stille: true });
-  bord.gruppe.visible = hentBord.klar();
+  if (id !== 'hverdag') hjem.luk();
+  bord.gruppe.visible = hentBord.klar() && !hjem.klar();
   kig = null;
   mål = null;
   målUr = 0;
@@ -596,6 +647,7 @@ function trinStart(id, opsæt) {
   trin = id;
   bord.firkant.vis(id === 'watt', id !== 'watt');
   if (id !== 'volt') inde.forbered(() => aktiv); // (i ro og i god tid før trin 3)
+  if (id === 'ohm' || id === 'watt') hjem.hent(); // (i god tid før trin 5)
   opsæt();
 }
 
@@ -655,10 +707,18 @@ const DEL = {
       færdig: () => Boolean(nået) && nået.ur > 3.6,
       visMig: () => { mål = BATTERIER; },
     },
+    hverdag: {
+      start: () => trinStart('hverdag', () => hjem.åbn()),
+      knapper: [{ id: 'taend', tekst: 'Tænd elkedlen', gør: () => tændElkedlen(), aktiv: () => hjem.klar() && !hjem.tændt() }],
+      mærke: '2.000 watt',
+      færdig: () => Boolean(nået) && nået.ur > 0.6,
+      visMig: () => tændElkedlen(),
+    },
   },
   fokus: (navn) => {
     if (inde.kører()) return null; // (kameraet er inde i ledningen)
-    const s = sted(navn && STEDER[navn] ? navn : 'hele');
+    if (hjem.åben() && !hjem.klar()) return null; // (tæppet er på vej op)
+    const s = sted(hjem.klar() ? 'hjem' : navn && STEDER[navn] ? navn : 'hele');
     bord.tætPå(navn === 'ringe' || navn === 'traad');
     retBlødt(s);
     return { mål: s.mål, kasse: s.kasse };
@@ -674,6 +734,7 @@ const DEL = {
     mål = null;
     rydTimere();
     inde.stop({ stille: true });
+    hjem.luk({ stille: !aktiv });
     bord.gruppe.visible = aktiv && hentBord.klar();
     kig = null;
     bord.dæk(false);
@@ -702,11 +763,13 @@ export function testAdgang() {
     ting, lægI, tagUd, trykRing, forfra,
     antal: (n) => { mål = n; },
     vælgDel, kigInd, udIgen, glidTil,
+    hjem: () => hjem.tilstand(),
+    tændElkedlen,
     inde: () => ({ ...inde.tilstand(), kører: inde.kører(), hvor: inde.hvor() }),
     tæt: (til) => { tæt.sæt(til); tilSted(labSted()); },
     blender: () => bord.blender(), // teksturerne fra Blender, eller null, når det er de simple former
     // Hvor en ting står på skærmen ('batteri0'-'batteri3', 'plads', 'før', 'efter', 'lampe', 'pil')
-    plads: (id) => påSkærm(bord.punkt(id, new THREE.Vector3())),
+    plads: (id) => påSkærm((id === 'taend' || id === 'cyklist' ? hjem : bord).punkt(id, new THREE.Vector3())),
     rørPlads: (i) => påSkærm(new THREE.Vector3(PLADS[i], RØR.y, RØR.z)),
     trækker: () => træk?.id ?? null,
     spol(sek) {
