@@ -4,7 +4,7 @@
 
 **Senest lavet (29. december 2026): Triton ved Neptun** (status **prøve**, punkt U i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/isgiganter.md), [fakta](../fakta-solsystemet/del6b-triton.md)). Tritons bane med to pile (Neptun drejer den ene vej, Triton kredser den anden), et besøg ved Triton med Voyagers kort og de to gejsere i rigtig størrelse, og flybyen har nu seks stop (de to nye er godkendt af orkestratoren, kan ændres af jer). Farten er ikke målt på Tab A11. **Kan ændres af jer:** Gejserne er tynde streger på tabletten, fordi de har den rigtige størrelse.
 
-**Filmen over Olympus Mons** (Blender, prøve 3, 1. januar 2027): Klippet lavt over stenene og ud over calderaens kant er lavet og holder ([plan-olympus-film.md](../plan-olympus-film.md)). Venter på jeres svar: Skal hele filmen laves? (Anbefaling: ja, og klippevæggen først.) Intet er ændret i programmet.
+**Filmen over Olympus Mons** (Blender, prøve 3, 1. januar 2027): Klippet lavt over stenene og ud over calderaens kant er lavet og holder ([plan-olympus-film.md](../plan-olympus-film.md)). Jeres go til hele filmen 1. januar 2027, én session ad gangen (fire i alt). Session 1, klippevæggen, er i gang ([prompten](../prompt-olympus-film-1.md)). Intet er ændret i programmet.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 

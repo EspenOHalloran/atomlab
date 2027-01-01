@@ -1,8 +1,20 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). Næste er jeres svar på spørgsmålene nederst. Der er kun ja til prøverne, ikke til hele filmen eller til noget i programmet.
+**Status: prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
+
+## Filmen, én session ad gangen
+*Jeres svar 1. januar 2027: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." Delingen er valgt af orkestratoren og kan ændres af jer. Hver session afleverer færdige klip, så de ca. 11 timers regnetid også bliver delt.*
+
+| Session | Klip i udkastet | Regnetid (skøn) |
+|---|---|---|
+| 1. Klippevæggen ([prompt](prompt-olympus-film-1.md)) | 34-45 s: over kanten og ned langs væggen | ca. 3 timer |
+| 2. Skrænten | 8-26 s: sletten, skrænten og op over kanten | ca. 5 timer |
+| 3. Siden og åbningen | 26-34 s og 0-8 s | ca. 3 timer |
+| 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
+
+Længden er 45 sekunder (anbefalingen, kan ændres). **Før session 4 mangler jeres svar** på, hvor filmen skal bo, og om der skal være lyd.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
