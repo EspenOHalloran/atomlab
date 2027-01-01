@@ -78,3 +78,7 @@
 - **Skal noget i koden passe ind i en model (en tunnel, en plads), så grav pladsen i scriptet med de samme punkter,** som koden bruger, og skriv i begge filer, at de hænger sammen. En test, der måler afstanden mellem to ting i koden, fanger det, hvis den ene ændres.
 - **Mange små knolde med den almindelige glans blinker som plastik.** Ribosomet har en femtedel af cellens glans.
 
+
+## Volt og ampere: elkedlen og cyklisterne (1. januar 2027)
+- **Mange ens figurer, der bevæger sig, i ét tegnekald** (cyklisterne i Volt og ampere, 1. januar 2027): Saml delene til én form med delens nummer i hvert punkt, og drej dem om deres led i vertex-shaderen ud fra ét tal (vejen). Så koster 20 cyklister med ben, hjul og nøgle to tegnekald, skyggen medregnet. Skyggen er den samme form trykt flad ned på bordet fra lampen med `depthFunc: LessDepth` og en lille forskydning i dybden for hver del, og den blev jævn uden pletter.
+- **Et andet lys med de samme shadere:** Giv materialet sine egne uniforms (`ekstra` i `js/volt/lys.js`) i stedet for at ændre de fælles. Så skal intet stilles tilbage, når man går derfra.

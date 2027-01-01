@@ -1,15 +1,14 @@
 // Turen i Volt og ampere (docs/drejebog-volt.md afsnit 5). Ren data uden Three.js, så det kan testes i Node. Det, der rører scenen, står i
-// js/volt.js under samme trin-id. Fakta: docs/fakta-volt-og-ampere.md afsnit 1-2.
-// Trin 1-4 og en foreløbig slutning. Trin 5 (derhjemme) og den kortere kernesætning kommer i PR 3.
+// js/volt.js under samme trin-id. Fakta: docs/fakta-volt-og-ampere.md afsnit 1-4.
 export const SKUBBET = {
   id: 'volt',
   del: 'volt',
   titel: 'Skubbet, bremsen og watt',
   om: 'hvad volt, ampere, ohm og watt er',
-  kernesætning: 'Volt skubber, ohm bremser, og ampere er det, der løber. Volt gange ampere er watt.',
+  kernesætning: 'Volt skubber, ampere er det, der løber, og de to ganget sammen er watt.',
   opsamling: {
     hvorfor: 'På opladeren til en telefon er V, hvor hårdt den skubber, og A er, hvor meget der højst kan løbe. Gang de to tal, så har du dens watt.',
-    betydning: 'Elektronerne skal have en vej ud og en vej tilbage. Derfor har et batteri to ender, og et stik til stikkontakten har mindst to ben. Er ledningen klippet over ét sted, stopper det hele, som en cykelkæde, der er knækket.',
+    betydning: 'Derfor hænger der ledninger med mange tusinde volt på de høje master. Flere volt betyder færre ampere til de samme watt, og så går mindre energi tabt som varme på vejen.',
   },
   trin: [
     {
@@ -58,6 +57,23 @@ export const SKUBBET = {
       mereSpørg: 'Hvad er en watt?',
       mere: 'Det er, hvor meget energi tråden får hvert sekund. 1 watt er omtrent det, det koster at løfte 100 gram én meter op hvert sekund. Hver rude i firkanten er 1 watt.',
       ord: ['watt'],
+    },
+    {
+      id: 'hverdag',
+      fokus: 'hjem',
+      spørg: 'Cyklisten træder 100 watt. Så meget kan en voksen i god form holde i en time. Hvor mange cyklister skal der til en elkedel?',
+      gæt: {
+        valg: [
+          { tekst: '2', efter: 'Prøv det!', svar: 'To cyklister giver 200 watt. Så ville vandet være mindst ti gange så længe om at koge.' },
+          { tekst: '20', efter: 'Prøv det!', svar: 'Rigtigt! Varme koster rigtig mange watt.' },
+          { tekst: '200', efter: 'Prøv det!', svar: 'Så mange kunne drive ti elkedler på én gang.' },
+        ],
+      },
+      gør: 'Tænd elkedlen ved den gule ring.',
+      så: '20 cyklister! Elkedlen bruger 2.000 watt: 230 volt gange knap 9 ampere.',
+      mereSpørg: 'Hvorfor er stikkontakten farlig?',
+      mere: 'Den skubber over 150 gange så hårdt som ét AA-batteri. Så hårdt kan der blive skubbet strøm nok gennem din krop til at slå dig ihjel. Stik aldrig noget ind i den, og rør aldrig en ledning, der er i stykker.',
+      ord: [],
     },
   ],
 };

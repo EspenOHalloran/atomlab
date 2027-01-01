@@ -23,6 +23,11 @@ const SCENER = {
   ohm12: { trin: 3, gør: 'l.spol(2); l.udIgen(); l.glidTil(12);', s: 5 },
   watt2: { trin: 4, gør: '', s: 2 },
   watt4: { trin: 4, gør: 'l.spol(1); l.antal(4);', s: 7 },
+  // trin 5: l.spol(1) er tæppet. hjem0 før svaret, hjem1 midt i, hjem2 med alle 20 og damp, slut er kortet "Det så du"
+  hjem0: { trin: 5, gør: 'l.spol(2);', s: 1 },
+  hjem1: { trin: 5, gør: 'l.spol(1); l.tændElkedlen();', s: 2.6, vent: 0 },
+  hjem2: { trin: 5, gør: 'l.spol(1); l.tændElkedlen();', s: 11, vent: 0 },
+  slut: { trin: 5, gør: 'l.spol(1); l.tændElkedlen(); l.spol(12); setTimeout(() => l.forløb.tilSlutNu(), 300);', s: 1 },
   labtraad: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(4);', s: 4 },
   lab: { gør: 'l.antal(3);', s: 5 },
   labtaet: { gør: 'l.antal(4); l.spol(4); l.tæt(true);', s: 4 },
@@ -46,6 +51,7 @@ await Promise.all((navne.length ? navne : Object.keys(SCENER)).map(async (navn) 
     }, s.trin);
   }
   await p.waitForTimeout(1500);
+  if (s.trin === 5) await p.waitForFunction(() => { atomlabTest.volt.spol(0.05); return atomlabTest.volt.hjem().tilst === 'åben'; }, null, { timeout: 60000, polling: 100 });
   await p.evaluate(([kode, sek]) => { const l = atomlabTest.volt; new Function('l', kode)(l); l.spol(sek); }, [s.gør, s.s]);
   if (s.vent !== 0) await p.waitForTimeout(s.trin ? 2500 : 800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}${BORD ? `-${BORD}` : ''}.png` });

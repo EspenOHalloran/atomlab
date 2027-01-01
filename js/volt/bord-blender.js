@@ -34,11 +34,15 @@ async function tekstur4(navn) {
   return t;
 }
 
+// Træet og det, metallet spejler, bruges også af bordet i trin 5 (js/volt/hjem-blender.js), så de kun ligger i grafikkortet én gang
+let fælles = null;
+export const hentFælles = () => (fælles ??= Promise.all([hentTekstur(TRÆ, 'trae', true), hentTekstur(TRÆ, 'trae-flade'), rummet()]));
+
 export async function hentPynt() {
-  const [form, trae, flade, paere, nat, loese, roer, papir, rumPaere, rumNat, traad, natTraad, rum] = await Promise.all([
-    former(MAPPE, 'bord'), hentTekstur(TRÆ, 'trae', true), hentTekstur(TRÆ, 'trae-flade'),
+  const [form, [trae, flade, rum], paere, nat, loese, roer, papir, rumPaere, rumNat, traad, natTraad] = await Promise.all([
+    former(MAPPE, 'bord'), hentFælles(),
     hentTekstur(MAPPE, 'paere', true), hentTekstur(MAPPE, 'nat', true), tekstur4('skygger-loese'), tekstur4('skygger-roer'),
-    hentTekstur(MAPPE, 'batteri', true), hentTekstur(MAPPE, 'rum-paere', true), hentTekstur(MAPPE, 'rum-nat', true), hentTekstur(MAPPE, 'traad', true), hentTekstur(MAPPE, 'nat-traad', true), rummet(),
+    hentTekstur(MAPPE, 'batteri', true), hentTekstur(MAPPE, 'rum-paere', true), hentTekstur(MAPPE, 'rum-nat', true), hentTekstur(MAPPE, 'traad', true), hentTekstur(MAPPE, 'nat-traad', true),
   ]);
   for (const t of [rumPaere, rumNat]) t.wrapS = THREE.RepeatWrapping;
   const uLoese = { value: new THREE.Vector4() };

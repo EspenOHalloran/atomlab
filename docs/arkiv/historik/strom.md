@@ -1,5 +1,14 @@
 # Historik: Strøm og magneter
 
+## Volt og ampere PR 2 og 3a (flyttet 1. januar 2027)
+**Senest lavet (Volt og ampere PR 3a, 1. januar 2027):** Elkedlen, cyklisten som optrækkeligt legetøj og det runde bord er lavet i Blender (`billeder/volt/lav_hjem.py`). De kan ikke ses i programmet endnu: Koden og trin 5 er PR 3b. Jeres go til PR 3: "Start også forløbet med watt eller hvad der var" (1. januar 2027).
+
+**PR 2 (Volt og ampere, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Turen hedder nu "Skubbet, bremsen og watt" og har fire trin.
+- **Trin 3 (ohm):** En varmetråd fra Blender tager lampens plads, og kameraet flyver ind i ledningen: kobberets atomer i orden og varmetrådens i uorden. Bagefter trækker man i klemmen.
+- **Trin 4 (watt):** Firkanten over bordet er så høj som volt og så bred som ampere. To batterier mere gør den fire gange så stor.
+- **Laboratoriet** har fået valget mellem lampe og varmetråd, firkanten og "Kig ind i tråden".
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md).
+
 Flyttet 1. januar 2027 (efter Volt og ampere PR 2):
 
 **Senest lavet (Volt og ampere PR 1, 31. december 2026, status prøve, punkt V i [Ikke afprøvet](../../ikke-afproevet.md)):** Den nye del ligger først i Elektricitet.

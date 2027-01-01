@@ -81,10 +81,12 @@
   - *Måling (dig alene):* Åbn `?maal#volt`, tag hele turen, træk et par batterier frem og tilbage, og tryk "Kopiér". Hakker det, når lampen tænder?
   - **Målt 1.1.2027** (kun målingen): 62 billeder/s, værst 561 ms ved indlæsningen. "Med din søn" mangler.
   - *Med din søn:* Bliver han overrasket, når lyset vokser frem? Kan han tælle kuglerne gennem ringen? *Spørg:* Hvad er forskellen på volt og ampere, og bliver strømmen brugt op i lampen?
-- **X. Volt og ampere, trin 3 og 4** (ny, 1. januar 2027, Tab A11, ca. 5 minutter)
+- **X. Volt og ampere, trin 3, 4 og 5** (ny, 1. januar 2027, Tab A11, ca. 7 minutter)
   - *Måling (dig alene):* Åbn `?maal#volt`, vent 10 sekunder, og tag hele turen. Lad turen ind i ledningen køre færdig, og tryk "Kopiér". Hakker det, når kameraet dykker ned i ledningen eller kommer ud igen? Ved indlæsningen var der før ét stop på 561 ms.
   - *Kig efter:* Er klemmen let at trække i med fingeren? Kan man se, at kobberets atomer står i rækker og varmetrådens ligger i uorden?
   - *Med din søn:* *Spørg:* Hvad sker der med strømmen, når der er flere ohm? Hvorfor blev firkanten fire gange så stor?
 - **Y. Ribosomet i Liv** (ny, 1. januar 2027, Tab A11, ca. 4 minutter)
   - *Måling (dig alene):* Åbn `?maal#liv`, tryk "Fra opskrift til protein" og "Se genet blive læst", og lad det køre til proteinet er foldet. Tryk "Kopiér". Hakker det, når ribosomet kommer frem eller åbner sig?
   - *Kig efter:* Kan man læse bogstaverne foran den blå del? Kan man se, at budbringerne er snoede, og at kæden kommer ud gennem en tunnel? *Med din søn, spørg:* Hvad laver ribosomet?
+  - *Trin 5 (elkedlen):* Hakker det, når billedet bliver mørkt, og elkedlen kommer, eller når der er 20 cyklister og damp? Ligner det legetøj af messing?
+  - *Med din søn:* *Spørg:* Hvad sker der med strømmen, når der er flere ohm? Hvorfor blev firkanten fire gange så stor? Gættede han 20 cyklister, og kan han sige, hvad en watt er?
