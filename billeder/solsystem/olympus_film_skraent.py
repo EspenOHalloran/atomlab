@@ -15,6 +15,7 @@ from olympus_film_sten import _støj, _trin
 from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, færdig, kamera_akser, læg_sammen, rtin, stråler
 
 FIN = .15                                  # hvor mange pixel trekanterne må være ved siden af i felterne. Ved .55 blev jorden plettet, for Solen står lavt
+SKÆR = (.25, .03)                          # skæret om Solen: lige ved skiven og ud til et par grader
 P2 = 2.0                                   # m pr. punkt i HiRISE-kortet
 HJØRNE = (23.63 * Km, -136.61 * Km)        # dets nordvestlige hjørne
 MR, MC = 21504, 16384                      # rækker og søjler: 43 × 33 km (30 km i virkeligheden, for en længdegrad er kortere her)
@@ -242,10 +243,17 @@ class Skrænt:
     def materiale(s, navn, normal, foto, farve):
         return s.bl.materiale(navn, normal, foto, farve, dict(ydre=0, fin=.0012).get(navn, .0006), form=True, lag=.10 if navn != 'ydre' else 0)
 
+    def solskær(s, c, p, ak, fov, luft):
+        """Skæret om Solen som i et kamera. Uden det er den lille skive bare en grå prik på den lyse himmel. Det bliver ved, når Solen lige er gledet ud af billedet, så lyset ikke springer."""
+        h, o, f = ak; z = s.sol @ f; q = s.B / 2 / math.tan(math.radians(fov) / 2)
+        if z < .1: return c
+        x, y = s.sol @ h / z * q + s.B / 2 - .5, -(s.sol @ o) / z * q + s.H / 2 - .5; r = .00305 * q + 1; i, j = np.ogrid[:s.H, :s.B]; m = (i - y) ** 2 + (j - x) ** 2 < r * r; fri = (s.dist[m] <= 0).mean() if m.any() else 1.
+        v = np.degrees(np.arccos(np.clip(s.d @ s.sol, -1, 1))); g = luft.regn(p, s.sol[None, None], np.zeros((1, 1)), s.sol, s.skygge)[1][0, 0] * fri; return c + (SKÆR[0] * np.exp(-v / .22) + SKÆR[1] * np.exp(-v / 1.6))[..., None] * g
+
     def tegn(s, i, navn='k'):
         """Billede i. Returnerer lyset, hvor der er land, og sekunderne til Cycles og luften."""
         p, ak, fov = s.kam[i]; s.sc.frame_set(i); s.fil.file_name = navn; t = time.time(); s.bpy.ops.render.render(); a = time.time() - t; t = time.time(); f = max((os.path.join(s.pasmappe, x) for x in os.listdir(s.pasmappe) if x.startswith(navn)), key=os.path.getmtime); sol, him, dy, alfa, af = s.bl.læs_pas(f); os.remove(f); d, l = stråler(ak, fov, s.B, s.H); s.d = d; luft = s.lufte[i] if s.lufte else s.luft
-        c, s.dist = læg_sammen(lambda d, q: luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * luft.E * Ts + him), af); return c, s.dist > 0, a, time.time() - t
+        c, s.dist = læg_sammen(lambda d, q: luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * luft.E * Ts + him), af); return s.solskær(c, p, ak, fov, luft), s.dist > 0, a, time.time() - t
 
 
 # ---------- Banerne ----------
