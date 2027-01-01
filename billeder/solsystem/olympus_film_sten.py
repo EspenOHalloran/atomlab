@@ -309,5 +309,5 @@ def flimmer(D, par=range(4, 46, 4), mappe='sten_klip', kam=None):
         for j in (i - 1, i + 1):
             b, qb, kb = læs(j); v = P - kb['p']; h, o, f = kb['a']; z = v @ f; t = W / 2 / math.tan(math.radians(float(kb['fov'])) / 2); x, y = v @ h / z * t + W / 2 - .5, -(v @ o) / z * t + H / 2 - .5
             m &= (np.abs(nd.map_coordinates(qb, [y, x], order=0) / np.linalg.norm(v, axis=-1) - 1) < .02) & (x > 1) & (x < W - 2) & (y > 1) & (y < H - 2); rest += nd.map_coordinates(b, [y, x], order=1) * .5
-        r = np.abs(rest - a); n = m & (q < .05); f = m & (q > 2); ud.append((r[n].mean(), np.percentile(r[n], 99), (r[n] > 20).mean() * 100, r[f].mean(), np.percentile(r[f], 99)))
-    print('flimmer (af 255): tæt på i snit %.2f, 99 %% under %.1f, %.2f %% over 20. Calderaen i snit %.2f, 99 %% under %.1f' % tuple(np.mean(ud, 0)))
+        r = np.abs(rest - a); n = m & (q < .05); f = m & (q > 2); tal = lambda k: (r[k].mean(), np.percentile(r[k], 99), (r[k] > 20).mean() * 100) if k.sum() > 500 else (np.nan,) * 3; ud.append((*tal(n), *tal(f)[:2]))
+    print('flimmer (af 255): tæt på i snit %.2f, 99 %% under %.1f, %.2f %% over 20. Calderaen i snit %.2f, 99 %% under %.1f' % tuple(np.nanmean(ud, 0)))
