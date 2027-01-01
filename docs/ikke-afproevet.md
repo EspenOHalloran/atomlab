@@ -84,9 +84,8 @@
 - **X. Volt og ampere, trin 3, 4 og 5** (ny, 1. januar 2027, Tab A11, ca. 7 minutter)
   - *Måling (dig alene):* Åbn `?maal#volt`, vent 10 sekunder, og tag hele turen. Lad turen ind i ledningen køre færdig, og tryk "Kopiér". Hakker det, når kameraet dykker ned i ledningen eller kommer ud igen? Ved indlæsningen var der før ét stop på 561 ms.
   - *Kig efter:* Er klemmen let at trække i med fingeren? Kan man se, at kobberets atomer står i rækker og varmetrådens ligger i uorden?
-  - *Med din søn:* *Spørg:* Hvad sker der med strømmen, når der er flere ohm? Hvorfor blev firkanten fire gange så stor?
+  - *Trin 5 (elkedlen):* Hakker det, når billedet bliver mørkt, og elkedlen kommer, eller når der er 20 cyklister og damp? Ligner det legetøj af messing?
+  - *Med din søn:* *Spørg:* Hvad sker der med strømmen, når der er flere ohm? Hvorfor blev firkanten fire gange så stor? Gættede han 20 cyklister, og kan han sige, hvad en watt er?
 - **Y. Ribosomet og proteinet i Liv** (ny, 1. januar 2027, Tab A11, ca. 5 minutter)
   - *Måling (dig alene):* Åbn `?maal#liv`, tryk "Fra opskrift til protein" og "Se genet blive læst", og lad det køre til proteinet er foldet. Tryk "Kopiér". Hakker det, når ribosomet kommer frem eller åbner sig, når kæden folder sig, eller når de tre andre kæder kommer til?
   - *Kig efter:* Kan man læse bogstaverne foran den blå del? Kan man se, at budbringerne er snoede, og at kæden kommer ud gennem en tunnel? Kan man se spiralerne i den færdige kæde, og at de gule sidder inde i midten? *Med din søn, spørg:* Hvad laver ribosomet? Hvad er de røde plader til?
-  - *Trin 5 (elkedlen):* Hakker det, når billedet bliver mørkt, og elkedlen kommer, eller når der er 20 cyklister og damp? Ligner det legetøj af messing?
-  - *Med din søn:* *Spørg:* Hvad sker der med strømmen, når der er flere ohm? Hvorfor blev firkanten fire gange så stor? Gættede han 20 cyklister, og kan han sige, hvad en watt er?
