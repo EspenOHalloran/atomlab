@@ -1,5 +1,7 @@
 # Prompt: Liv PR 3, proteinet og ribosomet
 
+***Delt i to 1. januar 2027:** ribosomet, budbringerne og lyset (punkt 2-4, PR 3b) er lavet. Proteinet (punkt 1, PR 3a) har sin egen [prompt](prompt-liv-3a.md).*
+
 *Skrevet af orkestrator (60) 1. januar 2027. **Model: Opus. Effort: xhigh.** Spor: Molekyler. Gren: `claude/liv-3`. Navngiv chatten "Liv · PR 3: proteinet og ribosomet".*
 
 **Brugerens go:** 1. januar 2027: "Ja, start Liv PR 3 og kør resten af pakken". Det ændrer svaret fra 29. december (vent til efter version 1).
