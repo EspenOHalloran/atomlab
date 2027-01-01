@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
+**Status: session 1 er i gang** (væggen er færdig, klippet mangler, se "Session 1"). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -9,12 +9,43 @@
 
 | Session | Klip i udkastet | Regnetid (skøn) |
 |---|---|---|
-| 1. Klippevæggen ([prompt](prompt-olympus-film-1.md)) | 34-45 s: over kanten og ned langs væggen | ca. 3 timer |
+| 1. Klippevæggen ([prompt](prompt-olympus-film-1.md)): **væggen og banen er færdige, klippet mangler at blive regnet** ([prompt 1b](prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | ca. 3,4 timer |
 | 2. Skrænten | 8-26 s: sletten, skrænten og op over kanten | ca. 5 timer |
 | 3. Siden og åbningen | 26-34 s og 0-8 s | ca. 3 timer |
 | 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Før session 4 mangler jeres svar** på, hvor filmen skal bo, og om der skal være lyd.
+
+## Session 1: ned langs klippevæggen (1. januar 2027, i gang)
+
+*Lavet af Opus xhigh. Sessionen stoppede ved grænsen for samtalens størrelse, da væggen og banen var færdige. Klippet regnes i session 1b.*
+
+![Klippevæggen](blender-proeve/olympus-vaeggen.jpg)
+
+Billedet er nr. 210 af 264 (8,8 sekunder inde i klippet), i fuld størrelse og med de samme indstillinger som klippet.
+
+### Dommen
+**Væggen er god nok til filmen.** Det svageste i prøve 3 er blevet det flotteste: klippetrin med lag, lodrette revner, blokke og ur for foden, også få meter fra kameraet. Turen har nu fire dele, der ikke ligner hinanden: stenene, kanten, dykket ned langs væggen og en rolig afslutning ud over bunden.
+
+**Det, der ikke er perfekt:** Klippen til venstre lige ved kameraet er sløret af farten. Lige under kanten er hylderne brede og brune og lidt ens. Turen slutter ca. 75-100 m nede ad væggen og ikke på bunden, som er næsten 3 km nede. Helt ned ville kræve en fart, der ikke ligner en fugl.
+
+### Sådan er væggen lavet
+1. **Et skråt net:** Væggen ligger i et net, der hælder ligesom den (37°). Et almindeligt højdekort har næsten ingen punkter på en lodret klippe, og det var derfor, den lignede striber. Der er et groft felt (983 m, 12 cm mellem punkterne) og et fint (328 m, 4 cm) med de samme former.
+2. **Hvor klippen er bar, kommer fra HiRISE-fotoet:** Der, hvor fotoet er ru, er der klippe, og hvor det er glat, støv og ur. Hvor væggen lå i skygge i fotoet, kan det ikke måles, og der er valgt klippe.
+3. **Banen** går nu nordpå over kanten og følger væggen mod nordvest, 4-19 m fra klippen, højst ca. 39 m/s. Lukkeren er åben 0,17 af tiden (0,25 i prøve 3), så væggen er skarpere.
+
+### Målt og tilføjet
+**Målt:** væggen i stort (CTX og HiRISE, som i prøve 3), og hvor klippen er bar (fotoet). **Tilføjet af os, altså opdigtet:** lagene og trinene (ca. 1-15 m høje), revnerne, blokkene, uren, kløfterne mellem klipperne og farverne. HiRISE-fotoet viser rigtige lag i væggen her, men ikke, hvor høje de er, og vores ligger ikke præcis de samme steder. Trinene flytter kun klippen nogle meter ud eller ind, så væggen er lige så høj og i snit lige så stejl som i virkeligheden.
+
+### HRSC er skiftet ud med MOLA
+**Alt i klippet er nu frit (CC0 eller public domain).** 21 af 22 CTX-striber passer stadig sammen, og CTX dækker lige så meget som før (51 %). Hele kortet ligger 64 m længere mod syd end med HRSC, så stedet ved kanten er flyttet 76 m. **Prisen:** Uden for CTX er landet blødere, og calderaens nordøstlige væg er udflydende (ca. 65 km væk, ikke med i dette klip). Skal den med i et andet klip, så find flere CTX-striber til den. HRSC kan stadig vælges med `OLYMPUS_STOR=hrsc`.
+
+### Målingerne (skyen, 4 kerner, intet grafikkort)
+| | Samples | Blender (Cycles) | Luften | I alt |
+|---|---|---|---|---|
+| Fire billeder fra klippet (0, 70, 140, 210) | 9 | 39,4 s | 4,8 s | **44,1 s pr. billede.** 264 billeder er ca. 3,2 timer og 11 minutter til at bygge scenen |
+
+Scenen har 12,6 mio. trekanter og 200.000 sten. **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
@@ -241,7 +272,7 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 - **HiRISE-fotos (prøve 3):** USGS Astrogeology, Analysis Ready Data (`astrogeo-ard`, uncontrolled), **CC0**. Kameraet er NASA/JPL-Caltech/UArizona.
 - **MOLA:** NASA/GSFC, CC0. **Viking:** NASA/JPL/USGS, public domain.
 - **HRSC+MOLA** (hvor CTX mangler, og de store højder): ESA/DLR/FU Berlin, **CC BY-SA 3.0 IGO**. Derfor deles **prøvens billeder og klip under CC BY-SA 3.0 IGO:** Andre må bruge dem, også til at tjene penge, hvis de skriver kilden og deler videre på samme måde. Ordene "ESA/DLR/FU Berlin" skal stå ved filmen.
-- **Anbefaling til hele filmen:** Skift HRSC ud med MOLA (`grund()` i dataskriptet). Så er alt frit, og filmen kan få den licens, I vil. Prisen er lidt blødere landskab i baggrunden, hvor CTX mangler.
+- **Hele filmen bruger MOLA i stedet for HRSC** (lavet i session 1, standard i dataskriptet). Så er alt frit, og filmen kan få den licens, I vil.
 
 ## Spørgsmål til jer
 1. Er turen ud over kanten (prøve 3), åbningen og stenene (prøve 2) flotte nok? Skal det blå bånd i åbningen være svagere?
@@ -251,6 +282,8 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
+**Væggen (session 1):** som kanten herunder, men `kant <mappe> 1920 9` giver nu hele turen på 11 sekunder (264 billeder). Koden til væggen er i `olympus_film_vaeg.py`. Prøve 3 kan laves igen med koden fra PR #1240.
+
 **Kanten (prøve 3):** data til calderaen som ved stenene (13 minutter), så `lav_olympus_film.py kant-billede <mappe> 62,106` og `kant <mappe>` (kan stoppes og fortsætte), og `film <mappe> 24 kant_klip`. Koden er i `olympus_film_kant.py` (banen, felterne, stenene, `måling`) og `olympus_film_hirise.py` (henter HiRISE og laver former af dem, sker af sig selv). Kræver ca. 10 GB hukommelse, så kør kun én ad gangen.
 
 **Åbningen (prøve 2):** `lav_olympus_film.py bjerg`, `aabning-billede`, `aabning` og `film <mappe> 24 aabning`. Koden er i `olympus_film_aabning.py` (Solen, luften set udefra, kameraet) og `olympus_film_bjerg.py` (hele bjerget i 100 m).
