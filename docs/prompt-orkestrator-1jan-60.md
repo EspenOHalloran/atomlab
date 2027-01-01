@@ -7,9 +7,9 @@ Navngiv chatten "Orkestrator (60)". Læs [prompt-orkestrator.md](prompt-orkestra
 **Ved overtagelsen:** Kører der noget, så bestil et tjek og to sikkerhedstjek (ellers ingen). Send dit id til de kørende sessioner og til (59). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
 ## Lige nu (1. januar 2027 kl. 20.45)
-- **Kører:** Solsystemet · Olympus-filmen 3: siden og åbningen, session_01VDmQuAvGvp7XnnUoQboVq7 (gren `claude/olympus-film-3`, [prompten](prompt-olympus-film-3.md), Opus xhigh). Er samtalen over ca. 250.000 tokens, når banerne er færdige, regner en ny session "3b" klippene (effort høj). Regningen er skønnet til 3-3,5 timer. Send brugeren hvert klip.
+- **Kører:** Solsystemet · Olympus-filmen 3b: siden regnes, session_01VDmQuAfHXNiLEGK1C4HPRA (gren `claude/olympus-film-3b`, [prompten](prompt-olympus-film-3b.md)). Siden er tidligst færdig ca. kl. 1 i nat. Session 3 (session_01VDmQuAvGvp7XnnUoQboVq7, #1255 merget) regner åbningen færdig ca. kl. 22.35: arkivér den bagefter. Send brugeren begge klip.
 - **Færdige klip, sendt til brugeren 1. januar, ingen af dem er besvaret endnu:** klippevæggen (kl. 13.50, #1247 og #1249), op over kanten (kl. 17.30) og sletten (kl. 20.40, begge #1253). Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." ([planen](plan-olympus-film.md)). Billederne gemmes på grenen `claude/olympus-film-billeder`, som aldrig merges.
-- **Session 4 (samlingen) venter på brugeren:** Hvor skal filmen bo, og skal der være lyd? Spørg, når session 3 er færdig, ét spørgsmål ad gangen med en anbefaling.
+- **Session 4 (samlingen):** Pladsen er besvaret 1. januar: "Ja, læg den ved Olympus Mons på Mars" (med en knap, man selv trykker på). **Lyden er spurgt og venter på svar.** Start session 4, når 3b er merget, og lyden er besvaret.
 - **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3 (derhjemme, [prompten](prompt-volt-3.md), ny session, Opus, xhigh) bygges først efter et nyt go.**
 - **Ild og kasserne er målt** (#1243): 509 ms (før 498) og 181 ms (før 220). Brugeren: "Jeg så ingen hak". Målesessionen er arkiveret.
 
@@ -41,7 +41,7 @@ Navngiv chatten "Orkestrator (60)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Små fund, der ikke haster:** Batteriets skilte om køen ligger oven i hinanden på telefonen i trin 1, og testen `strom-blender` har samme svaghed, som `batteri-blender` havde (begge i [åbne punkter](lige-nu/aabne-punkter.md)).
 
 ## Spørgsmål til senere, ét ad gangen
-- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): hvor den skal bo, og om der skal være lyd (før session 4). Længden er sat til 45 sekunder.
+- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): om der skal være lyd (før session 4, spurgt 1. januar). Pladsen er besvaret. Længden er sat til 45 sekunder.
 - Adgang til `www.nsa.gov` til én sætning i Låsens "Ærligt talt".
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 
