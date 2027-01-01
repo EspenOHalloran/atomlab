@@ -45,7 +45,7 @@ Billedet er nr. 210 af 264 (8,8 sekunder inde i klippet), i fuld størrelse og m
 |---|---|---|---|---|
 | Fire billeder fra klippet (0, 70, 140, 210) | 9 | 39,4 s | 4,8 s | **44,1 s pr. billede.** 264 billeder er ca. 3,2 timer og 11 minutter til at bygge scenen |
 
-Scenen har 12,6 mio. trekanter og 200.000 sten. **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter.
+Scenen har 12,6 mio. trekanter og 200.000 sten. **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter. Målt lige før den sidste rettelse (et mørkt hul i billede 140, tjekket i lille størrelse bagefter).
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
