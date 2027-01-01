@@ -1,8 +1,69 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: prøve 2 er lavet** (26. december 2026, sporet Solsystemet): åbningen (del A) og sten og grus tæt på (del B). Næste er jeres svar på spørgsmålene nederst. Der er kun ja til prøverne, ikke til hele filmen eller til noget i programmet.
+**Status: prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). Næste er jeres svar på spørgsmålene nederst. Der er kun ja til prøverne, ikke til hele filmen eller til noget i programmet.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
+
+## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
+
+*Lavet af Opus xhigh.*
+
+| Lige før kanten | Lige efter |
+|---|---|
+| ![Før](blender-proeve/olympus-kanten-foer.jpg) | ![Efter](blender-proeve/olympus-kanten-efter.jpg) |
+
+**Klippet** (6 sekunder): [1920 × 1080 (7,3 MB)](blender-proeve/olympus-kanten-klip-1920x1080.mp4). De to billeder er nr. 62 og 106 fra klippet.
+
+Kameraet flyver 1-1,5 m over jorden mod calderaens sydlige kant (17,7260° N, 133,3862° V). Jorden stiger ca. 5° op mod kanten og skjuler det meste af dybet, til der er ca. 15 m tilbage. Så falder skrænten ca. 28° de første 30 m og i snit ca. 38° over 60 m, og kameraet dykker blødt med ned. Bunden ligger ca. 2,9 km under kanten.
+
+### Dommen
+**Ja, det er filmens bedste øjeblik, og det virker.** Først er der kun sten, lange skygger og himmel, så en smal stribe langt væk, og så åbner hele calderaen sig. Kanten kommer som en overraskelse, og det er det rigtige landskab, der gør det.
+
+**Det gode:**
+- **Jorden følger med.** Der er sten og grus langs hele banen, ingen synlige kanter mellem felterne, og intet dukker op eller hopper, for alle sten er der fra første billede.
+- **Nære sten er ikke længere grødede.** Blender regner selv bevægelsen, og lukkeren er kun åben en fjerdedel af tiden. En sten lige ved kameraet er stadig sløret som i en rigtig film.
+- **Bunden og væggen er meget skarpere,** og det er målt: Formerne kommer nu fra HiRISE-fotos (1 m pr. punkt) i stedet for 6 m og 20 m.
+
+**Det, der ikke er godt nok endnu:**
+- **Skrænten nederst til højre i de sidste 1-2 sekunder er det svageste.** Klippen ligner udtværede striber, og der mangler blokke og skarpe klippetrin.
+- **De sidste 2 sekunder ligner hinanden,** fordi bunden er flere kilometer væk. I filmen bør turen fortsætte tættere på væggen eller klippes videre ca. 1 sekund efter kanten.
+- **Bunden er stadig lidt blød enkelte steder,** mest i venstre side og i felterne uden CTX-højder.
+- **Sandet lige foran kameraet** har fået flere pletter og klynger af sten, men det er stadig lidt ens.
+
+### Sådan blev de fire ting løst
+1. **Jorden:** Ét fast felt på 82 × 82 m med 1 cm mellem punkterne dækker hele banen. Udenom ligger to grovere felter (490 m og 4,9 km). En længere tur kræver flere felter efter hinanden. Det er ikke prøvet.
+2. **Bevægelsen:** Blenders egen sløring (Cycles) koster højst ca. 20 % mere tid (41,8 mod 34,0 s for det samme billede, og det første tal har også noget af opstarten med). Alle 276.515 sten ligger i én punktsky, så Blender ikke skal holde styr på dem én for én.
+3. **Calderaens bund:** Seks HiRISE-fotos er lagt på plads efter CTX-fotoet (de lå ca. 100-180 m forkert) og regnet om til hældninger. Solens retning er regnet ud fra fotoets dato og klokkeslæt. Hvor CTX-højderne mangler, er 200 m-kortets falske, bløde buler glattet væk, og formerne op til 400 m kommer fra HiRISE.
+4. **Stenene** ligger i klynger med småsten om de store, og der er flere store imellem.
+
+### Målt og tilføjet
+**Målt:** landet i stort (CTX, 20 m, ellers HRSC+MOLA) og formerne på ca. 4-120 m på kanten, væggen og bunden (op til 400 m, hvor CTX mangler). De sidste er regnet ud fra lyset i HiRISE-fotos ("skygge til form"). Det er et skøn: En mørk plet i støvet kan blive til en lille skråning. HiRISE dækker 77 % af de 16 × 16 km foran kameraet. Højderne er ikke gjort større.
+
+**Tilføjet af os, altså opdigtet:** alle sten og alt grus, alt på jorden under ca. 4 m (bakker, trin, sandkorn, støv om stenene), hvor klippen stikker frem, og de lyse og mørke lag i den. Lysstyrken er 35 % højere i begyndelsen og falder blødt, som når et kamera retter sig ind. Solen står 13° oppe (9° i prøve 2), for ellers lå forgrunden i mørke.
+
+### Målingerne (skyen, 4 kerner, intet grafikkort)
+| | Samples | Blender (Cycles) | Luften | I alt |
+|---|---|---|---|---|
+| Klippet (144 billeder, 1920 × 1080) | 16 | 31,1 s | 3,6 s | **34,8 s pr. billede, 1 time og 29 minutter med opstart** |
+
+Data: CTX 13 minutter, HiRISE ca. 2,5 minutter. Scenen bruger mindst 9,4 GB hukommelse (målt ved enkelte billeder, ikke ved hele klippet).
+
+**Flimmer** (som i prøve 2, 0-255): tæt på i snit 2,0-2,3 og 0,1-0,3 % over 20, calderaen 0,7-0,8. Det er lidt mere end i prøve 2 (1,8 og 0,04 %), men farten er ca. 4-11 gange så høj. Om det kan ses, er jeres øjne bedst til at afgøre.
+**Banen er blød:** Farten stiger fra 7 til 21 m/s og skifter højst 0,24 m/s pr. billede. Drejningen er højst 9° i sekundet og skifter højst 0,24° i sekundet pr. billede.
+
+**Ny tid for 45 sekunder:** 8 sekunder åbning (17,2 s pr. billede), 10 sekunder sten og kant (ca. 36 s) og 27 sekunder flyvetur (40,8 s) er **ca. 11 timer og ca. 27 MB**, altså det samme som før. Fordelingen af sekunderne er et gæt.
+
+### Kan hele filmen anbefales?
+**Ja.** De tre svære ting (åbningen, stenene og kanten) er nu prøvet og holder. Det vigtigste, der mangler, er en flottere klippevæg tæt på. Det bør være det første i arbejdet med filmen, og det kan tage en session for sig.
+
+### Faktatjek af det nye
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| HiRISE-billederne er frie | OK. Beskrivelsen siger CC0-1.0, og HiRISE skriver "public domain" | [astrogeo-ard](https://astrogeo-ard.s3.us-west-2.amazonaws.com/mars/mro/hirise/uncontrolled/PSP_009317_1980_RED/PSP_009317_1980_RED.json), [HiRISE](https://www.uahirise.org/PSP_007959_1980) |
+| Deres plads på kortet er usikker med ca. 100 m | OK, læst samme sted. Vi flyttede dem 98-183 m | Samme |
+| Væggen under kanten har mange tynde lag | OK: "hundreds of thin discontinuous layers" | [HiRISE](https://www.uahirise.org/PSP_007959_1980) |
+| Solens retning i fotoene | Regnet ud. Højden passer med beskrivelsen inden for 0,1° i alle seks | PDS-beskrivelserne (LBL) |
+| Kanten: 5° op og 28-38° ned, 2,9 km til bunden | Målt i vores samlede kort. Under ca. 40 m er kortet for groft til at sige, hvor skarp kanten er | `caldera_g.npy` |
 
 ## Prøve 2, del B: sten og grus tæt på (26. december 2026)
 
@@ -136,62 +197,8 @@ Klippet fylder **1,3 MB**. Åbningen er over dobbelt så hurtig at regne som fly
 
 **Forslag til underteksten i åbningen:** "Morgen på Mars. Sollyset kommer fra øst og kravler hen over Olympus Mons. Bjerget er over 20 km højt og ca. 600 km bredt." (tallene er tjekket 29. oktober 2026 i [faktafilen](fakta-solsystemet/del3a-mars-kloden.md))
 
-## Prøve 1: resultatet
-| | |
-|---|---|
-| **Skrænten**, set lavt | ![Skrænten](blender-proeve/olympus-skraenten.jpg) |
-| **Siden**, hvor lavaen er løbet ned mellem klipperne | ![Siden](blender-proeve/olympus-siden.jpg) |
-| **Calderaen**, krater ved krater | ![Calderaen](blender-proeve/olympus-calderaen.jpg) |
-
-**Klippet** (6 sekunder: ind over calderaens sydlige kant og ned langs den 3 km høje væg, mod morgensolen): [1280 × 800 (1,6 MB)](blender-proeve/olympus-klip-1280x800.mp4) og [1920 × 1080 (3,1 MB)](blender-proeve/olympus-klip-1920x1080.mp4)
-
-## Prøve 1: dommen
-**Ja, det er flot nok til at bygge videre på, men det er en prøve, ikke en færdig film.** Skrænten og klippet er det bedste: Man kan mærke, hvor stort det er, og lyset ligner Mars. Calderaen er god. Siden er svagest og ligner klitter mere end lava.
-
-**Det, der ikke er godt nok endnu:**
-- **Forgrunden er blød tæt på.** Højdekortet har 20 m mellem punkterne, og der er ingen sten. Kommer kameraet under ca. 1 km fra jorden, kan man se det.
-- **Bløde felter på calderaens væg.** Der mangler CTX-data nogle steder, så væggen er skiftevis skarp og glat.
-- **Farverne er ens:** støv og sten, næsten uden lyse eller mørke lag.
-- **Kanten mod himlen er lidt takket** på det andet billede (Siden).
-- **Hele bjerget er ikke med,** kun skrænten. Åbningen af filmen er derfor ikke prøvet.
-- **To slags lys:** De tre billeder er eftermiddag og aften, klippet er morgen.
-
-**Det vil gøre den hele film bedre, vigtigst først:** 1) sten og grus tæt på kameraet, 2) lag og mørkere klippe i væggene efter fotos fra HiRISE-kameraet, 3) en rute, der holder sig, hvor kortet er skarpt, 4) flere samples og glattere kanter mod himlen, 5) åbningen med hele bjerget. Det er ca. to sessioner mere, før filmen skal regnes (et skøn, ikke målt).
-
-## Prøve 1: målt og tilføjet
-**Målt (ægte data):**
-- **Højderne.** Der findes et meget finere kort end det, programmet bruger: USGS' højdekort fra CTX-kameraet med **20 m** pr. pixel (programmets kort har 220-520 m, og kilden HRSC+MOLA 200 m). 26, 11 og 21 striber er rettet ind og lagt sammen ved skrænten, siden og calderaen. De dækker lidt over halvdelen af de to områder ved skrænten og calderaen (57 % og 53 %), ved Siden kun 35 %, men det meste af det, man ser tæt på. Resten er HRSC+MOLA. En stribe af væggen i klippet er også HRSC+MOLA og derfor blødere.
-- **Højderne er ikke gjort større.** Alt er 1:1, også Mars' krumning, så der er ingen udgave med "rigtige højder" ved siden af. Målt i kortet: skrænten går 8,3 km op over 20 km ved 21,8° N, 137,9° V (fra −1,6 til 6,7 km).
-- **De små kratere og striber på jorden** er fra CTX-fotos med ca. 6 m pr. pixel. Fotoet er delt med sit eget middel, og forskellene er gjort større (ca. 4,5 gange), fordi Solen står lavere hos os, end da billedet blev taget.
-- **Farveforskellene i stort** er fra Viking (925 m).
-
-**Tilføjet eller valgt af os:**
-- Ujævnheder under ca. 20-150 m på de stejle klipper og små knolde på jorden er **støj**, ikke målt. Der er ingen sten.
-- Små huller i højdekortet er fyldt ud, og korn i de flade områder er dæmpet. På calderaens væg er kanterne om hullerne glattet, og tre spidser, der var fejl i kortet, er fjernet. Små, ægte former kan være forsvundet med det.
-- Grundfarverne (støv på det flade, mørkere sten på det stejle), kontrasten og eksponeringen er valgt af os.
-- Støvet i luften er en enkel model: tyndere opad (halveret for hver ca. 7,6 km), en meget klar dag ved skrænten og lidt mere støv ved calderaen. Det blålige skær om Solen er rigtigt på Mars, men styrken og den præcise farve er valgt af os.
-- Solen står 8-11° over horisonten. I klippet er det morgen (Solen i østnordøst, som sidst på foråret). Vinklerne på de tre billeder blev valgt, før stemningen med morgenen kom, og de viser eftermiddag og aften (Solen i vest). I hele filmen skal alt være morgen.
-- **Fuglen flyver ca. 5.200 km/t** i klippet (8,6 km på 6 sekunder), 0,55-1,7 km over jorden. I en rigtig fugls fart ville man næsten stå stille på 6 sekunder, så stort er det hele.
-
-## Prøve 1: målingerne (skyen, 4 kerner, intet grafikkort)
-**Målt:**
-| | Størrelse | Samples | Blender (Cycles) | Luften | I alt med opstart |
-|---|---|---|---|---|---|
-| Skrænten | 1920 × 1080 | 48 | 103,9 s | 3,3 s | 142,6 s |
-| Siden | 1920 × 1080 | 48 | 97,7 s | 3,4 s | 130,4 s |
-| Calderaen | 1920 × 1080 | 48 | 106,2 s | 3,4 s | 136,4 s |
-| Klippet, pr. billede (144 billeder, 24 i sekundet) | 1920 × 1200 | 10 | 36,6 s | 4,2 s | 40,8 s (1 time og 42 minutter for det hele) |
-
-Klippet på 6 sekunder fylder **1,6 MB i 1280 × 800** og **3,1 MB i 1920 × 1080** (H.264, crf 17, uden lyd). Den første udgave af klippet tog 37,4 s pr. billede, så tiden svinger ca. 10 %.
-
-**Regnet ud fra klippet** (samme kvalitet, 24 billeder i sekundet; sten og finere jord vil fylde mere og tage længere):
-| Filmens længde | Billeder | Regnetid | 1280 × 800 | 1920 × 1080 |
-|---|---|---|---|---|
-| 30 s | 720 | ca. 8 timer | ca. 8 MB | ca. 16 MB |
-| **45 s** | 1.080 | ca. 12 timer | ca. 12 MB | ca. 23 MB |
-| 60 s | 1.440 | ca. 16 timer | ca. 16 MB | ca. 31 MB |
-
-Kørslen kan stoppes og fortsætte, hvor den slap. Det er ikke prøvet, om en session i skyen kan køre 12 timer i træk, så billederne skal gemmes undervejs. På jeres pc med grafikkort går det måske hurtigere (ikke prøvet).
+## Prøve 1 (skrænten, siden og calderaen)
+Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](arkiv/plan-olympus-film-proeve-1.md) (1. januar 2027).
 
 ## Udkast til hele filmen (forslag, I bestemmer)
 **Ca. 45 sekunder, fra mørke til morgen, fem klip med bløde overgange, ingen tale.** Turen ender nede i calderaen.
@@ -219,18 +226,21 @@ Kørslen kan stoppes og fortsætte, hvor den slap. Det er ikke prøvet, om en se
 
 ## Kilder og licens
 - **CTX-højdekort og -fotos:** USGS Astrogeology, Analysis Ready Data (`astrogeo-ard`), **CC0**. Kameraet er NASA/JPL/MSSS.
+- **HiRISE-fotos (prøve 3):** USGS Astrogeology, Analysis Ready Data (`astrogeo-ard`, uncontrolled), **CC0**. Kameraet er NASA/JPL-Caltech/UArizona.
 - **MOLA:** NASA/GSFC, CC0. **Viking:** NASA/JPL/USGS, public domain.
 - **HRSC+MOLA** (hvor CTX mangler, og de store højder): ESA/DLR/FU Berlin, **CC BY-SA 3.0 IGO**. Derfor deles **prøvens billeder og klip under CC BY-SA 3.0 IGO:** Andre må bruge dem, også til at tjene penge, hvis de skriver kilden og deler videre på samme måde. Ordene "ESA/DLR/FU Berlin" skal stå ved filmen.
 - **Anbefaling til hele filmen:** Skift HRSC ud med MOLA (`grund()` i dataskriptet). Så er alt frit, og filmen kan få den licens, I vil. Prisen er lidt blødere landskab i baggrunden, hvor CTX mangler.
 
 ## Spørgsmål til jer
-1. Er åbningen og stenene (prøve 2) flotte nok? Skal det blå bånd i åbningen være svagere?
-1. Skal hele filmen laves? (Min anbefaling: ja, for både åbningen og stenene holder. Men lav først ét klip til i lille størrelse, hvor man flyver lavt hen over stenene og ud over kanten. Det er filmens bedste øjeblik, og det er ikke prøvet.)
+1. Er turen ud over kanten (prøve 3), åbningen og stenene (prøve 2) flotte nok? Skal det blå bånd i åbningen være svagere?
+1. Skal hele filmen laves? (Min anbefaling: ja. Begynd med klippevæggen tæt på, for den er det svageste nu.)
 2. Hvor skal den bo: som en knap ved stoppet Olympus Mons, eller som en lille film for sig?
 3. 30, 45 eller 60 sekunder? (Min anbefaling: 45.)
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
+**Kanten (prøve 3):** data til calderaen som ved stenene (13 minutter), så `lav_olympus_film.py kant-billede <mappe> 62,106` og `kant <mappe>` (kan stoppes og fortsætte), og `film <mappe> 24 kant_klip`. Koden er i `olympus_film_kant.py` (banen, felterne, stenene, `måling`) og `olympus_film_hirise.py` (henter HiRISE og laver former af dem, sker af sig selv). Kræver ca. 10 GB hukommelse, så kør kun én ad gangen.
+
 **Åbningen (prøve 2):** `lav_olympus_film.py bjerg`, `aabning-billede`, `aabning` og `film <mappe> 24 aabning`. Koden er i `olympus_film_aabning.py` (Solen, luften set udefra, kameraet) og `olympus_film_bjerg.py` (hele bjerget i 100 m).
 
 **Stenene (prøve 2, del B):** `lav_olympus_film.py data <mappe>` (kun calderaen: `olympus_film_data.alt(<mappe>, 'caldera')`, ca. 9 minutter), så `sten-billede`, `sten` og `film <mappe> 24 sten_klip`. Koden er i `olympus_film_sten.py` (jorden, fordelingen, materialerne, billedet, klippet og `flimmer`) og `olympus_film_stenform.py` (de 14 former). Kræver også `scikit-image`.

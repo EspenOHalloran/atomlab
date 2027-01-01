@@ -8,7 +8,9 @@
 #       python lav_olympus_film.py aabning <mappe> [bredde] [samples] [fps] [sekunder]    solopgangen (olympus_film_aabning.py)
 #       python lav_olympus_film.py sten-billede <mappe> [n|no] [bredde] [samples]    sten tæt på ved calderaens kant (olympus_film_sten.py)
 #       python lav_olympus_film.py sten <mappe> [bredde] [samples] [fps] [sekunder]   klippet forbi stenene (i <mappe>/sten_klip)
-#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip]     samler klippet (ffmpeg)
+#       python lav_olympus_film.py kant-billede <mappe> <nr,nr> [bredde] [samples]    billeder af turen ud over kanten, nr 0-143 (olympus_film_kant.py)
+#       python lav_olympus_film.py kant <mappe> [bredde] [samples] [hver n'te] [mappe] [stop efter sekunder]    hele turen (fortsætter, hvor den slap)
+#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip]     samler klippet (ffmpeg)
 # Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
 #
 # Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers HRSC+MOLA (200 m, CC BY-SA 3.0 IGO), og MOLA (463 m, CC0) længst væk.
@@ -212,8 +214,12 @@ def main():
         import olympus_film_sten as st; st.billede(D, arg[0] if arg else 'n', *map(int, arg[1:3]))
     elif hvad == 'sten':
         import olympus_film_sten as st; st.klip(D, *map(int, arg))
+    elif hvad == 'kant-billede':
+        import olympus_film_kant as ka; ka.billede(D, [int(v) for v in arg[0].split(',')], *map(int, arg[1:3]))
+    elif hvad == 'kant':
+        import olympus_film_kant as ka; ka.klip(D, *(int(v) if v.isdigit() else v for v in arg))
     elif hvad == 'film':
-        fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning eller sten_klip
+        fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning, sten_klip eller kant_klip
         for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')) if mappe == 'klip' else (('1920x1080', 'scale=1920:1080:flags=lanczos'),):
             u = f'{D}/olympus-{mappe}-{navn}.mp4'
             subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/{mappe}/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
