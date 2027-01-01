@@ -4,7 +4,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-3` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 3: siden og åbningen". Ret kun `docs/` og `billeder/solsystem/`. Intet i programmet (`js/`, `index.html`, `style.css`).
 
-**Læs først:** I [plan-olympus-film.md](plan-olympus-film.md): "Session 2", "Prøve 2, del A" (åbningen), "Udkast til hele filmen" og "Sådan laves det igen". [erfaringer/blender-film.md](erfaringer/blender-film.md) hele (11 KB). I koden: `SCENER` i `lav_olympus_film.py`, `BANER`, `bane`, `klip`, `felt` og `læg_blokke` i `olympus_film_skraent.py` og `kamera`, `aabning` i `olympus_film_aabning.py`. Se et billede midt i og sidst i de to klip fra session 2, så lyset og farverne passer.
+**Læs først:** I [plan-olympus-film.md](../plan-olympus-film.md): "Session 2", "Prøve 2, del A" (åbningen), "Udkast til hele filmen" og "Sådan laves det igen". [erfaringer/blender-film.md](../erfaringer/blender-film.md) hele (11 KB). I koden: `SCENER` i `lav_olympus_film.py`, `BANER`, `bane`, `klip`, `felt` og `læg_blokke` i `olympus_film_skraent.py` og `kamera`, `aabning` i `olympus_film_aabning.py`. Se et billede midt i og sidst i de to klip fra session 2, så lyset og farverne passer.
 
 **Mål:** To klip i 1920 × 1080, 24 i sekundet:
 - **Siden, 26-34 s:** hurtigt op ad den lange side, hen over størknet lava. 9 sekunder (216 billeder), for der skal være et halvt sekund ekstra i hver ende til overgangene.

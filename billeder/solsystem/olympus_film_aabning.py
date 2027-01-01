@@ -176,9 +176,11 @@ def farvekort_vid(D):  # som farvekort i lav_olympus_film.py, men for det store 
     return f, t[0], a.shape[2] * t[1], t[2], -a.shape[1] * t[3]
 
 
-# ---------- Åbningen: fra nord, 120 km oppe, kl. ca. 5.14 til 5.52 (Mars-timer), 38 minutter på 4 sekunder ----------
+# ---------- Åbningen: fra nord, 120 km oppe, kl. ca. 5.14 til 5.52 (Mars-timer), 38 minutter på 9 sekunder (4 i prøven) ----------
 DEKL = 10          # Solens bredde: forår på den nordlige halvkugle
 TID = (5.23, 5.87)  # klokkeslæt ved nulpunktet i timer
+ISDIS = .005       # styrken af det blå bånd (.008 i prøven lignede Jorden lidt for meget)
+NED = (.8, 3.0)    # grader, kameraet er vinklet længere ned end i prøven: først god plads til en titel på den sorte himmel, til sidst mere bjerg
 EKSP = 1.5         # samme eksponering i hele klippet, så lyset vokser, som det gør i virkeligheden
 
 
@@ -187,8 +189,9 @@ def sted(ra, afstand, kompas, h):  # et punkt afstand km langs kloden fra nulpun
     l = math.atan2(math.sin(k) * math.sin(c) * math.cos(f), math.cos(c) - math.sin(f) * math.sin(b)); return np.array(ra.p(math.degrees(b), MIDT[1] + math.degrees(l), h))
 
 
-def kamera(u):  # u fra 0 til 1: kameraet glider langsomt 34 km nærmere, mens Solen står op
-    ra = Ramme(*MIDT); u = u * u * (3 - 2 * u) * .5 + u * .5; p = sted(ra, 582 - 34 * u, 6.5 - 1.5 * u, 118 + 5 * u); return p, se_mod(p, sted(ra, 72, 182, 0)), 52
+def kamera(u):  # u fra 0 til 1: kameraet glider langsomt 34 km nærmere og vipper lidt ned, mens Solen står op
+    ra = Ramme(*MIDT); u = u * u * (3 - 2 * u) * .5 + u * .5; p = sted(ra, 582 - 34 * u, 6.5 - 1.5 * u, 118 + 5 * u); h, o, f = se_mod(p, sted(ra, 72, 182, 0))
+    r = math.radians(NED[0] + (NED[1] - NED[0]) * u); return p, (h, o * math.cos(r) + f * math.sin(r), f * math.cos(r) - o * math.sin(r)), 52
 
 
 def gem(c, land, fil, **k):  # først et midlertidigt navn: Stoppes kørslen midt i det, ligger der aldrig et halvt billede
@@ -201,8 +204,8 @@ def aabning(D, B=1920, spp=16, fps=24, sek=4, kun=None):
     import olympus_film_bjerg as bj
     n = fps * sek; kam = [kamera(i / (n - 1)) for i in range(n)]; H = B * 9 // 16; ud = f'{D}/aabning'; os.makedirs(ud, exist_ok=True)
     assert os.path.exists(D + '/bjerg_form.npy'), 'kør først: lav_olympus_film.py bjerg <mappe>'
-    s = Aabning(D, bj.kort(D), kam[::12] + kam[-1:], B, H, spp, .4, tau=.10); tid = []
-    for i in ([round(kun * (n - 1))] if kun is not None else range(n)):
+    s = Aabning(D, bj.kort(D), kam[::12] + kam[-1:], B, H, spp, .4, tau=.10, isdis=ISDIS); tid = []; først = [0, n // 4, n // 2, 3 * n // 4, n - 1]  # regnes først, så en fejl sent i klippet ses med det samme
+    for i in ([round(kun * (n - 1))] if kun is not None else sorted(range(n), key=lambda i: (i not in først, i))):
         f = f'{ud}/{i:04d}.png' if kun is None else f'{D}/aabningen.png'
         if kun is None and os.path.exists(f): continue
         t = time.time(); s.sæt_sol(sol_retning(TID[0] + (TID[1] - TID[0]) * i / (n - 1), DEKL)); c, land, a, b = s.tegn(kam[i]); gem(c, land, f, e=EKSP, kontrast=1.9)

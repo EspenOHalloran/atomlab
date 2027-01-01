@@ -1,0 +1,16 @@
+# Prompt: Olympus Mons-filmen, session 3b: regn siden, og saml begge klip
+
+*Skrevet 1. januar 2027 af session 3. Brugerens go til hele filmen, én session ad gangen, gælder. **Model: Opus. Effort: høj.** Stedet, lyset og banerne er færdige og skal ikke laves om.*
+
+**Spor:** Solsystemet. **Gren:** `claude/olympus-film-3b` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 3b: regningen". Ret kun `docs/` og `billeder/solsystem/`. Intet i programmet.
+
+**Læs først:** "Session 3" og "Sådan laves det igen" i [plan-olympus-film.md](plan-olympus-film.md), og de to sidste afsnit i [erfaringer/blender-film.md](erfaringer/blender-film.md). Læs ikke al koden.
+
+**Rækkefølgen:**
+1. `python3 -m venv <scratchpad>/bl`, `pip install bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR scikit-image`. Data til siden: `python -c "import olympus_film_data as d; d.alt('<mappe>', 'side')"` fra `billeder/solsystem/` (ca. 7 minutter).
+2. **Siden:** `lav_olympus_film.py skraent <mappe> side 1920 9`, løsrevet (`setsid nohup ... &`). HiRISE laves først (ca. 6 minutter). Billede 0, 60, 120, 180 og 215 regnes før resten: **Se dem i fuld størrelse og med udsnit 1:1, før du lader den køre videre.** De skal ligne turen i planen: krateret, strømmenes kanter, kanalerne, den bugtede kanal. Skøn: 216 billeder á ca. 40-50 s, altså 2,5-3 timer (målt 47-57 s, mens åbningen blev regnet samtidig).
+3. **Gem undervejs** med `billeder/solsystem/olympus_film_gem.sh <mappe>/skraent_side siden_klip 216 <proces-id> <scratchpad>/wt`.
+4. **Åbningen** er regnet af session 3 og ligger på grenen `claude/olympus-film-billeder` i `aabning_klip/`. Er der 216 billeder, skal den kun samles. Mangler der nogle, så læg dem, der er, i `<mappe>/aabning`, lav data (`bjerg <mappe>`, ca. 5 minutter), og kør `aabning <mappe> 1920 16 24 9`, **når siden er færdig** (to scener på én gang bruger al hukommelsen). Den springer de færdige over.
+5. **Saml** med `film <mappe> 24 skraent_side 16` og `film <mappe> 24 aabning 16` (ikke 20, det giver striber i himlen). Højst ca. 15 MB hver. Fylder siden mere (den har mange detaljer), så prøv 18 og se efter striber. Mål flimmer (`olympus_film_sten.flimmer` med `grænser=(5, 5)`) og spring i lyset. Afstandene, som `flimmer` skal bruge, gemmes ved siden af billederne på maskinen (`*_d.npy`), ikke på grenen.
+
+**Aflevering:** klippene i `docs/blender-proeve/` (`olympus-siden-klip-1920x1080.mp4` og `olympus-aabningen-klip-1920x1080.mp4`) med to billeder (`olympus-siden-lava.jpg` og `olympus-aabningen-2.jpg`, så billederne fra prøverne bliver), dom og målinger i afsnittet "Session 3" i planen, linjen i `docs/lige-nu/solsystemet.md`, en linje i `billeder/solsystem/KILDER.md` (HiRISE ESP_076834_2000 og ESP_031259_1995 og CTX: USGS, CC0, NASA/JPL-Caltech/UArizona og NASA/JPL/MSSS), prompten til session 4 (`docs/prompt-olympus-film-4.md`: overgange, undertekster, lyd og pladsen i programmet. Den venter på brugerens svar på, hvor filmen skal bo, og om der skal være lyd. Klippene fra session 1 og prøverne skal samles igen, fordi farvestandarden mangler i dem), denne prompt til `docs/arkiv/`, PR og merge. Skriv til orkestratoren, når regningen starter (med forventet sluttid), og når alt er merget.
