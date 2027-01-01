@@ -4,7 +4,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-1b` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 1b: klippet regnes". Ret kun `docs/` og `billeder/solsystem/`.
 
-**Læs først:** "Session 1" i [plan-olympus-film.md](plan-olympus-film.md) og afsnittet "Aflevering" i [prompt-olympus-film-1.md](prompt-olympus-film-1.md). Læs kun koden, hvis noget skal rettes (`olympus_film_vaeg.py` og `olympus_film_kant.py`).
+**Læs først:** "Session 1" i [plan-olympus-film.md](../plan-olympus-film.md) og afsnittet "Aflevering" i [prompt-olympus-film-1.md](prompt-olympus-film-1.md). Læs kun koden, hvis noget skal rettes (`olympus_film_vaeg.py` og `olympus_film_kant.py`).
 
 **Rækkefølgen:**
 1. **Klargør (ca. 15 minutter, i baggrunden med det samme):** `python3 -m venv <scratchpad>/bl`, `pip install bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR scikit-image`, og i `billeder/solsystem/`: `python -c "import olympus_film_data as d; d.alt('<mappe>', 'caldera')"`. HiRISE og stenene hentes og laves af sig selv, første gang scenen bygges. De store højder kommer fra MOLA (standard). Sæt ikke `OLYMPUS_STOR`.

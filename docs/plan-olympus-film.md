@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: session 1 er i gang** (væggen er færdig, klippet mangler, se "Session 1"). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
+**Status: session 1 af 4 er færdig** (turen ned langs klippevæggen, se "Session 1"). Næste er session 2, skrænten ([prompten](prompt-olympus-film-2.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -9,25 +9,29 @@
 
 | Session | Klip i udkastet | Regnetid (skøn) |
 |---|---|---|
-| 1. Klippevæggen ([prompt](prompt-olympus-film-1.md)): **væggen og banen er færdige, klippet mangler at blive regnet** ([prompt 1b](prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | ca. 3,4 timer |
-| 2. Skrænten | 8-26 s: sletten, skrænten og op over kanten | ca. 5 timer |
+| 1. Klippevæggen: **færdig** ([klippet](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4), prompterne [1](arkiv/prompt-olympus-film-1.md) og [1b](arkiv/prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | målt: 2,4 timer |
+| 2. Skrænten ([prompt](prompt-olympus-film-2.md)) | 8-26 s: sletten, skrænten og op over kanten | ca. 5 timer |
 | 3. Siden og åbningen | 26-34 s og 0-8 s | ca. 3 timer |
 | 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Før session 4 mangler jeres svar** på, hvor filmen skal bo, og om der skal være lyd.
 
-## Session 1: ned langs klippevæggen (1. januar 2027, i gang)
+## Session 1: ned langs klippevæggen (1. januar 2027, færdig)
 
-*Lavet af Opus xhigh. Sessionen stoppede ved grænsen for samtalens størrelse, da væggen og banen var færdige. Klippet regnes i session 1b.*
+*Væggen og banen er lavet af Opus xhigh i session 1, klippet er regnet og tjekket i session 1b.*
 
-![Klippevæggen](blender-proeve/olympus-vaeggen.jpg)
+**Klippet** (11 sekunder): [1920 × 1080 (13,6 MB)](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4).
 
-Billedet er nr. 210 af 264 (8,8 sekunder inde i klippet), i fuld størrelse og med de samme indstillinger som klippet.
+| Dykket begynder | Langs væggen |
+|---|---|
+| ![Dykket](blender-proeve/olympus-vaeggen-dykket.jpg) | ![Klippevæggen](blender-proeve/olympus-vaeggen.jpg) |
+
+De to billeder er nr. 126 og 210 af 264 fra klippet (5,2 og 8,8 sekunder inde).
 
 ### Dommen
 **Væggen er god nok til filmen.** Det svageste i prøve 3 er blevet det flotteste: klippetrin med lag, lodrette revner, blokke og ur for foden, også få meter fra kameraet. Turen har nu fire dele, der ikke ligner hinanden: stenene, kanten, dykket ned langs væggen og en rolig afslutning ud over bunden.
 
-**Det, der ikke er perfekt:** Klippen til venstre lige ved kameraet er sløret af farten. Lige under kanten er hylderne brede og brune og lidt ens. Turen slutter ca. 75 m under kanten og ikke på bunden, som er næsten 3 km nede. Helt ned ville kræve en fart, der ikke ligner en fugl.
+**Det, der ikke er perfekt:** Klippen til venstre lige ved kameraet er sløret af farten. Lige under kanten er hylderne brede og brune og lidt ens. Turen slutter ca. 75 m under kanten og ikke på bunden, som er næsten 3 km nede. Helt ned ville kræve en fart, der ikke ligner en fugl. Set i hele klippet: Et par klippestykker tæt på (ca. 7 sekunder inde) er meget spidse og glatte og ligner lidt pap. Langt fremme gentager trinene sig, og der, hvor væggens fine net slutter, bliver skrænten helt glat (ses 4-6 sekunder inde).
 
 ### Sådan er væggen lavet
 1. **Et skråt net:** Væggen ligger i et net, der hælder ligesom den (37°). Et almindeligt højdekort har næsten ingen punkter på en lodret klippe, og det var derfor, den lignede striber. Der er et groft felt (983 m, 12 cm mellem punkterne) og et fint (328 m, 4 cm) med de samme former.
@@ -43,9 +47,14 @@ Billedet er nr. 210 af 264 (8,8 sekunder inde i klippet), i fuld størrelse og m
 ### Målingerne (skyen, 4 kerner, intet grafikkort)
 | | Samples | Blender (Cycles) | Luften | I alt |
 |---|---|---|---|---|
-| Fire billeder fra klippet (0, 70, 140, 210) | 9 | 39,4 s | 4,8 s | **44,1 s pr. billede.** 264 billeder er ca. 3,2 timer og 11 minutter til at bygge scenen |
+| Fire billeder i session 1 (0, 70, 140, 210) | 9 | 39,4 s | 4,8 s | 44,1 s pr. billede (skønnet før klippet) |
+| Klippet, den lange kørsel (167 billeder) | 9 | ca. 26 s | ca. 4 s | **29,1 s pr. billede.** Hele klippet tog 2,4 timer i to kørsler, med scenen bygget to gange (9-14 minutter hver) |
 
-Scenen har 12,6 mio. trekanter og 200.000 sten. **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter. Målt lige før den sidste rettelse (et mørkt hul i billede 140, tjekket i lille størrelse bagefter).
+**Flimmer i klippet** (`måling`, af 255): i snit 2,0-2,7 tæt på og 0,6-0,9 i calderaen. Højst 0,5 % af punkterne skifter mere end 20. **Banen:** 7-39 m/s, drejer højst 24 grader i sekundet og uden ryk. Ingen spring mellem billederne, heller ikke hvor de to kørsler mødes (96/97).
+
+**En fejl blev fundet og rettet undervejs:** En grå stribe langs klippen i billede 140, 175, 205 og 262. Den yderste række i det fine net stod op til 4,2 m for højt som en tynd mur. Efter rettelsen er det højst 0,3 m, og de fire billeder er regnet igen.
+
+Scenen har 12,2 mio. trekanter og 201.000 sten (ca. 10 GB hukommelse). **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
@@ -282,7 +291,7 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
-**Væggen (session 1):** som kanten herunder, men `kant <mappe> 1920 9` giver nu hele turen på 11 sekunder (264 billeder). Koden til væggen er i `olympus_film_vaeg.py`. Prøve 3 kan laves igen med koden fra PR #1240.
+**Væggen (session 1):** som kanten herunder, men `kant <mappe> 1920 9` giver nu hele turen på 11 sekunder (264 billeder), og `film <mappe> 24 kant_klip 20` samler den (20 er kompressionen, 17 gav 20,6 MB). Koden til væggen er i `olympus_film_vaeg.py`. Prøve 3 kan laves igen med koden fra PR #1240.
 
 **Kanten (prøve 3):** data til calderaen som ved stenene (13 minutter), så `lav_olympus_film.py kant-billede <mappe> 62,106` og `kant <mappe>` (kan stoppes og fortsætte), og `film <mappe> 24 kant_klip`. Koden er i `olympus_film_kant.py` (banen, felterne, stenene, `måling`) og `olympus_film_hirise.py` (henter HiRISE og laver former af dem, sker af sig selv). Kræver ca. 10 GB hukommelse, så kør kun én ad gangen.
 

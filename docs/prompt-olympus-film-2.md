@@ -16,11 +16,11 @@
 
 **Rækkefølgen:** (1) `pip` og data i baggrunden med det samme (se "Sådan laves det igen" i planen). (2) Lyset og stedet med små billeder. (3) Banen i lille størrelse. (4) Fire stillbilleder i fuld størrelse, spredt over klippet. (5) Regn klippet, når 2-4 er gode. Er det ikke godt nok efter tre ordentlige forsøg, så regn ikke klippet: Skriv en ærlig dom, og spørg orkestratoren.
 
-**Regningen (ca. 5 timer, skøn fra 40-44 s pr. billede):**
+**Regningen (ca. 3,5-5 timer, skøn: session 1 tog 29 s pr. billede i klippet, men 44 s i prøven):**
 - Start den løsrevet (`setsid nohup ... &`), for et baggrundskald stoppes efter højst 2 timer. Skriv en fil, når den slutter, og vent på den med et baggrundskald.
 - Lad kontrolbillederne blive regnet først (`SE_FØRST` i `olympus_film_kant.py`), så en fejl sent i klippet ses tidligt.
 - **Push koden, før den starter,** og gem færdige billeder på `claude/olympus-film-billeder` (merges aldrig, egen mappe `skraent_klip/`) for hver ca. 40.
-- Kør intet andet tungt imens. Hold scenen under ca. 13 mio. trekanter (12,6 mio. holdt, 19,7 mio. blev stoppet af hukommelsen).
+- Kør intet andet tungt imens. Hold scenen under ca. 13 mio. trekanter (12,2 mio. brugte ca. 10 GB, 19,7 mio. blev stoppet af hukommelsen).
 - Hold samtalen lille, før den starter.
 
 **Ærligt:** Højderne må ikke gøres større. Skriv, hvad der er målt, og hvad der er tilføjet. Underteksterne kommer først i session 4. Passer de ikke til det, man ser (fx "ca. 8 km høj her", hvis stedet flyttes), så mål igen, og ret udkastet. Nye påstande faktatjekkes.
