@@ -116,6 +116,8 @@ Som prøven, men to ting er ændret (valgt af sessionen, kan ændres af jer): **
 
 **Tilføjet af os, altså opdigtet:** uden for strimlen ujævn jord under 80 m, lige så ru som den målte ved siden af (fotoet dér er for groft til at vise den), farverne og støvet i luften. Der er **ingen** opdigtede sten eller kratere på siden. Formerne på 125-250 m fra CTX-fotoet er ganget med 1,26, så de er lige så høje som i HiRISE.
 
+**Den gamle scene er tjekket:** Koden til skrænten er ændret, så to billeder af `op` (120 og 239) er regnet igen. De ligner de gemte (i snit 0,1 af 255 i forskel).
+
 **Ikke godt nok endnu:** Skråninger, der vender mod nord eller syd, er svagere end i virkeligheden, fordi Solen stod i vest i fotoet.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
