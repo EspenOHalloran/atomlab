@@ -70,3 +70,4 @@
 
 ## Status må ikke love noget, der ikke er lavet (Gale, 24. december 2026)
 - Sporets fil skrev "lavet", "nr. 84 i Ikke afprøvet" og et link til før- og efter-billedet, men forbrugsgrænsen kom, før billedet, punktet på listen og tidsmålingen var lavet (der stod `TID_HER`). Skriv "mangler" ved det, der ikke er lavet endnu, og tjek ved en overtagelse links og numre med `ls` og `grep`, før status bruges.
+- **`git fetch origin` henter alle grene** (ca. 880) og tog over to minutter i en ny container (1. januar 2027). Brug `git fetch origin main`, og hent kun den gren, der skal ses på.

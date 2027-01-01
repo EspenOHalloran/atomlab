@@ -8,9 +8,9 @@
 |---|---|---|
 | **1. Bordet, volt og ampere** | Delen, bordet i Blender, trin 1-2, en foreløbig slutning og et lille laboratorium | Lavet 31. december 2026 (status prøve) |
 | **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Lavet 1. januar 2027 (status prøve) |
-| **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 (ses først i 3b) |
-| **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Næste ([prompten](prompt-volt-3b.md)) |
-| **4. Laboratoriet** | De to borde, udfordringer, kort og ord | |
+| **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 |
+| **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-3b.md)) |
+| **4. Laboratoriet** | De to borde, udfordringer, kort og ord | Næste ([prompten](prompt-volt-4.md)). Venter på jeres go |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
 
 ## Valg i PR 1 (valgt af sessionerne, 1-7 godkendt af orkestratoren, kan ændres af jer)
@@ -51,6 +51,17 @@
 
 **Blender:** alt det faste og cyklistens dele. **Koden:** ben, hjul, skygger, kugler, damp og viser, fordi de bevæger sig hele tiden.
 
-**Kernesætningen:** To udgaver er sendt til orkestratoren 1. januar 2027. A (anbefales): "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." B: "Volt skubber, ohm bremser, ampere løber. Volt gange ampere er watt." Svaret skrives her, når det kommer.
+**Kernesætningen:** To udgaver er sendt til orkestratoren 1. januar 2027. A (anbefales): "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." B: "Volt skubber, ohm bremser, ampere løber. Volt gange ampere er watt." Svaret står lige herunder.
 
 **Kernesætningen til PR 3b (valgt af orkestratoren 1. januar 2027, kan ændres af jer):** udgave A, "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." Ohm har sit eget trin, men står ikke i sætningen.
+
+## Valg i PR 3b (valgt af sessionen, kan ændres af jer)
+1. **En ny cyklist hvert kvarte sekund.** Så passer farten og afstanden sammen, og der er 20 efter godt 5 sekunder. De kommer altid frem bag elkedlen, også når man har drejet kameraet.
+2. **Skiltet tæller kun dem, man kan se,** så tallet og billedet siger det samme.
+3. **Før svaret lyser lampen kun på den ene cyklist.** Når elkedlen tændes, vokser lyset frem over stål, messing og træ.
+4. **Vandet koger efter ca. 8 sekunder.** "Ærligt talt" siger, at det i virkeligheden tager ca. 3 minutter.
+5. **Mellem bordet og elkedlen er der et mørkt tæppe** på en tredjedel sekund i stedet for en flyvetur, så de to borde aldrig tegnes samtidig.
+6. **Efter turen kan elkedlen ikke bruges frit endnu.** Det kommer med "Derhjemme" som bord i PR 4 (stilguiden B7).
+7. **Det, man selv finder:** Låget hopper en anelse, når vandet koger.
+
+**Wow-runden (1. januar 2027):** Det første wow er lyset, der vokser frem, mens rækken af cyklister kommer til syne. Ændret undervejs: elektronerne på kobberstrimlerne er en fjerdedel større, skiltet er større, og kameraet starter lidt længere væk og glider ind.
