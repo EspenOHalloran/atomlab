@@ -15,14 +15,14 @@ import { hentStøj, GLSL_STØJ, GLSL_LYS, SLUT } from './vaeske.js';
 
 // Lyset kommer fra øverst til venstre for den, der ser (som i cellen), så her regnes alt set fra kameraet
 const LYS = { value: new THREE.Vector3(-0.42, 0.68, 0.60).normalize() };
-const SNIT = { lille: 0.05, stor: -1.0 }; // her er de to dele åbnet (z)
+const SNIT = { lille: -0.75, stor: -1.0 }; // her er de to dele åbnet (z)
 const HEL = 6.5; // uden snit
 const ÅBN = 1.3; // sekunder om at åbne ribosomet
 const VENT = 3; // sekunder, før de glatte æg kommer i stedet for modellen
 const TON = 0.5; // sekunder om at tone frem, når modellen kom for sent
 const FARVE = {
-  lille: [0x2f7fa8, 0x8fc9c4, 0x1d5876], // RNA, proteiner og snitfladen
-  stor: [0x6a58b8, 0xb79ac8, 0x3d3278],
+  lille: [0x1f5f82, 0x47838c, 0x184a64], // RNA, proteiner og snitfladen
+  stor: [0x5f4fae, 0x9478b8, 0x3d3278],
 };
 
 // ---------- Lyset på kugler, pinde og budbringere ----------
@@ -71,7 +71,7 @@ export function vådtMateriale({ punktfarve = false } = {}) {
       void main() {
         vec3 n = normalize(vN), v = normalize(vV);
         float ind = clamp(dot(n, v), 0.0, 1.0);
-        gl_FragColor = vec4(belys(vFarve * 0.62, n, v, 0.55 + 0.45 * ind, 0.25), uOpacitet);
+        gl_FragColor = vec4(belys(vFarve * 0.5, n, v, 0.55 + 0.45 * ind, 0.25), uOpacitet);
         ${SLUT}
       }`,
     transparent: true,
@@ -100,7 +100,7 @@ function delMateriale([rna, protein, snit], start) {
       }`,
     fragmentShader: /* glsl */ `
       ${GLSL_STØJ}
-      ${GLSL_LYS}
+      ${GLSL_LYS.replace('* 0.55 +', '* 0.10 +').replace('* 0.10;', '* 0.04;') /* mat: ellers blinker de mange knolde */}
       uniform float uOpacitet; uniform float uSnit;
       uniform vec3 uRna; uniform vec3 uProtein; uniform vec3 uSnitfarve;
       varying vec3 vN; varying vec3 vV; varying vec3 vLok; varying vec2 vTal; varying vec3 vKam;
@@ -112,7 +112,7 @@ function delMateriale([rna, protein, snit], start) {
           vec3 n = normalize(vN), v = normalize(vV);
           float ao = vTal.x * vTal.x;
           vec3 farve = mix(uRna, uProtein, vTal.y * 0.8) * (0.72 + 0.5 * stoj(vLok * 1.9));
-          c = belys(farve * 0.62, n, v, 0.15 + 0.85 * ao, 0.3);
+          c = belys(farve * 0.5, n, v, 0.12 + 0.88 * ao, 0.3);
           c += uProtein * 0.35 * smoothstep(0.16, 0.0, over); // kanten af snittet
         } else {
           // Formen er skåret over: Farven slås op der, hvor synslinjen rammer planet, så fladen ligger stille, når man drejer
@@ -138,7 +138,7 @@ function æg(rx, ry, rz, y, z) {
   return geo;
 }
 
-// { gruppe, hent(aktiv), opdater(dt), sæt(alfa, fra hinanden), luk(), klar() }
+// { gruppe, hent(aktiv), opdater(dt, fremme, åben), sæt(alfa, fra hinanden), slags(), test() }
 export function lavRibosom() {
   const gruppe = new THREE.Group();
   const dele = {};
@@ -199,8 +199,8 @@ export function lavRibosom() {
       const b = åbnet * åbnet * (3 - 2 * åbnet);
       for (const navn of ['lille', 'stor']) dele[navn].material.uniforms.uSnit.value = HEL + (SNIT[navn] - HEL) * b;
     },
-    åbn() { åbnet = 1; },
     slags: () => slags,
+    test: () => ({ slags, synlig: gruppe.visible, åbnet, snit: ['lille', 'stor'].map((n) => dele[n].material.uniforms.uSnit.value) }),
   };
 }
 

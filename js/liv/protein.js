@@ -46,7 +46,7 @@ const BUD_DREJ = 0.4645;
 const A_TOP = new THREE.Vector3(0.45, 4.9, -1.8); // aminosyren på budbringeren i A-pladsen
 const P_TOP = new THREE.Vector3(-0.45, 4.9, -1.8);
 const STI_START = [[-0.35, 5.75, -1.65], [-0.5, 6.6, -1.4], [-0.6, 7.45, -1.2], [-0.6, 8.35, -1.1], [-0.6, 9.25, -1.0]]; // tunnelen op gennem ribosomet
-const KÆDE_MIDT = new THREE.Vector3(-2.5, 13.6, -0.6);
+const KÆDE_MIDT = new THREE.Vector3(-1.5, 12.8, -0.6);
 const FOLD_MIDT = new THREE.Vector3(0, 7.5, 0);
 const FOLD_R = 3.6;
 // Forløbet ('ord'): DNA'ets to sider lige ud, bogstaverne over den side, man læser, og kæden over dem
@@ -157,7 +157,7 @@ function skiltMat(tegn, lys, base = false) {
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const m = new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false, depthTest: false });
-  m.userData.fuld = lys ? 1 : 0.6;
+  m.userData.fuld = lys ? 1 : base ? 0.85 : 0.6; // bogstaverne i RNA'et skal kunne læses foran ribosomet
   skilte[nøgle] = m;
   return m;
 }
@@ -597,7 +597,7 @@ export class ProteinTegning {
       ret.y += (r() - 0.5) * 0.9;
       ret.z += (r() - 0.5) * 0.9;
       tD.subVectors(KÆDE_MIDT, p);
-      if (tD.length() > 5.5) ret.addScaledVector(tD.normalize(), 0.35);
+      if (tD.length() > 3.6) ret.addScaledVector(tD.normalize(), 0.4);
       if (p.y < 10) ret.y += 0.4;
       ret.normalize();
       p.addScaledVector(ret, 0.88);
@@ -927,7 +927,7 @@ export class ProteinTegning {
     const k0 = ROLIG || s === 'tom' ? 1 : 1 - Math.exp(-(this.dt ?? 0.05) * 4);
     // Står kodehjulet fremme (øverst til højre), rykker tegningen lidt ned og til venstre
     this.indhold.position.x += (this.flyt.x - this.indhold.position.x) * k0;
-    const mål = this.flyt.y + (s === 'oversæt' ? -2 - 4.5 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
+    const mål = this.flyt.y + (s === 'oversæt' ? -2.6 - 4.2 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
     this.indhold.position.y += (mål - this.indhold.position.y) * k;
     if (s !== 'færdig') this.indhold.rotation.y = 0;
   }
@@ -1046,6 +1046,6 @@ export class ProteinTegning {
     if (this.tilstand === 'kopi') return [7.5, 6.1]; // åben, med lynlåsen til venstre, bogstaverne og skiltet
     if (this.tilstand === 'vokser') return this.smal ? [9.2, 11] : [19.2, 9.5];
     if (this.tilstand === 'fold' || this.tilstand === 'færdig') return [6.5, 6.5];
-    return [11, 9.5];
+    return [11, 10.4];
   }
 }

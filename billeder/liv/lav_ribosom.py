@@ -115,10 +115,10 @@ def stor():
     f.til(f.ægge((-2.6, 4.2, -3.4), (3.0, 2.8, 3.0)), 0.9)
     f.til(f.ægge((2.7, 4.6, -3.0), (2.9, 3.0, 3.1)), 0.9)
     f.til(f.ægge((0.2, 3.6, 3.6), (1.7, 1.7, 1.9)), 0.7)        # midterknolden
-    f.til(f.rør((-4.2, 3.0, 0.2), (-6.2, 2.5, 0.9), 0.62), 0.6)  # L1-stilken og dens hoved
-    f.til(f.ægge((-6.5, 2.5, 1.0), (0.95, 0.9, 1.0)), 0.4)
-    f.til(f.rør((4.4, 3.2, -0.4), (6.6, 2.5, 0.3), 0.55), 0.6)   # P-stilken
-    f.grav(f.p[..., 1] * -1 + 1.55, 0.3)                         # fladen mod den lille del
+    f.til(f.rør((-4.2, 3.1, -1.9), (-6.2, 2.5, -1.75), 0.55), 0.6)  # L1-stilken og dens hoved
+    f.til(f.ægge((-6.5, 2.5, -1.8), (0.95, 0.9, 0.8)), 0.4)
+    f.til(f.rør((4.4, 3.3, -1.9), (6.8, 2.5, -1.7), 0.5), 0.6)   # P-stilken
+    f.grav(f.p[..., 1] - 1.55, 0.3)                              # fladen mod den lille del
     f.ru(np.random.default_rng(8), 150, 42, -1)
     # Pladsen til budbringerne: fra E til A, og op til det sted, kæden bliver sat på
     for x in np.linspace(-4.4, 2.0, 9):

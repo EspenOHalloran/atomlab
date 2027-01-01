@@ -30,7 +30,7 @@ export const TRIN_PROTEIN = {
     tal: [['Ordet nu', '{ord}'], ['Aminosyrer i kæden', '{n}']],
     nørd: {
       tal: [['I celler som dine', 'ca. 5-6 i sekundet']],
-      tekst: 'Bunden af hver budbringer har tre baser, der passer til ordet: A til U og G til C, ligesom i stigen.',
+      tekst: 'En budbringer er selv et stykke RNA, der er foldet til et L. I bunden har den tre baser, der passer til ordet: A til U og G til C, ligesom i stigen. I den anden ende sidder aminosyren.',
     },
     gåde: ['gaader:begyndelsen', 'Gåden: Hvordan begyndte livet?'], // Gåderne G2: kernen i ribosomet er RNA
   },
