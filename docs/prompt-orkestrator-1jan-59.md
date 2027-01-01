@@ -6,9 +6,9 @@ Navngiv chatten "Orkestrator (59)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ved overtagelsen:** Kører der noget, så bestil et tjek og to sikkerhedstjek (ellers ingen). Send dit id til de kørende sessioner og til (58). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
-## Lige nu (1. januar 2027 kl. 09.45)
-- **Kører:** Solsystemet · Olympus-filmen 1: klippevæggen (session_01VDmQu9ZkcgMcydbvhZp9kN, gren `claude/olympus-film-1`, [prompten](prompt-olympus-film-1.md)). Regner op til ca. 3,5 timer i baggrunden. Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." Fire sessioner ([planen](plan-olympus-film.md)). Start den næste, når den forrige er merget, og send brugeren hvert klip. Før session 4 spørges om pladsen og lyden. Sessionen lægger billeder på grenen `claude/olympus-film-billeder`, som aldrig merges.
-- **Volt og ampere:** PR 1 er målt på Tab A11 (#1243): 62 billeder/s, "Jeg synes det var super". **PR 2 (bremsen og watt, [prompten](arkiv/prompt-volt-2.md)) kører** efter brugerens go 1. januar, "Byg næste del" (session_01VDmQu7fYpqPYYYYb1rgPKF). Når den er merget: send brugeren linket til Tab A11 og det, der skal ses efter. PR 3 venter på et nyt go.
+## Lige nu (1. januar 2027 kl. 11.05)
+- **Kører:** Solsystemet · Olympus-filmen 1b: regn klippet (session_01VDmQu7jrXKL7qmmG76AW9D, gren `claude/olympus-film-1b`, [prompten](prompt-olympus-film-1b.md)). Regner ca. 3,4 timer og ventes merget kl. ca. 15.15 dansk tid. Væggen og banen er merget (#1247), og session 1 er arkiveret. Billederne gemmes på grenen `claude/olympus-film-billeder`, som aldrig merges. Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." ([planen](plan-olympus-film.md)). Start session 2 (`prompt-olympus-film-2.md`, som 1b skriver), når 1b er merget, og send brugeren klippet. Før session 4 spørges om pladsen og lyden.
+- **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3 (derhjemme, [prompten](prompt-volt-3.md), ny session, Opus, xhigh) bygges først efter et nyt go.**
 - **Ild og kasserne er målt** (#1243): 509 ms (før 498) og 181 ms (før 220). Brugeren: "Jeg så ingen hak". Målesessionen er arkiveret.
 
 ## Status
