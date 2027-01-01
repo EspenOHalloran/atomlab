@@ -31,6 +31,8 @@
 - "Et enzym er et protein." Næsten alle. Ribosomets kerne er RNA, så ribosomet er selv et enzym af RNA. Skriv "næsten alle enzymer er proteiner", ellers strider det mod RNA-verdenen.
 - "Ét forkert bogstav giver seglcelleanæmi." Kun hvis man har ændringen fra begge forældre. Har man den fra den ene, er man bærer og bliver normalt ikke syg (genome.gov). Sig det i hovedteksten, ikke kun under "For nørder".
 - "β-kæden i hæmoglobin har 147 aminosyrer" (OpenStax). Ribosomet bygger 147, men den første (M) klippes af, så den færdige kæde har 146 (NCBI NP_000509). Sig, om tallet gælder opskriften eller det færdige protein.
+- "Det første M klippes af bagefter." Det sker tidligt, mens kæden vokser (Jackson og Hunter 1970). Skriv "cellen klipper det af igen" (Liv PR 3a).
+- "De gule (skyr vand) gemmer sig inde i midten." Kun de fleste: 55 af 82 i β-kæden (regnet på 2DN2). Skriv "de fleste".
 - "Næsten hver celle har 2 m DNA." Målt i antal har de fleste celler ingen kerne (røde blodlegemer). Skriv "hver celle med en cellekerne".
 - "I hver af mine celler ligger DNA" (kernesætningen i drejebogen til Liv). Modne røde blodlegemer har hverken cellekerne eller mitokondrier, så de har intet DNA, og de er ca. 84 % af cellerne. Skriv "I mine celler" eller "i hver celle med en cellekerne". Tjek også kernesætninger og overskrifter, ikke kun brødteksten (Liv som forløb, 13. november 2026).
 - "I cellekernen ligger hele opskriften." Mitokondrierne har deres eget lille DNA (16.569 basepar). Skriv "næsten hele" (Liv som forløb, 13. november 2026).

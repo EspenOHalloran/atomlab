@@ -9,7 +9,7 @@ Navngiv chatten "Orkestrator (61)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Kører (1. januar kl. ca. 23)
 - **Solsystemet · Olympus-filmen 3b** (session_01VDmQuAfHXNiLEGK1C4HPRA): siden ventes regnet ca. kl. 1. Når den er merget: send brugeren klippet, og start session 4 (`docs/prompt-olympus-film-4.md`, som 3b skriver). Pladsen og lyden er besvaret.
 - **Volt · PR 3b** (session_01VDmQu8xTqLXbG4rFyPQjZt): Når den er merget, sendes et link og 3-4 ting at se efter.
-- **Liv · PR 3** ([prompten](prompt-liv-3.md)): startes af (60) lige efter denne PR. Den bruger `files.rcsb.org`.
+- **Liv · PR 3** ([prompten](arkiv/prompt-liv-3.md)): startes af (60) lige efter denne PR. Den bruger `files.rcsb.org`.
 
 ## Køen: weekendpakken
 Brugerens go 1. januar: "Ja, start Liv PR 3 og kør resten af pakken". Rækkefølgen står øverst i [koereplan.md](koereplan.md). **Volt PR 4 har dermed et go**, og prompten skrives ud fra [plan-volt.md](plan-volt.md), når 3b er merget. Højst tre sessioner ad gangen og én pr. spor. Mørkt stof kun, hvis der er usage tilovers.

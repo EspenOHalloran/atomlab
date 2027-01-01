@@ -1,10 +1,12 @@
 # Prompt: Liv PR 3a, proteinet
 
+***Lavet 1. januar 2027** ([koden](../kode/liv-haemoglobin.md)).*
+
 *Skrevet 1. januar 2027 af sessionen, der lavede ribosomet (PR 3b), fordi den nåede grænsen for samtalens størrelse. **Model: Opus. Effort: xhigh.** Spor: Molekyler. Gren: `claude/liv-3a` fra `main`. Navngiv chatten "Liv · PR 3a: proteinet".*
 
 **Brugerens go:** 1. januar 2027: "Ja, start Liv PR 3 og kør resten af pakken". Opgaven er punkt 1 i [prompt-liv-3.md](prompt-liv-3.md). Punkt 2-4 (ribosomet, budbringerne, lyset) er lavet.
 
-**Læs:** nr. 2 i tabellen i [review-liv.md](review-liv.md), `docs/lige-nu/molekyler.md`, [kode/liv-ribosom.md](kode/liv-ribosom.md), afsnittene om `ProteinTegning` og data i [kode/liv.md](kode/liv.md), [fakta-faelder-liv.md](erfaringer/fakta-faelder-liv.md) (kun det om hæmoglobin og protein) og tjekliste B og E. `js/liv/protein.js` læses med `grep` om `lavFold`, `foldFra`, `foldTil`, `kørFold`, `læsResten`, `halvMål` og `'færdig'`.
+**Læs:** nr. 2 i tabellen i [review-liv.md](../review-liv.md), `docs/lige-nu/molekyler.md`, [kode/liv-ribosom.md](../kode/liv-ribosom.md), afsnittene om `ProteinTegning` og data i [kode/liv.md](../kode/liv.md), [fakta-faelder-liv.md](../erfaringer/fakta-faelder-liv.md) (kun det om hæmoglobin og protein) og tjekliste B og E. `js/liv/protein.js` læses med `grep` om `lavFold`, `foldFra`, `foldTil`, `kørFold`, `læsResten`, `halvMål` og `'færdig'`.
 
 **Domænet `files.rcsb.org` er åbent** (svarede 200 den 1. januar 2027). Gæt aldrig koordinater.
 
@@ -21,4 +23,4 @@
 
 **Billeder:** `node tests/vaerktoejer/liv-billeder.mjs pc protein` (også `tablet`, `tablet-hoej` og `telefon`) med `EFTER=foer` på `main` først.
 
-**Færdig:** `/faktatjek`, tjek i `tests/liv.mjs` (kæden passer, afstanden mellem naboer er ca. 3,8 Å, de gule ligger inderst), `/faerdig`, PR og merge. Skriv måleopgaven ind i det punkt om ribosomet, der står i [ikke-afproevet.md](ikke-afproevet.md).
+**Færdig:** `/faktatjek`, tjek i `tests/liv.mjs` (kæden passer, afstanden mellem naboer er ca. 3,8 Å, de gule ligger inderst), `/faerdig`, PR og merge. Skriv måleopgaven ind i det punkt om ribosomet, der står i [ikke-afproevet.md](../ikke-afproevet.md).

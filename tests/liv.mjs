@@ -7,11 +7,10 @@ import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 import { lavStige, målStige, passer } from '../js/data/liv/stige.js';
 import { DNA_PAR } from '../js/data/liv/dna-atomer.js';
 import { parGrund, NIVEAU_IDER, NIVEAUER, HBB_START, BYG_TRIN } from '../js/data/liv/opskriften.js';
-import { KODE, oversæt, aminosyre } from '../js/data/liv/kode.js';
+import { KODE, AMINOSYRER, oversæt, aminosyre } from '../js/data/liv/kode.js';
 import { HBB } from '../js/data/liv/gener.js';
 import { vurderSkift, LÆS_START, TRIN_PROTEIN } from '../js/data/liv/protein.js';
 import { KÆDER, SIDE, HÆM } from '../js/data/liv/haemoglobin.js';
-import { AMINOSYRER } from '../js/data/liv/kode.js';
 import { readFileSync } from 'node:fs';
 
 let ok = 0, dårlig = 0;

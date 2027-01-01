@@ -2,13 +2,13 @@
 
 *Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 1. januar 2027.*
 
-**Senest lavet (1. januar 2027): Ribosomet og budbringerne (Liv PR 3b)**, gælder for alle, status prøve.
-- Ribosomet har nu hoved, næb, platform, stilke og en tunnel, og det åbner sig foran, så man ser kæden vokse ud gennem tunnelen. Det er lavet i Blender, fordi formen står stille. Er filen ikke hentet på 3 sekunder, kommer de gamle æg.
-- Budbringerne er små L'er af snoet RNA i stedet for hvide kryds, og deres arme mødes der, hvor kæden bliver bygget. De er lavet i koden, for de vrider sig undervejs. Lyset er det samme som i cellen, og intet brænder ud i hvidt.
-- Formen er omtrentlig og ikke efter målte atomer. Det står i "Ærligt talt". Koden: [liv-ribosom.md](../kode/liv-ribosom.md).
-- **Ikke målt på Tab A11** (punkt Y i [ikke-afproevet.md](../ikke-afproevet.md)). Uden grafikkort er billedet 9 % langsommere end før på tablet.
+**Senest lavet (1. januar 2027): Proteinet i hæmoglobinets rigtige form (Liv PR 3a)**, gælder for alle, status prøve.
+- Kæden folder sig til den form, β-kæden er målt til (2DN2 i Protein Data Bank). Spiralerne snor sig først og samler sig så. Ryggen er et bånd, og hver kugle sidder ved aminosyrens egen gruppe, så man kan se, at de fleste gule er inde i midten.
+- Bagefter kommer de tre andre kæder og de fire røde plader (hæm) til. Det samme sker i turen "Hvad står der i opskriften?", trin 3.
+- Teksten sagde, at det første M klippes af bagefter. Det sker tidligt, mens kæden vokser. Det er rettet. Nyt ord i ordbogen: Hæm. Koden: [liv-haemoglobin.md](../kode/liv-haemoglobin.md).
+- **Ikke målt på Tab A11** (punkt Y i [ikke-afproevet.md](../ikke-afproevet.md)). Uden grafikkort er billedet 8 % langsommere end før på tablet.
 
-**Næste i Liv:** PR 3a, proteinet i hæmoglobinets rigtige form ([prompten](../prompt-liv-3a.md), jeres go 1. januar 2027). `files.rcsb.org` er åbnet.
+**Næste i Liv:** Prøven og målingen (punkt Y). Alt i [reviewet](../review-liv.md) PR 1-4 er bygget.
 
 **Næste i Miller:** Prøven (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)). Turen venter ikke på hentningen, så første gang viser den stadig det enkle bord.
 

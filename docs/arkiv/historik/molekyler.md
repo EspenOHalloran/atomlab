@@ -2,6 +2,12 @@
 
 *Det forrige "Senest lavet" fra [lige-nu/molekyler.md](../../lige-nu/molekyler.md) flyttes hertil ordret, nyeste øverst (fra 7. november 2026). Det, der er ældre, står i den lukkede [historik.md](../historik.md).*
 
+**Senest lavet (1. januar 2027): Ribosomet og budbringerne (Liv PR 3b)**, gælder for alle, status prøve.
+- Ribosomet har nu hoved, næb, platform, stilke og en tunnel, og det åbner sig foran, så man ser kæden vokse ud gennem tunnelen. Det er lavet i Blender, fordi formen står stille. Er filen ikke hentet på 3 sekunder, kommer de gamle æg.
+- Budbringerne er små L'er af snoet RNA i stedet for hvide kryds, og deres arme mødes der, hvor kæden bliver bygget. De er lavet i koden, for de vrider sig undervejs. Lyset er det samme som i cellen, og intet brænder ud i hvidt.
+- Formen er omtrentlig og ikke efter målte atomer. Det står i "Ærligt talt". Koden: [liv-ribosom.md](../../kode/liv-ribosom.md).
+- **Ikke målt på Tab A11** (punkt Y i [ikke-afproevet.md](../../ikke-afproevet.md)). Uden grafikkort er billedet 9 % langsommere end før på tablet.
+
 **Senest lavet (28. december 2026): Millers bord og bakteriepladen fra Blender til alle.** Orkestratoren spurgte 28. december: "Må jeg gøre både Millers bord og bakteriepladen fra Blender til det, alle ser i AtomLab?" **Jeres svar: "Ja"**. De gamle ses med `?miller=gammel#begyndelsen` og `?plade=gammel#liv` og er stadig reserven, hvis filerne ikke kan hentes.
 - **De 1.754 billeder i grafikkortet er ikke et problem.** Det er bakteriernes lille billede (20 KB), der sendes, når nogen vokser. Det sendes aldrig uden en ændring, og den gamle plade sendte ca. 20 gange så meget, men måleren tæller den slags ikke. Intet er ændret dér.
 - **Stoppet på 218 ms** kom, fordi alle pladens shadere blev lavet i ét billede, sandsynligvis mens stigen tonede ud. Nu venter de, til overgangen er slut, og laves én ad gangen. **Ikke målt på Tab A11 endnu** (punkt R i [ikke-afproevet.md](../../ikke-afproevet.md)), så farten er ikke løst, før den er målt.
