@@ -67,3 +67,10 @@
 - **Mål filen, før formen er færdig:** Den nye holder gjorde tablettens fil 102 KB større. Uden runde kanter på de 13 små streger og med færre punkter i porcelænet blev det 79 KB, uden at det kan ses.
 - **Mange atomer er runde skiver, ikke kugler:** To trekanter pr. atom, og lyset regnes i shaderen. Farten på tabletten er ikke målt endnu.
 - **Orden ses kun, hvis der er luft:** Kobberets atomer lignede en bunke, til de var små, stod uden forskydning og uden varmetråden i baggrunden.
+
+## En figur, der skal bevæge sig mange gange (cyklisten i Volt og ampere, 1. januar 2027)
+- **Del figuren ved leddene, og lav hver del om sit eget led:** hjul og krank om (0, 0), lår og ben fra leddet og ned. Så kan browseren dreje dem i ét tegnekald, og der skal ikke gemmes nogen animation. Knæet regnes af to cirkler (`knae` i `billeder/volt/lav_hjem.py`).
+- **Lav et prøvebillede med figuren samlet** (`proeve`), før noget bages: 20 cyklister rundt om elkedlen tog 76 sekunder og viste med det samme, at formen og størrelsen passede, og at knappen var sunket ned i håndtaget.
+- **Farve på trøjerne gør tallet til mennesker:** I det samme messing ville 20 cyklister løbe sammen til ét mønster.
+- **Læsningen fyldte mest igen** (230.000 tokens, før der blev bygget). Prompten til 3b siger derfor præcist, hvad der skal læses, og gentager resten.
+- **Prøv formerne i browseren med programmets egne shadere, før de sendes videre** (et script på 60 linjer, ét minut). Første forsøg var hvidt, fordi rummet bagved og tingene delte `uPaere`. Lystallene står nu i prompten til 3b.

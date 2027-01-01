@@ -12,3 +12,14 @@ Alt i mappen er lavet af `lav_bord.py` i Blender 5.3.1 (Python-pakken `bpy`) med
 | `batteri.webp` | Batteriets papir med "1,5 V", plus og minus |
 | `rum-paere.webp`, `rum-nat.webp` | Værelset bag bordet med reolen, hele vejen rundt: i pærens lys og i nattens |
 | `bord-lille.glb`, `*-lille.webp` | Mindre udgaver til tablet og telefon (`LAV_KVALITET`). I alt under 0,6 MB med træet og rummet |
+
+## Elkedlen og cyklisterne (1. januar 2027, til turens trin 5)
+Lavet af `lav_hjem.py` på samme måde: ingen færdige modeller, billeder eller teksturer. Tallene på termometeret er Liberation Sans Bold (SIL Open Font License).
+
+| Fil | Hvad |
+|---|---|
+| `hjem.glb` | Formerne (15 dele): det runde bord, skinnen med de to strimler, elkedlen med skive, viser, låg og knap, og cyklisten i syv dele (krop, trøje, hjul, krank, lår, ben og nøgle) |
+| `hjem-lampe.webp`, `hjem-nat.webp` | Lampens lys på bordet med elkedlens skygge, og det svage nattelys |
+| `hjem-skive.webp` | Termometerets skive fra 20 til 100 grader |
+| `hjem-skitse.webp` | Et prøvebillede af formerne i browseren. Det bruges ikke i programmet, men viser, hvordan trin 5 skal se ud |
+| `hjem-lille.glb`, `hjem-*-lille.webp` | Mindre udgaver til tablet og telefon |

@@ -13,7 +13,7 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 | `js/volt/bord-blender.js`, `hent-bord.js` | Formerne fra Blender, der byttes ind i de samme grupper. `?bord=gammel` viser de simple |
 | `js/data/volt.js` | Fysikken (volt, ampere, trådens temperatur og farve, kugler i sekundet) og panelets tekster. Uden Three.js |
 | `js/data/forloeb/volt.js` | Turen "Skubbet, bremsen og watt" (`volt`) |
-| `billeder/volt/` | `lav_bord.py` og det, der er bagt ([KILDER.md](../../billeder/volt/KILDER.md)) |
+| `billeder/volt/` | `lav_bord.py` og `lav_hjem.py` (elkedlen og cyklisten til trin 5, bruges fra PR 3b) og det, der er bagt ([KILDER.md](../../billeder/volt/KILDER.md)) |
 
 ## Sådan hænger det sammen
 - **Målene** (1 = 1 cm) står både i `bord.js` og `lav_bord.py`: `RØR`, `PLADS`, `LØS`, `HØJDE`, `RING` og `TRÅD`, og i `traad.js` `LÆNGDE`. Ændres et af dem, skal bordet bages igen.

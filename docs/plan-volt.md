@@ -8,7 +8,8 @@
 |---|---|---|
 | **1. Bordet, volt og ampere** | Delen, bordet i Blender, trin 1-2, en foreløbig slutning og et lille laboratorium | Lavet 31. december 2026 (status prøve) |
 | **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Lavet 1. januar 2027 (status prøve) |
-| **3. Derhjemme** | Elkedlen og cyklisterne, trin 5 og hele kernesætningen (kortet ned) | Næste ([prompten](prompt-volt-3.md)) |
+| **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 (ses først i 3b) |
+| **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Næste ([prompten](prompt-volt-3b.md)) |
 | **4. Laboratoriet** | De to borde, udfordringer, kort og ord | |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
 
@@ -39,3 +40,15 @@
 **Blender:** Holderen, klemmen, brættet og deres lys på bordet. **Koden:** tråden og gløden, firkanten, atomerne og elektronerne, fordi de følger tallene hele tiden.
 
 **Wow-runden (1. januar 2027):** Atomerne var først lyserøde og så store, at man ikke kunne se ordenen. Nu er de mindre og mørkere og står i rækker, og de ramte atomer lyser op. Firkanten er 25 % større, og kameraet går tættere på den.
+
+## Valg i PR 3a (valgt af sessionen, kan ændres af jer)
+*PR 3 er delt i to, fordi samtalen blev stor: formerne her og koden i 3b.*
+1. **Cyklisterne kører i en ring rundt om elkedlen** på en skinne af messing i stedet for i to rækker. Så kan de komme frem bag elkedlen én ad gangen (svaret kan ikke ses på forhånd), de bliver større på telefonen, og de kan blive ved med at køre.
+2. **Trøjerne har farver** (rød, blå, gul, grøn og hvid), og resten er messing. Uden farver løb 20 cyklister sammen til ét.
+3. **Elkedlen har et termometer foran,** så man ser, at cyklisterne varmer vandet: Viseren går mod 100, før dampen kommer.
+4. **To strimler af kobber går fra skinnen ind til elkedlen,** en vej ud og en vej tilbage, så man kan se, at det er cyklisterne, der driver den.
+5. **Den røde knap sidder øverst på håndtaget,** hvor ingen cyklist kører ind foran den.
+
+**Blender:** alt det faste og cyklistens dele. **Koden:** ben, hjul, skygger, kugler, damp og viser, fordi de bevæger sig hele tiden.
+
+**Kernesætningen:** To udgaver er sendt til orkestratoren 1. januar 2027. A (anbefales): "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." B: "Volt skubber, ohm bremser, ampere løber. Volt gange ampere er watt." Svaret skrives her, når det kommer.
