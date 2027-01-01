@@ -13,7 +13,7 @@
 #       python lav_olympus_film.py skraent-billede <mappe> <slette|op> <nr,nr> [bredde] [samples]    billeder af sletten og skrænten, nr 0-239 (olympus_film_skraent.py)
 #       python lav_olympus_film.py skraent <mappe> <slette|op> [bredde] [samples]    klippet, 10 sekunder (i <mappe>/skraent_slette og skraent_op, fortsætter, hvor den slap)
 #       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip] [crf]     samler klippet (ffmpeg, crf 17, højere giver en mindre fil, men striber i himlen fra ca. 20)
-# Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
+# Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR scikit-image (docs/erfaringer/blender-film.md). <mappe> fylder ca. 10 GB.
 #
 # Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers MOLA (463 m, CC0). Prøverne brugte HRSC+MOLA (200 m, CC BY-SA 3.0 IGO) i stedet: OLYMPUS_STOR=hrsc.
 # Højderne er ikke gjort større. Mars' krumning er med. Det, der er tilføjet, står i planen under "Målt og tilføjet".
