@@ -23,6 +23,7 @@ FELTER = (.01, .06, .6)       # m mellem punkterne: 82 m, 490 m og 4,9 km
 SOL = (73, 13)                # kompas og højde. 4 grader højere end i prøve 2, for jorden hælder væk fra Solen før kanten
 FLADE = ((-45, 165), 45, 37)  # klippevæggens skrå felt: midten (m), retningen, den vender mod, og hældningen
 FLADENET = (.12, .04)         # m mellem punkterne i det grove (983 m) og det fine (328 m) skrå felt
+FLADEFEJL = .95               # hvor mange pixel trekanterne må være ved siden af i de skrå felter (.55 i de andre). Ved .55 blev det 19,7 mio. trekanter og over 14 GB
 BAR = (.036, .082)             # hvor ru HiRISE-fotoet er, hvor klippen begynder at stikke frem, og hvor den er helt bar
 LAG = 8                       # et tal, der vælger lagene i klippen
 LUKKER = .17                  # hvor stor en del af billedets tid lukkeren er åben
@@ -86,11 +87,11 @@ class Jord(Felt):  # et felt med land fra CTX og HiRISE
         else: s.st[:] = t
         _form(s.H, s.st, s.x0, s.y0, d, mål, klip)
 
-    def normaler(s, fil):  # fladens retning som billede (nord øverst), til de grove felter: trekanterne er for store til de små skygger
+    def normaler(s, fil, trin=1):  # trin 2: hvert andet punkt (en fjerdedel af hukommelsen). fladens retning som billede (nord øverst), til de grove felter: trekanterne er for store til de små skygger
         import olympus_film_blender as bl
-        H = getattr(s, 'H0', s.H); ud = np.ones((N, N, 4), np.float16)
+        H = getattr(s, 'H0', s.H)[::trin, ::trin]; N, d = len(H), s.d * trin; ud = np.ones((N, N, 4), np.float16)
         for a in range(0, N, 1024):
-            i = np.arange(a, min(a + 1024, N)); gy = (H[np.minimum(i + 1, N - 1)] - H[np.maximum(i - 1, 0)]) / (2 * s.d); gx = np.zeros_like(gy); gx[:, 1:-1] = (H[i, 2:] - H[i, :-2]) / (2 * s.d); l = 1 / np.sqrt(1 + gx * gx + gy * gy); ud[N - 1 - i, :, 0], ud[N - 1 - i, :, 1], ud[N - 1 - i, :, 2] = -gx * l * .5 + .5, -gy * l * .5 + .5, l * .5 + .5
+            i = np.arange(a, min(a + 1024, N)); gy = (H[np.minimum(i + 1, N - 1)] - H[np.maximum(i - 1, 0)]) / (2 * d); gx = np.zeros_like(gy); gx[:, 1:-1] = (H[i, 2:] - H[i, :-2]) / (2 * d); l = 1 / np.sqrt(1 + gx * gx + gy * gy); ud[N - 1 - i, :, 0], ud[N - 1 - i, :, 1], ud[N - 1 - i, :, 2] = -gx * l * .5 + .5, -gy * l * .5 + .5, l * .5 + .5
         bl.gem_exr(fil, ud); return fil
 
 
@@ -203,7 +204,7 @@ class Kant(Nær):
             hul = (N // 2) * FLADENET[1] if nr == 0 else 0.
             fl = va.Flade(*FLADE, dd, præcis, None if nr else grov, nøgen, lagene, ude); q = fl.blokke(rng2, c3, f3, s.kam[0][2], pix, hul=hul); i, j = ((q[:, 1] - fl.v0) / fl.d).astype(int), ((q[:, 0] - fl.u0) / fl.d).astype(int); P = fl.p(q[:, 0], q[:, 1], fl.H[i, j]); k = ude(P[:, 0], P[:, 1]) > 3; s.blok.append(np.column_stack([P, q[:, 2]])[k])
             fr = [float(w_ - fl.H[int((v_ - fl.v0) / fl.d), int((u_ - fl.u0) / fl.d)]) for u_, v_, w_ in (np.array([np.dot(c[0] - fl.O, e) for e in (fl.eu, fl.ev, fl.ew)]) for c in s.kam[1::12]) if max(abs(u_), abs(v_)) < (N // 2 - 2) * fl.d]; print('fra væggen: ' + ' '.join(f'{v:.0f}' for v in fr) + ' m')
-            net = fl.net(alle, pix, grænse, åb, hul); del fl.H, fl.kl, fl.tone; s.flader.append((fl, net)); s.ur(f'klippevæg: {len(net[1]) / 1e6:.2f} mio. trekanter, {k.sum()} blokke, bar klippe {fl.e.mean():.0%}')
+            net = fl.net(alle, pix, FLADEFEJL, åb, hul); del fl.H, fl.kl, fl.tone; s.flader.append((fl, net)); s.ur(f'klippevæg: {len(net[1]) / 1e6:.2f} mio. trekanter, {k.sum()} blokke, bar klippe {fl.e.mean():.0%}')
         z = np.load(D + '/farve.npz'); t = z['t']; w = np.asarray(Image.open(lf.farvekort(D)[0]))[int((STED[0] - t[2]) / -t[3]), int((STED[1] - t[0]) / t[1])] / 127.5
         rng = np.random.default_rng(frø); hv = np.array([(*(p * frem + (h_ + np.interp(p, fin['y'], fin['x'])) * højre), d, nr, dr) for p, h_, d, nr, dr in HÅND]); q = np.concatenate([hv[:, :3], fordel(rng, cam, retn, s.kam[0][2], pix)]); e = np.concatenate([fordel(rng, cam, retn, s.kam[0][2], pix, 2., 330., 1.8) for _ in range(4)]); e = e[(e[:, 2] > .10) & (np.hypot(*(e[:, :2] - xy[-1]).T) > 14)]; M = s.F[1]; e = e[M.inde(e[:, 0], e[:, 1], 1)]; e = e[_hent(M.st, M.x0, M.y0, M.d, e[:, 0], e[:, 1]) > .30 + .5 * rng.random(len(e))]; q = np.concatenate([q, e])  # blokke, hvor klippen stikker frem
         o = np.argsort(-q[:, 2], kind='stable'); hånd = np.where(o < len(hv), o, -1); q = q[o]; ok = _fri(q) | (hånd >= 0); _, nær = _set(q[:, 0], q[:, 1], np.column_stack([xy, np.ones(n)]), np.ones((n, 2)), 1., 1.); ok &= (nær > .30 + q[:, 2] * .6) | (q[:, 2] < .35); q, hånd = q[ok], hånd[ok]  # intet stort lige på banen
@@ -227,7 +228,7 @@ class Kant(Nær):
             m = bl.læg_net(f'klippe{i}', P, t, uv, vm); m.data.normals_split_custom_set_from_vertices(nn); s.antal += len(t)
             for navn2, a in (('klippe', kl), ('tone', tone)): m.data.attributes.new(navn2, 'FLOAT', 'POINT').data.foreach_set('value', a.astype(np.float32))
         s.P_flade = [x[1][0][::40] for x in s.flader]; s.flader = [(x[0], None) for x in s.flader]
-        M.normaler(fil('n_midt_k.exr')); F.normaler(fil('n_vaeg_k.exr')); s.billeder(); [delattr(fe, 'st') for fe in s.F]; s.ur(f'jorden: {s.antal / 1e6:.2f} mio. trekanter'); s.A = A; s.F0 = s.F; s.F = F; s.fjernt(lf, da, y, f, S, navn, STED, alle, pix, lag); s.hirise(hi, hk); h = s.himmel(); bl.gem_exr(fil('himmel_k.exr'), np.concatenate([h, np.ones_like(h[..., :1])], -1).astype(np.float32)); bl.lys(sc, s.sol, fil('himmel_k.exr'))
+        M.normaler(fil('n_midt_k.exr'), 2); F.normaler(fil('n_vaeg_k.exr')); s.billeder(); [delattr(fe, 'st') for fe in s.F]; s.ur(f'jorden: {s.antal / 1e6:.2f} mio. trekanter'); s.A = A; s.F0 = s.F; s.F = F; s.fjernt(lf, da, y, f, S, navn, STED, alle, pix, lag); s.hirise(hi, hk); [delattr(fe, k) for fe in s.F0 for k in ('H', 'H0') if hasattr(fe, k)]; del P, t, nn, sj; h = s.himmel(); f.h = f.h[:1, :1].copy();  # højderne bruges ikke mere bl.gem_exr(fil('himmel_k.exr'), np.concatenate([h, np.ones_like(h[..., :1])], -1).astype(np.float32)); bl.lys(sc, s.sol, fil('himmel_k.exr'))
         sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = B, H, 100; sc.render.compositor_device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = False; sc.cycles.max_bounces = sc.cycles.diffuse_bounces = 2; sc.render.use_persistent_data = True
         # Kameraet som en bevægelse, så Blender kan regne sløringen
         for i, (p, ak, fov) in enumerate(s.kam):
