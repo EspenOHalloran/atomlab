@@ -52,3 +52,5 @@
 **Blender:** alt det faste og cyklistens dele. **Koden:** ben, hjul, skygger, kugler, damp og viser, fordi de bevæger sig hele tiden.
 
 **Kernesætningen:** To udgaver er sendt til orkestratoren 1. januar 2027. A (anbefales): "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." B: "Volt skubber, ohm bremser, ampere løber. Volt gange ampere er watt." Svaret skrives her, når det kommer.
+
+**Kernesætningen til PR 3b (valgt af orkestratoren 1. januar 2027, kan ændres af jer):** udgave A, "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." Ohm har sit eget trin, men står ikke i sætningen.
