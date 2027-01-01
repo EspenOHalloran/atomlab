@@ -10,7 +10,7 @@ Navngiv chatten "Orkestrator (58)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 ## Lige nu (1. januar 2027 kl. 00.15)
 - **Volt og ampere PR 1 er merget** (#1234, [planen](plan-volt.md), valg 1-10 kan ændres af brugeren). Linket til Tab A11 (`?maal#volt`) og fem ting at se efter er sendt til brugeren (punkt V i [ikke-afproevet.md](ikke-afproevet.md)). **PR 2 ([prompt-volt-2.md](prompt-volt-2.md), ny session, Opus, xhigh) bygges først, når brugeren har set PR 1 og siger go.** Alle svar står i [drejebogen](drejebog-volt.md).
-- **Ingen session kører, og ingen tjek er bestilt.** Køen er tom, til brugeren har set Volt og ampere.
+- **Kører fra 1. januar 2027:** Solsystemet · Olympus Mons: ud over kanten ([prompten](prompt-olympus-kanten.md), gren `claude/olympus-kanten`, regner i ca. 2 timer i baggrunden). Brugeren sagde "Ja, start prøveklippet". Der er kun ja til det ene klip. Når det er færdigt, så send brugeren klippet, dommen og ét spørgsmål: Skal hele filmen laves (anbefaling efter dommen)?
 - **Merget:** Hakkene del 2 (#1236: Ild og kasserne i "Pilen på kuglen", ikke Supernova og Neptun) og testen `kvante` (#1237: testen var gammel, koden var rigtig). **Når brugeren har prøvet Volt og ampere, så giv punkt W** i [ikke-afproevet.md](ikke-afproevet.md) (to målinger på Tab A11, ca. 4 minutter, lovet brugeren).
 - **Målingerne på Tab A11 er færdige** (#1226, [tallene](maalinger/version-1-2026-12.md)): ingen hak af betydning på Europa og Mars.
 
@@ -28,7 +28,7 @@ Navngiv chatten "Orkestrator (58)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Brugerens input hos (56)
 - **Volt, ampere og watt** (30.-31. december): Brugerens ønske, med undtagelse fra lukningen til version 1. "Ja, byg første del" og "Start volt og ampere". Fem PR'er i alt.
 - **Bedre grafik af sig selv på en kraftig tablet** (30. december): kun noteret i [ideer.md](ideer.md).
-- **Filmen over Olympus Mons** (29. december): "hvor meget arbejde resterer for turen over olympus mons er klar?" og "er der allerede lavet 45 sekunder?" Svaret var ca. 3-4 sessioner (skøn) og ca. 11 timers regnetid, og at kun 12 sekunders prøveklip er lavet. **Spurgt, ikke besvaret:** ét prøveklip lavt over stenene og ud over kanten efter 31. december (anbefaling: ja). Selve filmen venter til efter version 1. Spørg først igen, når volt, ampere og watt er besvaret.
+- **Filmen over Olympus Mons:** Brugeren sagde 1. januar 2027 ja til prøveklip 3 (se "Lige nu"). Hele filmen (ca. 3-4 sessioner og 11 timers regnetid, skøn) er anbefalet at vente, til klippet er set.
 
 ## Venter på brugeren
 1. **Målingerne på Tab A11 er færdige** (se "Lige nu"). Punkt R, T og U mangler kun "Med din søn".
@@ -42,7 +42,7 @@ Navngiv chatten "Orkestrator (58)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Små fund, der ikke haster:** Batteriets skilte om køen ligger oven i hinanden på telefonen i trin 1, og testen `strom-blender` har samme svaghed, som `batteri-blender` havde (begge i [åbne punkter](lige-nu/aabne-punkter.md)).
 
 ## Spørgsmål til senere, ét ad gangen
-- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): se "Brugerens input hos (56)". Der er kun ja til prøve 1 og 2.
+- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): hele filmen, hvor den skal bo, længden og lyden (spørgsmålene nederst i planen), når prøve 3 er set.
 - Adgang til `www.nsa.gov` til én sætning i Låsens "Ærligt talt".
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 
