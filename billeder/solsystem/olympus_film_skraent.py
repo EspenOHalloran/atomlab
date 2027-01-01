@@ -15,6 +15,7 @@ from olympus_film_sten import _støj, _trin
 from olympus_film_scene import K, R, Kort, Luft, Ramme, Skygge, færdig, kamera_akser, læg_sammen, rtin, stråler
 
 FIN = .15                                  # hvor mange pixel trekanterne må være ved siden af i felterne. Ved .55 blev jorden plettet, for Solen står lavt
+SKÆR = (.25, .03)                          # skæret om Solen: lige ved skiven og ud til et par grader
 P2 = 2.0                                   # m pr. punkt i HiRISE-kortet
 HJØRNE = (23.63 * Km, -136.61 * Km)        # dets nordvestlige hjørne
 MR, MC = 21504, 16384                      # rækker og søjler: 43 × 33 km (30 km i virkeligheden, for en længdegrad er kortere her)
@@ -158,12 +159,27 @@ def _stempel(H, st, x0, y0, d, cx, P, krater):
     return antal
 
 
-def pynt(D, H, jævn, x0, y0, px):
-    """Lægger det tilføjede på et felt. Det samme sted får det samme i alle felter."""
+@njit(fastmath=True)
+def _vælg(H, st, x0, y0, d, cx, P):
+    """De samme pladser til blokke som i _stempel, men som en liste med højden (m) i stedet for en bule i feltet."""
+    n = H.shape[0]; z = np.full(len(P), np.nan)
+    for q in range(len(P)):
+        i, j = (y0 - P[q, 1]) / d - .5, (P[q, 0] - x0) / d - .5
+        if not (3 < i < n - 4 and 3 < j < n - 4): continue
+        a, b = int(i), int(j); u, v = i - a, j - b
+        if P[q, 3] > (.02 + .9 * max(0., 1 - abs(st[a, b] - .42) / .34)) * min(max(.35 + 1.5 * _støj(P[q, 0] * cx / 260, P[q, 1] / 260, 61), 0.), 1.): continue
+        z[q] = (H[a, b] * (1 - v) + H[a, b + 1] * v) * (1 - u) + (H[a + 1, b] * (1 - v) + H[a + 1, b + 1] * v) * u
+    return z
+
+
+def pynt(D, H, jævn, x0, y0, px, sten=None):
+    """Lægger det tilføjede på et felt. Det samme sted får det samme i alle felter. sten: en liste, som blokkene lægges i, så de kan blive til rigtige sten (ellers er de buler i feltet)."""
     cx = math.cos(math.radians(23.3)); q = max(1, round(8 / px)); a = G(jævn[::q, ::q], 3); gy, gx = np.gradient(a, px * q); w = np.hypot(gx / cx, gy); st = np.clip((w - .18) / .5, 0, 1).astype(np.float32); st = np.repeat(np.repeat(st, q, 0), q, 1)[:len(H), :len(H)]; H = H.astype(np.float32)
     _ru(H, st, x0, y0, px, cx); rng = np.random.default_rng(23); X0, Y0, B = -136.62 * Km, 23.95 * Km, 62000.
     for krater, n, mi, ma, p in ((True, 130000, 8., 160., 2.1), (False, 5000000, 4., 16., 2.9)):  # antal(> D) falder som D^-p
-        u = rng.random((n, 4)); P = np.column_stack([X0 - 9000 + u[:, 0] * B, Y0 - u[:, 1] * B, np.minimum(mi * (1 - u[:, 2]) ** (-1 / p), ma), u[:, 3]]); k = _stempel(H, st, x0, y0, px, cx, P, krater); print(f'  {px:.0f} m: {k} {"kratere" if krater else "blokke"}', flush=True)
+        u = rng.random((n, 4)); P = np.column_stack([X0 - 9000 + u[:, 0] * B, Y0 - u[:, 1] * B, np.minimum(mi * (1 - u[:, 2]) ** (-1 / p), ma), u[:, 3]])
+        if sten is not None and not krater: z = _vælg(H, st, x0, y0, px, cx, P); m = np.isfinite(z); sten.append(np.column_stack([P[m, :3], z[m]])); continue
+        k = _stempel(H, st, x0, y0, px, cx, P, krater); print(f'  {px:.0f} m: {k} {"kratere" if krater else "blokke"}', flush=True)
     return H
 
 
@@ -183,7 +199,7 @@ def rens(D, f):
     f.h = np.load(fil); return f
 
 
-def felt(D, f, midt, px, n=8193):
+def felt(D, f, midt, px, n=8193, sten=None):
     """Et felt med px m mellem punkterne: CTX-højderne (blødt imellem) og formerne fra fotoene oven på."""
     x0, y0 = round((midt[1] * Km - (n - 1) / 2 * px) / px) * px, round((midt[0] * Km + (n - 1) / 2 * px) / px) * px; yy, xx = y0 - (np.arange(n) + .5) * px, x0 + (np.arange(n) + .5) * px
     r, c = (f.y0 * 1000 - yy) / PX - .5, (xx - f.x0 * 1000) / PX - .5; a, b = int(r[0]) - 4, int(c[0]) - 4; h = RectBivariateSpline(np.arange(a, int(r[-1]) + 6), np.arange(b, int(c[-1]) + 6), f.h[a:int(r[-1]) + 6, b:int(c[-1]) + 6], kx=3, ky=3, s=0)(r, c).astype(np.float32)
@@ -197,13 +213,13 @@ def felt(D, f, midt, px, n=8193):
     b0, l0 = OMR['nord'][3]; z = slå(np.load(ctx_højde(D), mmap_mode='r'), (b0 * Km - yy) / 6 + 8191.5, (xx - l0 * Km) / 6 + 8191.5)
     if os.path.exists(D + '/skraent_z.npy'):
         rh, ch = (HJØRNE[0] - yy) / P2 - .5, (xx - HJØRNE[1]) / P2 - .5; w = slå(np.load(D + '/skraent_w.npy'), (rh + .5) / 4 - .5, (ch + .5) / 4 - .5) / 255; z = z * (1 - w) + slå(np.load(D + '/skraent_z.npy', mmap_mode='r'), rh, ch, .5 * px / P2 if px > P2 else 0)
-    return Kort(pynt(D, h + z, h, x0, y0, px), x0 / 1000, y0 / 1000, px / 1000)
+    return Kort(pynt(D, h + z, h, x0, y0, px, sten), x0 / 1000, y0 / 1000, px / 1000)
 
 
 # ---------- Scenen ----------
 class Skrænt:
     """kam: [(bredde, længde, km over nulpunktet eller ('over', km over jorden), kompas, vinkel, krængning)]. felter: [(midt, m mellem punkterne)], det fineste først."""
-    def __init__(s, D, kam, B, H, samples, felter=(), fov=66, sol=None, tau=None, grænse=.55, kun=None, blød=True, lukker=.17):
+    def __init__(s, D, kam, B, H, samples, felter=(), fov=66, sol=None, tau=None, grænse=.55, kun=None, blød=True, lukker=.17, sten=False):
         import bpy
         import lav_olympus_film as lf, olympus_film_blender as bl, olympus_film_data as da
         s.bpy, s.bl, s.D, s.B, s.H, s.t0, s.lukker = bpy, bl, D, B, H, time.time(), lukker; S = lf.SCENER['nord']; fil = lambda x: os.path.join(D, x); y, f = lf.ydre(D), lf.fint(D, 'nord', *S['midt']); s.fin = rens(D, f); s.ramme = ra = Ramme(*S['midt'])
@@ -211,7 +227,7 @@ class Skrænt:
         for b, l, h, *v in kam:
             g = float(f.slå(b, l)); h = g + h[1] if isinstance(h, tuple) else h; s.kam.append((np.array(ra.p(b, l, h)), kamera_akser(*v[:3]), fov)); s.fri.append(h - g)
         s.ur(f'over jorden: {min(s.fri):.2f}-{max(s.fri):.2f} km'); s.sc = sc = bl.ryd(); pix = math.radians(fov) / B; åb = math.cos(math.radians(fov) * .62); brug = [s.kam[i] for i in kun] if kun else s.kam; alle = [(c[0], c[1][2]) for c in brug[::max(1, len(brug) // 18)] + brug[-1:]]
-        F = [felt(D, f, *q) for q in felter]; farve, *V = lf.farvekort(D); s.antal = 0; n = lf.G + 1
+        løse = [] if sten else None; F = [felt(D, f, *q, sten=løse) for q in felter]; farve, *V = lf.farvekort(D); s.antal = 0; n = lf.G + 1
         if not os.path.exists(fil('n_fin_n.exr')): bl.gem_exr(fil('n_fin_n.exr'), bl.normalkort(f, ra, 0, 0, n)); bl.gem_exr(fil('n_ydre_n.exr'), bl.normalkort(y, ra, 0, 0, 4097))
         ud = lambda q, e: ((q.y0 - e * q.px) / K, (q.y0 - (q.h.shape[0] - e) * q.px) / K, (q.x0 + e * q.px) / K, (q.x0 + (q.h.shape[1] - e) * q.px) / K); rk = [*F, f, y]; navne = [f'felt{i}' for i in range(len(F))] + ['fin', 'ydre']
         for i, (q, navn) in enumerate(zip(rk, navne)):
@@ -223,6 +239,7 @@ class Skrænt:
             if navn == 'fin': c = S['foto']; bl.ekstra_uv(o, 'foto', np.stack([((l - c[1]) * K + lf.FOTO / 2) / lf.FOTO, 1 - ((c[0] - b) * K + lf.FOTO / 2) / lf.FOTO], 1), t)
             s.ur(f'{navn}: {len(t) / 1e6:.2f} mio. trekanter'); del P, t, b, l
         s.F = F
+        if sten: s.læg_blokke(løse, farve, V, pix)
         for q in F: q.h = q.h[:1, :1].copy()  # hukommelsen skal bruges til Blender
         h = s.himmel(); bl.gem_exr(fil('himmel_n.exr'), np.concatenate([h, np.ones_like(h[..., :1])], -1).astype(np.float32)); bl.lys(sc, s.sol, fil('himmel_n.exr'))
         sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = B, H, 100; sc.render.compositor_device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = False; sc.cycles.max_bounces = sc.cycles.diffuse_bounces = 2; sc.render.use_persistent_data = True
@@ -233,6 +250,27 @@ class Skrænt:
             if o.type == 'MESH': o.cycles.use_motion_blur = False
         s.pasmappe = fil(f'pas_n{os.getpid()}'); os.makedirs(s.pasmappe, exist_ok=True); s.fil = bl.pas(sc, s.pasmappe + '/'); s.ur(f'klar: {s.antal / 1e6:.2f} mio. trekanter')
 
+    def læg_blokke(s, løse, farve, V, pix, frø=31):
+        """Blokkene som rigtige sten med formerne fra prøve 2, delvis begravet. Set fra 130 m ligner bulerne i feltet ellers kegler af ler."""
+        import olympus_film_stenform as sf
+        from PIL import Image
+        from scipy.spatial import cKDTree
+        from olympus_film_kant import punktsky
+        bpy, bl, rng = s.bpy, s.bl, np.random.default_rng(frø); a = løse[0]
+        for q, fin in zip(løse[1:], s.F):  # det grove felts blokke kun uden for det fine
+            k = fin.px * 1000; N = fin.h.shape[0] * k; x, y = q[:, 0] - fin.x0 * 1000, fin.y0 * 1000 - q[:, 1]; a = np.concatenate([a, q[~((x > 3.5 * k) & (x < N - 4.5 * k) & (y > 3.5 * k) & (y < N - 4.5 * k))]])
+        p = np.stack(s.ramme.p(a[:, 1] / Km, a[:, 0] / Km, a[:, 3] / 1000), 1); D = a[:, 2] / 1000; af = cKDTree(np.array([c[0] for c in s.kam])).query(p)[0]; ok = D / af > pix; p, D = p[ok], D[ok]; n = len(D)
+        w = np.asarray(Image.open(farve)).astype(float); i, j = [np.clip(((v) * m).astype(int), 0, m - 1) for v, m in (((V[2] - a[ok, 1] / Km) / V[3], w.shape[0]), ((a[ok, 0] / Km - V[0]) / V[1], w.shape[1]))]; w = w[i, j, :3] / 127.5
+        m = bpy.data.materials.new('blokke'); m.use_nodes = True; no = m.node_tree.nodes; no.clear(); L = m.node_tree.links.new; ny = lambda k: no.new('ShaderNode' + k)
+        ud, d, g, sx, ra_, mi, at, ga = ny('OutputMaterial'), ny('BsdfDiffuse'), ny('NewGeometry'), ny('SeparateXYZ'), ny('MapRange'), ny('Mix'), ny('Attribute'), ny('VectorMath'); ra_.interpolation_type = 'SMOOTHSTEP'; ra_.inputs[1].default_value, ra_.inputs[2].default_value = .55, .95; mi.data_type = 'RGBA'; at.attribute_type = 'INSTANCER'; at.attribute_name = 'farve'; ga.operation = 'MULTIPLY'; d.inputs['Roughness'].default_value = .45
+        mi.inputs[6].default_value, mi.inputs[7].default_value = (.25, .132, .080, 1), (.42, .232, .128, 1)  # sten på siderne og støv oven på, de samme farver som jorden
+        L(g.outputs['Normal'], sx.inputs[0]); L(sx.outputs[2], ra_.inputs[0]); L(ra_.outputs[0], mi.inputs[0]); L(mi.outputs[2], ga.inputs[0]); L(at.outputs['Vector'], ga.inputs[1]); L(ga.outputs[0], d.inputs['Color']); L(d.outputs[0], ud.inputs[0]); bl.afstand_ud(m)
+        former, pkt = [], []
+        for i, f in enumerate(sf.alle(s.D)): z = np.load(f); o = bl.læg_net(f'form{i}', z['p'], z['t'], np.zeros((len(z['p']), 2)), m); former.append(o.data); pkt.append(z['p'][::97]); bpy.data.objects.remove(o)
+        form = rng.integers(len(former), size=n); tilt = .15 * rng.normal(size=(n, 2)); drej = rng.random(n) * 6.283; R3 = np.stack([-np.sin(tilt[:, 1]), np.cos(tilt[:, 1]) * np.sin(tilt[:, 0]), np.cos(tilt[:, 1]) * np.cos(tilt[:, 0])], 1); lav, hø = np.empty(n), np.empty(n)
+        for i, q in enumerate(pkt): k = np.flatnonzero(form == i); v = R3[k] @ q.T; lav[k], hø[k] = v.min(1) * D[k], np.ptp(v, 1) * D[k]
+        p[:, 2] -= lav + hø * (.16 + .28 * rng.random(n)); punktsky(bpy, former, m, p, form, np.stack([*tilt.T, drej], 1), D, w * (.85 + .35 * rng.random(n))[:, None]); s.ur(f'{n} blokke som sten, {D.min() * 1000:.0f}-{D.max() * 1000:.0f} m')
+
     def ur(s, hvad): print(f'{time.time() - s.t0:6.1f} s  {hvad}', flush=True)
 
     def himmel(s, B=512, H=256):
@@ -242,10 +280,17 @@ class Skrænt:
     def materiale(s, navn, normal, foto, farve):
         return s.bl.materiale(navn, normal, foto, farve, dict(ydre=0, fin=.0012).get(navn, .0006), form=True, lag=.10 if navn != 'ydre' else 0)
 
+    def solskær(s, c, p, ak, fov, luft):
+        """Skæret om Solen som i et kamera. Uden det er den lille skive bare en grå prik på den lyse himmel. Det bliver ved, når Solen lige er gledet ud af billedet, så lyset ikke springer."""
+        h, o, f = ak; z = s.sol @ f; q = s.B / 2 / math.tan(math.radians(fov) / 2)
+        if z < .1: return c
+        x, y = s.sol @ h / z * q + s.B / 2 - .5, -(s.sol @ o) / z * q + s.H / 2 - .5; r = .00305 * q + 1; i, j = np.ogrid[:s.H, :s.B]; m = (i - y) ** 2 + (j - x) ** 2 < r * r; fri = (s.dist[m] <= 0).mean() if m.any() else 1.
+        v = np.degrees(np.arccos(np.clip(s.d @ s.sol, -1, 1))); g = luft.regn(p, s.sol[None, None], np.zeros((1, 1)), s.sol, s.skygge)[1][0, 0] * fri; return c + (SKÆR[0] * np.exp(-v / .22) + SKÆR[1] * np.exp(-v / 1.6))[..., None] * g
+
     def tegn(s, i, navn='k'):
         """Billede i. Returnerer lyset, hvor der er land, og sekunderne til Cycles og luften."""
         p, ak, fov = s.kam[i]; s.sc.frame_set(i); s.fil.file_name = navn; t = time.time(); s.bpy.ops.render.render(); a = time.time() - t; t = time.time(); f = max((os.path.join(s.pasmappe, x) for x in os.listdir(s.pasmappe) if x.startswith(navn)), key=os.path.getmtime); sol, him, dy, alfa, af = s.bl.læs_pas(f); os.remove(f); d, l = stråler(ak, fov, s.B, s.H); s.d = d; luft = s.lufte[i] if s.lufte else s.luft
-        c, s.dist = læg_sammen(lambda d, q: luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * luft.E * Ts + him), af); return c, s.dist > 0, a, time.time() - t
+        c, s.dist = læg_sammen(lambda d, q: luft.regn(p, d, q, s.sol, s.skygge), d, np.where(dy > 4000, 0, dy * l), alfa, lambda T, Ts, q: T * (sol * luft.E * Ts + him), af); return s.solskær(c, p, ak, fov, luft), s.dist > 0, a, time.time() - t
 
 
 # ---------- Banerne ----------
@@ -253,7 +298,7 @@ class Skrænt:
 # tau: støvets dybde først og sidst i klippet. Disen letter, så skrænten vokser frem af den (meget hurtigere end i virkeligheden)
 # slette: højden er over jorden (glattet over ca. 1,5 km). op: højden er over nulpunktet. felter: midten og m mellem punkterne
 BANER = {
-    'slette': dict(sek=10, over=True, tau=(.50, .15), felter=[((23.42, -136.25), 2), ((23.30, -136.28), 4)], P=[(0, 23.520, -136.175, .22, 197, 5, -1.5), (3.3, 23.473, -136.190, .18, 196, 6, 0), (6.7, 23.424, -136.210, .18, 195, 7, 1.5), (10, 23.375, -136.235, .26, 194, 8.5, 3)]),  # mod den rillede væg i bugten. Det grove felt skal dække hele det fine, ellers kommer der pletter
+    'slette': dict(sek=10, over=True, sten=True, tau=(.50, .15), felter=[((23.37, -136.25), 2), ((23.25, -136.28), 4)], P=[(0, 23.490, -136.180, .24, 196, 5, -1.5), (3.3, 23.419, -136.199, .20, 195.5, 5.5, 0), (6.7, 23.342, -136.222, .21, 195, 6.5, 1.5), (10, 23.262, -136.246, .30, 194, 8, 3)]),  # mod den rillede væg i bugten. Længere inde (23,215) står der store løse blokke i forgrunden. Det grove felt skal dække hele det fine, ellers kommer der pletter
     'op': dict(sek=10, over=False, felter=[((23.05, -136.25), 2), ((23.12, -136.28), 4)], P=[(0, 23.105, -136.40, 3.9, 99, 3, 0), (3.8, 23.085, -136.322, 4.7, 102, 1, 2), (7, 23.036, -136.240, 5.9, 117, -3, 8), (10, 22.992, -136.178, 6.55, 116, -5, 2)]),
 }
 SE_FØRST = (0, 60, 120, 180, 239)  # regnes før resten, så en fejl sent i klippet ses med det samme
@@ -282,7 +327,7 @@ def klip(D, navn='slette', B=1920, samples=9, kun=None, stop=None):
     from PIL import Image
     b = BANER[navn]; k = bane(D, navn); ud = f'{D}/skraent_{navn}' + (f'_b{B}' if kun else ''); os.makedirs(ud, exist_ok=True); mangler = sorted((i for i in (kun or range(len(k))) if not os.path.exists(f'{ud}/{i:04d}.png')), key=lambda i: (i not in SE_FØRST, i)); t0 = time.time(); tid = []
     if not mangler: print('alle billeder er der'); return
-    s = Skrænt(D, k, B, B * 9 // 16, samples, b['felter'])
+    s = Skrænt(D, k, B, B * 9 // 16, samples, b['felter'], sten=b.get('sten', False))
     if 'tau' in b: u = np.clip(np.arange(len(k)) / (.8 * len(k)), 0, 1); u = u * u * (3 - 2 * u); s.lufte = [Luft(tau=b['tau'][0] * (1 - v) + b['tau'][1] * v) for v in u]
     e = eksponering(s, ud); np.savez(f'{ud}/kam.npz', p=np.array([q[0] for q in s.kam]), a=np.array([q[1] for q in s.kam]), fov=s.kam[0][2])
     for i in mangler:

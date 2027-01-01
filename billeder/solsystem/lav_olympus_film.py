@@ -12,8 +12,8 @@
 #       python lav_olympus_film.py kant <mappe> [bredde] [samples] [hver n'te] [mappe] [stop efter sekunder]    hele turen (fortsætter, hvor den slap)
 #       python lav_olympus_film.py skraent-billede <mappe> <slette|op> <nr,nr> [bredde] [samples]    billeder af sletten og skrænten, nr 0-239 (olympus_film_skraent.py)
 #       python lav_olympus_film.py skraent <mappe> <slette|op> [bredde] [samples]    klippet, 10 sekunder (i <mappe>/skraent_slette og skraent_op, fortsætter, hvor den slap)
-#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip] [crf]     samler klippet (ffmpeg, crf 17, højere giver en mindre fil)
-# Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR (docs/erfaringer/blender.md). <mappe> fylder ca. 10 GB.
+#       python lav_olympus_film.py film <mappe> [fps] [klip|aabning|sten_klip|kant_klip] [crf]     samler klippet (ffmpeg, crf 17, højere giver en mindre fil, men striber i himlen fra ca. 20)
+# Kræver en venv med: bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR scikit-image (docs/erfaringer/blender-film.md). <mappe> fylder ca. 10 GB.
 #
 # Højderne: CTX (20 m, USGS, CC0) hvor det findes, ellers MOLA (463 m, CC0). Prøverne brugte HRSC+MOLA (200 m, CC BY-SA 3.0 IGO) i stedet: OLYMPUS_STOR=hrsc.
 # Højderne er ikke gjort større. Mars' krumning er med. Det, der er tilføjet, står i planen under "Målt og tilføjet".
@@ -230,7 +230,7 @@ def main():
         fps = arg[0] if arg else '24'; mappe = arg[1] if len(arg) > 1 else 'klip'  # klip, aabning, sten_klip eller kant_klip
         for navn, filter in (('1920x1080', 'crop=iw:iw*9/16:0:ih*0.06,scale=1920:1080:flags=lanczos'), ('1280x800', 'scale=1280:800:flags=lanczos')) if mappe == 'klip' else (('1920x1080', 'scale=1920:1080:flags=lanczos'),):
             u = f'{D}/olympus-{mappe}-{navn}.mp4'
-            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/{mappe}/%04d.png', '-vf', filter, '-c:v', 'libx264', '-preset', 'slow', '-crf', arg[2] if len(arg) > 2 else '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
+            subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', fps, '-i', f'{D}/{mappe}/%04d.png', '-vf', filter + ':out_color_matrix=bt709', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-c:v', 'libx264', '-preset', 'slow', '-crf', arg[2] if len(arg) > 2 else '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', u], check=True)
             print(u, f'{os.path.getsize(u) / 1e6:.2f} MB')
 
 

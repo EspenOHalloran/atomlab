@@ -299,8 +299,8 @@ def klip(D, B=1920, samples=16, fps=24, sek=2, hvor='n', fart=1.9):
     if len(tid) > 1: t = np.array(tid); json.dump(dict(bredde=B, samples=samples, billeder=len(t), cycles=t[1:, 0].mean(), luft=t[1:, 1].mean(), foerste=t[0].sum()), open(f'{ud}/tid.json', 'w')); s.ur(f'færdig: {len(t)} billeder, i snit {t[1:].sum(1).mean():.1f} s')
 
 
-def flimmer(D, par=range(4, 46, 4), mappe='sten_klip', kam=None):
-    """Hvor meget en sten eller et sandkorn blinker: Naboerne lægges oven på billedet ud fra afstanden og kameraet, og det, der er tilbage, er flimmer."""
+def flimmer(D, par=range(4, 46, 4), mappe='sten_klip', kam=None, grænser=(.05, 2)):
+    """Hvor meget en sten eller et sandkorn blinker: Naboerne lægges oven på billedet ud fra afstanden og kameraet, og det, der er tilbage, er flimmer. grænser: tæt på og langt væk i km (skrænten: (5, 5))"""
     from PIL import Image
     from scipy import ndimage as nd
     u = f'{D}/{mappe}'; kam = kam or (lambda i: np.load(f'{u}/{i:04d}_k.npz')); læs = lambda i: (np.asarray(Image.open(f'{u}/{i:04d}.png')).astype(np.float32) @ np.array([.3, .59, .11], np.float32), np.load(f'{u}/{i:04d}_d.npy'), kam(i)); ud = []
@@ -309,5 +309,5 @@ def flimmer(D, par=range(4, 46, 4), mappe='sten_klip', kam=None):
         for j in (i - 1, i + 1):
             b, qb, kb = læs(j); v = P - kb['p']; h, o, f = kb['a']; z = v @ f; t = W / 2 / math.tan(math.radians(float(kb['fov'])) / 2); x, y = v @ h / z * t + W / 2 - .5, -(v @ o) / z * t + H / 2 - .5
             m &= (np.abs(nd.map_coordinates(qb, [y, x], order=0) / np.linalg.norm(v, axis=-1) - 1) < .02) & (x > 1) & (x < W - 2) & (y > 1) & (y < H - 2); rest += nd.map_coordinates(b, [y, x], order=1) * .5
-        r = np.abs(rest - a); n = m & (q < .05); f = m & (q > 2); tal = lambda k: (r[k].mean(), np.percentile(r[k], 99), (r[k] > 20).mean() * 100) if k.sum() > 500 else (np.nan,) * 3; ud.append((*tal(n), *tal(f)[:2]))
-    print('flimmer (af 255): tæt på i snit %.2f, 99 %% under %.1f, %.2f %% over 20. Calderaen i snit %.2f, 99 %% under %.1f' % tuple(np.nanmean(ud, 0)))
+        r = np.abs(rest - a); n = m & (q < grænser[0]); f = m & (q > grænser[1]); tal = lambda k: (r[k].mean(), np.percentile(r[k], 99), (r[k] > 20).mean() * 100) if k.sum() > 500 else (np.nan,) * 3; ud.append((*tal(n), *tal(f)[:2]))
+    print('flimmer (af 255): tæt på i snit %.2f, 99 %% under %.1f, %.2f %% over 20. Langt væk (calderaen) i snit %.2f, 99 %% under %.1f' % tuple(np.nanmean(ud, 0)))
