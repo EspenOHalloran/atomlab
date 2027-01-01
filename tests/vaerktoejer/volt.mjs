@@ -30,7 +30,11 @@ const SCENER = {
   slut: { trin: 5, gør: 'l.spol(1); l.tændElkedlen(); l.spol(12); setTimeout(() => l.forløb.tilSlutNu(), 300);', s: 1 },
   labtraad: { gør: 'l.antal(4); l.spol(3); l.vælgDel("tråd"); l.spol(2); l.glidTil(4);', s: 4 },
   lab: { gør: 'l.antal(3);', s: 5 },
-  labtaet: { gør: 'l.antal(4); l.spol(4); l.tæt(true);', s: 4 },
+  // laboratoriets andet bord: slukket, tændt, og midt i at blive slukket (åben venter på tæppet og filerne)
+  labkedel: { gør: 'l.vælgBord("hjem");', åben: 'l.spol(1); l.skiftTændt(); l.spol(12); l.skiftTændt();', s: 2, vent: 0 },
+  labspil0: { gør: 'l.vælgTing("spil"); l.vælgBord("hjem");', åben: '', s: 2 },
+  labspil: { gør: 'l.vælgTing("spil"); l.vælgBord("hjem");', åben: 'l.spol(1); l.skiftTændt();', s: 7, vent: 0 },
+  laboplader: { gør: 'l.vælgTing("oplader"); l.vælgBord("hjem");', åben: 'l.spol(1); l.skiftTændt();', s: 5, vent: 0 },
 };
 const [størrelse = 'pc', ...navne] = process.argv.slice(2);
 const [w, h, touch] = STØRRELSER[størrelse];
@@ -52,7 +56,11 @@ await Promise.all((navne.length ? navne : Object.keys(SCENER)).map(async (navn) 
   }
   await p.waitForTimeout(1500);
   if (s.trin === 5) await p.waitForFunction(() => { atomlabTest.volt.spol(0.05); return atomlabTest.volt.hjem().tilst === 'åben'; }, null, { timeout: 60000, polling: 100 });
-  await p.evaluate(([kode, sek]) => { const l = atomlabTest.volt; new Function('l', kode)(l); l.spol(sek); }, [s.gør, s.s]);
+  await p.evaluate(([kode, sek]) => { const l = atomlabTest.volt; new Function('l', kode)(l); l.spol(sek); }, [s.gør, s.åben === undefined ? s.s : 0.1]);
+  if (s.åben !== undefined) {
+    await p.waitForFunction(() => { const l = atomlabTest.volt; l.spol(0.1); const h = l.hjem(); return h.tilst === 'åben' && h.tæppe === 0 && !['mangler', 'hentes'].includes(h.tingene); }, null, { timeout: 60000, polling: 100 });
+    await p.evaluate(([kode, sek]) => { const l = atomlabTest.volt; new Function('l', kode)(l); l.spol(sek); }, [s.åben, s.s]);
+  }
   if (s.vent !== 0) await p.waitForTimeout(s.trin ? 2500 : 800);
   await p.screenshot({ path: `${UD}/${størrelse}-${navn}${BORD ? `-${BORD}` : ''}.png` });
   await p.close();
