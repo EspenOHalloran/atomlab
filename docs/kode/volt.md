@@ -1,6 +1,6 @@
 # Kode: Volt og ampere (`#volt`)
 
-Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). PR 2 (1. januar 2027) har turens trin 1-4 og et lille laboratorium med det samme bord.
+Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og der er et lille laboratorium med bordet fra trin 1-4.
 
 | Fil | Hvad |
 |---|---|
@@ -11,9 +11,13 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 | `js/volt/inde.js` | Turen ind i ledningen: atomerne, elektronerne, kameraets vej, tæppet og `forbered` (shaderen i god tid) |
 | `js/volt/lys.js` | Lyset: `uPaere` (pærens farve og styrke), `uNat` (nattens kolde lys), `lavMateriale` og `medTone` |
 | `js/volt/bord-blender.js`, `hent-bord.js` | Formerne fra Blender, der byttes ind i de samme grupper. `?bord=gammel` viser de simple |
+| `js/volt/hjem.js` | Trin 5: det runde bord, elkedlen, tilstanden (lyset, farten, cyklisterne, varmen, dampen), tæppet, hentningen og de simple former |
+| `js/volt/cyklist.js` | De 20 cyklister i ét tegnekald og deres skygge |
+| `js/volt/damp.js` | Dampen fra tuden: én flade med støj |
+| `js/volt/hjem-blender.js` | Formerne til trin 5 fra Blender og det runde bords lys |
 | `js/data/volt.js` | Fysikken (volt, ampere, trådens temperatur og farve, kugler i sekundet) og panelets tekster. Uden Three.js |
 | `js/data/forloeb/volt.js` | Turen "Skubbet, bremsen og watt" (`volt`) |
-| `billeder/volt/` | `lav_bord.py` og `lav_hjem.py` (elkedlen og cyklisten til trin 5, bruges fra PR 3b) og det, der er bagt ([KILDER.md](../../billeder/volt/KILDER.md)) |
+| `billeder/volt/` | `lav_bord.py` og `lav_hjem.py` (elkedlen og cyklisten til trin 5) og det, der er bagt ([KILDER.md](../../billeder/volt/KILDER.md)) |
 
 ## Sådan hænger det sammen
 - **Målene** (1 = 1 cm) står både i `bord.js` og `lav_bord.py`: `RØR`, `PLADS`, `LØS`, `HØJDE`, `RING` og `TRÅD`, og i `traad.js` `LÆNGDE`. Ændres et af dem, skal bordet bages igen.
@@ -39,5 +43,13 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 - **Alle atomer og elektroner er runde skiver i to tegnekald** med én shader. Den laves i trin 2 (`forbered`), mens scenen er i ro, så der er lige så mange shadere ved indlæsningen som før PR 2 (34). Elektronerne i varmetråden flyver fra atom til atom (`sigt`), og et ramt atom lyser op.
 - **En varm tråd hænger i en bue,** fordi den bliver længere. Det står ingen steder i programmet.
 
+## Elkedlen og cyklisterne (trin 5, PR 3b)
+- **Hentningen:** `hjem.hent()` kaldes, når trin 3 starter, `forbered()` i trin 4, når intet har bevæget sig i et sekund (formerne på og shaderne lavet), og `åbn()` i trin 5. Hoppes der direkte til trin 5, hentes det dér med bjælken "Henter elkedlen …". Mangler filen, kommer de simple former.
+- **Tæppet** har tilstandene `lukket`, `ind` (toner op), `venter` (på filerne) og `åben`. Bordet fra trin 1-4 skjules, når tæppet er helt oppe. Trykkes der på "Tænd elkedlen" før det, huskes trykket (`snart`).
+- **Lyset** er egne tal (`L` i `hjem.js`) til de samme shadere, givet gennem `ekstra` i `lavMateriale`. De fælles tal i `lys.js` røres ikke, så intet skal stilles tilbage. Ændres shaderen, skal materialet have sit eget `navn`, ellers deler det program med bordets.
+- **Cyklisterne:** Formens punkter ved, hvilken del de hører til (`aDel`, 0-9), og shaderen drejer delen om sit led. Ledene står også i `LED` i `lav_hjem.py`. Der er 20 faste pladser i ringen, og en cyklist kommer frem, når hans plads passerer elkedlens bagside set fra kameraet. 16,2 cm/s giver en ny plads hvert kvarte sekund.
+- **Skyggen** er den samme form trykt flad ned i højden 0,13 fra lampen. `LessDepth` gør, at den er lige mørk, hvor delene ligger oven i hinanden. Elkedlens skygge på cyklisterne regnes som en keglestub i vertex-shaderen (`vSol`).
+- **Træet og rummet** deles med bordet (`hentFælles` i `bord-blender.js`).
+
 ## Tests
-`atomlabTest.volt`: `tilstand()`, `ting()`, `lægI()`, `tagUd()`, `trykRing('før' | 'efter')`, `antal(n)`, `tæt(til)`, `forfra()`, `plads(id)`, `rørPlads(i)`, `blender()`, `trin()`, `spol(sek)`, `vælgDel('lampe' | 'tråd')`, `glidTil(ohm)`, `kigInd()`, `udIgen()` og `inde()`. Testen er `tests/volt.mjs`, og billederne tages med `tests/vaerktoejer/volt.mjs`.
+`atomlabTest.volt`: `tilstand()`, `ting()`, `lægI()`, `tagUd()`, `trykRing('før' | 'efter')`, `antal(n)`, `tæt(til)`, `forfra()`, `plads(id)`, `rørPlads(i)`, `blender()`, `trin()`, `spol(sek)`, `vælgDel('lampe' | 'tråd')`, `glidTil(ohm)`, `kigInd()`, `udIgen()`, `inde()`, `hjem()` (trin 5) og `tændElkedlen()`. Testen er `tests/volt.mjs`, og billederne tages med `tests/vaerktoejer/volt.mjs`.

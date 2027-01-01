@@ -46,7 +46,12 @@ async function åbn(valg, { sti = '', bryd = null, langsom = null, tur = true } 
 }
 const vent = (side, f, x) => side.waitForFunction(f, x, { timeout: 15000, polling: 100 }).then(() => true, () => false);
 const spol = (side, sek) => side.evaluate((s) => { atomlabTest.volt.spol(s); return atomlabTest.volt.tilstand(); }, sek);
-const stille = (side) => vent(side, () => { atomlabTest.volt.spol(0.5); return !window.scene3d.fokusKører() && !atomlabTest.volt.tilstand().drejer; });
+// (og to tegnede billeder bagefter: Springer kameraet, står mærkerne først rigtigt, når billedet er tegnet)
+const stille = async (side) => {
+  const ro = await vent(side, () => { atomlabTest.volt.spol(0.5); return !window.scene3d.fokusKører() && !atomlabTest.volt.tilstand().drejer; });
+  await side.evaluate(() => new Promise((f) => { requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(f))); }));
+  return ro;
+};
 const fase = (side, f) => vent(side, (x) => atomlabTest.volt.forløb.fase() === x, f);
 const plads = (side, id) => side.evaluate((i) => (typeof i === 'number' ? atomlabTest.volt.rørPlads(i) : atomlabTest.volt.plads(i)), id);
 const næste = (side) => side.evaluate(() => atomlabTest.volt.ting().find((t) => t.startsWith('batteri')));
@@ -256,6 +261,10 @@ async function nødløsning() {
   const spil = (s) => s.evaluate(() => { const l = atomlabTest.volt; l.antal(4); l.spol(5); return { simpel: l.blender() === null, antal: l.tilstand().antal, lys: l.tilstand().skær > 0.95 }; });
   const [g, x] = [await spil(gl), await spil(br)];
   tjek('?bord=gammel og en fil, der mangler, giver de simple former, og alt virker', [g, x].every((s) => s.simpel && s.antal === 4 && s.lys), JSON.stringify([g, x]));
+  await Promise.all([gl, br].map((x2) => x2.close()));
+}
+
+async function udenElkedel() {
   // Mangler elkedlens fil, kommer de simple former, og trinet kan stadig klares (her hoppes der direkte til trin 5)
   const { side: uk } = await åbn(PC, { bryd: '**/billeder/volt/hjem.glb', tur: false });
   await uk.evaluate(async () => { (await import('/js/fremgang.js')).markérForløb('volt', 'taget'); atomlabTest.volt.startTur(); document.querySelectorAll('#volt .fl-prik')[4].click(); });
@@ -264,11 +273,12 @@ async function nødløsning() {
   await spol(uk, 12);
   const s5 = await hjemme(uk);
   tjek('mangler elkedlens fil, virker trin 5 med de simple former', ude && !s5.blender && s5.cyklister === 20 && s5.grader === 100 && await fase(uk, 'så'), JSON.stringify([ude, s5]));
-  await Promise.all([gl, br, uk].map((x2) => x2.close()));
+  await uk.close();
 }
 
-const dele = { pc, telefon, nødløsning };
-await Promise.all(Object.entries(dele).map(([navn, f]) => f().catch((e) => tjek(`${navn} kørte til ende`, false, e.message.slice(0, 700)))));
+const kør = (dele) => Promise.all(Object.entries(dele).map(([navn, f]) => f().catch((e) => tjek(`${navn} kørte til ende`, false, e.message.slice(0, 700)))));
+await kør({ pc, telefon, nødløsning });
+await kør({ udenElkedel }); // (for sig, så der højst er fire sider i gang)
 tjek('ingen fejl i konsollen', fejl.length === 0, [...new Set(fejl)].join('\n').slice(0, 1500));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

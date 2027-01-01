@@ -93,3 +93,15 @@ Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt,
 | "Over ca. 500 grader kan man se den gløde rødt i mørke" | Draper-punktet er ca. 525 °C, lærebog. Ikke slået op igen | S |
 | Atomerne i et metal ligger helt tæt | Lærebog (tætpakkede kugler) | S |
 | Temperaturen på skærmen (0,2 watt pr. cm er ca. 300 °C, 0,8 ca. 700 °C) | Skønnet i afsnit 2. Tallene vises ikke | Skøn |
+
+## Tilføjet 1. januar 2027 (PR 3b, trin 5, `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| "Cyklisten træder 100 watt. Så meget kan en voksen i god form holde i en time" | Princetons side om menneskets kræfter ([human_3](https://www.princeton.edu/~maelabs/hpt/pro/human_3.htm), søgeresultat): 100 watt er det, en rask person kan holde til stadighed. Utrænede mænd ligger under ca. 2,6 watt pr. kilo i en time (CyclistsHub, søgeresultat), så 100 watt er forsigtigt | RS |
+| Elkedlen på 2.000 watt: 20 · 100 watt, og 2.000 / 230 = 8,7 ("knap 9 ampere") | Regnet, afsnit 3 | S |
+| "To cyklister … mindst ti gange så længe om at koge" | Regnet: en tiendedel af effekten, og mere varme går tabt undervejs | S |
+| "200 kunne drive ti elkedler" | Regnet: 20.000 / 2.000 | S |
+| "En rigtig elkedel er ca. 3 minutter om en kande" | Regnet: 1 liter fra 10 til 100 grader er 378 kJ, 190 sekunder ved 2.000 watt. Passer med tests af 3.000 watt-kedler på 2-2,5 minutter (Expert Reviews, søgeresultat) | S |
+| Stikkontakten skubber "over 150 gange så hårdt som ét AA-batteri", og det kan slå ihjel | Afsnit 4 (230 / 1,5 = 153) | S |
+| "Ledninger med mange tusinde volt på de høje master", og færre ampere giver mindre varme i ledningen | 400.000, 150.000 og 132.000 volt i Danmark (Energinet, søgeresultat). Resten er afsnit 3 | S |
+| "I stikkontakten går elektronerne frem og tilbage" | Almindelig viden: vekselstrøm | S |
