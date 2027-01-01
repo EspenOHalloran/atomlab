@@ -72,6 +72,10 @@
 - **Betydning for teksterne:** (1) Skriv "med de metoder, der er offentligt kendt". (2) Skriv ikke, at RSA er brudt: Det har ingen vist. (3) Skriv ikke, at kvantecomputeren er den eneste grund til at skifte.
 - **Åbent forhold:** Sessionen, der har skrevet det her, kører på en model fra Anthropic, som er part i nyheden. Læs NSA's egen side og en uafhængig kilde, før en tekst om det skrives.
 
+**Slået op igen 1. januar 2027** ([eftersynet](eftersyn-omstridt-2027-01.md)):
+- **Gitrene:** 30. november 2026 udgav Anthropic en kvantemetode mod det regnestykke, ML-KEM og ML-DSA bygger på. Den er kun hurtigere ved tal langt større end låsenes, kræver mindst milliarder af fejlrettede qubits og er mod de rigtige låse langsommere end de kendte metoder (blog.cloudflare.com `pq-is-still-safe`, S; Wikipedia "ML-KEM", S). Skriv derfor "ingen **brugbar** genvej".
+- **NSA:** Ifølge Wikipedia "Post-quantum cryptography" skrev NSA 30. december 2026, at DSA, nogle Diffie-Hellman-grupper og nogle elliptiske kurver (bl.a. P-256) er mest i fare. NSA's egen side er ikke læst. Nyheden er stadig udeladt af teksterne med vilje.
+
 ## 6. Fælder
 | Ofte sagt | Skriv i stedet |
 |---|---|
@@ -79,7 +83,7 @@
 | "Den prøver alle nøgler på én gang" | Den finder en rytme, fordi bølgerne til de forkerte svar slukker hinanden |
 | "Kun en kvantecomputer kan åbne låsen" | "Ingen kender en hurtig måde." En genvej for almindelige computere er ikke udelukket (afsnit 5) |
 | "Det ville tage længere, end Universet har eksisteret" | "Mange millioner år med de kendte metoder" |
-| "De nye koder er umulige at bryde" | "Ingen kender en genvej, heller ikke for en kvantecomputer" |
+| "De nye koder er umulige at bryde" | "Ingen kender en brugbar genvej, heller ikke med en kvantecomputer" |
 | "De nye koder er kvantekryptering" | De er almindelig matematik på almindelige computere. Kvantekryptering (at sende nøgler med lys) er noget andet |
 | "Al kryptering på nettet er primtal" | "Primtal er den letteste slags at vise" |
 | "Kvantecomputeren har delt 21, så den kan metoden" | Forsøget brugte, at man kendte svaret på forhånd |
@@ -103,7 +107,7 @@
 | Trin 5: "ca. tre ud af fire besøg fra mennesker en ny slags lås i slutningen af 2026" | samme: "73% of human HTTPS connections" (forbindelser, ikke personer) | S |
 | Trin 5: "Den bruges sammen med en gammel, så begge skal åbnes" | samme: X25519MLKEM768, "the connection stays secure as long as either holds" | S |
 | Trin 5 (panelet): "Ingen ved, om og hvornår det sker i virkeligheden, og ingen har bevist, at den nye lås holder" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure". At der ingen er i dag: punkt 3 øverst | RS |
-| Trin 5: "et andet regnestykke, som ingen kender en genvej til" | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure" | RS |
+| Trin 5: "et andet regnestykke, som ingen kender en brugbar genvej til" ("brugbar" fra 1. januar 2027, se afsnit 5) | Wikipedia "Post-quantum cryptography": "currently thought, but not proven, to be secure" | RS |
 
 - **Den grønne lås bliver siddende på hylden,** men ingen tekst må sige eller antyde, at den aldrig kan åbnes. Årene har intet tal, for ingen ved hvornår.
 

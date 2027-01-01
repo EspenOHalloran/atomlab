@@ -30,7 +30,7 @@ export const KUGLEN = {
       gør: 'Træk pilen ned til den gule ring, så den er vandret, og tryk Mål. Så måles der 20 gange.',
       så: 'Hver måling gav 0 eller 1, aldrig noget midt imellem. En vandret pil giver ca. halvt af hver.',
       mereSpørg: 'Er pilen så både 0 og 1?',
-      mere: 'Pilen peger i én bestemt retning, og retningen bestemmer chancen for 0 og 1. Det hedder superposition. Først målingen giver 0 eller 1, og bagefter peger pilen på svaret.',
+      mere: 'Ikke helt: Den peger i én bestemt retning, som afgør chancen for 0 og 1. Mellem op og ned hedder det superposition. Først målingen giver 0 eller 1, og bagefter peger pilen på svaret.',
       ord: ['superposition'],
     },
     {
@@ -68,10 +68,10 @@ export const KUGLEN = {
         ],
       },
       gør: 'Tryk på en af kasserne, så stjernen bliver gemt i den. Tryk så Kig, og hold øje med bølgerne.',
-      så: 'Ét kig, og det er rigtigt hver gang. Bølgerne til de tre forkerte kasser slukkede hinanden, ligesom ved de mørke striber på bænken.',
+      så: 'Ét kig, og det er rigtigt hver gang. Ved de tre forkerte kasser slukkede bølgerne hinanden, ligesom ved de mørke striber på bænken.',
       // Fælden "den prøver alle svar på én gang": Først når de forkerte er slukket, er der noget at læse
       mereSpørg: 'Prøvede den alle kasser på én gang?',
-      mere: 'Sådan virker det ikke. Bølgen rammer alle fire kasser, men måler man med det samme, får man en tilfældig kasse. Først når de forkerte er slukket, er der et svar at læse.',
+      mere: 'Ikke helt. Bølgen rammer alle fire kasser, men det er ikke nok: Måler man med det samme, får man en tilfældig kasse. Først når de forkerte er slukket, er der et svar at læse.',
       ord: [],
     },
   ],
