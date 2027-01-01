@@ -1,10 +1,12 @@
 # Prompt: Olympus Mons-filmen, session 2b: regn sletten og skrænten
 
+*Kørt og færdig 1. januar 2027.*
+
 *Skrevet 1. januar 2027 af session 2, som stoppede ved grænsen for samtalens størrelse. Stedet, lyset, terrænet og banerne er færdige, og seks stillbilleder i fuld størrelse er set. Det, der mangler, er at regne de to klip, se efter og aflevere. Brugerens go til hele filmen gælder. **Model: Opus. Effort: høj.***
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-2b` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 2b: klippene regnes". Ret kun `docs/` og `billeder/solsystem/`.
 
-**Læs først:** "Session 2" i [plan-olympus-film.md](plan-olympus-film.md) og "Regningen", "Ærligt" og "Aflevering" i [prompten til session 2](arkiv/prompt-olympus-film-2.md). I koden kun `BANER`, `SE_FØRST`, `eksponering` og `klip` nederst i `olympus_film_skraent.py`. Læs ikke resten af koden eller planen.
+**Læs først:** "Session 2" i [plan-olympus-film.md](../plan-olympus-film.md) og "Regningen", "Ærligt" og "Aflevering" i [prompten til session 2](prompt-olympus-film-2.md). I koden kun `BANER`, `SE_FØRST`, `eksponering` og `klip` nederst i `olympus_film_skraent.py`. Læs ikke resten af koden eller planen.
 
 **Rækkefølgen:**
 1. **Klargør (ca. 15 minutter, i baggrunden med det samme):** `python3 -m venv <scratchpad>/bl`, `pip install bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR`, og i `billeder/solsystem/`: `python -c "import olympus_film_data as d; d.alt('<mappe>', 'nord')"`.

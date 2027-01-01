@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: session 1 af 4 er færdig** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er halvt færdig:** stedet, lyset, banerne og stillbillederne er klar, og klippene mangler at blive regnet ([prompten 2b](prompt-olympus-film-2b.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
+**Status: session 1 og 2 af 4 er færdige.** **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Næste: session 3**, siden og åbningen ([prompten](prompt-olympus-film-3.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -10,8 +10,8 @@
 | Session | Klip i udkastet | Regnetid (skøn) |
 |---|---|---|
 | 1. Klippevæggen: **færdig** ([klippet](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4), prompterne [1](arkiv/prompt-olympus-film-1.md) og [1b](arkiv/prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | målt: 2,4 timer |
-| 2. Skrænten: klar til at blive regnet (prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](prompt-olympus-film-2b.md)) | 8-26 s: sletten, skrænten og op over kanten | ca. 5,5-6 timer |
-| 3. Siden og åbningen | 26-34 s og 0-8 s | ca. 3 timer |
+| 2. Skrænten: **færdig** ([sletten](blender-proeve/olympus-sletten-klip-1920x1080.mp4), [op over kanten](blender-proeve/olympus-skraent-op-klip-1920x1080.mp4)), prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](arkiv/prompt-olympus-film-2b.md) | 8-26 s: sletten, skrænten og op over kanten | målt: 5,2 timer |
+| 3. Siden og åbningen ([prompten](prompt-olympus-film-3.md)) | 26-34 s og 0-8 s | ca. 3 timer |
 | 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Før session 4 mangler jeres svar** på, hvor filmen skal bo, og om der skal være lyd.
@@ -56,15 +56,19 @@ De to billeder er nr. 126 og 210 af 264 fra klippet (5,2 og 8,8 sekunder inde).
 
 Scenen har 12,2 mio. trekanter og 201.000 sten (ca. 10 GB hukommelse). **Hukommelse:** Et forsøg med 19,7 mio. trekanter brugte over 14 GB og blev stoppet af systemet. Med 15,9 mio. var det 12,5 GB. Hele banen gennemførte uden fejl, men dens forbrug blev ikke målt. Data til calderaen: 10 minutter, HiRISE ca. 3 minutter.
 
-## Session 2: sletten og skrænten (1. januar 2027, klar til at blive regnet)
+## Session 2: sletten og skrænten (1. januar 2027, færdig)
 
-*Stedet, lyset, terrænet og banerne er lavet af Opus xhigh. Klippene regnes i session 2b.*
+*Stedet, lyset, terrænet og banerne er lavet af Opus xhigh. Klippene er regnet og tjekket i session 2b, som også flyttede banen til `slette` og skiftede blokkene ud.*
 
-| Sletten (klip 1, billede 228 af 240) | Langs skrænten (klip 2, billede 150 af 240) |
+**Klippene** (10 sekunder hver): [sletten, 1920 × 1080 (8,0 MB)](blender-proeve/olympus-sletten-klip-1920x1080.mp4) og [op over kanten, 1920 × 1080 (8,4 MB)](blender-proeve/olympus-skraent-op-klip-1920x1080.mp4).
+
+| Sletten (klip 1, billede 200 af 240) | Langs skrænten (klip 2, billede 150 af 240) |
 |---|---|
 | ![Sletten](blender-proeve/olympus-sletten.jpg) | ![Skrænten](blender-proeve/olympus-skraenten-op.jpg) |
 
-**Dommen over stillbillederne:** Klip 2 er stærkest: modlys, riller i væggen og kanten, der åbner sig. Klip 1 er roligere. Væggen vokser frem af disen, men den bliver kun lidt større, for der er 22-31 km hen til dens top. Støvet gør landet blødt og ensfarvet. Det er rigtigt her (HiRISE viser næsten glat støv), men det er mindre spændende end stenene i session 1. Bevægelsen er ikke set endnu.
+**Dommen:** Begge klip er gode nok til filmen. **Klip 2 er det stærkeste:** modlys, lange riller i væggen og kanten, der åbner sig mod den flade top. **Klip 1 er roligere,** men nu sker der noget: Disen letter, og den rillede bjergside bliver ca. dobbelt så stor på de 10 sekunder (den gamle bane gav næsten ingen vækst).
+
+**Det, der ikke er perfekt:** Støvet gør landet blødt og ensfarvet. Det er rigtigt her (HiRISE viser næsten glat støv), men det er mindre spændende end stenene i session 1. I de første 3-4 sekunder af klip 1 ændrer udsigten sig kun lidt. Sidst i klip 1 ses et par svage, buede streger på jorden i forgrunden. Årsagen er ikke undersøgt.
 
 ### Stedet er flyttet til den nordlige skrænt
 Skrænten fra prøve 1 vender mod vest og ligger i skygge om morgenen. Den er målt hele vejen rundt om bjerget i MOLA. Ved **23,1° N, 136,1° V** vender den mod nord, går **7,2 km op over 20 km** (fra -1,3 til 5,9 km), og morgensolen (kompas 73°, 13° oppe) rammer den fra siden. Over 20 HiRISE-fotos ligger netop her.
@@ -72,23 +76,25 @@ Skrænten fra prøve 1 vender mod vest og ligger i skygge om morgenen. Den er m�
 ### Banerne (to klip på 10 sekunder, et halvt sekund ekstra i hver ende til overgangene)
 | | Hvad | Fart | Over jorden |
 |---|---|---|---|
-| `slette` | Mod syd ind i bugten, mod den rillede væg. Disen letter (støvdybde 0,50 til 0,15) | 875-986 m/s (3.200-3.500 km/t) | 160-260 m |
+| `slette` | Mod syd ind i bugten, mod den rillede væg. Disen letter (støvdybde 0,50 til 0,15) | 1.299-1.513 m/s (4.700-5.400 km/t) | 130-290 m |
 | `op` | Mod øst langs væggen, skråt op og over kanten | 1.040-1.785 m/s (3.700-6.400 km/t) | 620-1.330 m |
 
-**Ærligt om farten:** Det er ca. 20-45 gange så hurtigt som i session 1 (højst 39 m/s). Set fra kameraet glider jorden forbi i et lignende eller roligere tempo, fordi det flyver meget højere, men ingen fugl kan flyve sådan.
+**Ærligt om farten:** Det er ca. 27-46 gange så hurtigt som i session 1 (højst 39 m/s). Set fra kameraet glider jorden forbi i et lignende eller roligere tempo, fordi det flyver meget højere, men ingen fugl kan flyve sådan.
 
 ### Målt og tilføjet
 **Målt:** højderne (CTX 20 m, 46 % af området, ellers MOLA) og formerne under ca. 120 m fra 15 HiRISE-fotos i 2 m ("skygge til form", 69 % af 43 × 30 km). Solhøjden i fotoene passer med beskrivelserne inden for 0,2°. Højderne er ikke gjort større.
 
-**Tilføjet af os, altså opdigtet:** små kratere (8-160 m), blokke (4-16 m), ujævn jord under 40 m, brudte klippetrin på de stejleste sider, farverne og disen, der letter meget hurtigere end i virkeligheden. **Rettet:** 96 huller og pukler i CTX-kortet, som fotoet ikke viste (det største var 440 m dybt), er glattet væk. En ægte bakke kan være forsvundet med dem.
+**Tilføjet af os, altså opdigtet:** små kratere (8-160 m), blokke (4-16 m, i klip 1 rigtige stenformer, i klip 2 buler i jorden, som er gode nok fra så højt oppe), skæret om Solen (som i et kamera), ujævn jord under 40 m, brudte klippetrin på de stejleste sider, farverne og disen, der letter meget hurtigere end i virkeligheden. **Rettet:** 96 huller og pukler i CTX-kortet, som fotoet ikke viste (det største var 440 m dybt), er glattet væk. En ægte bakke kan være forsvundet med dem.
 
-### Målingerne (1920 × 1080, 9 samples, tre stillbilleder af hvert klip)
-| | Trekanter | Pr. billede | 240 billeder (skøn) |
-|---|---|---|---|
-| `slette` | 6,2 mio. | 48,5 s | ca. 3,2 timer |
-| `op` | 7,8 mio. | 37,0 s | ca. 2,5 timer |
+### Målingerne (1920 × 1080, 9 samples, skyen, 4 kerner, intet grafikkort)
+| | Trekanter | Pr. billede | Hele klippet (240 billeder) | Flimmer i snit (af 255) | Lyset skifter højst pr. billede |
+|---|---|---|---|---|---|
+| `slette` | 5,7 mio. og 45.000 blokke | 41,4 s | 2,9 timer | 0,4-0,7 | 0,4 |
+| `op` | 7,8 mio. | 33,3 s | 2,4 timer | 0,5-0,8 | 1,2 |
 
-Hukommelsen var højst 8,9 GB (målt ved `op`). To scener på én gang blev stoppet af hukommelsen.
+Ingen punkter skifter mere end 20 i de målte billeder (hvert 15.), og lyset springer ikke. Farten skifter højst 1,5 m/s (`slette`) og 11,6 m/s (`op`) fra billede til billede. Hukommelsen var ca. 7-9 GB. To scener på én gang blev stoppet af hukommelsen. Billederne ligger på grenen `claude/olympus-film-billeder` i `skraent_klip/`.
+
+**Filmene er samlet med crf 16 og ikke 20,** fordi 20 gav striber i himlen. Farvestandarden (bt709) skrives nu i filen. **Til session 4:** Klippene fra session 1 og prøverne mangler den, så saml dem igen fra billederne.
 
 ## Prøve 3: lavt over stenene og ud over kanten (1. januar 2027)
 
@@ -325,7 +331,7 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
 
 ## Sådan laves det igen
-**Skrænten (session 2):** data med `olympus_film_data.alt('<mappe>', 'nord')` (10 minutter), så `skraent-billede <mappe> <slette|op> 20,130,230` og `skraent <mappe> <slette|op>`. HiRISE hentes og laves af sig selv første gang (ca. 4 minutter). Koden er i `olympus_film_skraent.py`.
+**Skrænten (session 2):** data med `olympus_film_data.alt('<mappe>', 'nord')` (10 minutter), så `skraent-billede <mappe> <slette|op> 20,130,230` og `skraent <mappe> <slette|op>`. HiRISE hentes og laves af sig selv første gang (ca. 4 minutter). Saml med `film <mappe> 24 skraent_op 16`. Kræver også `scikit-image` (stenformerne). Koden er i `olympus_film_skraent.py`.
 
 **Væggen (session 1):** som kanten herunder, men `kant <mappe> 1920 9` giver nu hele turen på 11 sekunder (264 billeder), og `film <mappe> 24 kant_klip 20` samler den (20 er kompressionen, 17 gav 20,6 MB). Koden til væggen er i `olympus_film_vaeg.py`. Prøve 3 kan laves igen med koden fra PR #1240.
 

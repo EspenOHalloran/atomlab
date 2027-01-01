@@ -95,4 +95,4 @@
 - **Et tal målt i to billeder** siger intet, hvis kameraet er flyttet bare 0,01: Striberne så ud til at være svagere på tabletten, men var helt ens. Giv det andet billede kameraets præcise plads fra det første.
 - **Flyttes punkterne i en pakket form,** skal `geometry.boundingBox` nulstilles. GLTFLoader sætter den i de pakkede tal, og så rammer stråler (tryk) ved siden af.
 
-**Mere i [blender-2.md](blender-2.md):** en hel scene med datoen i koden (Stå i Danmark), Batteriet på et bord og Atomets toner.
+**Mere i [blender-2.md](blender-2.md):** en hel scene med datoen i koden (Stå i Danmark), Batteriet på et bord og Atomets toner. **Film af landskaber (Olympus Mons) i [blender-film.md](blender-film.md).**
