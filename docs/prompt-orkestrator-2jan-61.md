@@ -6,16 +6,18 @@ Navngiv chatten "Orkestrator (61)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ved overtagelsen:** Bestil et tjek og to sikkerhedstjek, send dit id til de kørende sessioner og til (60). Brugeren vil have ét spørgsmål ad gangen med en anbefaling.
 
-## Kører (1. januar kl. ca. 24)
+## Kører (2. januar kl. ca. 00.20)
 - **Solsystemet · Olympus-filmen 3b** (session_01VDmQuAfHXNiLEGK1C4HPRA): siden ventes regnet ca. kl. 1. Når den er merget: send brugeren klippet, og start session 4 (`docs/prompt-olympus-film-4.md`, som 3b skriver). Pladsen og lyden er besvaret. Åbningen har en lille, lige kant i ca. 1 sekund (6 sekunder inde). Det koster ca. 1,6 timers regning at rette, og det er fortalt til brugeren: vent, til hele filmen er set.
-- **Volt · PR 4** ([prompten](prompt-volt-4.md), session_01VDmQuAVPiUHfMtDQD9sUhm): må deles i 4a og 4b. Er den delt, startes 4b bagefter, og så PR 5 (links og eftersyn), som er den sidste i Volt. Spørg brugeren om et go til PR 5.
-- **Eftersyn af det omstridte stof** ([prompten](prompt-eftersyn-omstridt.md)): startes af (60) lige efter denne PR.
+- **Volt · PR 4a** (de to borde, session_01VDmQuAVPiUHfMtDQD9sUhm): Når den er merget, startes 4b (udfordringerne, kortslutningen og kortene) med den prompt, 4a skriver. Go er givet. PR 5 (links og eftersyn) er den sidste i Volt og kræver brugerens go.
+- **Batteriet · Skiltene om køen på telefonen** (session_01VDmQu96SouM8YY5XmGNWaX): en kendt fejl, valgt af (60) for at fylde pladsen. Fortæl brugeren det om morgenen.
 
 ## Merget 1. januar om aftenen (fortalt til brugeren)
 - Volt PR 3b (#1263), ribosomet (#1264) og proteinet (#1265). Hele reviewet af Liv er dermed bygget. Ingen af dem er målt på Tab A11 (punkt X og Y i [ikke-afproevet.md](ikke-afproevet.md)). Brugeren har fået links og det, der skal ses efter.
 
+- Eftersynet af det omstridte stof (#1267): ingen forkerte tal, seks steder er gjort mere præcise ([resultatet](eftersyn-omstridt-2027-01.md)). **To forslag skal stilles til brugeren, ét ad gangen:** (1) Kernesætningen i "Pilen på kuglen" ændres til "... finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar" (anbefaling: ja). (2) En linje om kvantemetoden mod gitrene fra 30. november 2026 på kortet "Hvad er de nye låse lavet af?" (anbefaling: vent, til en uafhængig vurdering kan læses. Metoden er fra Anthropic, som laver Claude, så sig det).
+
 ## Køen: weekendpakken
-Brugerens go 1. januar: "Ja, start Liv PR 3 og kør resten af pakken". Rækkefølgen står øverst i [koereplan.md](koereplan.md). Nr. 1 er færdig, 3 og 4 kører, og 2 venter på 3b. Tilbage er så mørkt stof og testsamlingen. Højst tre sessioner ad gangen og én pr. spor. Mørkt stof kun, hvis der er usage tilovers.
+Brugerens go 1. januar: "Ja, start Liv PR 3 og kør resten af pakken". Rækkefølgen står øverst i [koereplan.md](koereplan.md). Nr. 1 og 4 er færdige, 3 kører, og 2 venter på 3b. Mørkt stof hører til samme spor som filmen, så det kan først starte, når filmens session 4 er merget, og kun hvis der er usage tilovers (se skærmbilledet herunder). Hele testsamlingen køres søndag til sidst. Højst tre sessioner ad gangen og én pr. spor. Mørkt stof kun, hvis der er usage tilovers.
 
 ## Forbrug
 - Brugerens skærmbillede 1. januar kl. 22.53: 33 % af 5-timers-grænsen (nulstilles kl. 00.20) og 15 % af ugen (nulstilles torsdag kl. 22). Appen advarede om, at ugen løber tør tirsdag nat. Brugeren har 2x til og med 3. januar og vil gerne bruge det.
