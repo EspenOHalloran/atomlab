@@ -19,7 +19,7 @@ const TRÅD = 0.12; // som pindene mellem byggestenene
 const BRED = 0.34;
 const TYK = 0.075;
 const KLIP = [0.5, 0.9]; // mellem disse t falder det første M af
-export const FARVE_BETA = new THREE.Color(0.62, 0.56, 0.84);
+export const FARVE_BETA = new THREE.Color(0.52, 0.46, 0.74);
 const FARVE_ALFA = new THREE.Color(0.3, 0.5, 0.62);
 const FARVE_HÆM = new THREE.Color(0.72, 0.05, 0.1);
 const FARVE_JERN = new THREE.Color(1, 0.5, 0.16);
@@ -202,6 +202,7 @@ export class Foldning {
       if (h) this.B[i].applyQuaternion(h.q);
       this.B[i].multiplyScalar(h ? this.snoet(i, t) : samlet).add(this.P[i]);
     }
+    this.højde = this.P.reduce((sum, p) => sum + p.y, 0) / n; // billedet følger kædens midte
     const af = this.klippet(t);
     if (af > 0) this.B[0].addScaledVector(a.subVectors(this.P[0], this.midt).normalize(), 4 * af * af);
     return samlet;
@@ -228,7 +229,7 @@ export function lavKvartet() {
     mats.push(m);
     return m;
   };
-  const beta = materiale(FARVE_BETA.clone().multiplyScalar(0.8));
+  const beta = materiale(FARVE_BETA.clone().multiplyScalar(0.9));
   const alfa = materiale(FARVE_ALFA);
   const hæmMat = materiale(new THREE.Color(1, 1, 1));
   const kugle = new THREE.SphereGeometry(1, LAV_KVALITET ? 8 : 10, LAV_KVALITET ? 6 : 8);

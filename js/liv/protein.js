@@ -22,7 +22,7 @@ import * as THREE from 'three';
 import { LAV_KVALITET, ROLIG } from '../scene3d.js';
 import { hindeMateriale } from './celle.js';
 import { lavRibosom, lavBudbringer, vådtMateriale } from './ribosom.js';
-import { Baand, Foldning, lavKvartet, FARVE_BETA } from './haemoglobin.js';
+import { Baand, Foldning, lavKvartet, FARVE_BETA, SKALA } from './haemoglobin.js';
 import { BASE_FARVE } from './stige.js';
 import { U_FARVE } from './kodehjul.js';
 import { KODE, STOP, AMINOSYRER, SLAGS, tilRNA, kodoner, aminosyre } from '../data/liv/kode.js';
@@ -54,7 +54,7 @@ const FOLD_MIDT = new THREE.Vector3(0, 7.5, 0);
 const ANTAL_FOLDET = 146; // β-kæden uden det første M
 const FOLD_TID = 5; // sekunder
 const SAML = [1, 3]; // de tre andre kæder: ventetid og varighed i sekunder
-const R_FOLDET = 0.36; // byggestenene er lidt mindre i den foldede kæde, så båndet kan ses
+const R_FOLDET = 0.25; // byggestenene er lidt mindre i den foldede kæde, så båndet kan ses
 // Forløbet ('ord'): DNA'ets to sider lige ud, bogstaverne over den side, man læser, og kæden over dem
 const ORD_RYG_I = 0; // rygraden på den side, der bliver læst
 const ORD_RYG_II = -2.1; // den anden side
@@ -636,6 +636,18 @@ export class ProteinTegning {
     return THREE.MathUtils.clamp((this.s * (SAML[0] + SAML[1]) - SAML[0]) / SAML[1], 0, 1);
   }
 
+  // Til tests (i Å): afstanden mellem naboerne på ryggen, hvor langt den er fra den målte form, og hvad der er fremme
+  hæmTal() {
+    const f = this.foldning;
+    if (!f) return null;
+    const nabo = f.P.slice(2).map((p, i) => p.distanceTo(f.P[i + 1]) / SKALA);
+    return {
+      samlet: this.samlet, klippet: f.klippet(this.tilstand === 'fold' ? this.t : 1), kæderne: this.kvartet.gruppe.visible, bånd: this.bånd.mesh.visible,
+      nabo: [Math.min(...nabo), Math.max(...nabo)], skævt: Math.max(...f.P.slice(1).map((p, i) => p.distanceTo(f.N[i + 1]))) / SKALA,
+      bredde: Math.max(...f.P.map((p) => p.distanceTo(FOLD_MIDT))),
+    };
+  }
+
   // Den foldede kæde: kuglerne (giver antallet) og båndet gennem ryggen
   tegnFoldet(enkel) {
     const f = this.foldning;
@@ -972,7 +984,7 @@ export class ProteinTegning {
     const k0 = ROLIG || s === 'tom' ? 1 : 1 - Math.exp(-(this.dt ?? 0.05) * 4);
     // Står kodehjulet fremme (øverst til højre), rykker tegningen lidt ned og til venstre
     this.indhold.position.x += (this.flyt.x - this.indhold.position.x) * k0;
-    const mål = this.flyt.y + (s === 'oversæt' ? -2.6 - 4.2 * glat(this.kæde.length / 40) : s === 'fold' || s === 'færdig' ? -6.5 : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
+    const mål = this.flyt.y + (s === 'oversæt' ? -2.6 - 4.2 * glat(this.kæde.length / 40) : s === 'fold' ? 1 - this.foldning.højde : s === 'færdig' ? -6.5 - glat(this.samlet) : s === 'ret' ? -1.4 : s === 'ord' ? -1 : s === 'kopi' ? (this.kopiInfo.skiltNede ? 0.85 : -0.5) : s === 'vokser' ? -5.5 : iUd ? -2 : 0);
     this.indhold.position.y += (mål - this.indhold.position.y) * k;
     if (s !== 'færdig') this.indhold.rotation.y = 0;
   }
@@ -1091,7 +1103,7 @@ export class ProteinTegning {
     if (this.tilstand === 'kopi') return [7.5, 6.1]; // åben, med lynlåsen til venstre, bogstaverne og skiltet
     if (this.tilstand === 'vokser') return this.smal ? [9.2, 11] : [19.2, 9.5];
     if (this.tilstand === 'fold') return [6.5, 6.5];
-    if (this.tilstand === 'færdig') return [8.2, 7.9]; // hele hæmoglobinet, også mens det drejer
+    if (this.tilstand === 'færdig') return [8.2, 9.4]; // hele hæmoglobinet, også mens det drejer, med luft til "Næste skridt" og farverne
     return [11, 10.4];
   }
 }

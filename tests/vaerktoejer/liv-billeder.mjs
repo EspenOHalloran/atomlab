@@ -24,7 +24,21 @@ const SCENER = {
   byg: L('T.liv.startByg()'),
   genet: L('T.liv.proteinStart("genet"); T.liv.proteinSpol(3)'),
   ribosom: L('T.liv.proteinStart("genet"); for (let i = 0; i < 80 && T.liv.tilstandProtein() !== "oversæt"; i++) T.liv.proteinSpol(1); T.liv.proteinSpol(16)'),
-  protein: L('T.liv.proteinStart("genet"); for (let i = 0; i < 200 && T.liv.tilstandProtein() !== "færdig"; i++) T.liv.proteinSpol(1)'),
+  protein: L('T.liv.proteinStart("genet"); for (let i = 0; i < 200 && T.liv.tilstandProtein() !== "færdig"; i++) T.liv.proteinSpol(1); T.liv.proteinSpol(6)'),
+  // fold-<t>: β-kæden undervejs i foldningen (t i procent). så: kode, der køres, når overgangen er færdig
+  ...Object.fromEntries([15, 30, 45, 60, 75, 99].map((t) => [`fold-${t}`, { ...L('T.liv.proteinStart("genet")', 1500), så: `for (let i = 0; i < 4000 && T.liv.tilstandProtein() !== "fold"; i++) T.liv.proteinSpol(0.05); T.liv.proteinSpol(${t / 20}); document.querySelector("#livTid button").click()` }])),
+  // ordene: turen "Hvad står der i opskriften?", trin 3, når kæden er foldet og samlet
+  ordene: { ...L('T.liv.startOrdene()', 2000), så: `return (async () => {
+    const vent = (ms) => new Promise((r) => { setTimeout(r, ms); });
+    for (let i = 0; i < 40 && T.liv.ordene()?.trin !== 'resten'; i++) {
+      const s = T.liv.ordene();
+      (s?.trin === 'ordbog' && s.opslag < 3 ? document.querySelector('#liv [data-knap="' + ['GTG', 'CAT', 'CTG'][s.opslag] + '"]') : document.querySelector('#liv .fl-næste'))?.click();
+      await vent(400);
+    }
+    await vent(1500);
+    document.querySelector('#liv .fl-handling').click();
+    T.liv.proteinSpol(18);
+  })()` },
   ret: L('T.liv.proteinStart("ret")'),
   kopien: L('T.liv.kopiLab(); T.liv.kopiSpol(4)', 3500),
   ...Object.fromEntries([['ny', null], ['vokser', 2.6], ['kant', 7.5]].map(([n, sek]) => [`plade-${n}`, { ...L('T.liv.pladeLab()', 2500), ...(sek ? { tryk: 'const p = T.liv.pladePunkt(4, 38); return p', bagefter: `T.liv.fejlenSpol(${sek})` } : {}) }])),
@@ -60,6 +74,10 @@ async function tag(navn) {
   await p.waitForTimeout(1500);
   await p.evaluate((kode) => { const T = atomlabTest; return new Function('T', kode)(T); }, S.kode); // eslint-disable-line no-new-func
   await p.waitForTimeout(S.vent * 2);
+  if (S.så) {
+    await p.evaluate((kode) => new Function('T', kode)(atomlabTest), S.så); // (må give et løfte)
+    await p.waitForTimeout(2500);
+  }
   // Er den nye plade ikke på (reserven efter 6 sekunder), så stop: Ellers viser "efter" den gamle
   if (process.env.PLADE !== 'gammel' && navn.startsWith('plade')) await p.waitForFunction(() => atomlabTest.liv.plade()?.på, null, { polling: 200, timeout: 30000 });
   if (S.tryk) { // et tryk i 3D, og så spoles tiden frem

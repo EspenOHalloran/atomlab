@@ -72,8 +72,10 @@ const Y = kryds(akse, X); // højrehåndet: x × y = z
 const ind = (p) => { const d = sub(p, nul); return [dot(d, X), dot(d, Y), dot(d, akse)].map((v) => Number(v.toFixed(1)) + 0); };
 
 // ---------- Data ----------
-// α-helixerne (HELIX, slags 1) som [første, sidste] aminosyre, talt fra 0
-const helix = (k) => linjer.filter((l) => l.startsWith('HELIX') && l[19] === k && Number(l.slice(38, 40)) === 1).map((l) => [Number(l.slice(21, 25)) - 1, Number(l.slice(33, 37)) - 1]);
+// Spiralerne (HELIX) som [første, sidste] aminosyre, talt fra 0. Slags 1 er α-helixer. Den tredje (C) er slags 5, en strammere
+// spiral (3₁₀). Den er med, for den regnes som en af kædens otte. De helt korte sving af slags 5 (3-4 aminosyrer) er ikke med.
+const erSpiral = (l) => Number(l.slice(38, 40)) === 1 || Number(l.slice(71, 76)) >= 7;
+const helix = (k) => linjer.filter((l) => l.startsWith('HELIX') && l[19] === k && erSpiral(l)).map((l) => [Number(l.slice(21, 25)) - 1, Number(l.slice(33, 37)) - 1]);
 const kæder = KÆDER.map(([k, slags]) => ({ slags, ryg: ca(k).flatMap((a) => ind(a.p)), helix: helix(k) }));
 // Sidegruppens midte i vores β-kæde (glycin har ingen: så er det Cα)
 const side = ca(VORES).flatMap((a) => {
