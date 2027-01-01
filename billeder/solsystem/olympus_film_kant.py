@@ -233,7 +233,7 @@ class Kant(Nær):
         for i, (fl, (P, t, nn, uv, kl, tone)) in enumerate(s.flader):
             m = bl.læg_net(f'klippe{i}', P, t, uv, vm); m.data.normals_split_custom_set_from_vertices(nn); s.antal += len(t)
             for navn2, a in (('klippe', kl), ('tone', tone)): m.data.attributes.new(navn2, 'FLOAT', 'POINT').data.foreach_set('value', a.astype(np.float32))
-        s.P_flade = [x[1][0][::40] for x in s.flader]; s.flader = [(x[0], None) for x in s.flader]
+        dk = cKDTree(np.concatenate([x[1][0][::3] for x in s.flader])).query(np.array([c[0] for c in s.kam]))[0]; print('nærmeste punkt på klippen: ' + ' '.join(f'{v:.0f}' for v in dk[85::12]) + f' m, mindst {dk.min():.1f} m i billede {dk.argmin() - 1}', flush=True); s.flader = [(x[0], None) for x in s.flader]
         M.normaler(fil('n_midt_k.exr'), 2); F.normaler(fil('n_vaeg_k.exr')); s.billeder(); [delattr(fe, 'st') for fe in s.F]; s.ur(f'jorden: {s.antal / 1e6:.2f} mio. trekanter'); s.A = A; s.F0 = s.F; s.F = F; s.fjernt(lf, da, y, f, S, navn, STED, alle, pix, lag); s.hirise(hi, hk); [delattr(fe, k) for fe in s.F0 for k in ('H', 'H0') if hasattr(fe, k)]; del P, t, nn, sj; h = s.himmel(); f.h = f.h[:1, :1].copy(); bl.gem_exr(fil('himmel_k.exr'), np.concatenate([h, np.ones_like(h[..., :1])], -1).astype(np.float32)); bl.lys(sc, s.sol, fil('himmel_k.exr'))
         sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = B, H, 100; sc.render.compositor_device = 'CPU'; sc.cycles.samples = samples; sc.cycles.use_adaptive_sampling = False; sc.cycles.max_bounces = sc.cycles.diffuse_bounces = 2; sc.render.use_persistent_data = True
         # Kameraet som en bevægelse, så Blender kan regne sløringen
@@ -264,7 +264,7 @@ class Kant(Nær):
         """Jordens materiale til de to grove felter: uden de mindste korn (de ville blive til støj på afstand), med fladens retning fra et billede."""
         for q in jord.node_tree.nodes:  # mere bar klippe på de stejle steder end i prøve 2 (HiRISE viser klippe og lag lige under kanten)
             if q.type == 'MAP_RANGE' and abs(q.inputs[1].default_value - .93) < .001: q.inputs[1].default_value, q.inputs[2].default_value = .955, .82
-            if q.type == 'MAP_RANGE' and abs(q.inputs[3].default_value - .25) < .001: q.inputs[3].default_value, q.inputs[4].default_value = .45, 1.
+            if q.type == 'MAP_RANGE' and abs(q.inputs[3].default_value - .25) < .001: q.inputs[3].default_value, q.inputs[4].default_value = .12, .5  # mindre end i prøve 3: væggen har nu sin egen flade, og på afstand lignede klippen grå striber
         s.midtmat, s.vaegmat = jord.copy(), jord.copy(); s.nb = []
         for m, fin, grov, del_ in ((s.midtmat, 1.2, .05, .5), (s.vaegmat, .25, .12, 1.)):
             n, L = m.node_tree.nodes, m.node_tree.links.new; støv = np.array((.385, .232, .142)) * w; langt = np.array((.42, .232, .128)) * w  # farven glider over i den, resten af calderaen har, så felternes kanter ikke ses
