@@ -261,7 +261,7 @@ class Skrænt:
 # tau: støvets dybde først og sidst i klippet. Disen letter, så skrænten vokser frem af den (meget hurtigere end i virkeligheden)
 # slette: højden er over jorden (glattet over ca. 1,5 km). op: højden er over nulpunktet. felter: midten og m mellem punkterne
 BANER = {
-    'slette': dict(sek=10, over=True, tau=(.50, .15), felter=[((23.42, -136.25), 2), ((23.30, -136.28), 4)], P=[(0, 23.520, -136.175, .22, 197, 5, -1.5), (3.3, 23.473, -136.190, .18, 196, 6, 0), (6.7, 23.424, -136.210, .18, 195, 7, 1.5), (10, 23.375, -136.235, .26, 194, 8.5, 3)]),  # mod den rillede væg i bugten. Det grove felt skal dække hele det fine, ellers kommer der pletter
+    'slette': dict(sek=10, over=True, tau=(.50, .15), felter=[((23.37, -136.25), 2), ((23.25, -136.28), 4)], P=[(0, 23.490, -136.180, .24, 196, 5, -1.5), (3.3, 23.419, -136.199, .20, 195.5, 5.5, 0), (6.7, 23.342, -136.222, .21, 195, 6.5, 1.5), (10, 23.262, -136.246, .30, 194, 8, 3)]),  # mod den rillede væg i bugten. Længere inde (23,215) står der store løse blokke i forgrunden. Det grove felt skal dække hele det fine, ellers kommer der pletter
     'op': dict(sek=10, over=False, felter=[((23.05, -136.25), 2), ((23.12, -136.28), 4)], P=[(0, 23.105, -136.40, 3.9, 99, 3, 0), (3.8, 23.085, -136.322, 4.7, 102, 1, 2), (7, 23.036, -136.240, 5.9, 117, -3, 8), (10, 22.992, -136.178, 6.55, 116, -5, 2)]),
 }
 SE_FØRST = (0, 60, 120, 180, 239)  # regnes før resten, så en fejl sent i klippet ses med det samme
