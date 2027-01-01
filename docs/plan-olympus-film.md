@@ -27,12 +27,12 @@ Billedet er nr. 210 af 264 (8,8 sekunder inde i klippet), i fuld størrelse og m
 ### Dommen
 **Væggen er god nok til filmen.** Det svageste i prøve 3 er blevet det flotteste: klippetrin med lag, lodrette revner, blokke og ur for foden, også få meter fra kameraet. Turen har nu fire dele, der ikke ligner hinanden: stenene, kanten, dykket ned langs væggen og en rolig afslutning ud over bunden.
 
-**Det, der ikke er perfekt:** Klippen til venstre lige ved kameraet er sløret af farten. Lige under kanten er hylderne brede og brune og lidt ens. Turen slutter ca. 75-100 m nede ad væggen og ikke på bunden, som er næsten 3 km nede. Helt ned ville kræve en fart, der ikke ligner en fugl.
+**Det, der ikke er perfekt:** Klippen til venstre lige ved kameraet er sløret af farten. Lige under kanten er hylderne brede og brune og lidt ens. Turen slutter ca. 75 m under kanten og ikke på bunden, som er næsten 3 km nede. Helt ned ville kræve en fart, der ikke ligner en fugl.
 
 ### Sådan er væggen lavet
 1. **Et skråt net:** Væggen ligger i et net, der hælder ligesom den (37°). Et almindeligt højdekort har næsten ingen punkter på en lodret klippe, og det var derfor, den lignede striber. Der er et groft felt (983 m, 12 cm mellem punkterne) og et fint (328 m, 4 cm) med de samme former.
 2. **Hvor klippen er bar, kommer fra HiRISE-fotoet:** Der, hvor fotoet er ru, er der klippe, og hvor det er glat, støv og ur. Hvor væggen lå i skygge i fotoet, kan det ikke måles, og der er valgt klippe.
-3. **Banen** går nu nordpå over kanten og følger væggen mod nordvest, 4-19 m fra klippen, højst ca. 39 m/s. Lukkeren er åben 0,17 af tiden (0,25 i prøve 3), så væggen er skarpere.
+3. **Banen** går nu nordpå over kanten og følger væggen mod nordvest, 3-19 m fra klippen, højst ca. 39 m/s. Lukkeren er åben 0,17 af tiden (0,25 i prøve 3), så væggen er skarpere.
 
 ### Målt og tilføjet
 **Målt:** væggen i stort (CTX og HiRISE, som i prøve 3), og hvor klippen er bar (fotoet). **Tilføjet af os, altså opdigtet:** lagene og trinene (ca. 1-15 m høje), revnerne, blokkene, uren, kløfterne mellem klipperne og farverne. HiRISE-fotoet viser rigtige lag i væggen her, men ikke, hvor høje de er, og vores ligger ikke præcis de samme steder. Trinene flytter kun klippen nogle meter ud eller ind, så væggen er lige så høj og i snit lige så stejl som i virkeligheden.
