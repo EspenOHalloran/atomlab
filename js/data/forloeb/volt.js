@@ -8,7 +8,7 @@ export const SKUBBET = {
   om: 'hvad volt, ampere, ohm og watt er',
   kernesætning: 'Volt skubber, ohm bremser, og ampere er det, der løber. Volt gange ampere er watt.',
   opsamling: {
-    hvorfor: 'Se på opladeren til en telefon. V er, hvor hårdt den skubber, og A er, hvor meget der højst kan løbe. Gang de to tal, så har du dens watt.',
+    hvorfor: 'På opladeren til en telefon er V, hvor hårdt den skubber, og A er, hvor meget der højst kan løbe. Gang de to tal, så har du dens watt.',
     betydning: 'Elektronerne skal have en vej ud og en vej tilbage. Derfor har et batteri to ender, og et stik til stikkontakten har mindst to ben. Er ledningen klippet over ét sted, stopper det hele, som en cykelkæde, der er knækket.',
   },
   trin: [
