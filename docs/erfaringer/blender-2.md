@@ -96,6 +96,15 @@
 - **Giv et fint felt den samme farve som det grove i kanten,** ellers ses et lige hjørne på bunden.
 - **Mål lysstyrken i det billede, der skal se rigtigt ud** (her billede 100), ikke i det første. Det var mørkt og gjorde resten for lyst.
 
+## Klippevæg tæt på (Olympus-filmen, session 1, 1. januar 2027, `olympus_film_vaeg.py`)
+- **En klippe skal ligge i et net, der hælder som væggen.** I et almindeligt højdekort har en lodret side næsten ingen punkter, og den bliver til udtværede striber. Gå ind mod væggen fra punkt til punkt, til punktet er inde i klippen, og halvér så skridtet seks gange. Uden det sidste kom der trappetrin på alle hylder.
+- **Lag bliver til klippetrin,** når hårde lag er lodrette og bløde ligger længere inde, og støvet lægger sig i en glattet udgave af klippen. Store trin (6-12 m) mellem bundter af tynde så rigtige ud. Meget støj gjorde det til grus.
+- **Prøv formen alene først** (et skyggebillede af fladen, 1 minut) i stedet for hele scenen (5-8 minutter).
+- **Ru i fotoet = bar klippe.** Det giver et målt svar på, hvor klippen skal stikke frem. I skygge virker det ikke.
+- **Skiftes et højdekort, så flytter alt sig.** MOLA i stedet for HRSC flyttede kortet 64 m, og kameraet fløj gennem jorden. Mål forskydningen med krydskorrelation, og se på profilen ved stedet.
+- **Ret en fejl på det sted, den er.** Et mørkt, stribet hul blev først forklaret som et udhæng. Rettelsen hjalp ikke. Det var kanten af et felt, der faldt flere meter uden overgang. Tegn stedet igen, før en fejl kaldes rettet.
+- **Kør hele banen, før den lange regning.** Enkelte billeder bygger kun det, de selv ser, så antallet af trekanter og hukommelsen siger ikke nok. Slet højdekortene, når nettet er bygget.
+
 ## Volt og ampere (31. december 2026)
 - **Lyset som hovedperson:** Ét bagt lag for pæren og ét for natten, som ganges med hver sin farve i browseren. Så kan lampen gå fra glød til klart lys uden en ny lampe eller nye skygger.
 - **"Næsten sort" skal stadig have former.** Med for lidt nattelys så ét batteri ud som en fejl. Et svagt, koldt lys gør forskellen til fire batterier større, ikke mindre.

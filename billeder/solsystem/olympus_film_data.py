@@ -13,6 +13,7 @@ from scipy.interpolate import RectBivariateSpline
 
 K = 3396190 * np.pi / 180  # m pr. grad
 PX = 20.0
+STOR = os.environ.get('OLYMPUS_STOR', 'mola')  # de store højder og hullerne i CTX: 'mola' (463 m, frit) eller 'hrsc' (200 m, CC BY-SA 3.0 IGO, brugt i prøverne)
 ARD = 'https://astrogeo-ard.s3.us-west-2.amazonaws.com/'
 V2 = 'mars/mro/ctx/controlled/usgs_v2/'
 USGS = '/vsicurl/https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/'
@@ -130,8 +131,8 @@ class Mosaik:
         s.D, s.navn = D, navn; (s.N, S, s.V, O), _, s.antal, _ = OMR[navn]
         s.W, s.H = int((O - s.V) * K / PX), int((s.N - S) * K / PX); s.x0, s.y0 = s.V * K, s.N * K
 
-    def grund(s):  # HRSC+MOLA i 20 m (kubisk)
-        z = np.load(s.D + '/hrsc.npz'); a = z['a'][0].astype(np.float32); t = z['t']
+    def grund(s):  # MOLA (eller HRSC+MOLA) i 20 m (kubisk)
+        z = np.load(f'{s.D}/{STOR}.npz'); a = z['a'][0].astype(np.float32); t = z['t']
         r = ((s.N - (np.arange(s.H) + .5) * PX / K) - t[2]) / t[3] - .5; c = ((s.V + (np.arange(s.W) + .5) * PX / K) - t[0]) / t[1] - .5
         r0, c0 = int(r[0]) - 4, int(c[0]) - 4; a = a[r0:int(r[-1]) + 6, c0:int(c[-1]) + 6]
         return RectBivariateSpline(np.arange(a.shape[0]), np.arange(a.shape[1]), a, kx=3, ky=3, s=0)(r - r0, c - c0).astype(np.float32)
@@ -188,6 +189,7 @@ class Mosaik:
             a, m, r, c = s.læs(n); f = (slice(r, r + a.shape[0]), slice(c, c + a.shape[1])); b = B[f]
             har = sv[f] > .02; nu = np.where(har, b + sm[f] / np.maximum(sv[f], 1e-6), b); mange = (har & m).sum() > 4e5
             k = s.skift(s.bånd(a, m), s.bånd(np.where(har, nu, 0), har) if mange else s.bånd(nu, np.ones_like(m)), m & har if mange else m)
+            print(f'  {n[:15]}: {"ingen" if k is None else "flyttet %.0f og %.0f m, passer %.2f" % (k[0] * PX, k[1] * PX, k[2])}{"" if mange else " (mod de store højder)"}', flush=True)
             if k is None or k[2] < .4:
                 continue
             flyt[n] = k[0] * PX, k[1] * PX
@@ -197,7 +199,7 @@ class Mosaik:
             if mange:  # langt fra det, de andre siger: en fejl
                 w = np.where(har & (np.abs(h - sm[f] / np.maximum(sv[f], 1e-6)) > 45), w * .02, w)
             sm[f] += np.where(m, h * w, 0); sv[f] += np.where(m, w, 0)
-        json.dump(flyt, open(f'{s.D}/{s.navn}_flyt.json', 'w'))
+        json.dump(flyt, open(f'{s.D}/{s.navn}_flyt.json', 'w')); print(f'{s.navn}: {len(flyt)} af {len(Q)} striber passer, store højder fra {STOR}', flush=True)
         ok = sv > .05; res = np.where(ok, sm / np.maximum(sv, 1e-6), 0); del sm, sv
         s.glat(B, res, ok)
 
@@ -282,7 +284,7 @@ def fotoform(D, navn, n=16384, px=6.0):
 def alt(D, kun=None):
     os.makedirs(D, exist_ok=True); t = time.time()
     for n in GRUND:
-        grundkort(D, n)
+        if n != 'hrsc' or STOR == 'hrsc': grundkort(D, n)
     M = striber(D); print(len(M), 'CTX-par', flush=True)
     for navn in OMR:
         if kun and navn != kun:
