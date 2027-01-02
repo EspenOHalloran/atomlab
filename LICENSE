@@ -6,19 +6,75 @@ Du må gerne:
 - bruge AtomLab i undervisningen, på skolen og derhjemme
 - dele linket til AtomLab: https://espenohalloran.github.io/atomlab/
 
-Det her har sine egne licenser og hører ikke under linjen ovenfor:
-- Three.js (mappen lib/three/): MIT-licens, © Three.js Authors. Se lib/three/LICENSE.
-- Billederne af Jorden og Månen (mappen billeder/solsystem/): fra NASA og offentligt ejede (public domain). Se billeder/solsystem/KILDER.md.
-- Billederne af Saturns måner Mimas, Enceladus, Tethys, Dione, Rhea og Titan (billeder/solsystem/mimas-*.jpg, enceladus-*.jpg, tethys-*.jpg, dione-*.jpg, rhea-*.jpg og titan-*.jpg): fra NASA's rumsonde Cassini (NASA/JPL/Space Science Institute), Dione og Rhea også med lidt fra Voyager og Mimas lavet af DLR, via USGS Astrogeology, offentligt ejede (public domain).
-- Billederne af Mars (billeder/solsystem/mars-*.jpg og mars-hoejde-*.png): farverne fra Viking-sonderne (NASA/JPL/USGS, Viking MDIM 2.1) og højderne fra MOLA på Mars Global Surveyor (NASA/GSFC), via USGS Astrogeology, offentligt ejede (public domain).
-- Højdekortene over Olympus Mons, Valles Marineris, Gale og Jezero (billeder/solsystem/mars-olympus-hoejde-*.png, mars-olympus-detalje-hoejde-*.png, mars-valles-hoejde-*.png, mars-valles-detalje-hoejde-*.png, mars-gale-hoejde-*.png og mars-jezero-hoejde-*.png): HRSC på Mars Express (ESA/DLR/FU Berlin) og MOLA (NASA/GSFC), lagt sammen af USGS (Fergason, Hare og Laura 2018, HRSC and MOLA Blended Digital Elevation Model at 200m v2), licens CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/). Vores udsnit (beskåret, gjort grovere og rettet med MOLA nogle få steder, se billeder/solsystem/lav_steder.py) deles under samme licens.
-- Stå på Mars ved Gale (billeder/solsystem/landskab/gale-*): højdekortene er lavet af USGS' Gale-kort (F. Calef og T. Parker, NASA/JPL-Caltech, af HiRISE, CTX og HRSC) og deles under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/) for en sikkerheds skyld, fordi HRSC indgår. Fotoene er fra HiRISE (NASA/JPL-Caltech/University of Arizona) og CTX (NASA/JPL-Caltech/MSSS) via USGS, se billeder/solsystem/lav_landskab.py.
-- Stå på Mars ved Jezero (billeder/solsystem/landskab/jezero-*) og detaljekortene ved Gale og Jezero (billeder/solsystem/mars-gale-detalje-hoejde-*.png og mars-jezero-detalje-hoejde-*.png): højderne er fra USGS' kort til Perseverances landing (Mars 2020 Terrain Relative Navigation, HiRISE: NASA/JPL-Caltech/University of Arizona) (R. Fergason m.fl., USGS 2020) og et CTX-højdekort over hele krateret (Mars 2020 Science Investigation CTX DEM Mosaic, F. Calef, NASA PDS, CTX: NASA/JPL-Caltech/MSSS), og fotoene fra HiRISE og CTX via USGS (public domain). Kanterne er fyldt med HRSC+MOLA, så højdekortene deles under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/), se billeder/solsystem/lav_landskab.py.
-- Rovernes fotos i Stå på Mars (billeder/solsystem/landskab/pano-*): Curiositys panorama fra Naukluft (PIA20332, NASA/JPL-Caltech/MSSS) og Perseverances panorama fra landingsstedet (PIA24264, NASA/JPL-Caltech/MSSS/ASU) fra NASA's Photojournal. JPL's billeder må bruges til ethvert formål uden tilladelse (ikke NASA's og JPL's logoer, og man må ikke antyde, at NASA anbefaler noget). Billederne er gjort mindre og fyldt ud, hvor der ikke er data, se billeder/solsystem/lav_panorama.py.
-- Curiosity som 3D-model i Stå på Mars (billeder/solsystem/landskab/curiosity.glb): NASA's 3D-model af Curiosity (NASA/JPL-Caltech). Materiale til NASA's 3D-modeller er normalt ikke omfattet af ophavsret i USA og må bruges til undervisning og på netsider, når det ikke antyder, at NASA anbefaler noget. Filen er gjort mindre, se billeder/solsystem/lav_curiosity.py.
-- Phobos (billeder/solsystem/phobos-form.png og phobos-*.jpg): HRSC og SRC på Mars Express (ESA/DLR/FU Berlin, K. Willner m.fl.) og Viking (NASA), via USGS. Deles under CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/), se billeder/solsystem/lav_maaner.py. Deimos (billeder/solsystem/deimos-*): formen fra P. C. Thomas (NASA PDS Small Bodies Node, public domain) og kortet fra Viking (NASA/JPL, Phil Stooke / USGS, samlet af Calvin J. Hamilton, public domain).
-- Billederne af Saturn og ringenes farver (billeder/solsystem/saturn-*.jpg og saturn-ringe.png): © Solar System Scope (https://www.solarsystemscope.com/textures/), licens CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Ringenes farver er lagt om på de rigtige afstande.
-- Mælkevejen på himlen (billeder/himmel/maelkevejen-*.webp): NASA's Goddard Space Flight Center Scientific Visualization Studio (Deep Star Maps 2020), tegnet af data fra ESA/Gaia/DPAC. Se billeder/himmel/KILDER.md.
-- Stjernerne på himlen (js/data/stjerner.js): Hipparcos-kataloget, Credit: ESA, licens CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/), altså ikke til kommerciel brug. Listen er et udsnit af de klareste stjerner med afrundede tal og deles under samme vilkår.
-- Kortet over land og hav (js/data/landkort.js og billeder/solsystem/jorden-hav.png): lavet med global-land-mask (MIT-licens, https://github.com/toddkarin/global-land-mask), som bygger på data fra NOAA.
-- Citaterne tilhører dem, der sagde eller skrev dem. Kilden står ved hvert citat (js/data/citater.js).
+Alt det, der står nedenfor, kommer helt eller delvist fra andre. Det har sine egne licenser og hører ikke under linjen ovenfor.
+Filerne, kilderne og det, vi har ændret, står i KILDER.md i hver mappe (billeder/solsystem/KILDER.md er den største).
+
+
+1. DELES PÅ SAMME VILKÅR: CC BY-SA 3.0 IGO (https://creativecommons.org/licenses/by-sa/3.0/igo/)
+
+Højderne fra kameraet HRSC på ESA's Mars Express: ESA/DLR/FU Berlin. Det, vi har lavet ud fra dem, må kopieres, ændres og deles af alle, når ESA/DLR/FU Berlin nævnes, ændringer nævnes, og det deles under samme licens:
+- Højdekortene over Olympus Mons, Valles Marineris, Gale og Jezero (billeder/solsystem/mars-olympus-*hoejde-*.png, mars-valles-*hoejde-*.png, mars-gale-*hoejde-*.png og mars-jezero-*hoejde-*.png): HRSC og MOLA (NASA/GSFC), lagt sammen af USGS (Fergason, Hare og Laura 2018, HRSC and MOLA Blended Digital Elevation Model at 200m v2). Beskåret, gjort grovere og rettet med MOLA nogle få steder (billeder/solsystem/lav_steder.py).
+- Højdekortene til Stå på Mars (billeder/solsystem/landskab/gale-h*.png og jezero-h*.png) og detaljekortene ved Gale og Jezero. Gale: USGS' kort (F. Calef og T. Parker, NASA/JPL-Caltech, af HiRISE, CTX og HRSC). Jezero: USGS' kort til Perseverances landing (R. Fergason m.fl., 2020) og et CTX-højdekort (F. Calef, NASA PDS), med HRSC og MOLA i kanterne. Se billeder/solsystem/lav_landskab.py.
+- Phobos (billeder/solsystem/phobos-form.png og phobos-*.jpg): HRSC og SRC på Mars Express (ESA/DLR/FU Berlin, K. Willner m.fl.) og Viking (NASA), via USGS. Se billeder/solsystem/lav_maaner.py.
+- De prøvebilleder og prøveklip i docs/ (blender-proeve/, m6/, m8/ og mars-jord/), der viser de samme højder. Filmen i programmet (billeder/solsystem/film/) bruger ikke HRSC og hører til punkt 4.
+
+
+2. MÅ BRUGES AF ALLE MED NAVN: CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+
+- Jupiter, Uranus og Neptun (billeder/solsystem/jupiter-*.jpg, uranus-*.jpg og neptun-*.jpg) og Jupiters vinde (js/data/vinde-jupiter.js): Hubbles OPAL-program, NASA, ESA, A. Simon (GSFC), M. H. Wong (UC Berkeley), doi:10.17909/T9G593. Farverne og polerne på Jupiter er fra Cassini (NASA/JPL/Space Science Institute). Farver, huller og projektion er ændret af os.
+- Saturn og ringenes farver (billeder/solsystem/saturn-*.jpg og saturn-ringe.png): © Solar System Scope (https://www.solarsystemscope.com/textures/). Gjort mindre, og ringenes farver er lagt om på de rigtige afstande.
+
+
+3. KUN IKKE-KOMMERCIEL BRUG
+
+- Stjernerne på himlen (js/data/stjerner.js): Hipparcos-kataloget, Credit: ESA, licens CC BY-NC 3.0 IGO (https://creativecommons.org/licenses/by-nc/3.0/igo/). Listen er et udsnit af de klareste stjerner med afrundede tal og deles under samme vilkår.
+- Mælkevejen på himlen (billeder/himmel/maelkevejen-*.webp): NASA's Goddard Space Flight Center Scientific Visualization Studio (Deep Star Maps 2020), tegnet af data fra ESA/Gaia/DPAC. NASA's billede er frit, men ESA deler Gaias data under CC BY-NC 3.0 IGO, så vi regner billedet med her for en sikkerheds skyld.
+- Huygens' billeder fra Titan (billeder/solsystem/huygens/): ESA/NASA/JPL/University of Arizona, ESA's standardlicens (undervisning og oplysning, med kilden nævnt og uden at antyde, at ESA står bag).
+- Siderne og fotoet fra Marie Curies artikler og bog (billeder/biblioteket/curie-s*.webp og curie-vogn.webp): Source gallica.bnf.fr / Bibliothèque nationale de France. Værkerne er frie, men BnF's skanninger er kun gratis til ikke-kommerciel brug (og ikke til udgivelser lavet til skoleundervisning).
+- Einsteins side fra 1915 (billeder/biblioteket/einstein-s845.webp): teksten er fri, men Google beder om, at deres skanning kun bruges ikke-kommercielt.
+
+
+4. OFFENTLIGT EJET (PUBLIC DOMAIN) ELLER FRIGIVET, MED KILDEN NÆVNT
+
+NASA, ESA, JAXA og USGS står ikke bag AtomLab og har ikke godkendt det.
+- Jorden og Månen: NASA (Blue Marble, Black Marble, Topography, CGI Moon Kit og Lunar Reconnaissance Orbiter).
+- Mars: farverne fra Viking (NASA/JPL/USGS), højderne fra MOLA (NASA/GSFC), fotoene af jorden fra HiRISE (NASA/JPL-Caltech/University of Arizona) og CTX (NASA/JPL-Caltech/MSSS) via USGS. Rovernes panoramaer: NASA/JPL-Caltech/MSSS (PIA20332) og NASA/JPL-Caltech/MSSS/ASU (PIA24264). 3D-modellen af Curiosity: NASA/JPL-Caltech. Stenen Cheyava Falls: NASA/JPL-Caltech/MSSS (PIA26368).
+- Filmen over Olympus Mons: lavet af os ud fra CTX, HiRISE, MOLA og Viking (som ovenfor) og CTX-fotokortet af Robbins, Kirchoff og Hoover (2023, USGS).
+- Deimos: formen af P. C. Thomas (NASA PDS) og kortet fra Viking (NASA/JPL, Phil Stooke / USGS, samlet af Calvin J. Hamilton).
+- Merkur: NASA/JHUAPL/Carnegie Institution of Washington/USGS (MESSENGER), og isen ved nordpolen også Arecibo-observatoriet. Venus: NASA/JPL/USGS (Magellan), skyerne ISAS/JAXA (Akatsuki) og fotoet fra jorden USSR/NASA NSSDC (Venera 13).
+- Vesta og Ceres: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA (Dawn), via USGS. Asteroidernes baner: NASA/JPL Solar System Dynamics.
+- Jupiters måner: NASA/JPL/USGS (Galileo og Voyager). Saturns måner: NASA/JPL/Space Science Institute (Cassini, Mimas lavet af DLR, Iapetus af Lunar and Planetary Institute), Titans radarkort NASA/JPL-Caltech/ASI, ringenes tæthed NASA/JPL/University of Colorado. Uranus' måner: Caltech/JPL/USGS (Voyager 2). Triton: NASA/JPL-Caltech/Lunar and Planetary Institute. Pluto og Charon: NASA/JHUAPL/SwRI (New Horizons).
+- Stearinlysene på Jorden og i vægtløshed (billeder/ild/rumflamme*.jpg): NASA.
+- DNA og hæmoglobin (js/data/liv/): Protein Data Bank 1BNA (Drew m.fl. 1981) og 2DN2 (Park m.fl. 2006), CC0. Genet HBB: NCBI.
+- Planeterne om andre stjerner (js/data/exoplaneter.js): NASA Exoplanet Archive, som drives af California Institute of Technology for NASA.
+- Gamle bøger, artikler og portrætter (billeder/biblioteket/): værkerne er så gamle, at beskyttelsen er udløbet. Bibliotekerne, fotograferne og malerne står i billeder/biblioteket/KILDER.md.
+
+
+5. MUSIK OG LYD (lyd/introtur/)
+
+- Musikken i introen: Tjajkovskij, Borodin og Grieg, spillet af Czech National Symphony Orchestra og udgivet af Musopen som offentlig ejendom.
+- De to sammenstød: optagelser fra Versilian Community Sample Library (CC0). Resten af lydene er lavet til AtomLab.
+
+
+6. SKRIFTER (fonts/): SIL Open Font License 1.1, se fonts/OFL.txt
+
+Ændrede udgaver med nye navne af IM FELL English Roman (© Igino Marini), Old Standard TT (© The Old Standard Project Authors), Bodoni Moda (© The Bodoni Moda Project Authors) og Cormorant Garamond (© The Cormorant Project Authors).
+
+
+7. CITATER
+
+Citaterne tilhører dem, der sagde eller skrev dem. Kilden står ved hvert citat. Oversættelserne til dansk er vores egne.
+
+
+8. KODE OG DATA UNDER MIT-LICENSEN (teksten står nederst)
+
+- Three.js (mappen lib/three/): Copyright © 2010-2026 three.js authors. Se lib/three/LICENSE.
+- SMAA i lib/three/addons/ (shaders/SMAAShader.js og postprocessing/SMAAPass.js) bygger på SMAA: Copyright © 2013 Jorge Jimenez, Jose I. Echevarria, Belen Masia, Fernando Navarro og Diego Gutierrez.
+- Kortet over land og hav (js/data/landkort.js og billeder/solsystem/jorden-hav.png): lavet med global-land-mask af Todd Karin (https://github.com/toddkarin/global-land-mask), som bygger på data fra NOAA.
+- Støjen i nogle af shaderne (js/kosmos/stjernestoej.js, js/kosmos/supernovasky.js, js/solsystem/landskab.js og js/solsystem/planet.js) bygger på "Hash without Sine": Copyright © 2014 David Hoskins.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

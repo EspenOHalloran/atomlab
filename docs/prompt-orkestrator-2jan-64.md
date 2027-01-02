@@ -7,7 +7,7 @@ Navngiv chatten "Orkestrator (64)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Kører (slå op med `list_sessions`)
 - **Solsystemet og Kosmos · Mørkt stof MS1.** MS2-MS4 kræver hver sit go.
 - **Småting · Om AtomLab** ([prompt](prompt-om-atomlab.md)). **Brugeren skal se teksten og vælge, hvordan man melder en fejl, før den merges.**
-- **Før vi deler · Kilder og licenser** ([prompt](prompt-kilder-licenser.md)). Fund, hvor noget skal fjernes eller skiftes ud, vælger brugeren.
+- **Før vi deler · Kilder og licenser** ([prompt](arkiv/prompt-kilder-licenser.md)). Fund, hvor noget skal fjernes eller skiftes ud, vælger brugeren.
 
 ## Køen
 1. **Prøvebillederne til Olympus-filmen** ([prompt](arkiv/prompt-olympus-film-6-proevebilleder.md), Opus, high, brugeren har givet go): så snart MS1 er merget. Vis billederne til brugeren her i chatten. Nye klip kræver et nyt go.
