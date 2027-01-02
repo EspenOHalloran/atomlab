@@ -1,5 +1,12 @@
 # Historik: Måner
 
+**29. december 2026: Iapetus ved Saturn** (jeres ønske samme dag, status **prøve**, punkt T i [Ikke afprøvet](../../ikke-afproevet.md)).
+- **Klode og flyby:** Saturns tredjestørste måne har sit eget sted, sin egen side og det tiende og sidste stop på flybyen. Man ser den lyse og den mørke side og bjergryggen på kanten.
+- **Afstanden er den rigtige** (3,56 mio. km), og banen hælder ca. 15°. Overblikket står, som det gjorde. På pc er Iapetus i billedet, og på højkant vælges den i listen.
+- **Kortet** er Cassinis farvekort fra 2014. Kontrasten er sat, så forskellen på mørkt og lyst er som målt (ca. 1:10).
+- **Formen er delvis tegnet:** ellipsoiden og ryggens største højde er målt, højderne imellem ikke. Der er ikke fundet en åben formmodel (`sbnarchive.psi.edu` er lukket). Det står i "Ærligt talt".
+- **Ikke afprøvet:** på en rigtig skærm.
+
 **25. december 2026: Den gule ring på Enceladus toner blødt ud** (jeres go). Før og efter: [billedet](../../skitser/maane-ring-25dec.jpg).
 - **Før:** Landskabet dækker kloden fra flyvningens første billede, og ringen blev kun tegnet på kloden, så den var væk i ét hug. **Nu** tegner landskabet den også, mens den toner ud. På den hvide is kan den ses i ca. 1,5 sekund.
 - **Også rettet:** Ringen skiftede størrelse i det øjeblik, man trykkede (også på Europa), og den forsvandt i ét hug, når man rejste til en anden måne. Nu beholder den sin størrelse og toner ud på 0,8 sekund.

@@ -73,6 +73,7 @@ let graf = []; // [hvilespænding, klemspænding] hvert GRAF_SKRIDT
 let grafVist = false;
 let køSkilt = null; // "Kø ved kanten" over kanten af den elektrode, ionerne skal ind i
 let pladsSkilte = null; // { katode, anode }: "Plads længere inde" over de bageste pladser
+let pladsSmå = null; // de samme i to linjer, til telefonen (telefonSkilte)
 let kantMærke = null; // stregen og fladen ved elektrodens kant mod elektrolytten (der, hvor ionerne går ind)
 const søjleTal = new Array(SØJLER).fill(0);
 let sagTid = 0; // sekunder med afladning på mindst 1 A i træk (opgaven b-sag)
@@ -246,8 +247,16 @@ export function lavBatteri() {
   // pc-prøve 4. december 2026), så kanten mod elektrolytten er tegnet: en lys streg og en svag flade (kantMærke), og
   // "Plads længere inde" står over de bageste pladser, så længe der er plads dér (valgt af orkestratoren, kan ændres af jer)
   køSkilt = lavSkilt('Kø ved kanten', '#ece4ff', 1.35);
+  const køKort = [køSkilt.material.map, lavSkilt('Kø ved kanten', '#ece4ff', 1.35, true).material.map]; // uden og med plade (telefon)
+  const vælgKøKort = () => {
+    køSkilt.material.map = køKort[TELEFON.matches ? 1 : 0];
+    skiltPr = 0; // (skilteStørrelse sætter skiltene igen)
+  };
+  vælgKøKort();
+  TELEFON.addEventListener('change', vælgKøKort); // (drejet eller større)
   pladsSkilte = { katode: lavSkilt('Plads længere inde →', '#c9d3f5', 0.9), anode: lavSkilt('← Plads længere inde', '#c9d3f5', 0.9) };
-  for (const s of [køSkilt, pladsSkilte.katode, pladsSkilte.anode]) {
+  pladsSmå = { katode: lavSkilt('Plads længere\ninde →', '#c9d3f5', 0.9, true), anode: lavSkilt('Plads længere\n← inde', '#c9d3f5', 0.9, true) };
+  for (const s of [køSkilt, pladsSkilte.katode, pladsSkilte.anode, pladsSmå.katode, pladsSmå.anode]) {
     s.material.depthTest = false;
     s.material.opacity = 0;
     s.renderOrder = 3;
@@ -259,6 +268,7 @@ export function lavBatteri() {
   husk(køSkilt, 'midt');
   husk(pladsSkilte.katode, 'midt');
   husk(pladsSkilte.anode, 'midt');
+  for (const s of Object.values(pladsSmå)) s.userData.grund = [s.scale.x, s.scale.y]; // (størrelsen sættes i telefonSkilte)
   const kantMat = new THREE.MeshBasicMaterial({ color: 0xd9ccff, transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending });
   const streg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 8.2, 0.12), kantMat);
   streg.position.z = 2.5; // forkanten, så den ses foran atomerne
@@ -451,30 +461,99 @@ function skilteStørrelse() {
   }
 }
 
+// Skiltene om køen på telefonen: Der er ikke bredde til "Kø ved kanten" og "Plads længere inde →" ved siden af hinanden,
+// når skriften skal kunne læses (de dækkede hinanden, og det sidste gik ud over scenen, set 29. december 2026). Her står det
+// sidste i to linjer, begge har en mørk plade og skriften KØ_PX, og de regnes i px hvert billede (kameraet kan drejes): "Plads længere inde"
+// over de bageste pladser og inden for scenen, og "Kø ved kanten" over stregen, men fri af det. Dækker turens graf
+// stregens top (telefon på langs), står det under grafen på elektrolyttens side af stregen.
+const TELEFON = matchMedia('(max-width: 560px), (max-height: 500px)');
+const KØ_PX = 14; // (de står tættere på kameraet end midten, så det svarer til ca. 12,9 i testens mål, plads().skrift)
+const KØ_LUFT = 7; // px mellem skiltene og til kanten
+const telefonA = new THREE.Vector3();
+const telefonB = new THREE.Vector3();
+const telefonH = new THREE.Vector3();
+const telefonO = new THREE.Vector3();
+function telefonSkilte() {
+  const k = verden.kamera;
+  const lær = verden.renderer.domElement.getBoundingClientRect();
+  const hul = verden.hul;
+  telefonH.set(1, 0, 0).applyQuaternion(k.quaternion);
+  telefonO.set(0, 1, 0).applyQuaternion(k.quaternion);
+  const skærm = (v) => {
+    v.project(k);
+    return [lær.left + ((v.x + 1) / 2) * lær.width, lær.top + ((1 - v.y) / 2) * lær.height];
+  };
+  // Et sted i batteriet: px på skærmen, px pr. enhed dér og skiltets størrelse i px
+  const mål = (s, x, y, linjer) => {
+    const [px, py] = skærm(telefonA.set(x, y, 0.4));
+    const [, op] = skærm(telefonB.set(x, y, 0.4).add(telefonO));
+    const pr = Math.abs(py - op);
+    const [gx, gy] = s.userData.grund;
+    const f = KØ_PX / ((gy / (1 + ((linjer - 1) * LINJE) / 64)) * pr * SKRIFT_ANDEL);
+    s.scale.set(gx * f, gy * f, 1);
+    return { s, x, y, px, py, pr, halvB: (s.userData.tekstBredde * f * pr) / 2, halvH: (KØ_PX * (1.3 + (linjer - 1) * (LINJE / 30))) / 2 };
+  };
+  const flyt = (m, px, py) => m.s.position.set(m.x, m.y, 0.4).addScaledVector(telefonH, (px - m.px) / m.pr).addScaledVector(telefonO, (m.py - py) / m.pr);
+  const plus = kantMærke.position.x > 0; // metaloxidet til højre eller grafitten til venstre
+  const vej = plus ? 1 : -1;
+  const graf = turTrin && grafVist ? $('batteriGraf').getBoundingClientRect() : null;
+  const grafHøjre = graf && graf.bottom < hul.top + hul.height / 2 ? graf.right + KØ_LUFT : -Infinity; // (på højkant står den under scenen)
+
+  const p = mål(pladsSmå[plus ? 'katode' : 'anode'], plus ? 10 : -10.3, 4.4, 2);
+  const pBund = p.py + 2;
+  const pTop = pBund - 2 * p.halvH;
+  let pX = p.px;
+  if (graf && pTop < graf.bottom + KØ_LUFT) pX = Math.max(pX, grafHøjre + p.halvB);
+  pX = Math.min(hul.left + hul.width - KØ_LUFT - p.halvB, Math.max(hul.left + KØ_LUFT + p.halvB, pX));
+  flyt(p, pX, pBund - p.halvH);
+
+  const q = mål(køSkilt, plus ? 4.7 : -4.6, 4.6, 1);
+  let qX = q.px;
+  let qY = q.py;
+  if (q.px - q.halvB < grafHøjre && q.py - q.halvH < graf.bottom + KØ_LUFT) {
+    qY = graf.bottom + KØ_LUFT + q.halvH;
+    qX = q.px - vej * (q.halvB + KØ_LUFT);
+  } else {
+    const fri = pX - vej * (p.halvB + KØ_LUFT + q.halvB); // så langt inde mod stregen kan det stå
+    qX = plus ? Math.min(qX, fri) : Math.max(qX, fri);
+  }
+  flyt(q, qX, qY);
+}
+
 // Et skilt med tekst. Lærredet bliver så bredt, som teksten kræver (mindst 256 enheder), og er 64 enheder højt. Hver enhed
 // er SKILT_SKARP punkter, så bogstaverne er lidt skarpere, når skiltet er stort på skærmen. willReadFrequently: Lærredet tegnes
 // på processoren. Brugeren så stykker af bogstaverne mangle på pc'en (25. december 2026), og det kunne ikke genskabes i
 // testbrowseren. Det er et forsøg, ikke bekræftet på brugerens pc (docs/lige-nu/aabne-punkter.md)
 const SKILT_SKARP = 3;
-function lavSkilt(tekst, farve, højde = 1.2) {
+const LINJE = 36; // afstanden mellem to linjer på et skilt
+function lavSkilt(tekst, farve, højde = 1.2, plade = false) {
   const c = document.createElement('canvas');
   const font = '700 30px system-ui, sans-serif';
   const g = c.getContext('2d', { willReadFrequently: true });
   g.font = font;
-  const bredde = Math.max(256, Math.ceil(g.measureText(tekst).width + 24));
+  const linjer = tekst.split('\n'); // (højde er én linjes højde, hver linje mere fylder LINJE)
+  const tekstB = Math.max(...linjer.map((l) => g.measureText(l).width));
+  const bredde = Math.max(256, Math.ceil(tekstB + 24));
+  const høj = 64 + (linjer.length - 1) * LINJE;
   c.width = bredde * SKILT_SKARP;
-  c.height = 64 * SKILT_SKARP;
+  c.height = høj * SKILT_SKARP;
   g.scale(SKILT_SKARP, SKILT_SKARP); // (et nyt mål nulstiller lærredet, også skriften)
   g.font = font;
   g.textAlign = 'center';
   g.textBaseline = 'middle';
+  if (plade) { // en mørk plade bag teksten, som turens skilte har
+    g.fillStyle = 'rgba(8, 13, 32, 0.78)';
+    g.beginPath();
+    g.roundRect((bredde - tekstB) / 2 - 9, 10, tekstB + 18, høj - 20, 12);
+    g.fill();
+  }
   g.fillStyle = farve;
-  g.fillText(tekst, bredde / 2, 34);
+  linjer.forEach((l, i) => g.fillText(l, bredde / 2, 34 + i * LINJE));
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthWrite: false }));
-  s.scale.set((bredde / 64) * højde, højde, 1);
-  s.userData.tekstBredde = ((g.measureText(tekst).width + 8) / 64) * højde; // (pasBatteri regner med teksten, ikke lærredet)
+  s.scale.set((bredde / 64) * højde, (høj / 64) * højde, 1);
+  s.userData.tekstBredde = ((tekstB + 8) / 64) * højde; // (pasBatteri regner med teksten, ikke lærredet)
   return s;
 }
 
@@ -975,13 +1054,17 @@ const nuPos = (ion, ud) => (ion.sted === 'rejser' ? rejsePos(ion, ud) : ionPos(i
 const tonTil = (m, mål, dt) => m.opacity + (mål - m.opacity) * Math.min(1, dt * 3);
 function opdaterKøSkilt(dt) {
   const s = køStyrke();
-  const vis = s > 0.4 && !død;
+  // På telefonen står de ikke i turens trin 1 og 2: Ionens eget skilt skal bruge pladsen, og teksten nævner først køen i
+  // trin 3 (valgt af orkestratoren 2027-01-02, kan ændres af jer)
+  const lille = TELEFON.matches;
+  const ikkeNu = lille && (turTrin === 'lampe' || turTrin === 'omvej');
+  const vis = s > 0.4 && !død && !ikkeNu;
   const sted = kø > 0 ? 'katode' : 'anode';
   if (vis) {
     køSkilt.position.set(kø > 0 ? 4.7 : -4.6, 4.6, 0.4);
     kantMærke.position.x = kø > 0 ? 4.85 : -4.5; // mellem elektrolytten og den forreste søjle (5,6 og −5,25)
   }
-  const o = tonTil(køSkilt.material, vis ? 1 : 0, dt);
+  const o = ikkeNu ? 0 : tonTil(køSkilt.material, vis ? 1 : 0, dt);
   køSkilt.material.opacity = o;
   køSkilt.visible = o > 0.02;
   kantMærke.children[0].material.opacity = o * 0.9;
@@ -989,11 +1072,13 @@ function opdaterKøSkilt(dt) {
   kantMærke.visible = køSkilt.visible;
   let ledige = 0;
   if (vis) ledige = (SØJLER - 1) * RÆKKER - tælSøjler(sted, søjleTal) + søjleTal[0];
-  for (const [navn, skilt] of Object.entries(pladsSkilte)) {
+  for (const [navn, skilt] of [...Object.entries(pladsSkilte), ...Object.entries(pladsSmå)]) {
+    if (ikkeNu || (skilt === pladsSmå[navn]) !== lille) { skilt.visible = false; skilt.material.opacity = 0; continue; }
     const p = tonTil(skilt.material, vis && navn === sted && ledige >= 2 ? 1 : 0, dt);
     skilt.material.opacity = p;
     skilt.visible = p > 0.02;
   }
+  if (lille && køSkilt.visible) telefonSkilte();
 }
 
 // ---------- Overførsler ----------
@@ -1633,7 +1718,7 @@ export function testAdgang() {
       andel: andel(), ampere: strøm / IONER_PR_AMPERE, cv: beregnStrøm(andel()).cv, spænding: klemSpænding(), kædeVej,
       hvile: spændingVed(andel()), kø, tæthed: køStyrke(), sag: sagTop, tilstand, uden: spændingUdenGrænse(),
       søjler: { anode: [...(tælSøjler('anode', antalHer), antalHer)], katode: [...(tælSøjler('katode', antalHer), antalHer)] },
-      skilt: køSkilt.visible, kantStreg: kantMærke.visible, plads: pladsSkilte.katode.visible || pladsSkilte.anode.visible, glider: ioner.filter((x) => x.glid).length,
+      skilt: køSkilt.visible, kantStreg: kantMærke.visible, plads: [pladsSkilte, pladsSmå].some((p) => p.katode.visible || p.anode.visible), glider: ioner.filter((x) => x.glid).length,
       graf: graf.length, grafVist,
       lader: lader.visible, lampe: lampe.visible, afbryder: afbryder.visible,
     }),
@@ -1688,6 +1773,21 @@ export function testAdgang() {
         missionDækkerAlt: Math.round(dækker(mr, [x0, Math.min(y0, yLedning), x1, y1]) * 100) / 100,
         mission: mr ? [mr.left, mr.top, mr.right, mr.bottom].map(Math.round) : null,
       };
+    },
+    // Skiltene om køen, der kan ses nu: { tekst, kasse: [x0, y0, x1, y1] i px (teksten, ikke lærredet), skrift i px }
+    køSkilte: () => {
+      const k = verden.kamera;
+      const lær = verden.renderer.domElement.getBoundingClientRect();
+      const px = (v) => { v.project(k); return [lær.left + ((v.x + 1) / 2) * lær.width, lær.top + ((1 - v.y) / 2) * lær.height]; };
+      const op = new THREE.Vector3(0, 1, 0).applyQuaternion(k.quaternion);
+      return [['kø', køSkilt, 1], ...Object.values(pladsSkilte).map((s) => ['plads', s, 1]), ...Object.values(pladsSmå).map((s) => ['plads', s, 2])].filter(([, s]) => s.visible && s.material.opacity > 0.3).map(([tekst, s, linjer]) => {
+        const [x, y] = px(s.position.clone());
+        const pr = Math.abs(y - px(s.position.clone().add(op))[1]);
+        const b = (s.userData.tekstBredde * (s.scale.x / s.userData.grund[0]) * pr) / 2;
+        const skrift = (s.scale.y * pr * 30) / (64 + (linjer - 1) * LINJE);
+        const h = (skrift * (1.3 + ((linjer - 1) * LINJE) / 30)) / 2;
+        return { tekst, kasse: [x - b, y - h, x + b, y + h].map(Math.round), skrift: Math.round(skrift * 10) / 10 };
+      });
     },
     // Hvor mange px er en ion i metaloxidets kant på skærmen nu (diameteren 0,68)?
     ionPx: () => {

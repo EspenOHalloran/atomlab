@@ -70,3 +70,10 @@
 - **Tekst i scenen må ikke være hvid.** `#c4cee6` eller basens egen farve gløder ikke. Farven gør også, at bogstavet passer sammen med det, det sidder på.
 - **Et skilt flyttes ikke uden at se turen efter:** Nederst var rigtigt i "Leg frit", men i turen stod linjen dér, og med stigen åben dækkede skiltet bogstaverne. Se begge steder, og både med stigen lukket og åben.
 - **En baggrund af vand skal være ugennemsigtig,** ellers tegnes stjernerne eller vandet hen over bogstaverne (gennemsigtige ting sorteres efter afstand).
+
+## Målte proteiner (Liv PR 3a, 1. januar 2027)
+- **Regn på teksten, når data er der:** Strukturen kunne svare på, om "de gule gemmer sig inde i midten" passer. Det gør "de fleste".
+- **Kuglerne ved sidegruppen, ikke på ryggen:** På ryggen (Cα) var de gule kun 2-3 Å nærmere midten end de ladede og skjulte spiralerne. Ved sidegruppernes midte er forskellen 4-5 Å, og båndet kan ses, når kuglerne er små (0,25 mod 0,42 på den løse kæde).
+- **Et rundt bånd gennem få punkter:** En spiral drejer 100° pr. aminosyre. Med almindelige tangenter bliver kurven kantet, og med 1,85 gange så lange bliver den rund.
+- **Foldning uden simulering:** Spiralerne er stive stykker, der flyttes og drejes ud fra t, og 8 runder, der holder naboernes afstand, gør resten. Det er det samme ved pause og spoling og koster 0,3 ms pr. billede.
+- **Tjek for spejling:** En drejning af målte data kan blive en spejling ved en forkert akse. Testen regner på, at spiralerne er højreskruede.

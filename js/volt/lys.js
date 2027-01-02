@@ -51,10 +51,11 @@ const SKÆR = (slags) => /* glsl */ `
     reflectedLight.directSpecular += g / ( 1.0 + 0.55 * max( g.r, max( g.g, g.b ) ) );`}
   }`;
 
-// Et materiale med lyset ovenfor. slags: 'bord', 'metal' eller 'lak' (js/blender/bagt.js). mat og glans: så meget af rummet kommer med
-export function lavMateriale(p, slags, { mat = 0.5, glans = 0.8, selv = 0, bord = null, ekstra = {} } = {}) {
+// Et materiale med lyset ovenfor. slags: 'bord', 'metal' eller 'lak' (js/blender/bagt.js). mat og glans: så meget af rummet kommer med.
+// ekstra: egne uniforms, også andre tal for lyset end U (trin 5, js/volt/hjem.js). navn: et andet navn, når shaderen ændres (så den ikke deles)
+export function lavMateriale(p, slags, { mat = 0.5, glans = 0.8, selv = 0, bord = null, ekstra = {}, navn = NAVN } = {}) {
   const m = new THREE.MeshStandardMaterial(p);
-  bagt(m, slags, { ...U, uBlod: { value: 0 }, uSelv: { value: selv }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra }, { navn: NAVN, lys: LYS, bord });
+  bagt(m, slags, { ...U, uBlod: { value: 0 }, uSelv: { value: selv }, uRumMat: { value: mat }, uRumGlans: { value: glans }, ...ekstra }, { navn, lys: LYS, bord });
   const før = m.onBeforeCompile;
   m.onBeforeCompile = (s) => {
     før(s);

@@ -67,3 +67,20 @@
 - **Mål filen, før formen er færdig:** Den nye holder gjorde tablettens fil 102 KB større. Uden runde kanter på de 13 små streger og med færre punkter i porcelænet blev det 79 KB, uden at det kan ses.
 - **Mange atomer er runde skiver, ikke kugler:** To trekanter pr. atom, og lyset regnes i shaderen. Farten på tabletten er ikke målt endnu.
 - **Orden ses kun, hvis der er luft:** Kobberets atomer lignede en bunke, til de var små, stod uden forskydning og uden varmetråden i baggrunden.
+
+## En figur, der skal bevæge sig mange gange (cyklisten i Volt og ampere, 1. januar 2027)
+- **Del figuren ved leddene, og lav hver del om sit eget led:** hjul og krank om (0, 0), lår og ben fra leddet og ned. Så kan browseren dreje dem i ét tegnekald, og der skal ikke gemmes nogen animation. Knæet regnes af to cirkler (`knae` i `billeder/volt/lav_hjem.py`).
+- **Lav et prøvebillede med figuren samlet** (`proeve`), før noget bages: 20 cyklister rundt om elkedlen tog 76 sekunder og viste med det samme, at formen og størrelsen passede, og at knappen var sunket ned i håndtaget.
+- **Farve på trøjerne gør tallet til mennesker:** I det samme messing ville 20 cyklister løbe sammen til ét mønster.
+- **Læsningen fyldte mest igen** (230.000 tokens, før der blev bygget). Prompten til 3b siger derfor præcist, hvad der skal læses, og gentager resten.
+- **Prøv formerne i browseren med programmets egne shadere, før de sendes videre** (et script på 60 linjer, ét minut). Første forsøg var hvidt, fordi rummet bagved og tingene delte `uPaere`. Lystallene står nu i prompten til 3b.
+- **Et fortegn i en afstandsfunktion skar det meste af formen væk** (ribosomet, 1. januar 2027): "Skær alt under y = 1,55" blev til "alt over". Scriptet skrev pæne tal for trekanter og kroge, så kun billedet viste det. Se modellen forfra og skråt, før farverne finpudses.
+- **Skal noget i koden passe ind i en model (en tunnel, en plads), så grav pladsen i scriptet med de samme punkter,** som koden bruger, og skriv i begge filer, at de hænger sammen. En test, der måler afstanden mellem to ting i koden, fanger det, hvis den ene ændres.
+- **Mange små knolde med den almindelige glans blinker som plastik.** Ribosomet har en femtedel af cellens glans.
+
+
+## Volt og ampere: elkedlen og cyklisterne (1. januar 2027)
+- **Mange ens figurer, der bevæger sig, i ét tegnekald** (cyklisterne i Volt og ampere, 1. januar 2027): Saml delene til én form med delens nummer i hvert punkt, og drej dem om deres led i vertex-shaderen ud fra ét tal (vejen). Så koster 20 cyklister med ben, hjul og nøgle to tegnekald, skyggen medregnet. Skyggen er den samme form trykt flad ned på bordet fra lampen med `depthFunc: LessDepth` og en lille forskydning i dybden for hver del, og den blev jævn uden pletter.
+- **Et andet lys med de samme shadere:** Giv materialet sine egne uniforms (`ekstra` i `js/volt/lys.js`) i stedet for at ændre de fælles. Så skal intet stilles tilbage, når man går derfra.
+- **Flere ting på det samme bord** (bordet "Derhjemme", PR 4a, 1. januar 2027): Giv hver ting sit eget bagte lys på bordet (13 KB) og den samme fod, og skift dem, mens lyset er væk i en tredjedel sekund. Så skal intet tones over, og der kommer ingen nye shadere. Stykkernes pladser (`PLADS`) står samme sted i Python og JavaScript, så de kan rettes uden at bage formerne igen.
+- **En lille skærm i scenen tegnes i koden** (et lærred på 96 × 60 punkter, ca. 15 gange i sekundet): Det koster næsten intet og giver liv. Hold farven under 0,75, ellers æder gløden billedet.

@@ -8,8 +8,11 @@
 |---|---|---|
 | **1. Bordet, volt og ampere** | Delen, bordet i Blender, trin 1-2, en foreløbig slutning og et lille laboratorium | Lavet 31. december 2026 (status prøve) |
 | **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Lavet 1. januar 2027 (status prøve) |
-| **3. Derhjemme** | Elkedlen og cyklisterne, trin 5 og hele kernesætningen (kortet ned) | Næste ([prompten](prompt-volt-3.md)) |
-| **4. Laboratoriet** | De to borde, udfordringer, kort og ord | |
+| **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 |
+| **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-3b.md)) |
+| **4a. De to borde** | "Kredsløbet" og "Derhjemme" med elkedel, spilcomputer og oplader, og "sluk" | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4.md)) |
+| **4b. Kortslutningen** | Tråden, der smelter over, advarslen, to kort og ordet i Ordbogen | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4b.md)) |
+| **4c. Udfordringerne** | Tre udfordringer med ★ | Næste ([prompten](prompt-volt-4c.md)) |
 | **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
 
 ## Valg i PR 1 (valgt af sessionerne, 1-7 godkendt af orkestratoren, kan ændres af jer)
@@ -39,3 +42,54 @@
 **Blender:** Holderen, klemmen, brættet og deres lys på bordet. **Koden:** tråden og gløden, firkanten, atomerne og elektronerne, fordi de følger tallene hele tiden.
 
 **Wow-runden (1. januar 2027):** Atomerne var først lyserøde og så store, at man ikke kunne se ordenen. Nu er de mindre og mørkere og står i rækker, og de ramte atomer lyser op. Firkanten er 25 % større, og kameraet går tættere på den.
+
+## Valg i PR 3a (valgt af sessionen, kan ændres af jer)
+*PR 3 er delt i to, fordi samtalen blev stor: formerne her og koden i 3b.*
+1. **Cyklisterne kører i en ring rundt om elkedlen** på en skinne af messing i stedet for i to rækker. Så kan de komme frem bag elkedlen én ad gangen (svaret kan ikke ses på forhånd), de bliver større på telefonen, og de kan blive ved med at køre.
+2. **Trøjerne har farver** (rød, blå, gul, grøn og hvid), og resten er messing. Uden farver løb 20 cyklister sammen til ét.
+3. **Elkedlen har et termometer foran,** så man ser, at cyklisterne varmer vandet: Viseren går mod 100, før dampen kommer.
+4. **To strimler af kobber går fra skinnen ind til elkedlen,** en vej ud og en vej tilbage, så man kan se, at det er cyklisterne, der driver den.
+5. **Den røde knap sidder øverst på håndtaget,** hvor ingen cyklist kører ind foran den.
+
+**Blender:** alt det faste og cyklistens dele. **Koden:** ben, hjul, skygger, kugler, damp og viser, fordi de bevæger sig hele tiden.
+
+**Kernesætningen:** To udgaver er sendt til orkestratoren 1. januar 2027. A (anbefales): "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." B: "Volt skubber, ohm bremser, ampere løber. Volt gange ampere er watt." Svaret står lige herunder.
+
+**Kernesætningen til PR 3b (valgt af orkestratoren 1. januar 2027, kan ændres af jer):** udgave A, "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." Ohm har sit eget trin, men står ikke i sætningen.
+
+## Valg i PR 3b (valgt af sessionen, kan ændres af jer)
+1. **En ny cyklist hvert kvarte sekund.** Så passer farten og afstanden sammen, og der er 20 efter godt 5 sekunder. De kommer altid frem bag elkedlen, også når man har drejet kameraet.
+2. **Skiltet tæller kun dem, man kan se,** så tallet og billedet siger det samme.
+3. **Før svaret lyser lampen kun på den ene cyklist.** Når elkedlen tændes, vokser lyset frem over stål, messing og træ.
+4. **Vandet koger efter ca. 8 sekunder.** "Ærligt talt" siger, at det i virkeligheden tager ca. 3 minutter.
+5. **Mellem bordet og elkedlen er der et mørkt tæppe** på en tredjedel sekund i stedet for en flyvetur, så de to borde aldrig tegnes samtidig.
+6. **Efter turen kan elkedlen ikke bruges frit endnu.** Det kommer med "Derhjemme" som bord i PR 4 (stilguiden B7).
+7. **Det, man selv finder:** Låget hopper en anelse, når vandet koger.
+
+**Wow-runden (1. januar 2027):** Det første wow er lyset, der vokser frem, mens rækken af cyklister kommer til syne. Ændret undervejs: elektronerne på kobberstrimlerne er en fjerdedel større, skiltet er større, og kameraet starter lidt længere væk og glider ind.
+
+## Valg i PR 4a (valgt af sessionen, kan ændres af jer)
+*PR 4 er delt i to fra starten (orkestratoren 1. januar 2027), fordi PR 3b blev meget stor.*
+1. **Opladeren vises som én cyklist, der triller en tiendedel så hurtigt.** En tiendedel af en figur ville se mærkeligt ud, og det passer med fysikken: samme tryk og en tiendedel af farten er en tiendedel så mange watt.
+2. **Lyset går et øjeblik, når man skifter ting,** i stedet for at tingene løftes væk. Skyggen på bordet er bagt for hver ting, så den kan skiftes i mørket.
+3. **Spilcomputeren har et rigtigt lille spil på skærmen,** der kun kører, når den er tændt.
+4. **Lynladeren til elbilen er et spørgsmål i højre panel** ("Hvor mange cyklister skal der til en elbil?"), ikke en ting på bordet.
+5. **Ud af panelerne:** "Tæt på" er væk (man zoomer med to fingre eller hjulet), og højre panel har to tal (ampere og watt). Volt og ohm står ved tingene i scenen.
+6. **Når man kommer til bordet igen, er tingen slukket,** og vandet er koldt.
+
+**Blender:** Computeren, skærmen, tastaturet, stikdåsen, opladeren, telefonen og deres skygger på bordet. **Koden:** spillet, blæsernes lys og telefonens batteri, fordi de følger strømmen.
+
+**Wow-runden (1. januar 2027):** Wow'et er, når den røde knap går fra én cyklist til 4 eller 20, og blæserne og spillet tænder i mørket. Ændret: Gløden fra blæserne og telefonen var så kraftig, at man hverken kunne se bladene eller procenterne, så den er næsten halveret, og lampen lyser mere på den slukkede ting.
+
+## Valg i PR 4b (valgt af sessionen, kan ændres af jer)
+*Udfordringerne blev til PR 4c, fordi sessionen nåede grænsen for tokens.*
+1. **Tråden smelter over, før klemmen når helt hen til stolpen.** Det ville den også i virkeligheden: Ved ca. 2,2 ampere er den over 1.450 grader. Det er den samme grænse for alle antal batterier, ligesom på en sikring.
+2. **Advarslen hedder "Pas på kortslutning"** og begynder med hvorfor (man kan brænde sig, og nogle typer kan gå i brand), for på telefonen vises kun de første to linjer. Panelet forklarer, hvad der skete, og hvad en sikring gør.
+3. **En ny tråd sættes i med et tryk på hullet** ("Ny tråd"), så man bliver i scenen. "Forfra" gør det også.
+4. **Klemmen falder i hak ved hver halve ohm** i laboratoriet, så 4,5 volt og 4,5 ohm kan give 1 ampere.
+5. **I turen stopper klemmen stadig ved 4 ohm,** så kortslutningen kun er noget, man selv finder.
+6. **Kortet om Georg Ohm spørger "Hvordan ved vi, at en lang tråd bremser mere?"** i stedet for "Hvordan ved vi det?", så spørgsmålet kan forstås alene.
+
+**Koden, ikke Blender:** tråden, glimtet og gnisterne, fordi de følger strømmen.
+
+**Wow-runden (1. januar 2027):** Wow'et er sekundet, hvor tråden går fra orange til hvid, lyser hele bordet op og går over i et glimt med gnister, og de to ender hænger og køler af i mørket. Ændret: Den gule ring kom med det samme og dækkede glimtet, så den venter nu 1,3 sekunder.

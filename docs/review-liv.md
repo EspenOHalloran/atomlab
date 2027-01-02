@@ -1,6 +1,6 @@
 # Review af Livs grafik og en skitse af en ny celle
 
-*Lavet 25. december 2026 af Opus (xhigh) efter jeres ønske: "skal vi løfte "liv" grafisk? Evt. med blender?" og "Sæt Liv i køen". "Ja, byg cellen og væsken ind i Liv" (jeres svar samme dag): PR 1 (cellen) og PR 2 (væsken og cellekernen, [prompten](prompt-liv-vaeske.md)) er bygget. PR 4's kode-del (nr. 5-8, 10 og pladens skilte i nr. 9) er bygget 26. december 2026, og pladen i Blender er lavet 27. december (for alle fra 28. december, [prompten](arkiv/prompt-liv-plade.md)). Teksten herunder er skrevet før, så `?celle=ny` og skitsens tal gælder ikke mere. De nye tal står i [liv-cellen.md](kode/liv-cellen.md).*
+*Lavet 25. december 2026 af Opus (xhigh) efter jeres ønske: "skal vi løfte "liv" grafisk? Evt. med blender?" og "Sæt Liv i køen". "Ja, byg cellen og væsken ind i Liv" (jeres svar samme dag): PR 1 (cellen) og PR 2 (væsken og cellekernen, [prompten](prompt-liv-vaeske.md)) er bygget. PR 4's kode-del (nr. 5-8, 10 og pladens skilte i nr. 9) er bygget 26. december 2026, og pladen i Blender er lavet 27. december (for alle fra 28. december, [prompten](arkiv/prompt-liv-plade.md)). Ribosomet (nr. 3, PR 3b, [koden](kode/liv-ribosom.md)) og proteinet (nr. 2, PR 3a, [koden](kode/liv-haemoglobin.md)) er lavet 1. januar 2027. Teksten herunder er skrevet før, så `?celle=ny` og skitsens tal gælder ikke mere. De nye tal står i [liv-cellen.md](kode/liv-cellen.md).*
 
 **Sådan læses det:** **Set** = prøvet i testbrowseren (pc 1440×810, tablet 1340×800 og 800×1340, telefon 390×844 og 844×390). **Regnet** = regnet ud fra koden. **Smag** = min vurdering. Fart og fingre kan kun mærkes på Tab A11.
 
@@ -26,6 +26,12 @@
 ![Fra opskrift til protein i dag](review-liv/2-i-dag-protein.jpg)
 ![Begyndelsen i dag](review-liv/3-i-dag-begyndelsen.jpg)
 ![Telefon og tablet i dag](review-liv/4-i-dag-telefon.jpg)
+
+**Ribosomet før og efter** (1. januar 2027, pc øverst og tablet nederst):
+![Ribosomet før og efter](review-liv/9-ribosomet-foer-og-efter.jpg)
+
+**Proteinet før og efter** (1. januar 2027, pc øverst: før, β-kæden alene og hele hæmoglobinet. Nederst tablet før og efter og telefon efter):
+![Proteinet før og efter](review-liv/10-proteinet-foer-og-efter.jpg)
 
 | # | Skærm | Dom | Hvorfor |
 |---|---|---|---|

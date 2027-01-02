@@ -14,7 +14,7 @@
 | 3. Siden og åbningen: stedet, lyset og banerne er lavet ([prompt 3](arkiv/prompt-olympus-film-3.md)), regningen er [prompt 3b](prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | ca. 4 timer |
 | 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
-Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Før session 4 mangler jeres svar** på, om der skal være lyd.
+Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars. Session 4 kan starte, når klippene er færdige.
 
 ## Session 1: ned langs klippevæggen (1. januar 2027, færdig)
 

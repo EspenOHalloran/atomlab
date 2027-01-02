@@ -162,8 +162,20 @@ if (!process.argv.includes('--uden-browser')) {
   await vent((t) => t.trin() === 'tavle');
   tjek('trin 4: tavlen står under scenen med Europas magnetfelt og Enceladus\' fontæner og vugge', (await f((t) => t.tavle().vist && t.tavle().iForløb && t.tavle().lagte.length === 3)) && (await side.isVisible('#solsystem > .ui-tavle')));
   // Flyveturen (M4): kameraet sidder bag Cassini, man trækker op for at komme tættere på sydpolen
+  // Cassinis lampe er altid med i scenen (styrke 0, når den ikke ses): Kom der en lampe mere, når Cassini kommer frem, blev
+  // shaderne lavet igen i det samme billede (et hak, 1. januar 2027)
+  const lamper = () => side.evaluate(async () => {
+    const { verden } = await import('/js/scene3d.js');
+    for (let i = 0; i < 3; i++) await new Promise(requestAnimationFrame); // (så det nye er tegnet)
+    let antal = 0;
+    verden.scene.traverseVisible((o) => { if (o.isLight) antal++; });
+    return { antal, programmer: verden.renderer.info.programs.length, lys: window.atomlabTest.solsystem.fænomen().cassini().lys };
+  });
+  const lampeFør = await lamper();
   await klik('.fl-handling[data-knap="cassini"]');
   await spol(0.3);
+  const lampeI = await lamper();
+  tjek('trin 4: Cassini kommer frem uden en ny lampe og uden nye shadere, og dens egen lampe tænder', lampeI.antal === lampeFør.antal && lampeI.programmer === lampeFør.programmer && lampeFør.lys === 0 && lampeI.lys > 0, JSON.stringify([lampeFør, lampeI]));
   const i_tur = await f((t) => t.flyvetur());
   const afstand = Math.hypot(...i_tur.kamera.map((v, i) => v - i_tur.cassini[i]));
   tjek('trin 4: "Flyv med Cassini" sætter kameraet tæt bag Cassini, og målerne står øverst i 3D-vinduet', i_tur.aktiv && afstand < 2 && (await side.isVisible('#solsystemVindue > .ui-flyvetur')), `${afstand} ${JSON.stringify(i_tur)}`);

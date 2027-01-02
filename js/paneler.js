@@ -29,7 +29,7 @@ const SKÆRME = {
   vaerksted: { venstre: '#byggepanel', højre: '#infopanel', nede: '#byggepanel, #minitabelPanel', navne: ['Byg', 'Om atomet'] },
   fusion: { ...SIDER, navne: ['Styr ovnen', 'Om fusionen'] },
   reaktor: { ...SIDER, navne: ['Styr reaktoren', 'Om reaktoren'] },
-  volt: { ...SIDER, navne: ['Styr kredsløbet', 'Om kredsløbet'] },
+  volt: { ...SIDER, navne: ['Styr bordet', 'Om bordet'] },
   batteri: { ...SIDER, navne: ['Styr batteriet', 'Om batteriet'] },
   lys: { ...SIDER, navne: ['Vælg lys', 'Om lyset'] },
   strom: { ...SIDER, navne: ['Styr strømmen', 'Om strømmen'] },

@@ -12,7 +12,7 @@ const TABLET = { viewport: { width: 1340, height: 800 }, hasTouch: true, isMobil
 const vent = (side, f, x) => side.waitForFunction(f, x, { timeout: 20000, polling: 100 }).then(() => true, () => false);
 
 // bord: 'gammel' viser det gamle. bryd: en fil, der ikke kan hentes. langsom: en fil, der først kommer, når giv() kaldes
-async function åbn(valg, { bord = '', bryd = null, langsom = null } = {}) {
+async function åbn(valg, { bord = '', bryd = null, langsom = null, godTid = !bord && !bryd } = {}) {
   const side = await (await b.newContext({ deviceScaleFactor: 1, ...valg })).newPage();
   side.setDefaultTimeout(20000);
   const hentet = [];
@@ -24,8 +24,11 @@ async function åbn(valg, { bord = '', bryd = null, langsom = null } = {}) {
   if (bryd) await side.route(bryd, (r) => r.abort());
   let giv;
   if (langsom) { const kom = new Promise((f) => { giv = f; }); await side.route(langsom, async (r) => { await kom; await r.continue(); }); }
+  // Nødløsningens ur (6 s, VENT i js/blender/hent.js) får 60 s, når prøven handler om bordet fra Blender, som i batteri-blender: Kører
+  // andre tests samtidig, kan hentningen tage over 6 s, og så står det gamle bord der (som det skal). De 6 sekunder prøves til sidst (sen)
+  if (godTid) await side.addInitScript(() => { const før = window.setTimeout; window.setTimeout = (f, ms, ...a) => før(f, ms === 6000 ? 60000 : ms, ...a); });
   await side.goto(`${ADRESSE}/?test${bord ? `&bord=${bord}` : ''}#strom`);
-  await side.waitForFunction((l) => (l ? atomlabTest.strom?.henter() : atomlabTest.strom?.synlig()), Boolean(langsom), { timeout: 30000, polling: 50 });
+  await side.waitForFunction((l) => (l ? atomlabTest.strom?.henter() : atomlabTest.strom?.synlig()), Boolean(langsom), { timeout: 60000, polling: 50 });
   await side.evaluate(async () => { window.scene3d = await import('/js/scene3d.js'); });
   return { side, hentet, bytes: () => bytes, giv };
 }
@@ -121,7 +124,7 @@ tjek('kan modellen ikke hentes, kommer det gamle bord frem, og nålen drejer sta
 await brudt.side.close();
 
 // Tager det over 6 sekunder (her er det modulet, der er langsomt), kommer det gamle bord frem. Det bliver stående, til delen åbnes igen, så skifter det
-const sen = await åbn(PC, { langsom: '**/strom/bord-blender.js' });
+const sen = await åbn(PC, { langsom: '**/strom/bord-blender.js', godTid: false });
 const gammeltFrem = await vent(sen.side, () => atomlabTest.strom.synlig());
 sen.giv();
 await sen.side.waitForTimeout(2500);

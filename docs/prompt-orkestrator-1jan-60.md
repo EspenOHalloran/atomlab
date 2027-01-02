@@ -6,12 +6,14 @@ Navngiv chatten "Orkestrator (60)". Læs [prompt-orkestrator.md](prompt-orkestra
 
 **Ved overtagelsen:** Kører der noget, så bestil et tjek og to sikkerhedstjek (ellers ingen). Send dit id til de kørende sessioner og til (59). Brugeren vil have **ét spørgsmål ad gangen** med en anbefaling.
 
-## Lige nu (1. januar 2027 kl. 20.45)
-- **Kører:** Solsystemet · Olympus-filmen 3b: siden regnes, session_01VDmQuAfHXNiLEGK1C4HPRA (gren `claude/olympus-film-3b`, [prompten](prompt-olympus-film-3b.md)). Siden er tidligst færdig ca. kl. 1 i nat. Session 3 (session_01VDmQuAvGvp7XnnUoQboVq7, #1255 merget) regner åbningen færdig ca. kl. 22.35: arkivér den bagefter. Send brugeren begge klip.
-- **Færdige klip, sendt til brugeren 1. januar, ingen af dem er besvaret endnu:** klippevæggen (kl. 13.50, #1247 og #1249), op over kanten (kl. 17.30) og sletten (kl. 20.40, begge #1253). Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." ([planen](plan-olympus-film.md)). Billederne gemmes på grenen `claude/olympus-film-billeder`, som aldrig merges.
-- **Session 4 (samlingen):** Pladsen er besvaret 1. januar: "Ja, læg den ved Olympus Mons på Mars" (med en knap, man selv trykker på). **Lyden er spurgt og venter på svar.** Start session 4, når 3b er merget, og lyden er besvaret.
-- **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3 (derhjemme, [prompten](prompt-volt-3.md), ny session, Opus, xhigh) bygges først efter et nyt go.**
+## Lige nu (1. januar 2027 kl. 22.45)
+- **Kører:** Solsystemet · Olympus-filmen 3b: siden regnes, session_01VDmQuAfHXNiLEGK1C4HPRA (gren `claude/olympus-film-3b`, [prompten](prompt-olympus-film-3b.md)). Siden ventes regnet ca. kl. 1 i nat. Derefter samler den siden og åbningen og laver PR. Send brugeren klippet af siden. Session 3 er færdig og arkiveret (#1255, #1256).
+- **Færdige klip, sendt til brugeren 1. januar, ingen af dem er besvaret endnu:** klippevæggen (kl. 13.50, #1247 og #1249), op over kanten (kl. 17.30) og sletten (kl. 20.40, begge #1253) og åbningen (kl. 22.30, samlet af (59)). Brugerens go til hele filmen: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." ([planen](plan-olympus-film.md)). Billederne gemmes på grenen `claude/olympus-film-billeder`, som aldrig merges.
+- **Session 4 (samlingen):** Pladsen er besvaret 1. januar: "Ja, læg den ved Olympus Mons på Mars" (med en knap, man selv trykker på). Lyden er også besvaret: "Ja, rolig lyd med svag vind og dybe toner" (følger lydindstillingen i AtomLab). **Start session 4, så snart 3b er merget** (også om natten).
+- **Volt og ampere:** PR 1 er målt (#1243, "Jeg synes det var super"). **PR 2 (bremsen og watt) er merget** (#1246) efter brugerens "Byg næste del". Linket og fire ting at se efter er sendt til brugeren 1. januar kl. ca. 10.30 (punkt X i [ikke-afproevet.md](ikke-afproevet.md)). Ikke besvaret endnu. **PR 3a (elkedel, cyklist og bord i Blender) er merget** (#1260). **PR 3b (trin 5 med gættet, [prompten](prompt-volt-3b.md)) kører** som en ny session, startet af (59), der sender dig id'et. Brugerens go 1. januar kl. 22.30: "Start også forløbet med watt eller hvad der var". Kernesætning A er valgt af orkestratoren, kan ændres af jer: "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." Brugeren har ikke skrevet noget om prøven af PR 2 endnu. Kommer der fund, så send dem til 3b.
 - **Ild og kasserne er målt** (#1243): 509 ms (før 498) og 181 ms (før 220). Brugeren: "Jeg så ingen hak". Målesessionen er arkiveret.
+
+- **Forventningen, brugeren har fået til om morgenen 2. januar:** alle fem klip er færdige. Den samlede film og "Derhjemme" er i gang, men ikke lovet. Brugeren spurgte "Hvor meget forventer du er færdigt i morgen?", så begynd morgenen med en kort status.
 
 ## Status
 - **Triton er merget** (#1214, del 1 og 2): banen med to pile, besøget, gejserne (kun med "Neptun i 1989"), Neptuns flyby med seks stop og Uranus' runde ikon. Gejserne er i rigtig størrelse og derfor tynde streger på en tablet (kan ændres af jer). Farten på Tab A11 er målt 30. december og er fin efter indlæsningen (punkt U). Pluto har stadig 🤍: Brugeren er spurgt i (55), om det også skal være rundt (ikke besvaret, anbefaling: behold det, fordi Pluto har et hjerte).
@@ -34,14 +36,14 @@ Navngiv chatten "Orkestrator (60)". Læs [prompt-orkestrator.md](prompt-orkestra
 2. **Prøven med sønnen.** (55) har foreslået fem krav til version 1: introturen, forsiden, "Dit første atom", "Hvor kommer strømmen fra?" og kvanteturene. Brugeren har ikke svaret på forslaget.
 
 ## Køen
-1. Volt og ampere PR 3, når brugeren har set PR 2 og siger go. Olympus-filmen, session 3-4.
+1. Volt og ampere PR 4, efter et nyt go. Olympus-filmen, session 3-4.
 2. Rettelser fra prøven.
 3. Låsen L3 (eftersyn af begge kvanteture), når sønnen har prøvet dem. Det er den sidste opgave på burn down.
 4. Hele testsamlingen, før version 1 kaldes færdig.
 - **Små fund, der ikke haster:** Batteriets skilte om køen ligger oven i hinanden på telefonen i trin 1, og testen `strom-blender` har samme svaghed, som `batteri-blender` havde (begge i [åbne punkter](lige-nu/aabne-punkter.md)).
 
 ## Spørgsmål til senere, ét ad gangen
-- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): om der skal være lyd (før session 4, spurgt 1. januar). Pladsen er besvaret. Længden er sat til 45 sekunder.
+- Filmen over Olympus Mons ([planen](plan-olympus-film.md)): pladsen og lyden er besvaret. Længden er sat til 45 sekunder.
 - Adgang til `www.nsa.gov` til én sætning i Låsens "Ærligt talt".
 - Når version 1 er færdig: Skal det store 3D-forløb om sammenfiltring bygges?
 

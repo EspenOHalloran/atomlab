@@ -93,3 +93,39 @@ Står i [fakta-faelder/strom.md](erfaringer/fakta-faelder/strom.md) under "Volt,
 | "Over ca. 500 grader kan man se den gløde rødt i mørke" | Draper-punktet er ca. 525 °C, lærebog. Ikke slået op igen | S |
 | Atomerne i et metal ligger helt tæt | Lærebog (tætpakkede kugler) | S |
 | Temperaturen på skærmen (0,2 watt pr. cm er ca. 300 °C, 0,8 ca. 700 °C) | Skønnet i afsnit 2. Tallene vises ikke | Skøn |
+
+## Tilføjet 1. januar 2027 (PR 3b, trin 5, `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| "Cyklisten træder 100 watt. Så meget kan en voksen i god form holde i en time" | Princetons side om menneskets kræfter ([human_3](https://www.princeton.edu/~maelabs/hpt/pro/human_3.htm), søgeresultat): 100 watt er det, en rask person kan holde til stadighed. Utrænede mænd ligger under ca. 2,6 watt pr. kilo i en time (CyclistsHub, søgeresultat), så 100 watt er forsigtigt | RS |
+| Elkedlen på 2.000 watt: 20 · 100 watt, og 2.000 / 230 = 8,7 ("knap 9 ampere") | Regnet, afsnit 3 | S |
+| "To cyklister … mindst ti gange så længe om at koge" | Regnet: en tiendedel af effekten, og mere varme går tabt undervejs | S |
+| "200 kunne drive ti elkedler" | Regnet: 20.000 / 2.000 | S |
+| "En rigtig elkedel er ca. 3 minutter om en kande" | Regnet: 1 liter fra 10 til 100 grader er 378 kJ, 190 sekunder ved 2.000 watt. Passer med tests af 3.000 watt-kedler på 2-2,5 minutter (Expert Reviews, søgeresultat) | S |
+| Stikkontakten skubber "over 150 gange så hårdt som ét AA-batteri", og det kan slå ihjel | Afsnit 4 (230 / 1,5 = 153) | S |
+| "Ledninger med mange tusinde volt på de høje master", og færre ampere giver mindre varme i ledningen | 400.000, 150.000 og 132.000 volt i Danmark (Energinet, søgeresultat). Resten er afsnit 3 | S |
+| "I stikkontakten går elektronerne frem og tilbage" | Almindelig viden: vekselstrøm | S |
+
+## Tilføjet 1. januar 2027 (PR 4a, bordet "Derhjemme", `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| En enkel telefonoplader giver 10 watt (5 V · 2 A). Hurtige opladere giver 20 watt eller mere | GSMArena, Anker og Belkin (søgeresultat) | RS |
+| En telefon er mindst en time om at blive ladet op | GSMArenas test af iPhone 12 Pro: 1 time 22 minutter med 20 watt og 1 time 51 minutter med 10 (søgeresultat) | RS |
+| En kraftig spilcomputer bruger ca. 400 watt i et tungt spil | Mezha målte 350-450 watt i tunge spil for hele computeren, Dot Esports siger 300-500 (søgeresultat). Kraftigere findes, derfor "ca." | RS |
+| Næsten alt det, computeren bruger, bliver til varme | Lærebog (energien bevares, kun lidt forlader den som lys og lyd) | S |
+| En lynlader kan give en elbil op til 150.000 watt | Mobilsiden om Clevers stationer: op til 150 kW pr. stik, Ingeniøren om den første 150 kW-lader i Danmark i 2018 (søgeresultat). Nyere ladere kan give mere, og bilen bestemmer, hvor meget den tager, derfor "op til" | RS |
+| Ti minutter med 150.000 watt giver over 100 kilometer | Regnet: 25 kWh, og en elbil bruger ca. 15-20 kWh pr. 100 km | S |
+| 10, 400 og 2.000 watt er 0,04, 1,7 og 8,7 ampere ved 230 volt | Regnet | S |
+| Ti telefoner er én cyklist, og elkedlen er 200 opladere | Regnet: 100 / 10 og 2.000 / 10 | S |
+
+## Tilføjet 1. januar 2027 (PR 4b, kortslutningen og to kort, `/faktatjek`)
+| Påstand i programmet | Kilde | Status |
+|---|---|---|
+| Rigtige batterier kan ved en kortslutning blive så varme, at man brænder sig | Sikkerhedsblad for alkaliske batterier fra Ascent ([pdf](https://www.batteriesplus.com/493427/globalassets/pdfs/sds-sheets/battery/sds20001-8---ascent-sds-for-alkaline-batteries.pdf)) og den engelske skoletjeneste CLEAPSS om netop fire AA-batterier ([siden](https://science.cleapss.org.uk/Resource-Info/Four-AA-Batteries-Short-circuit-Danger.aspx)). Begge som søgeresultat. En målt temperatur er ikke fundet, så der står ingen grader | SR |
+| Nogle typer kan gå i brand | Beredskabsstyrelsen: Brande i lithium-ion-batterier kan opstå ved bl.a. kortslutning ([brs.dk](https://www.brs.dk/link/8628d7fcfcb34a71aad46a47be34afd3.aspx), søgeresultat) | SR |
+| Kortslutning: en vej, hvor næsten intet bremser, og som en sikring bryder | [lex.dk/kortslutning](https://lex.dk/kortslutning) (søgeresultat) | SR |
+| En sikring har en tråd, der smelter med vilje | Wikipedia "Fuse (electrical)" (søgeresultat). Der findes også automatsikringer uden tråd. Derfor siger Ordbogen kun "en sikring bryder kredsen" | SR |
+| Tråden smelter ved 2,2 ampere | Regnet med skønnet i afsnit 2: ca. 1.480 °C. Kanthal smelter ved ca. 1.425-1.500 °C. "Ærligt talt" siger, at tallet er regnet og ikke målt | Skøn |
+| Georg Ohm prøvede tråde med forskellig længde, tykkelse og metal (1825-1826), målte med en kompasnål ved ledningen og skrev reglen i en bog i 1827 | [Linda Hall Library](https://www.lindahall.org/about/news/scientist-of-the-day/georg-ohm/) og [MacTutor](https://mathshistory.st-andrews.ac.uk/Biographies/Ohm/) (søgeresultat) | SR |
+| En kilowatt-time er 1.000 watt i en time, og en familie i et hus bruger typisk 4.500 om året | [Bolius](https://www.bolius.dk/saa-meget-el-vand-og-varme-bruger-en-gennemsnitsfamilie-279) med Energistyrelsens tal: to voksne og to børn i 150 m² (søgeresultat) | SR |
+| Det er fem cyklister dag og nat hele året | Regnet: 4.500 kWh / 8.760 timer = 514 watt | S |

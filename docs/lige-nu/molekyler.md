@@ -1,13 +1,14 @@
 # Lige nu: Molekyler
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 28. december 2026.*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/molekyler.md](../arkiv/historik/molekyler.md). Højst ca. 5 KB. Sidst opdateret: 1. januar 2027.*
 
-**Senest lavet (28. december 2026): Millers bord og bakteriepladen fra Blender til alle.** Orkestratoren spurgte 28. december: "Må jeg gøre både Millers bord og bakteriepladen fra Blender til det, alle ser i AtomLab?" **Jeres svar: "Ja"**. De gamle ses med `?miller=gammel#begyndelsen` og `?plade=gammel#liv` og er stadig reserven, hvis filerne ikke kan hentes.
-- **De 1.754 billeder i grafikkortet er ikke et problem.** Det er bakteriernes lille billede (20 KB), der sendes, når nogen vokser. Det sendes aldrig uden en ændring, og den gamle plade sendte ca. 20 gange så meget, men måleren tæller den slags ikke. Intet er ændret dér.
-- **Stoppet på 218 ms** kom, fordi alle pladens shadere blev lavet i ét billede, sandsynligvis mens stigen tonede ud. Nu venter de, til overgangen er slut, og laves én ad gangen. **Ikke målt på Tab A11 endnu** (punkt R i [ikke-afproevet.md](../ikke-afproevet.md)), så farten er ikke løst, før den er målt.
-- "Ærligt talt" i Liv siger, at den rigtige plades gelé var sort, og at bakterierne så hvide ud. Blæk er ikke nævnt, for det står ikke i kilden (Baym m.fl. 2016).
+**Senest lavet (1. januar 2027): Proteinet i hæmoglobinets rigtige form (Liv PR 3a)**, gælder for alle, status prøve.
+- Kæden folder sig til den form, β-kæden er målt til (2DN2 i Protein Data Bank). Spiralerne snor sig først og samler sig så. Ryggen er et bånd, og hver kugle sidder ved aminosyrens egen gruppe, så man kan se, at de fleste gule er inde i midten.
+- Bagefter kommer de tre andre kæder og de fire røde plader (hæm) til. Det samme sker i turen "Hvad står der i opskriften?", trin 3.
+- Teksten sagde, at det første M klippes af bagefter. Det sker tidligt, mens kæden vokser. Det er rettet. Nyt ord i ordbogen: Hæm. Koden: [liv-haemoglobin.md](../kode/liv-haemoglobin.md).
+- **Ikke målt på Tab A11** (punkt Y i [ikke-afproevet.md](../ikke-afproevet.md)). Uden grafikkort er billedet 8 % langsommere end før på tablet.
 
-**Næste i Liv:** PR 3 (proteinet og ribosomet) har ikke et go.
+**Næste i Liv:** Prøven og målingen (punkt Y). Alt i [reviewet](../review-liv.md) PR 1-4 er bygget.
 
 **Næste i Miller:** Prøven (punkt P i [ikke-afproevet.md](../ikke-afproevet.md)). Turen venter ikke på hentningen, så første gang viser den stadig det enkle bord.
 

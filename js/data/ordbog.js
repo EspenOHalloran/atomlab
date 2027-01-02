@@ -291,6 +291,11 @@ export const ORDBOG = [
     tekst: 'En lang kæde af aminosyrer, der har foldet sig til en bestemt form. Formen bestemmer, hvad proteinet kan: Hæmoglobin bærer ilt, enzymer får kemiske reaktioner til at ske, og keratin er dit hår og dine negle.',
   },
   {
+    id: 'haem', ord: 'Hæm',
+    former: ['hæm'],
+    tekst: 'En flad ring af atomer med et jernatom i midten. I hæmoglobin sidder der én i hver af de fire kæder, og det er jernet, ilten sætter sig på. Det er også hæm, der gør dit blod rødt.',
+  },
+  {
     id: 'aminosyre', ord: 'Aminosyre',
     former: ['aminosyre', 'aminosyren', 'aminosyrer', 'aminosyrerne'],
     tekst: 'Byggestenene i et protein. Der er 20 almindelige aminosyrer, og hver har sit eget bogstav, fx V for valin. Nogle skyr vand, andre kan lide vand, og nogle er plus- eller minusladede.',
@@ -647,6 +652,11 @@ export const ORDBOG = [
     id: 'modstand', ord: 'Modstand',
     former: ['modstand', 'modstanden', 'ohm'],
     tekst: 'Hvor meget en ledning eller en ting bremser strømmen. Den måles i ohm. Er der dobbelt så mange ohm, løber der kun halvt så meget strøm, hvis der skubbes lige hårdt. Det er Ohms lov.',
+  },
+  {
+    id: 'kortslutning', ord: 'Kortslutning',
+    former: ['kortslutning', 'kortslutningen', 'kortslutninger'],
+    tekst: 'Når strømmen får en vej, hvor næsten intet bremser, fx hvis et stykke metal forbinder de to ender af et batteri. Så løber der alt for meget strøm, og det bliver meget varmt. I huset bryder en sikring kredsen, før det går galt.',
   },
   {
     id: 'watt', ord: 'Watt',
