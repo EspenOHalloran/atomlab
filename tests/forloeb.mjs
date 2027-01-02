@@ -181,6 +181,9 @@ const flueben = await T(() => document.querySelector('.fremgang-forløb[data-for
 await T(() => document.getElementById('dinFremgang').classList.add('skjult'));
 await page.click('#menuHjælpKnap');
 const menuHjælp = { vist: await synlig('#menuHjælp .dialog'), om: /Three\.js/.test(await page.textContent('#menuHjælp')) };
+const omTekst = await page.textContent('#menuHjælp');
+const omFejl = await page.textContent('#omFejl');
+tjek('"Om AtomLab" siger hvem, AI, data (GitHub gemmer IP-adressen), og hvordan man melder en fejl', /13-årige søn/.test(omTekst) && /hjælp fra AI/.test(omTekst) && /IP-adresse/.test(omTekst) && /hvad der skete/.test(omFejl), omFejl);
 await page.click('#menuHjælpFremgang');
 menuHjælp.fremgang = await synlig('#dinFremgang .dialog') && !(await synlig('#menuHjælp .dialog'));
 await T(() => document.getElementById('dinFremgang').classList.add('skjult'));

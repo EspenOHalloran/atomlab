@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 ("Se introen" uden net).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 ("Om AtomLab").*
 
-**Senest lavet (2. januar 2027): "Se introen" uden net og de sidste ustabile tests** (valgt af orkestratoren). Kan introen ikke hentes, kommer der nu den samme besked som ved de andre skærme, og man kan trykke igen. Før skete der ingenting. Beskeden ses også, når man trykker inde i hjælpen. `lys`, `gaader`, `hentning` og `kvante-bakke` er genskabt under pres og rettet, og `stjerneovn` var allerede løst 25. december ([løst](../arkiv/aabne-punkter-dec-2026.md)). Alle fem var testens fejl. **Ikke løst:** `volt` på telefonen (begge ringe og skilte), undersøgt to gange uden resultat.
+**Senest lavet (2. januar 2027): "Om AtomLab" er gjort færdig.** Den siger nu, hvem der har lavet AtomLab og hvorfor, at kode, tekster og grafik er lavet med hjælp fra AI, hvad der gemmes (kun i browseren, og at GitHub gemmer besøgendes IP-adresse), og hvordan man melder en fejl. **Jeres svar:** "Ja, med rettelsen" ("alt omkring os er bygget af atomer"), og fejl meldes til den, man fik linket af, indtil I opretter en mailadresse ("Vent med mailen", navnet skal først ligge fast, se [foer-vi-deler.md](../foer-vi-deler.md)). Røgtesten tjekker nu, at siden ikke kalder ud af huset og ikke har cookies.
 
 **Hakkene, næste:** Jeres måling (punkt W). Er den god, er hakkene færdige.
 
