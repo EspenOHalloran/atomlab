@@ -15,6 +15,20 @@
 
 **Rækkefølge:** Først stillbilleder af profilen og slutningen og en skitse af kortet, som I ser. Så regnes klippene. Lyden, underteksterne, `LÆNGDE` og testen følger med. Ikke svaret på endnu: om lyden er god, om filmen kører glat på tabletten, og om lyskanten ca. 6 sekunder inde generer.
 
+**Jeres svar senere samme dag:** "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder stillbillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)), som startes, når Mørkt stof MS1 er merget.
+
+### Teksten i filmen (til diskussion, intet er valgt)
+**Jeres ord (2. januar 2027):** "en anden ting er at måske skriften i overlay kan gentænkes. min bekymring går på at det fjerner fokus fra den flotte film. blot et input, lad os diskutere muligheder."
+
+**Talt op:** Teksten er fremme i ca. 38 af 45 sekunder, i hele sætninger (op til 126 tegn) i en mørk boks.
+
+**Muligheder:**
+- **A. Korte ord (orkestratorens anbefaling):** højst 3-6 ord pr. klip uden boks, lille i et hjørne, ca. 3 sekunder (fx "Skrænten · 7 km høj"). Forklaringerne flyttes til et kort efter filmen.
+- **B. Helt uden tekst,** og forklaringerne på kortet bagefter.
+- **C. En fortællerstemme** i stedet for tekst, indtalt af jer. Teksten kan så slås til.
+
+Kortet "hvor er vi?" må have samme regel: kun et par sekunder efter hvert klipskift, ikke hele tiden.
+
 ## Filmen, én session ad gangen
 *Jeres svar 1. januar 2027: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." Delingen er valgt af orkestratoren og kan ændres af jer. Hver session afleverer færdige klip, så de ca. 11 timers regnetid også bliver delt.*
 
