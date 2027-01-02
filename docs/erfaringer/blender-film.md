@@ -90,3 +90,10 @@
 - **Se efter `level` i den færdige fil** (`ffprobe`). Uden `-level 4.0` blev den 5.0, som en billig tablet måske ikke kan afkode. `keyint=48` (et nøglebillede hvert andet sekund) gør det hurtigt at spole og kostede ca. 5 %.
 - **SSIM mellem en mkv og en mp4 kan parre de forkerte billeder** (tiderne rundes forskelligt), så tallet blev lavt uden grund. Vælg billederne efter nummer, og sammenlign med de oprindelige PNG-filer.
 - **Testbrowseren kan afspille H.264,** så film kan testes rigtigt (tid, spol og slut).
+
+## Prøvebilleder til den længere film (Olympus-filmen, session 6, 2. januar 2027, `olympus_film_profil.py` og `olympus_film_slut.py`)
+- **Sammenlignes højder fra siden, skal kameraet være helt vandret.** 2 grader oppefra løftede toppen 13 km i billedet, fordi den lå 340 km længere væk end Mount Everest.
+- **Et omrids, alle kender, skal vende rigtigt i billedet.** Danmark set fra nord stod på hovedet og kunne ikke kendes.
+- **Slå en fejl op i kortet, før den rettes.** Små, mørke streger fik først skylden for at være kanten mellem to net, og rettelsen gav en ny linje. Regnet fra pixel til bredde lå alle stregerne på præcis 16,0° nord, hvor to felter i fotokortet mødes (`uden_søm`).
+- **Ord og kort samlet ét sted** forstyrrer mindre end i hvert sit hjørne. Hvide ord uden boks kræver en blød skygge på lys himmel.
+- **Kør ikke to kørsler i samme mappe samtidig:** De deler `pas/` og kortene med fladens retning, og det sidste billede vinder.

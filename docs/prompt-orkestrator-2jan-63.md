@@ -38,7 +38,7 @@ Begge opgaver er merget: kernesætningen (#1286) og Volt PR 5 (#1287, delen er h
 
 ## Status fra (63) (2. januar kl. 15.15)
 - (63) har overtaget og har bestilt sine egne tjek.
-- **Spørgsmål 1 er besvaret:** go til prøvebillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)). De startes, når MS1 er merget, og kommer før MS2.
+- **Spørgsmål 1 er besvaret:** go til prøvebillederne ([prompten](arkiv/prompt-olympus-film-6-proevebilleder.md)). De startes, når MS1 er merget, og kommer før MS2.
 - **Teksten i filmen:** brugeren har valgt A, korte ord ([planen](plan-olympus-film.md), "Teksten i filmen"). Det vises på prøvebillederne. Programmet ændres først efter et nyt go.
 - **Lyskanten** rettes ikke, brugeren så den ikke. **Lyden** er god (brugerens ord). Den kører uden hak. **Spørgsmål 2 er besvaret.** Brugeren vil have én fil (1080p) til alle enheder og gerne højere bitrate, hvis det kan ses ([planen](plan-olympus-film.md)). Det laves, når den længere film samles.
 - (62) er arkiveret.

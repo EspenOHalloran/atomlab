@@ -1,0 +1,40 @@
+# Slutningen til filmen over Olympus Mons (session 6, docs/plan-olympus-film.md): op af calderaen og højt op over toppen.
+#   python olympus_film_slut.py <mappe> <navn,navn> [bredde] [samples]     billeder i <mappe>/slut (kræver lav_olympus_film.py bjerg og calderaen fra data)
+# Bygger på olympus_film_aabning.py (kloden krummer, og kameraet kan være uden for luften) med calderaen i 20 m lagt ind i midten.
+import math, os, sys, time
+import numpy as np
+from olympus_film_scene import K, Kort, Ramme, færdig
+from olympus_film_aabning import MIDT, Aabning, se_mod
+
+SOL = (73, 13)  # som i klippet før (olympus_film_kant.py)
+# kameraets bredde, længde og højde over nulpunktet (km. Toppen er ca. 21), stedet midt i billedet (bredde, længde, højde) og synsfeltet
+UDSIGTER = {}
+for h, syd, mål in ((32, .75, 1.0), (55, 1.1, 1.3), (100, 1.9, 1.3), (180, 3.3, 1.0), (320, 5.2, .6)):  # set mod nord, mod nordvest og mod vest
+    for navn, kompas in (('n', 0), ('nv', 315), ('s', 180)):
+        k = math.radians(kompas); c = math.cos(math.radians(18.25)); UDSIGTER[f'{navn}{h}'] = ((18.25 - syd * math.cos(k), -133.25 - syd * math.sin(k) / c, h), (18.25 + mål * math.cos(k), -133.25 + mål * math.sin(k) / c, 15), 66)
+
+
+def caldera(D, hele):
+    """Calderaen i 20 m (CTX, lag 'fint' i lav_olympus_film.py). De yderste 6 km glider over i kortet over hele bjerget, så der ingen trin er."""
+    import lav_olympus_film as lf
+    f = lf.fint(D, 'caldera', *lf.SCENER['caldera']['midt']); n = f.h.shape[0]; i = np.arange(n); k = np.minimum(i, n - 1 - i) * f.px; k = np.minimum(k[:, None], k[None]).astype(np.float32); w = np.clip(k / 6, 0, 1); w = (w * w * (3 - 2 * w)).astype(np.float32); b, l = f.grader(i, i)
+    return Kort(f.h * w + np.concatenate([hele.slå(q[:, None], l[None]) for q in np.array_split(b, 16)]).astype(np.float32) * 1000 * (1 - w), f.x0, f.y0, f.px)
+
+
+def uden_søm(ko, bredde=16.0, n=7):
+    """Ved 16 grader nord mødes to felter i CTX-fotokortet, og form() laver dér et lille trin, der giver mørke streger i lav sol. Båndet (1,4 km) jævnes ud."""
+    r = round((ko.y0 - bredde * K) / ko.px - .5); w = np.linspace(0, 1, 2 * n + 1)[:, None]; ko.h[r - n:r + n + 1] = (ko.h[r - n] * (1 - w) + ko.h[r + n] * w).astype(np.float32); return ko
+
+
+def kamera(u):
+    (b, l, h), mål, fov = u; ra = Ramme(*MIDT); p = np.array(ra.p(b, l, h)); return p, se_mod(p, np.array(ra.p(*mål))), fov
+
+
+if __name__ == '__main__':
+    import olympus_film_bjerg as bj
+    from PIL import Image
+    D = os.path.abspath(sys.argv[1]); navne = list(UDSIGTER) if sys.argv[2] == 'alle' else sys.argv[2].split(','); B = int(sys.argv[3]) if len(sys.argv) > 3 else 1920; ud = f'{D}/slut'; os.makedirs(ud, exist_ok=True)
+    hele = uden_søm(bj.kort(D)); kam = {n: kamera(UDSIGTER[n]) for n in navne}; s = Aabning(D, hele, list(kam.values()), B, B * 9 // 16, int(sys.argv[4]) if len(sys.argv) > 4 else 48, .25, tau=.12, isdis=.004, fin=caldera(D, hele))
+    k, v = map(math.radians, SOL); s.sæt_sol(np.array([math.sin(k) * math.cos(v), math.cos(k) * math.cos(v), math.sin(v)]))
+    for n in navne:
+        c, land, a, b = s.tegn(kam[n]); np.savez(f'{ud}/{n}_{B}.npz', c=c.astype(np.float16), land=land); Image.fromarray(færdig(c, land, kontrast=1.7)).save(f'{ud}/{n}_{B}.png'); s.ur(f'{n}: Cycles {a:.1f} s, luften {b:.1f} s')
