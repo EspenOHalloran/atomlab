@@ -3,7 +3,7 @@
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { SKUBBET } from '../js/data/forloeb/volt.js';
 import { FORLØB } from '../js/data/forloeb/liste.js';
-import { BATTERIER, CYKLIST, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor, HJEMME, cyklisterTil, OHM, SMELTER, SMELTET, KORT_HJEM } from '../js/data/volt.js';
+import { BATTERIER, CYKLIST, volt, lampeAmpere, lampeKelvin, lampeSkær, kuglerISekundet, ohmsLov, trådKelvin, PANEL, KORT, panelFor, HJEMME, cyklisterTil, OHM, SMELTER, SMELTET, KORT_HJEM, UDFORDRINGER, trådGrader } from '../js/data/volt.js';
 import { fastTal } from '../js/data/levende-tal.js';
 import { ORDBOG } from '../js/data/ordbog.js';
 let ok = 0, dårlig = 0;
@@ -35,6 +35,13 @@ tjek('kortslutningen: Tråden smelter mellem 1.425 og 1.500 °C. Den kan gløde 
   smelteGrader > 1425 && smelteGrader < 1500 && ohmsLov(volt(2), 3) === 1 && ohmsLov(volt(2), 1.5) < SMELTER && ohmsLov(volt(4), OHM.tur) < SMELTER && ohmsLov(volt(1), OHM.mindst) > SMELTER, String(smelteGrader));
 tjek('… advarslen siger hvorfor, "kortslutning" står i Ordbogen, og bordene har fire og tre kort (fem cyklister døgnet rundt er 4.500 kilowatt-timer om året)',
   /brænder dig/.test(SMELTET.tekst) && /brand/.test(SMELTET.tekst) && ider.has('kortslutning') && KORT.length === 4 && KORT_HJEM.length === 3 && Math.round(4.5e6 / 8760 / CYKLIST.watt) === 5);
+
+// (ohm falder i hak ved hver halve. Løsninger: antal batterier og ohm, der rammer tallet uden at smelte tråden)
+const løsninger = (ok1) => [1, 2, 3, 4].flatMap((a) => Array.from({ length: 24 }, (_, i) => (i + 1) / 2).filter((o) => ohmsLov(volt(a), o) <= SMELTER && ok1(a, ohmsLov(volt(a), o))).map((o) => `${a}:${o}`)).join(' ');
+const [uA, uW, uG] = UDFORDRINGER;
+tjek('udfordringerne: 1 ampere kan laves på fire måder, 6 watt på tre, og to batterier gløder ved 1,5 til 3 ohm. Kortet har en tekst til hver løsning',
+  løsninger((a, i) => Math.abs(i - uA.ampere) <= uA.slør) === '1:1.5 2:3 3:4.5 4:6' && løsninger((a, i) => Math.abs(volt(a) * i - uW.watt) <= uW.slør) === '2:1.5 3:3.5 4:6'
+  && løsninger((a, i) => a === 2 && trådGrader(i) > uG.grader) === '2:1.5 2:2 2:2.5 2:3' && [2, 3, 4].every((antal) => uW.tekst([{ antal }])) && uW.antal === 2 && volt(2) * ohmsLov(volt(2), uW.ohm) === 1.5);
 
 // ---------- I browseren ----------
 const b = await chromium.launch({ args: ARGS });
@@ -344,6 +351,50 @@ async function smelter() {
   await k.close();
 }
 
+// De tre udfordringer efter hinanden, kortets link ind i tråden, og opgaven på telefonen
+async function udfordringer() {
+  const { side: u } = await åbn(PC, { tur: false });
+  const gør = (f) => u.evaluate((kode) => { const l = atomlabTest.volt; new Function('l', kode)(l); return { ...l.udf(), t: l.tilstand() }; }, f);
+  await u.click('#volt .strom-udf-fold summary');
+  await u.click('[data-volt-udf="ampere"]');
+  const a0 = await gør('l.spol(2);'), a1 = await gør('l.glidTil(6); l.spol(6);'), a2 = await gør('l.antal(3); l.spol(3); l.glidTil(4.5); l.spol(5);');
+  const gemt = await u.evaluate(() => [document.getElementById('voltUdfAntal').textContent, Boolean(JSON.parse(localStorage.getItem('atomlabFremgang')).opgaver['v-ampere'])].join());
+  tjek('udfordring 1: 1 ampere med fire batterier tæller kun én gang, og med tre er den løst. Kortet viser de to måder, man fandt, og ★, og den er gemt',
+    a0.t.antal === 4 && a0.t.ohm === 12 && a0.status === '0 af 2' && /^1 af 2: 6 volt og 6 ohm\. Nu med et andet/.test(a1.status) && a1.fundet === 1 && !a1.løst && a2.løst && /6 : 6 = 1 og 4,5 : 4,5 = 1/.test(a2.kort?.tekst.replaceAll('\u00a0', ' ')) && /★ 1 af 3/.test(a2.kort?.stjerne) && gemt === '1 af 3 ✓,true', JSON.stringify([a0, a1, a2, gemt]));
+  await u.click('#volt .færdig-kort .primær');
+  const w0 = await gør('l.spol(2);'), w1 = await gør('l.glidTil(3); l.spol(4);'), w2 = await gør('l.glidTil(1.5); l.spol(5);');
+  tjek('udfordring 2: "Næste udfordring" stiller to batterier og firkanten frem, 3 watt er ikke nok, og en fjerdedel så lang tråd giver 6',
+    w0.id === 'watt' && w0.t.antal === 2 && w0.t.firkant.syn > 0.9 && w0.status === 'Nu: 1,5 watt' && w1.status === 'Nu: 3 watt' && !w1.løst && w2.løst && w2.kort?.tekst === uW.tekst([{ antal: 2 }]), JSON.stringify([w0, w1, w2]));
+  await u.click('#volt .færdig-kort .primær');
+  // (fire batterier er for mange, og lige efter at to er taget ud, er tråden stadig varm)
+  const g0 = await gør('l.spol(2); l.antal(4); l.spol(4); l.glidTil(4); l.spol(5);'), g1 = await gør('l.antal(2); l.spol(5);'), g2 = await gør('l.glidTil(1); l.spol(6);');
+  const g3 = await gør('l.nyTråd(); l.spol(3); l.glidTil(3); l.spol(6);');
+  tjek('udfordring 3: Fire batterier og en tråd, der er ved at køle af, tæller ikke. Smelter tråden, går den videre med en ny, og 3 ohm løser den. Så er alle tre klaret',
+    /^Højst to/.test(g0.status) && !g0.løst && /^Tråden er 510 grader/.test(g1.status) && !g1.løst && g2.t.brudt && /^Tråden smeltede/.test(g2.status) && g3.løst && g3.klaret === 3 && /Alle tre/.test(g3.kort?.stjerne) && await u.locator('#volt .færdig-kort button').count() === 1, JSON.stringify([g0, g1, g2, g3]));
+  await u.click('#volt .færdig-kort .primær');
+  // Linket i kortet: Lampen byttes til varmetråden, og så går turen ind i den
+  await gør('l.forfra(); l.spol(1);');
+  await u.click('[data-volt-kort="gloed"]');
+  await u.click('.hk-link');
+  const ind = await vent(u, () => { atomlabTest.volt.spol(0.1); return atomlabTest.volt.inde().kører; });
+  await gør('l.udIgen(); l.spol(2); l.startUdf("watt"); l.spol(1);');
+  const ryd = await u.evaluate(() => { const l = atomlabTest.volt, ud = []; l.vælgBord('hjem'); ud.push(l.udf().id); l.vælgBord('kreds'); l.spol(2); l.startUdf('ampere'); ud.push(l.udf().id); l.startTur(); ud.push(l.udf().id, document.getElementById('voltUdf').hidden); return ud.join(); });
+  tjek('linket i kortet bytter lampen til varmetråden og går ind i den, og et bordskift eller turen stopper udfordringen', ind && ryd === ',ampere,,true', JSON.stringify([ind, ryd]));
+  await u.close();
+  const ude = [];
+  for (const [w, h] of [[844, 390], [390, 844]]) {
+    const { side: t } = await åbn({ ...TELEFON, viewport: { width: w, height: h } }, { tur: false });
+    for (const [id, kode] of [['ampere', 'l.spol(1); l.glidTil(6); l.spol(5);'], ['watt', 'l.spol(1); l.glidTil(3); l.spol(4);'], ['gloed', 'l.spol(1); l.glidTil(3.5); l.spol(4);']]) {
+      await t.evaluate(([i, k]) => { const l = atomlabTest.volt; l.startUdf(i); new Function('l', k)(l); }, [id, kode]);
+      await stille(t);
+      const bund = await t.evaluate(() => document.getElementById('voltUdf').getBoundingClientRect().bottom), m = await mærker(t);
+      if (!fri(m) || m.length < 4 || m.some((x) => x.r[1] < bund)) ude.push([w, id, bund, m]);
+    }
+    await t.close();
+  }
+  tjek('på telefonen, på langs og på højkant, står alle mærker frit under opgaven', !ude.length, JSON.stringify(ude).slice(0, 900));
+}
+
 async function nødløsning() {
   // (den langsomme først og alene: Efter 6 sekunder kommer de simple former)
   const { side: la, giv } = await åbn(PC, { langsom: '**/billeder/volt/bord.glb', tur: false });
@@ -372,7 +423,7 @@ async function udenElkedel() {
 
 const kør = (dele) => Promise.all(Object.entries(dele).map(([navn, f]) => f().catch((e) => tjek(`${navn} kørte til ende`, false, e.message.slice(0, 700)))));
 await kør({ pc, telefon, nødløsning });
-await kør({ udenElkedel, derhjemme, smelter }); // (for sig, så der højst er fire sider i gang)
+await kør({ udenElkedel, derhjemme, smelter, udfordringer }); // (for sig, så der højst er fire sider i gang)
 tjek('ingen fejl i konsollen', fejl.length === 0, [...new Set(fejl)].join('\n').slice(0, 1500));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

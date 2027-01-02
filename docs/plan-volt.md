@@ -12,8 +12,8 @@
 | **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-3b.md)) |
 | **4a. De to borde** | "Kredsløbet" og "Derhjemme" med elkedel, spilcomputer og oplader, og "sluk" | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4.md)) |
 | **4b. Kortslutningen** | Tråden, der smelter over, advarslen, to kort og ordet i Ordbogen | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4b.md)) |
-| **4c. Udfordringerne** | Tre udfordringer med ★ | Næste ([prompten](prompt-volt-4c.md)) |
-| **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | |
+| **4c. Udfordringerne** | Tre udfordringer med ★ | Lavet 2. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4c.md)) |
+| **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | Kræver jeres go ([prompten](prompt-volt-5.md)) |
 
 ## Valg i PR 1 (valgt af sessionerne, 1-7 godkendt af orkestratoren, kan ændres af jer)
 1. **Opstillingen er symmetrisk** i stedet for røret til venstre og lampen til højre: røret forrest, lampen bagest i midten og en ring på hver side af lampen. Så fylder scenen mindre i bredden på telefonen, man ser "før" og "efter" på hver sin side i trin 2, og lyset kommer bagfra, så træ, glas og messing får glans.
@@ -80,6 +80,17 @@
 **Blender:** Computeren, skærmen, tastaturet, stikdåsen, opladeren, telefonen og deres skygger på bordet. **Koden:** spillet, blæsernes lys og telefonens batteri, fordi de følger strømmen.
 
 **Wow-runden (1. januar 2027):** Wow'et er, når den røde knap går fra én cyklist til 4 eller 20, og blæserne og spillet tænder i mørket. Ændret: Gløden fra blæserne og telefonen var så kraftig, at man hverken kunne se bladene eller procenterne, så den er næsten halveret, og lampen lyser mere på den slukkede ting.
+
+## Valg i PR 4c (valgt af sessionen, kan ændres af jer)
+1. **Kortet regner med de tal, man selv fandt** ("6 : 6 = 1 og 4,5 : 4,5 = 1"), og i nr. 2 er der en tekst til hver af de tre løsninger.
+2. **Et tal tæller først, når alt har været i ro i et halvt sekund.** Ellers kunne man løse en opgave ved at trække klemmen forbi det rigtige sted, eller mens tråden stadig er varm efter et batteri, der er taget ud.
+3. **"Den skal over 600"** står efter trådens temperatur. Ved 3,5 ohm er den 590 grader og gløder ganske svagt, så uden tallet kunne man tro, at opgaven var løst.
+4. **Smelter tråden,** siger opgaven "Tråden smeltede. Sæt en ny i", og den går videre.
+5. **"Forfra" under en udfordring** stiller udfordringen op igen. Et andet bord eller turen stopper den.
+6. **★ i kortet tæller** ("★ 2 af 3 udfordringer klaret"). Menuen viser stadig kun turen.
+7. **Den gule ring om et batteri er væk under en udfordring,** for i nr. 3 ville den lokke til et tredje batteri.
+
+**Koden, ikke Blender:** Der er ingen nye former.
 
 ## Valg i PR 4b (valgt af sessionen, kan ændres af jer)
 *Udfordringerne blev til PR 4c, fordi sessionen nåede grænsen for tokens.*

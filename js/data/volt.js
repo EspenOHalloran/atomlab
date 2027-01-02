@@ -113,6 +113,7 @@ export const KORT = [
     id: 'gloed',
     spørgsmål: 'Hvorfor gløder varmetråden, men ikke ledningen?',
     svar: 'I ledningen ligger kobberets atomer i orden, så elektronerne kommer let igennem. I varmetråden støder de ind i atomer hele tiden, og så ryster atomerne mere og mere. Det er varme, og er tråden over ca. 500 grader, kan man se den gløde rødt i mørke.',
+    kig: 'Kig ind i tråden ›', // (linket i kortet, js/volt.js)
   },
   {
     id: 'ohm',
@@ -135,6 +136,34 @@ export const KORT_HJEM = [
     svar: 'Det er 1.000 watt i en time, altså ti cyklister, der træder i en time. En familie i et hus bruger typisk ca. 4.500 kilowatt-timer om året. Så skulle fem cyklister træde dag og nat hele året.',
   },
 ];
+
+// De tre udfordringer ved kredsløbet (folden til venstre, samme slags som i js/data/strom.js). Varmetråden sidder i, og der er antal batterier og
+// ohm fra start. opgave står øverst i scenen. nøgle er navnet i js/fremgang.js
+const komma = (x) => String(x).replace('.', ',');
+export const UDFORDRINGER = [
+  {
+    id: 'ampere', nøgle: 'v-ampere', navn: '1 ampere på to måder', opgave: 'Lav 1 ampere på to måder', antal: 4, ohm: 12, ampere: 1, slør: 0.05, måder: 2,
+    titel: '1 ampere på to måder',
+    // fundet: de to måder, man selv fandt: [{ antal, ohm }]
+    tekst: (fundet) => `Volt delt med ohm er ampere, og du fandt ${fundet.map((f) => `${komma(volt(f.antal))}\u00a0:\u00a0${komma(f.ohm)}\u00a0=\u00a01`).join(' og ')}. Skubber batterierne mindre, skal tråden også bremse mindre.`,
+  },
+  {
+    id: 'watt', nøgle: 'v-watt', navn: 'Fire gange så mange watt', opgave: 'Få fire gange så mange watt: fra 1,5 til 6', antal: 2, ohm: 6, watt: 6, slør: 0.3, firkant: true,
+    titel: 'Fire gange så mange watt',
+    tekst: ([{ antal }]) => ({
+      4: 'Dobbelt så mange volt gav også dobbelt så mange ampere, og 2 gange 2 er 4.',
+      3: 'Volt gange ampere er watt: 4,5 gange 1,3 er næsten 6. Et batteri mere og en kortere tråd hjalp hinanden.',
+      2: 'En fjerdedel så lang tråd bremser en fjerdedel så meget. Så løb der fire gange så mange ampere med de samme volt.',
+    })[antal],
+  },
+  {
+    id: 'gloed', nøgle: 'v-gloed', navn: 'Glød med to batterier', opgave: 'Få tråden til at gløde med kun to batterier', antal: 2, ohm: 12, grader: 600, højst: 2,
+    titel: 'Tråden gløder',
+    tekst: () => 'En kort tråd bremser mindre, så der løber flere ampere. Og varmen er samlet på et kort stykke i stedet for at være spredt ud.',
+  },
+];
+// Trådens temperatur i grader, når den er blevet så varm, som den kan, med så mange ampere (12 ohm er 15 cm)
+export const trådGrader = (ampere) => trådKelvin((ampere * ampere * OHM.fuld) / 15) - 273;
 
 export const MERE = [
   'Én kugle i ledningen er en milliard milliarder elektroner. Ved 1 ampere kommer der lidt over seks kugler forbi hvert sekund.',
