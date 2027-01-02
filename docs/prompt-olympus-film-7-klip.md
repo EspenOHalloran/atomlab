@@ -1,6 +1,6 @@
 # Prompt: Olympus Mons-filmen, session 7: de to nye klip og den længere film
 
-*Skrevet 2. januar 2027 efter prøvebillederne. **Brugerens go til begge klip: "Lav begge klip" (2. januar 2027).** Punkt 5 (kortet og de korte ord) er ikke besvaret endnu, så spørg orkestratoren først. Starter, når Yderst ude U1 er merget (samme spor). crf 21 er valgt af orkestratoren 2. januar 2027 efter anbefalingen, kan ændres af jer. Se "Session 6" i [planen](plan-olympus-film.md). **Model: Opus. Effort: high.***
+*Skrevet 2. januar 2027 efter prøvebillederne. **Brugerens go til begge klip: "Lav begge klip" (2. januar 2027).** **Punkt 5 er også godkendt: "Ja til kort og ord" (2. januar 2027)**, altså kortet og de korte ord i ca. 3 sekunder efter hvert klipskift og forklaringerne på et kort efter filmen. Starter, når Yderst ude U1 er merget (samme spor). crf 21 er valgt af orkestratoren 2. januar 2027 efter anbefalingen, kan ændres af jer. Se "Session 6" i [planen](plan-olympus-film.md). **Model: Opus. Effort: high.***
 
 **Spor:** Solsystemet og Kosmos (kun én session ad gangen). **Gren:** `claude/olympus-film-7` fra `origin/main` (hent kun grene ved navn). Chatten hedder "Solsystemet · Olympus-filmen 7: de nye klip".
 
