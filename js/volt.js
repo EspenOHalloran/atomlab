@@ -920,7 +920,7 @@ const DEL = {
       }),
       mærke: 'Det samme',
       færdig: () => Boolean(nået) && nået.ur > 2.2,
-      visMig: () => trykRing('efter'),
+      visMig: () => { if (!nået) trykRing('efter'); }, // (er ringen lige tændt, må et hurtigt "Næste ›" ikke slukke den igen)
     },
     ohm: {
       start: () => trinStart('ohm', () => {

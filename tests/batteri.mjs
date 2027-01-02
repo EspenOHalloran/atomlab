@@ -373,12 +373,25 @@ await page.context().close();
 // hullet (pasBatteri), skiltene vokser på små skærme, og "Næste skridt" med grafen dækker ikke kassen
 {
   const mål = {};
+  // Kameraet er færdigt: intet fokus eller zoom, og batteriet står samme sted i fire tegnede billeder i træk. Åbningen zoomer i
+  // ca. 8 billeder, så under belastning (4 billeder/s) tog den 2,4 s, og en fast pause på 1,5 s målte midt i den (2. januar 2027)
+  const kameraRo = (p) => p.evaluate(async () => {
+    const { verden, fokusKører } = await import('/js/scene3d.js');
+    let ens = 0, før = '';
+    for (const t0 = performance.now(); ens < 4 && performance.now() - t0 < 30000;) {
+      await new Promise(requestAnimationFrame);
+      const m = atomlabTest.batteri.plads(), nu = JSON.stringify([m.kasse, m.hul, m.skrift]);
+      ens = !fokusKører() && verden.målAfstand == null && nu === før ? ens + 1 : 0;
+      før = nu;
+    }
+    if (ens < 4) console.error('kameraet blev ikke færdigt', før);
+  });
   for (const [navn, w, h] of [['pc', 1280, 800], ['tablet-langs', 1024, 768], ['tablet-hoejkant', 768, 1024], ['tlf-langs', 844, 390], ['tlf-hoejkant', 390, 844]]) {
     const p = await (await b.newContext({ viewport: { width: w, height: h }, hasTouch: navn !== 'pc', isMobile: navn !== 'pc' })).newPage();
     p.on('pageerror', (e) => fejl.push(`${navn} pageerror: ${e.message}`));
     await p.goto(`${ADRESSE}/?test#batteri`, { waitUntil: 'commit' });
     await p.waitForFunction(() => window.atomlabTest?.batteri && atomlabTest.batteri.blender()?.klar !== false && document.querySelector('#batteri:not(.skjult)'), null, { timeout: 120000, polling: 250 });
-    await p.waitForTimeout(1500); // (kameraet zoomer på plads)
+    await kameraRo(p); // (kameraet zoomer på plads)
     const hvile = await p.evaluate(() => atomlabTest.batteri.plads());
     // Ladet op, og så lampen på Hurtig, til grafen står i "Næste skridt"
     await p.click('#batteri [data-batteri-tilstand="oplad"]');
@@ -386,7 +399,7 @@ await page.context().close();
     await p.click('#batteri [data-batteri-fart="2"]');
     await p.click('#batteri [data-batteri-tilstand="aflad"]');
     await p.evaluate(() => atomlabTest.batteri.kør(3));
-    await p.waitForTimeout(500);
+    await kameraRo(p);
     const aflad = await p.evaluate(() => ({ ...atomlabTest.batteri.plads(), graf: atomlabTest.batteri.info().grafVist, visMig: !document.getElementById('batteriVisMig').hidden && document.getElementById('batteriVisMig').offsetParent !== null, farver: document.querySelector('.batteri-farver').getBoundingClientRect().top }));
     const inde = (m) => m.kasse[0] >= m.hul[0] - 1 && m.kasse[2] <= m.hul[2] + 1 && m.ledningTop >= m.hul[1] - 1 && m.kasse[3] <= m.hul[3] + 1;
     mål[navn] = { hvile, aflad, inde: inde(hvile) && inde(aflad) };
@@ -399,7 +412,7 @@ await page.context().close();
       await p.click('#batteri .panel-fane.venstre');
       // Tabletten drejes: batteriet passes ind i det nye hul
       await p.setViewportSize({ width: 768, height: 1024 });
-      await p.waitForTimeout(1500);
+      await kameraRo(p);
       mål.drejet = await p.evaluate(() => atomlabTest.batteri.plads());
     }
     await p.context().close();
@@ -422,7 +435,7 @@ await page.context().close();
     for (let trin = 0; trin < 2; trin++) {
       await p.evaluate(() => document.querySelector('.forløb-linje .fl-næste').click()); // ("Næste ›" viser handlingen)
       for (let i = 0; i < 30 && !(await p.evaluate(() => document.querySelector('.forløb-linje').dataset.fase === 'så')); i++) { await p.evaluate(() => atomlabTest.batteri.kør(1)); await p.waitForTimeout(150); }
-      await p.waitForTimeout(1500);
+      await kameraRo(p);
       rum.push(await se());
       await p.evaluate(() => document.querySelector('.forløb-linje .fl-næste').click());
       await p.waitForTimeout(800);

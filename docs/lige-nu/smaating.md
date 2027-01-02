@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (testen `opdagelser`).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (fem ustabile tests).*
 
-**Senest lavet (2. januar 2027): Testen `opdagelser` og trykket på et gæt** (valgt af orkestratoren). Testen trak i kikkertens ring i Galileis trin 1, før himlen var tegnet, så turen aldrig nåede gættet i trin 2. Testen venter nu på himlen (også i Newtons tur). Programmet havde en lille fejl samme sted: Et tryk, før himlen var tegnet, gjorde ringen væk. Den er rettet, men man møder den næsten aldrig ([løst](../arkiv/aabne-punkter-dec-2026.md)).
+**Senest lavet (2. januar 2027): Fem ustabile tests** (valgt af orkestratoren, før hele samlingen til version 1). `opdagelser-2`, `reaktor`, `batteri`, `isgiganter` og `volt` (pc) er genskabt, og årsagen er fundet til dem alle ([løst](../arkiv/aabne-punkter-dec-2026.md)). Fire var kun testens fejl. I Volt og ampere var der også en rigtig fejl: Trykkede man "Næste ›" lige efter ringen i trin 2, slukkede den igen, og svaret var dækket. Den er rettet. **Ikke løst:** `volt` på telefonen (begge ringe og skilte), som er undersøgt før uden resultat.
 
 **Hakkene, næste:** Jeres måling (punkt W). Er den god, er hakkene færdige.
 

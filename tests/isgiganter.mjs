@@ -302,6 +302,8 @@ async function triton() {
   await s.screenshot({ path: `${UD}/neptun-triton.png` });
   await fm(() => atomlabTest.solsystem.trykPå('Neptun i 1989'));
   await venteKontakt('', 'år1989', 0);
+  // Gejserne sættes før toningen i hvert billede, så de er ét billede bagefter: Læs dem, når to billeder mere er tegnet
+  await fm(() => new Promise((f) => { requestAnimationFrame(() => requestAnimationFrame(() => f())); }));
   tjek('gejserne ses kun med "Neptun i 1989" (ingen ved, om der er gejsere nu)', !(await F('gejsere')).ses);
   await fm(() => atomlabTest.solsystem.gåTil('neptun'));
   await F('hop');

@@ -186,10 +186,17 @@ const ret = await page.evaluate(async () => {
     if (skilte.some((s) => { const z = rekt(s); return a[0] < z[2] && z[0] < a[2] && a[1] < z[3] && z[1] < a[3]; })) rører++;
   }
   t.tilstand('kæde');
+  // Lampen skal stå ved en spaltning i kæden. Kæden går tilfældigt i stå nu og da, og så stod den stadig ved kernen i del 1, 5
+  // foran, og lyste kun 0,4 (2. januar 2027). Så startes kæden igen, som man selv ville gøre (en spaltning sætter lampen 1,1 foran)
+  const vedKæden = () => Math.abs(t.lampe().pos[2] - 1.1) < 0.3;
   let skæv = 0;
   for (const t0 = performance.now(); performance.now() - t0 < 3000;) {
     await new Promise(requestAnimationFrame);
     skæv = Math.max(skæv, Math.abs(Math.atan2(verden.kamera.position.x, verden.kamera.position.z) * 180 / Math.PI));
+  }
+  for (let i = 0; i < 400 && !vedKæden(); i++) {
+    if (t.kør(0).neutroner === 0) t.start();
+    t.spol(0.05);
   }
   // Skæret: Alle kerner får glimtets farve, og ingen pixel må blive vildt lys eller negativ i én farve (før op til 3.200)
   let brændsel = null, lampe = null;

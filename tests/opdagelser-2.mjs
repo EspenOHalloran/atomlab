@@ -1366,6 +1366,7 @@ for (const [width, height] of [[844, 390], [360, 640]]) {
 {
   const { page, ctx } = await nySide({ viewport: { width: 640, height: 360 }, hasTouch: true, isMobile: true }, '&forloeb=den-urolige-naal#opdagelser');
   await vent(page, () => atomlabTest.opdagelser?.scene?.()?.tilstand?.().trin === 'kreds', null, 20000);
+  await toBilleder(page); // Lærredet er målt. Før det er dets bredde 0, og batteriet står 220 px uden for (2. januar 2027)
   const fri = await page.evaluate(() => atomlabTest.opdagelser.scene().tilstand().fri);
   tjek('Ørsteds tur, trin 1 på 640×360: hele batteriet er inden for siden', fri >= 0, `${fri} px`);
   await ctx.close();
