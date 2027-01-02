@@ -1,4 +1,4 @@
-// Volt og ampere (#volt, docs/plan-volt.md): fysikken og teksterne, turens fem trin med musen og med en finger, at svaret på gættet ikke
+// Volt og ampere (#volt, docs/arkiv/plan-volt.md): fysikken og teksterne, turens fem trin med musen og med en finger, at svaret på gættet ikke
 // kan ses, før man har gættet, slutkortet, laboratoriet med begge borde, bordet med filen holdt tilbage, og at mærkerne står i scenen på telefonen.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { SKUBBET } from '../js/data/forloeb/volt.js';

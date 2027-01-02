@@ -1,4 +1,4 @@
-// Volt og ampere (#volt, docs/drejebog-volt.md og docs/plan-volt.md): første del i verdenen Elektricitet. Turen "Skubbet, bremsen og
+// Volt og ampere (#volt, docs/drejebog-volt.md og docs/arkiv/plan-volt.md): første del i verdenen Elektricitet. Turen "Skubbet, bremsen og
 // watt" (trin 1-4 ved bordet og trin 5 med elkedlen og cyklisterne, js/volt/hjem.js) og et laboratorium med to borde: kredsløbet (med tre udfordringer, UDFORDRINGER i js/data/volt.js) og "Derhjemme" (elkedlen igen,
 // en spilcomputer og en telefonoplader, js/volt/ting.js). Bordet i 3D står i js/volt/bord.js (de faste former fra
 // Blender i js/volt/bord-blender.js, varmetråden i js/volt/traad.js, firkanten i js/volt/firkant.js, turen ind i ledningen i js/volt/inde.js og

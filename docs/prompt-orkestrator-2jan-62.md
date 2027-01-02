@@ -18,7 +18,7 @@ Navngiv chatten "Orkestrator (62)". Læs [prompt-orkestrator.md](prompt-orkestra
 - **Volt 4a** (#1269, #1270): bordet "Derhjemme" med oplader, spilcomputer, elkedel og sluk. **Volt 4b** (#1271): kortslutningen, to kort og ordet i Ordbogen.
 - **Batteriet** (#1272): skiltene om køen kan læses på telefonen.
 - **Under isen** (#1273, #1275): Cassinis og Galileos lamper giver ikke nye shadere midt i turen mere. Længste pause ca. 320-340 → 120-130 ms i testbrowseren.
-- **Volt 4c** (#1277): de tre udfordringer i laboratoriet. Kun PR 5 mangler i Volt ([prompten](prompt-volt-5.md)).
+- **Volt 4c** (#1277): de tre udfordringer i laboratoriet. Kun PR 5 mangler i Volt ([prompten](arkiv/prompt-volt-5.md)).
 - **Filmen over Olympus Mons** (#1274 og #1278): hele filmen, 45 sekunder, med undertekster og knappen "Se filmen" ved Olympus Mons på Mars. 33,6 MB i 1080p og 16,9 MB til touch. Lyden mangler. Ingen session har set den i bevægelse. Brugeren har fået filmen som fil i chatten hos (61).
 - **Hele testsamlingen** er kørt to gange i nat: 119 af 120 (Volt 4c, `opdagelser`) og 121 af 121 (filmen, tre af dem først efter en genkørsel alene). Den skal stadig køres søndag til sidst.
 - **Ikke prøvet på en rigtig tablet eller telefon:** det hele.
