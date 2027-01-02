@@ -30,11 +30,13 @@ Der er automatiske tests i [tests/](tests/README.md). De kører med `node tests/
 ## Lavet med
 - Ren HTML, CSS og JavaScript uden byggetrin
 - [Three.js](https://threejs.org) 0.186.1 (MIT-licens, ligger i `lib/three/`)
-- Billeder af Jorden og Månen fra NASA (Blue Marble, Black Marble og Lunar Reconnaissance Orbiter, public domain). Se [billeder/solsystem/KILDER.md](billeder/solsystem/KILDER.md)
-- Mælkevejen fra NASA's Deep Star Maps (Gaia) og stjernerne fra ESA's Hipparcos-katalog (Credit: ESA, CC BY-NC 3.0 IGO, ikke til kommerciel brug). Se [billeder/himmel/KILDER.md](billeder/himmel/KILDER.md)
-- Kortet over land og hav er lavet med [global-land-mask](https://github.com/toddkarin/global-land-mask) (MIT-licens) ud fra data fra NOAA
+- Billeder, kort og 3D-modeller af planeterne og månerne, mest fra NASA, USGS og ESA. Himlen er fra NASA's Deep Star Maps (Gaia) og ESA's Hipparcos-katalog
+- Musik fra Musopen, frie skrifter (Open Font License) og sider fra gamle bøger hos bl.a. Smithsonian Libraries og Bibliothèque nationale de France
+- Former og lys fra Blender, lavet til AtomLab
+
+**Kilder og licenser** til det, der kommer fra andre: [LICENSE](LICENSE) har overblikket, og detaljerne for hver fil står i `KILDER.md` i mapperne: [solsystemet](billeder/solsystem/KILDER.md), [himlen](billeder/himmel/KILDER.md), [Biblioteket](billeder/biblioteket/KILDER.md), [data](js/data/KILDER.md), [skrifterne](fonts/KILDER.md) og [musikken](lyd/introtur/KILDER.md).
 
 ## Ophavsret
 © 2026 Espen O'Halloran. Alle rettigheder forbeholdes.
 
-Du må gerne bruge AtomLab i undervisningen og dele linket. Three.js, landkortet, NASA's billeder og stjernerne på himlen (Hipparcos, Credit: ESA, CC BY-NC 3.0 IGO) har deres egne licenser. Se [LICENSE](LICENSE).
+Du må gerne bruge AtomLab i undervisningen og dele linket. Det, der kommer fra andre, har sine egne licenser, og noget af det må kun bruges ikke-kommercielt (fx stjernerne på himlen: Hipparcos, Credit: ESA, CC BY-NC 3.0 IGO). Se [LICENSE](LICENSE).

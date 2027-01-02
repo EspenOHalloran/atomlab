@@ -30,7 +30,7 @@ export const CITATER = {
     tekst: 'Nitrogenet i vores DNA, calciummet i vores tænder, jernet i vores blod og carbonatomerne i vores æbletærter blev lavet inde i stjerner, der styrtede sammen. Vi er lavet af stjernestof.',
     person: 'Carl Sagan',
     kilde: 'Cosmos, 1980',
-    original: 'The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of star-stuff.',
+    original: 'The nitrogen in our DNA, the calcium in our teeth, the iron in our blood, the carbon in our apple pies were made in the interiors of collapsing stars. We are made of starstuff.',
   },
   saganÆbletærte: {
     tekst: 'Hvis du vil bage en æbletærte helt fra bunden, må du først opfinde universet.',
@@ -56,7 +56,7 @@ export const CITATER = {
     tekst: 'Det fulgte af den specielle relativitetsteori, at masse og energi blot er forskellige udtryk for den samme ting.',
     person: 'Albert Einstein',
     kilde: 'Filmen "Atomic Physics", 1948',
-    original: 'It followed from the special theory of relativity that mass and energy are both but different manifestations of the same thing.',
+    original: 'It followed from the special theory of relativity that mass and energy are both but different manifestations of the same thing …',
     // Passer med s. 641 (Annalen der Physik 18, 1905): "Die Masse eines Körpers ist ein Maß für dessen Energieinhalt"
     // (Einstein E5, 22. november 2026). Knappen åbner bogen ved opslaget "1905: Energien"
     bog: { id: 'einstein:energien', tekst: 'Læs, hvor han skrev det første gang (1905)' },
@@ -79,8 +79,8 @@ export const CITATER = {
   faraday: {
     tekst: 'Intet er for vidunderligt til at være sandt, hvis det stemmer med naturens love.',
     person: 'Michael Faraday',
-    kilde: 'Laboratoriedagbog, 1849',
-    original: 'Nothing is too wonderful to be true, if it be consistent with the laws of nature.',
+    kilde: 'Laboratoriedagbog, 1849 (forkortet)',
+    original: 'Nothing is too wonderful to be true, if it be consistent with the laws of nature …',
     kommentar: 'Faraday indførte ordene ion, elektrode, anode, katode og elektrolyt, som vi stadig bruger om batterier. Nogle af dem fandt han på sammen med William Whewell.',
     gaa: ['strom:spole', 'Prøv hans forsøg med en magnet og en spole'],
   },
@@ -100,14 +100,14 @@ export const CITATER = {
   wheeler: {
     tekst: 'Rumtiden fortæller stoffet, hvordan det skal bevæge sig. Stoffet fortæller rumtiden, hvordan den skal krumme.',
     person: 'John Archibald Wheeler',
-    kilde: 'Geons, Black Holes, and Quantum Foam, 1998',
+    kilde: 'Geons, Black Holes, and Quantum Foam, 1998 (skrevet med Kenneth Ford)',
     original: 'Spacetime tells matter how to move; matter tells spacetime how to curve.',
     kommentar: 'Wheeler var også den, der gjorde navnet "sort hul" kendt.',
   },
   saganKosmos: {
     tekst: 'Kosmos er også i os. Vi er lavet af stjernestof. Vi er en måde, kosmos kan lære sig selv at kende på.',
     person: 'Carl Sagan',
-    kilde: 'Cosmos, 1980',
+    kilde: 'Cosmos (tv-serien), 1980',
     original: 'The cosmos is also within us. We\'re made of star-stuff. We are a way for the cosmos to know itself.',
   },
   saganScene: {
@@ -121,22 +121,23 @@ export const CITATER = {
     tekst: 'Naturen bruger kun de længste tråde til at væve sine mønstre, så hvert lille stykke af hendes stof viser, hvordan hele tæppet er bygget op.',
     person: 'Richard Feynman',
     kilde: 'The Character of Physical Law, 1965',
-    original: 'Nature uses only the longest threads to weave her patterns, so that each small piece of her fabric reveals the organization of the entire tapestry.',
+    original: 'Nature uses only the longest threads to weave her patterns, so each small piece of her fabric reveals the organization of the entire tapestry.',
     kommentar: 'De samme naturlove gælder overalt. Tyngdekraften, der får et æble til at falde, styrer også planeter, stjerner og sorte huller.',
   },
   curie: {
     tekst: 'Man lægger aldrig mærke til det, der er gjort. Man kan kun se det, der mangler at blive gjort.',
     person: 'Marie Curie',
-    // Datoen og modtageren står i Eve Curies bog om sin mor (1937). Originalen er ikke slået op, og brevet er nok på polsk (C8)
-    kilde: 'Brev til sin bror, 1894',
-    original: 'One never notices what has been done; one can only see what remains to be done.',
+    // 18. marts 1894, i Eve Curies bog om sin mor (Madame Curie, 1937, engelsk ved Vincent Sheean, læst på archive.org 2. januar 2027).
+    // Udeladt til sidst: "and if one didn't like the work it would be very discouraging". Brevet er nok på polsk (C8)
+    kilde: 'Brev til sin bror, 1894 (forkortet)',
+    original: 'One never notices what has been done; one can only see what remains to be done …',
     oversat: 'et andet sprog',
     bog: { id: 'curie', tekst: 'Læs Curies bog' }, // Videnskabsfolkene C8
   },
   carrington: {
     tekst: 'Inde i den store nordlige gruppe af solpletter brød to pletter af meget stærkt, hvidt lys pludselig frem.',
     person: 'Richard Carrington',
-    kilde: 'Monthly Notices of the Royal Astronomical Society, 1859',
+    kilde: 'Monthly Notices of the Royal Astronomical Society, 1859 (forkortet)',
     original: '… within the area of the great north group (the size of which had previously excited general remark), two patches of intensely bright and white light broke out …',
     kommentar: 'Det var det første solglimt, nogen har beskrevet (1. september 1859). Dagen efter ramte solstormen Jorden: Der var nordlys helt ned til Caribien, og telegraflinjer slog gnister.',
   },
@@ -199,14 +200,14 @@ export const CITATER = {
     tekst: 'Jeg har selv en mistanke om, at universet ikke bare er mærkeligere, end vi tror, men mærkeligere, end vi kan forestille os.',
     person: 'J.B.S. Haldane',
     kilde: 'Possible Worlds and Other Essays, 1927',
-    original: 'Now my own suspicion is that the universe is not only queerer than we suppose, but queerer than we can suppose.',
+    original: 'Now, my own suspicion is that the universe is not only queerer than we suppose, but queerer than we can suppose.',
     kommentar: 'Ormehuller er en mulighed i Einsteins ligninger, men ingen ved, om de findes.',
   },
   meitnerFrisch: {
-    tekst: 'Det ser derfor ud til, at urankernen kun er lidt stabil i formen og efter at have fanget en neutron kan dele sig i to kerner af nogenlunde samme størrelse.',
+    tekst: 'Det virker derfor muligt, at urankernen kun er lidt stabil i formen og efter at have fanget en neutron kan dele sig i to kerner af nogenlunde samme størrelse.',
     person: 'Lise Meitner og Otto Frisch',
     kilde: 'Nature, 1939',
-    original: 'It seems therefore possible that the uranium nucleus has only small stability of form, and may, after neutron capture, divide itself into two nuclei of roughly equal size.',
+    original: 'It seems therefore possible that the uranium nucleus has only small stability of form, and may, after neutron capture, divide itself into two nuclei of roughly equal size …',
     kommentar: 'Meitner og hendes nevø Otto Frisch forklarede i 1939, hvad Otto Hahn og Fritz Strassmann havde set: Urankernen var blevet delt. Frisch kaldte det fission efter et ord fra biologien. Hahn fik Nobelprisen, men Meitner fik den aldrig.',
   },
 };
