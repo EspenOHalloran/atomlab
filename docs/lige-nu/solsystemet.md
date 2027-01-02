@@ -8,6 +8,8 @@
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 
+**Ud af solsystemet (jeres idé og go 2. januar 2027):** Fakta, drejebog og prompter er skrevet ([drejebogen](../drejebog-ud-af-solsystemet.md), én tur i 6 trin, byggetrin U1-U4). Næste: jeres svar på de fem spørgsmål i afsnit 12, så U1 ([prompterne](../prompt-ud-af-solsystemet-byg.md)).
+
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
 **Næste i Årstiderne: jeres prøve** (nr. 74 og nr. 79, tag dem sammen). Haven er ikke målt på Tab A11. Er den for tung, mens man trækker i datoen, er de første skridt færre græstotter (`ANTAL`) og et mindre skyggekort.
