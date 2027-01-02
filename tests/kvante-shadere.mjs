@@ -27,6 +27,17 @@ const fremme = (del) => atomlabTest.kvante[del].synlig();
 
 await p.goto(`${ADRESSE}/?test#kvante`);
 await p.waitForFunction(() => window.atomlabTest?.kvante?.synlig(), null, { polling: 100 });
+// Mælkevejen hentes et par sekunder efter start, og bænken laver sine egne shadere. Begge dele skal være færdige, ellers tælles deres ventetid med
+await p.evaluate(async () => {
+  await (await import('/js/stjernehimmel.js')).hentMælkevej();
+  const { verden } = await import('/js/scene3d.js');
+  let antal = -1, ro = performance.now();
+  while (performance.now() - ro < 1000) {
+    await new Promise((f) => requestAnimationFrame(f));
+    const nu = verden.renderer.info.programs.length + window.langsomHak.length;
+    if (nu !== antal) { antal = nu; ro = performance.now(); }
+  }
+});
 const toner = await hak(vælg, 'toner', fremme);
 const dal = await hak(() => atomlabTest.kvante.toner.sætSky(0.6), 'toner', () => atomlabTest.kvante.toner.synlig());
 const frem = await p.evaluate(() => [atomlabTest.kvante.toner.blender()?.på]);

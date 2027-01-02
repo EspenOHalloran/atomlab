@@ -2,6 +2,16 @@
 
 *Flyttet ordret fra [lige-nu/aabne-punkter.md](../lige-nu/aabne-punkter.md) 26. december 2026. Links er skrevet, som de stod dér. Ældre punkter står i [aabne-punkter-nov-2026.md](aabne-punkter-nov-2026.md).*
 
+## Løst 2. januar 2027 (Småting · Hak i Toner og Bakken)
+*Punkterne er flyttet ordret, med løsningen først.*
+- **Rettet, men ikke målt på tabletten endnu (punkt AA i [Ikke afprøvet](../ikke-afproevet.md)), hakkene i Atomets toner og Gennem bakken:** Lampen og dermed skyggerne blev først tændt, når bordet kom frem, så shaderne på forhånd var forkerte. Målt i testbrowseren med `hak-bevaegelse.mjs` (150 ms pr. shader): Toner fra 9 nye shadere og 1.350 ms ventetid til 2 og 150 ms, "Udforsk selv" fra 6 og 900 ms til 0, Bakken fra 14 og 2.100 ms til 3 og 0 ms. De sidste er skyggens shader (den samme tekst igen, så browseren har den) og Mælkevejens lille shader, som kun laves igen, når man åbner scenen direkte fra et link. Den er ikke rettet. Fra listen, når turene er taget: Toner fra 7 og 1.050 ms til 0, dalen fra 4 og 600 ms til 0, Bakken fra 9 og 1.050 ms til 2 og 0 ms.
+- **Hak, når Atomets toner og Gennem bakken åbnes på tabletten** (jeres målinger 26. december 2026, Mali-G615 MC2, undertrin Skarp): Toner har 11 ryk over 50 ms, de største 293 ms (8 nye shadere) og 250 ms (6 nye shadere, lige efter "Udforsk selv"). Bakken har 6, alle i de første sekunder, det største 442 ms (13 nye shadere, 358 ms). Ikke undersøgt endnu. Ligner batteriets ophold ved åbning.
+- **Løst, `kvante-trappe`:** Testen venter på, at strengen er vist (rettet 28. december 2026). Den bestod igen 2. januar 2027.
+- **`kvante-trappe` ("listen: Atomets toner skifter til strengen og trappen") fejlede én gang sammen med andre og bestod alene** (hele samlingen, "Se introen", 26. december 2026). Ikke undersøgt. (`batteri` samme dag er løst 2. januar 2027, se arkivet.)
+- **`kvante-trappe` igen** ("listen: Atomets toner …", Ordbogen 26. december 2026, sammen med andre, bestod alene): Udskriften viser `toner: false`, så strengens scene var ikke synlig endnu. Testen venter fast 400 ms efter skiftet (linje 68). Vent i stedet på `toner.synlig()` (ikke rettet).
+- **`kvante-trappe` fejlede også igen** i hele samlingen, Liv PR 4, 26. december 2026 (tredje gang, samme grund som ovenfor: `toner: false`).
+- **`kvante-trappe` er rettet** (28. december 2026): Den venter nu på, at strengen er vist, i stedet for 400 ms (de to punkter ovenfor om den er dermed lukket, hvis den ikke fejler igen).
+
 ## Løst 2. januar 2027 (Småting · Se introen uden net)
 *Punkterne er flyttet ordret, med løsningen først.*
 - **Løst, "Se introen" uden net:** Introen hentes nu med den samme funktion som skærmene (`hentMedBjælke` i `js/main.js`): "Henter introen …" efter et sekund, "Introen kunne ikke hentes", man bliver på den skærm, man var på, og adressen ryddes, så et nyt tryk prøver igen. Trykket inde i hjælpen viste først ingenting, fordi dialogen lå oven på beskeden. Dialogerne lukkes nu, når en hentning starter. Fire tjek i `skaermliste` fejler med den gamle kode.
