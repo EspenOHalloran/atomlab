@@ -522,6 +522,7 @@ export default {
       if (u) {
         u.uDag.value = dagFraEpoke(dato);
         u.uFront.value = front;
+        u.uGlimt.value = tæthed ** 1.5;
         u.uD0.value = afstandForBoks(52, 37) * K0;
         u.uPx.value = verden.renderer.getPixelRatio() * THREE.MathUtils.clamp(innerHeight / 720, 1, 1.5); // (lidt større på en stor skærm)
         u.uTid.value = tidNu;

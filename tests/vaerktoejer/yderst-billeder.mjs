@@ -15,7 +15,7 @@ if (!trin.startsWith('overblik')) { await kør(`window.atomlabTest.solsystem.væ
 if (process.env.FOLD) await kør(`document.querySelectorAll('#solsystem .fold-venstre, #solsystem .fold-højre').forEach((k) => k.click())`);
 let n = 0;
 for (const t of trin.split(',')) {
-  if (t.startsWith('ud')) { await kør(`${F}.hop()`); await kør(`${F}.gå('yderst'); ${F}.spol(${Number(t.slice(2))})`); }
+  if (t.startsWith('ud')) { await kør(`${F}.hop()`); await kør(`(() => { const t = ${F}, r = requestAnimationFrame; t.gå('yderst'); t.spol(${Number(t.slice(2))}); r(() => { window.requestAnimationFrame = () => 0; }); })()`); } // (billedet fryses: kun ét ud-trin, og det sidste)
   else if (t === 'ukendt') { await kør(`[...document.querySelectorAll('#solsystemStyr button, #solsystemStyr [role=switch], #solsystemStyr label')].find((k) => /ikke kender/.test(k.textContent)).click()`); await kør(`${F}.spol(3)`); }
   else if (t === 'tilbage') { await kør(`window.atomlabTest.solsystem.vælg('overblik')`); await s.waitForTimeout(1200); await s.screenshot({ path: `${ud}/${str}-${n}-undervejs.png` }); await s.waitForTimeout(6000); }
   else if (t.startsWith('år')) await kør(`${F}.sætDato(Date.UTC(${t.slice(2)}, 5, 1))`);
