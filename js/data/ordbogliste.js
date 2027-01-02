@@ -52,11 +52,13 @@ export const LINKS = {
   diffusion: { hvorfor: 'batterisag' },
   'indre-modstand': { hvorfor: 'batterisag' },
   spaending: { hvorfor: 'batterisag' },
+  sorthul: { hvorfor: 'sorthul', gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
+  negativmasse: { hvorfor: 'moerktAnti' },
   horisont: { gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
   singularitet: { gaa: ['gaader:sorthul', 'Gåden: Hvad er der inde i et sort hul?'] },
-  antistof: { gaa: ['gaader:antistof', 'Gåden: Hvor blev antistoffet af?'] },
-  moerktstof: { gaa: ['gaader:moerktstof', 'Gåden: Hvad er mørkt stof?'] },
-  moerkenergi: { gaa: ['gaader:moerkenergi', 'Gåden: Hvorfor udvider Universet sig hurtigere og hurtigere?'] },
+  antistof: { hvorfor: 'moerktAnti', gaa: ['gaader:antistof', 'Gåden: Hvor blev antistoffet af?'] },
+  moerktstof: { hvorfor: 'moerktAnti', gaa: ['gaader:moerktstof', 'Gåden: Hvad er mørkt stof?'] },
+  moerkenergi: { hvorfor: 'moerktAnti', gaa: ['gaader:moerkenergi', 'Gåden: Hvorfor udvider Universet sig hurtigere og hurtigere?'] },
   sigma: { hvorfor: 'opdaget' },
   fotonring: { gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
   doppler: { gaa: ['kosmos:sorthul', 'Kosmos: Sort hul'] },
@@ -109,7 +111,7 @@ export function søgOrd(tekst) {
   const q = tekst.trim().toLowerCase();
   if (!q) return ORDNE;
   const iNavn = ORDNE.filter((o) => o.ord.toLowerCase().includes(q) || o.former.some((f) => f.includes(q)));
-  const iTekst = ORDNE.filter((o) => !iNavn.includes(o) && [o.tekst, ...(o.mere ?? []).flat()].join(' ').toLowerCase().includes(q));
+  const iTekst = ORDNE.filter((o) => !iNavn.includes(o) && [o.tekst, o.ikke ?? '', ...(o.mere ?? []).flat()].join(' ').toLowerCase().includes(q));
   return [...iNavn, ...iTekst];
 }
 

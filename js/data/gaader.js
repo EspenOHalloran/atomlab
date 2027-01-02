@@ -255,6 +255,7 @@ export const GÅDER = [
         svar: 'Næsten alt, man har fundet i universet, er stof. Var der lige så meget antistof, ville grænserne mellem dem lyse af stråling, og det ser man ingen steder.',
         // Ca. 6 · 10⁻¹⁰ kernepartikler pr. lyspartikel (Planck, via Wikipedia "Big Bang nucleosynthesis"): en størrelsesorden
         så: 'Stof og antistof bliver til stråling, når de mødes, og næsten alt blev udslettet. Men for hver milliard par var der ca. én partikel stof i overskud, og det er den rest, stjernerne og du er lavet af.',
+        hvorfor: 'moerktAnti', // Mørkt stof MS1: forskellen på antistof, mørkt stof og mørk energi
       },
       {
         overskrift: 'Hvad ved vi ikke?',
@@ -440,6 +441,7 @@ export const GÅDER = [
         svar: 'Næsten alle forskere tror, at noget usynligt holder på dem. Et lille mindretal tror, at tyngdekraften er anderledes langt ude, men så er andre målinger svære at forklare.',
         // Planck 2018: Ω_c h² = 0,120 og Ω_b h² = 0,0224, altså 5,4 gange så meget. Bullet-hoben: Clowe m.fl. 2006.
         så: 'Der er ca. fem gange så meget usynligt stof som almindeligt stof, og det kaldes mørkt stof. Man kan se, hvor det er, fordi dets tyngdekraft bøjer lyset fra galakser bagved.',
+        hvorfor: 'moerktAnti',
       },
       {
         overskrift: 'Hvad ved vi ikke?',
@@ -789,6 +791,7 @@ export const GÅDER = [
         gør: 'Tryk »Slip dem løs« i billedet, og se, hvad alle regnede med.',
         svar: 'Men farten stiger. Det opdagede to hold forskere i 1998, og det kom helt bag på dem.', // nr. 1 og 4
         så: 'De målte på eksploderende stjerner, der lyser næsten lige stærkt, og de fjerne så svagere ud end ventet, så de var længere væk. Det, der får farten til at stige, kaldes mørk energi.', // nr. 2-3
+        hvorfor: 'moerktAnti', // svarer også på »Er det det samme som mørkt stof?«, der før stod i nørd
       },
       {
         overskrift: 'Hvad ved vi ikke?',
@@ -823,7 +826,6 @@ export const GÅDER = [
       <p><b>Bremsede det aldrig?</b> Jo. I de første ca. 8 milliarder år lå stoffet tættere, og tyngdekraften vandt. For ca. 5-6 milliarder år siden var stoffet blevet så tyndt, at den mørke energi tog over.</p>
       <p><b>Hvor hurtigt?</b> En galakse fjerner sig ca. 20 km i sekundet for hver million lysår, den er væk.</p>
       <p><b>Vokser jeg så også?</b> Nej. Atomer, du, Jorden og Mælkevejen holdes sammen og vokser ikke. Det gør rummet mellem galaksehobene.</p>
-      <p><b>Er det det samme som mørkt stof?</b> Nej. Mørkt stof trækker i galakserne og holder sammen på dem. Mørk energi får afstandene mellem dem til at vokse hurtigere.</p>
       <p><b>Sporet i tal:</b> I 2025 fik DESI 2,8-4,2 sigma, alt efter hvilke supernovaer man regnede med. Da supernovaerne blev målt bedre, faldt 4,2 til 3,2, og i 2026 ligger det på ca. 2,7-3,3. Fysikerne siger først »opdaget« ved 5.</p>
       <p><b>Einsteins konstant:</b> I 1917 satte Einstein et ekstra led i sin ligning for at få et univers, der stod stille, og droppede det igen. Leddet passer på en mørk energi, der altid er lige stærk. Men regner man rummets energi ud med kvantefysikken, bliver den alt for stor, omkring 10¹²⁰ gange.</p>
       <p><b>Er alle enige?</b> Næsten. Nogle få forskere mener, at supernovaerne skal rettes for stjernernes alder, og at farten så måske ikke stiger lige nu. Et andet hold regnede efter i januar 2026 og fandt, at stjernernes alder næsten ikke ændrer noget. Baggrundsstrålingen og galaksernes mønster peger også på mørk energi.</p>`,

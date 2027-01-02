@@ -35,11 +35,12 @@ const sektion = (id) => { const i = html.indexOf(`<section id="${id}"`); return 
 // Lys og farver skriver selv panelets tekster efter det, der står foran sprækken, så de står ikke i index.html (PR 4b)
 // Det samme gælder Strøm og magneter ("Vil du vide mere?" og "Ærligt talt")
 const EGNE = { lys: Object.keys(PANEL).flatMap((id) => [PANEL[id].tekst, ...mereOm(id)]).join(' '), strom: [...Object.values(STRØM_MERE), ...Object.values(STRØM_ÆRLIGT)].flat().join(' ') };
+const kortTekst = (k) => [k.spørgsmål, k.svar, k.nørd ?? '', ...[...(k.rækker ?? []), ...(k.forveksles?.rækker ?? [])].flatMap((r) => [r.navn, r.tekst])].join(' ');
 const forkerte = [];
 for (const [id, l] of Object.entries(LINKS)) {
   const o = ORDBOG.find((x) => x.id === id);
   const har = (t) => Boolean(o) && o.former.some((f) => t.toLowerCase().includes(f));
-  if (l.hvorfor && !(HVORFOR[l.hvorfor] && har(HVORFOR[l.hvorfor].spørgsmål + HVORFOR[l.hvorfor].svar + (HVORFOR[l.hvorfor].nørd ?? '')))) forkerte.push(`${id} → ${l.hvorfor}`);
+  if (l.hvorfor && !(HVORFOR[l.hvorfor] && har(kortTekst(HVORFOR[l.hvorfor])))) forkerte.push(`${id} → ${l.hvorfor}`);
   if (l.skærm && !har(sektion(l.skærm[0]) + (EGNE[l.skærm[0]] ?? '') + html.slice(html.indexOf(`aria-label="Hjælp til`)))) forkerte.push(`${id} → #${l.skærm[0]}`);
   if (l.gaa) {
     // Teksten står i fænomenets fil eller (Mars, Saturn og Jorden) i js/data/sider/, og en gåde i js/data/gaader.js
@@ -65,6 +66,10 @@ const dårligeMere = ORDBOG.filter((o) => o.mere && !(Array.isArray(o.mere) && o
 tjek('alle "Hvorfor?"/"Hvordan?" er spørgsmål med et svar', !dårligeMere.length, dårligeMere.map((o) => o.id).join());
 const medMere = ORDBOG.filter((o) => o.mere);
 tjek(`mindst 15 ord har "Hvorfor?" og "Hvordan?" (${medMere.length})`, medMere.length >= 15);
+// "Ikke det samme som …" (Mørkt stof MS1): kort, og kun i Ordbogen
+const medIkke = ORDBOG.filter((o) => o.ikke);
+tjek('syv ord har "Ikke det samme som …", højst 120 tegn', medIkke.map((o) => o.id).sort().join() === 'antistof,moerkenergi,moerketid,moerktstof,negativmasse,neutrino,sorthul' && medIkke.every((o) => o.ikke.length <= 120), medIkke.map((o) => `${o.id} (${o.ikke.length})`).join());
+tjek('søgning: "sorte huller" → Sort hul, og "negativ masse" finder også antistof', navne(søgOrd('sorte huller'))[0] === 'Sort hul' && navne(søgOrd('negativ masse')).includes('Antistof'));
 const lange = ORDBOG.filter((o) => o.tekst.length > 260);
 tjek('boblernes tekst er højst 260 tegn', !lange.length, lange.map((o) => `${o.id} (${o.tekst.length})`).join());
 tjek('søgning finder ord ud fra "Hvorfor?"-svarene ("plasmaskærm" → Plasma)', navne(søgOrd('plasmaskærm'))[0] === 'Plasma', navne(søgOrd('plasmaskærm')).join());
@@ -117,6 +122,24 @@ await page.waitForFunction(() => {
   const liste = document.getElementById('ordbogListe');
   return Math.abs(li.getBoundingClientRect().top - liste.getBoundingClientRect().top) < 12;
 }, null, { timeout: VENT, polling: 100 }).then(() => tjek('bogstavet K ruller til "Kerneskygge"', true), () => tjek('bogstavet K ruller til "Kerneskygge"', false));
+
+// Kortet med rækker (Mørkt stof MS1): tre ting med mærke fremme og tre i den lukkede foldeboks
+tjek('"Ikke det samme som …" står under forklaringen af antistof', (await T(() => document.querySelector('#ord-antistof .ordbog-ikke')?.textContent ?? '')).startsWith('Ikke det samme som negativ masse'));
+await page.click('#ord-antistof button.hvorfor');
+const mk = await T(() => {
+  const k = document.getElementById('hvorforKort');
+  const r = (sel) => [...k.querySelectorAll(`${sel} .hk-rækker li`)].map((li) => `${li.querySelector('strong').textContent}: ${li.querySelector('.vished').textContent}`).join();
+  const boks = k.querySelector('.hk-forveksles');
+  return { fremme: r('.hk-tekst'), gemt: r('.hk-forveksles'), lukket: !boks.open && !boks.hidden };
+});
+tjek('kortet: antistof, mørkt stof og mørk energi står fremme med mærke', mk.fremme === 'Antistof: Fundet,Mørkt stof: Virkningen er målt,Mørk energi: Virkningen er målt', mk.fremme);
+tjek('kortet: "Forveksles ofte med" er lukket og har de tre andre', mk.lukket && mk.gemt === 'Sort hul: Fundet,Neutrino: Fundet,Negativ masse: Kun en idé', JSON.stringify(mk));
+await page.click('.hk-forveksles summary');
+await page.waitForTimeout(200);
+tjek('kortet: foldet ud er det stadig inde på skærmen', await T(() => { const r = document.getElementById('hvorforKort').getBoundingClientRect(); return document.querySelector('.hk-forveksles').open && r.top >= 0 && r.bottom <= innerHeight; }));
+await page.click('.hvorfor-kort .hk-næste');
+tjek('kortet: "Og hvorfor det?" går til "opdaget" uden rækker', await T(() => !document.querySelector('#hvorforKort .hk-tekst .hk-rækker') && document.querySelector('.hk-forveksles').hidden) && (await T(() => atomlabTest.hvorfor.vist())) === HVORFOR.opdaget.spørgsmål);
+await page.keyboard.press('Escape');
 
 // Links: "Hvorfor?"-kort, en skærm og et fænomen
 await page.click('#ord-tunneleffekt button.hvorfor');

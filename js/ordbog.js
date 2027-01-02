@@ -78,7 +78,7 @@ function mereHTML(o) {
 
 function vis(liste) {
   const ul = $('ordbogListe');
-  ul.innerHTML = liste.map((o) => `<li class="ordbog-ord" id="ord-${o.id}" data-bogstav="${forbogstav(o)}"><h3>${o.ord}</h3><p>${o.tekst}</p>${mereHTML(o)}${linkHTML(o.id)}</li>`).join('');
+  ul.innerHTML = liste.map((o) => `<li class="ordbog-ord" id="ord-${o.id}" data-bogstav="${forbogstav(o)}"><h3>${o.ord}</h3><p>${o.tekst}</p>${o.ikke ? `<p class="ordbog-ikke">${o.ikke}</p>` : ''}${mereHTML(o)}${linkHTML(o.id)}</li>`).join('');
   $('ordbogIngen').hidden = liste.length > 0;
   const søger = $('ordbogSøg').value.trim() !== '';
   $('ordbogAntal').textContent = søger ? `${liste.length} af ${ORDNE.length} fagord` : `${ORDNE.length} fagord`;

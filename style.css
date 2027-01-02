@@ -1796,6 +1796,7 @@ details.liv-protein[open] > summary { margin-bottom: 8px; }
 .ordbog-ord p { margin: 0; line-height: 1.45; }
 /* "Hvorfor?" og "Hvordan?" og tegningerne (kun i Ordbogen) */
 .ordbog-ord .ordbog-mere { margin-top: 7px; }
+.ordbog-ord .ordbog-ikke { margin-top: 4px; color: var(--svag); } /* "Ikke det samme som …" (Mørkt stof MS1) */
 .ordbog-mere b { color: var(--gul); font-weight: 600; }
 .ordbog-tegning { margin: 10px 0 2px; max-width: 420px; }
 .ordbog-tegning svg { display: block; width: 100%; height: auto; }
@@ -3518,6 +3519,18 @@ button.hvorfor:hover, button.hvorfor[aria-expanded="true"] { background: rgba(25
 .hk-knapper { display: flex; justify-content: space-between; gap: 8px; margin-top: 10px; }
 .hk-knapper[hidden], .hk-knapper .knap[hidden] { display: none; }
 .hk-næste, .hk-link { margin-left: auto; }
+.hk-forveksles:not([hidden]) > summary, .hk-forveksles:not([hidden]) + .hk-mere > summary { padding: 8px 0; } /* to bokse under hinanden er lette at ramme hver for sig */
+.hk-forveksles:not([hidden]) + .hk-mere { margin-top: 0; }
+/* Rækkerne i et kort, der sammenligner (Mørkt stof MS1), og mærket "Ved vi, at det findes?". Mærket oplyser kun, så det har
+   ingen kant (stilguiden A4). Prikken skifter form og ikke farve: fyldt, halvt fyldt og stiplet. */
+.hk-rækker { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 8px; }
+.hk-tekst .hk-rækker p, .hk-nørd .hk-rækker p { margin: 1px 0 0; color: var(--tekst); font-size: 14px; }
+.hk-rækker + p { margin-top: 10px; padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.1); }
+.vished { display: inline-flex; align-items: center; gap: 5px; margin-left: 4px; color: var(--svag); font-size: 12.5px; white-space: nowrap; }
+.vished::before { content: ''; box-sizing: border-box; width: 10px; height: 10px; flex: 0 0 auto; border: 1.5px solid currentColor; border-radius: 50%; }
+.vished[data-vished="fundet"]::before { background: currentColor; }
+.vished[data-vished="maalt"]::before { background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.vished[data-vished="ide"]::before { border-style: dashed; }
 
 /* "Næste skridt" er skjult, mens guiden kører (medmindre guiden peger på det) */
 body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
