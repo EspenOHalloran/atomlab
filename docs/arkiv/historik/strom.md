@@ -1,23 +1,29 @@
 # Historik: Strøm og magneter
 
+## Volt og ampere PR 4c (flyttet 2. januar 2027)
+**Senest lavet (Volt og ampere PR 4c, 2. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Tre udfordringer ved kredsløbet.
+- **Folden "Udfordringer"** til venstre: lav 1 ampere på to måder, få fire gange så mange watt, og få tråden til at gløde med to batterier. Opgaven og det, der mangler, står øverst i scenen. Kortet bagefter bruger de tal, man selv fandt, og viser "★ 1 af 3 udfordringer klaret". Det huskes til næste gang.
+- **"Kig ind i tråden"** er flyttet fra panelet til kortet "Hvorfor gløder varmetråden, men ikke ledningen?".
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../plan-volt.md). PR 4b (kortslutningen) står i [historikken](strom.md).
+
 ## Volt og ampere PR 4b (flyttet 2. januar 2027)
 **Senest lavet (Volt og ampere PR 4b, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Kortslutningen og to nye kort.
 - **Kortslutningen** finder man selv i laboratoriet: Trækkes klemmen langt ned, bliver tråden hvid og smelter over i et glimt med gnister. Advarslen siger hvorfor (man kan brænde sig, og nogle typer batterier kan gå i brand), og panelet forklarer, hvad en sikring gør. Et tryk på "Ny tråd" sætter en ny i. I turen kan det ikke ske.
 - **Kort:** "Hvordan ved vi, at en lang tråd bremser mere?" (Georg Ohm, 1827) og "Hvad er en kilowatt-time?". "Kortslutning" står i Ordbogen.
-- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md). PR 4a (de to borde) står i [historikken](strom.md).
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../plan-volt.md). PR 4a (de to borde) står i [historikken](strom.md).
 
 ## Volt og ampere PR 4a (flyttet 1. januar 2027)
 **Senest lavet (Volt og ampere PR 4a, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har to borde.
 - **"Derhjemme":** Man vælger en telefonoplader (en tiendedel cyklist), en spilcomputer (4) eller en elkedel (20) og trykker på den røde knap. Spilcomputeren har et lille spil på skærmen.
 - **Sluk:** Cyklisterne kører om bag tingen én ad gangen, den første standser, og vandet køler af.
 - **Ud af panelerne:** "Tæt på", volt og ohm (de står ved tingene i scenen). Lynladeren til elbilen er et spørgsmål i højre panel.
-- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md). PR 3b står i [historikken](strom.md).
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../plan-volt.md). PR 3b står i [historikken](strom.md).
 
 ## Volt og ampere PR 3b (flyttet 1. januar 2027)
 **Senest lavet (Volt og ampere PR 3b, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Turen "Skubbet, bremsen og watt" er hel med fem trin.
 - **Trin 5 (derhjemme):** Én cyklist af messing står i mørket på 100 watt. Man gætter, hvor mange der skal til en elkedel, og trykker på den røde knap. Så kommer de andre frem bag elkedlen, til der er 20 og 2.000 watt, viseren går mod 100, og tuden damper.
 - **Kernesætningen** er kortet ned: "Volt skubber, ampere er det, der løber, og de to ganget sammen er watt." (valgt af orkestratoren, kan ændres af jer). "Hvad betød det?" handler nu om de høje master.
-- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md). PR 2 og 3a står i [historikken](strom.md).
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../plan-volt.md). PR 2 og 3a står i [historikken](strom.md).
 
 ## Volt og ampere PR 2 og 3a (flyttet 1. januar 2027)
 **Senest lavet (Volt og ampere PR 3a, 1. januar 2027):** Elkedlen, cyklisten som optrækkeligt legetøj og det runde bord er lavet i Blender (`billeder/volt/lav_hjem.py`). De kan ikke ses i programmet endnu: Koden og trin 5 er PR 3b. Jeres go til PR 3: "Start også forløbet med watt eller hvad der var" (1. januar 2027).
@@ -26,14 +32,14 @@
 - **Trin 3 (ohm):** En varmetråd fra Blender tager lampens plads, og kameraet flyver ind i ledningen: kobberets atomer i orden og varmetrådens i uorden. Bagefter trækker man i klemmen.
 - **Trin 4 (watt):** Firkanten over bordet er så høj som volt og så bred som ampere. To batterier mere gør den fire gange så stor.
 - **Laboratoriet** har fået valget mellem lampe og varmetråd, firkanten og "Kig ind i tråden".
-- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md).
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../plan-volt.md).
 
 Flyttet 1. januar 2027 (efter Volt og ampere PR 2):
 
 **Senest lavet (Volt og ampere PR 1, 31. december 2026, status prøve, punkt V i [Ikke afprøvet](../../ikke-afproevet.md)):** Den nye del ligger først i Elektricitet.
 - **Bordet fra Blender:** Man lægger op til fire batterier i et rør, og lampen går fra svag glød til klart lys, der viser hele værelset.
 - **Turen "Skubbet og strømmen"** har to trin (volt og ampere), ét gæt og en foreløbig slutning. Bagefter er der et lille laboratorium med det samme bord.
-- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md).
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../plan-volt.md).
 - **Næste skridt:** I ser den på Tab A11. **PR 2 (bremsen og watt) bygges først bagefter** med [prompten](../prompt-volt-2.md) i en ny session (Opus, xhigh).
 
 Flyttet 31. december 2026 (efter Volt og ampere PR 1):
@@ -41,7 +47,7 @@ Flyttet 31. december 2026 (efter Volt og ampere PR 1):
 **Senest lavet (drejebogen til den nye del "Volt og ampere", 30. december 2026, kun dokumenter):** Jeres ord: "Start den nu" (en undtagelse fra lukningen for nye emner).
 - **[drejebog-volt.md](../../drejebog-volt.md)** (turen i fem trin, laboratoriet, udseendet og fem PR'er) og **[fakta-volt-og-ampere.md](../../fakta-volt-og-ampere.md)**. Lavet af Opus xhigh i stedet for Fable.
 - **Kernesætningen:** "Volt skubber, ohm bremser, og ampere er det, der løber. Volt gange ampere er watt: hvor meget energi lampen får hvert sekund."
-- **Intet er bygget.** Næste skridt er jeres svar på de fem spørgsmål i drejebogens afsnit 10. Derefter [prompten til PR 1](../../prompt-volt-1.md) i en ny session (Opus, xhigh).
+- **Intet er bygget.** Næste skridt er jeres svar på de fem spørgsmål i drejebogens afsnit 10. Derefter [prompten til PR 1](../prompt-volt-1.md) i en ny session (Opus, xhigh).
 
 Flyttet 30. december 2026 (efter drejebogen til Volt og ampere):
 

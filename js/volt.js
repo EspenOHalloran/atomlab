@@ -1,4 +1,4 @@
-// Volt og ampere (#volt, docs/drejebog-volt.md og docs/plan-volt.md): første del i verdenen Elektricitet. Turen "Skubbet, bremsen og
+// Volt og ampere (#volt, docs/drejebog-volt.md og docs/arkiv/plan-volt.md): første del i verdenen Elektricitet. Turen "Skubbet, bremsen og
 // watt" (trin 1-4 ved bordet og trin 5 med elkedlen og cyklisterne, js/volt/hjem.js) og et laboratorium med to borde: kredsløbet (med tre udfordringer, UDFORDRINGER i js/data/volt.js) og "Derhjemme" (elkedlen igen,
 // en spilcomputer og en telefonoplader, js/volt/ting.js). Bordet i 3D står i js/volt/bord.js (de faste former fra
 // Blender i js/volt/bord-blender.js, varmetråden i js/volt/traad.js, firkanten i js/volt/firkant.js, turen ind i ledningen i js/volt/inde.js og
@@ -7,7 +7,7 @@
 // Et tryk på pæren får glødetråden til at dirre (det står ingen steder, stilguiden C3).
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, visRumstøv, ROLIG } from './scene3d.js';
+import { verden, sætVindue, centrerVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, visRumstøv, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { rydBeskeder, visBesked } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
@@ -119,6 +119,12 @@ export function lav() {
     vælgDel(b.dataset.voltDel);
   });
   $('voltUdfListe').innerHTML = UDFORDRINGER.map((u) => `<button class="knap lille svag" data-volt-udf="${u.id}">${u.navn}</button>`).join('');
+  // (på tabletten på højkant bliver scenen lavere, når folden åbnes)
+  $('voltUdfListe').closest('details').addEventListener('toggle', () => {
+    const før = verden.hul?.height;
+    centrerVindue();
+    if (aktiv && !trin && !kørerForløb() && bordValg === 'kreds' && !inde.kører() && Math.abs(verden.hul.height - før) > 1) vedSted('hele');
+  });
   $('voltUdfListe').addEventListener('click', (h) => {
     const b = h.target.closest('[data-volt-udf]');
     if (!b) return;
@@ -403,10 +409,14 @@ function tegnValg() {
   for (const e of document.querySelectorAll('#volt [data-volt-ved]')) e.hidden = e.dataset.voltVed !== bordValg;
   tændt.sæt(hjem.tændt());
   $('voltHvorfor').innerHTML = (bordValg === 'hjem' ? KORT_HJEM : KORT).map((k) => `<button class="hvorfor" data-volt-kort="${k.id}">${k.spørgsmål}</button>`).join('');
-  visSti('volt', [{ tekst: bordValg === 'hjem' ? 'Derhjemme' : 'Kredsløbet' }]);
+  tegnSti();
   panelVist = '';
   rytme.nulstil();
   panel();
+}
+// Trin 5 står også ved bordet derhjemme
+function tegnSti() {
+  visSti('volt', [{ tekst: bordValg === 'hjem' || trin === 'hverdag' ? 'Derhjemme' : 'Kredsløbet' }]);
 }
 function kigInd() {
   kig = null;
@@ -513,6 +523,7 @@ function startUdf(id) {
   tegnUdf();
   $('voltUdfStatus').textContent = udfStatus()[0]; // (så kameraet kender opgavens højde)
   $('voltUdfListe').closest('details').open = true;
+  centrerVindue(); // (panelet er blevet højere)
   bord.tætPå(false);
   vedSted('hele');
   $('volt').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' }); // (på telefonen er folden længere nede end scenen)
@@ -765,11 +776,11 @@ function tegnMærker() {
   const op = tV2.setFromMatrixColumn(verden.kamera.matrixWorld, 1); // (batteriets navn står under den gule oval)
   // [id, vises, sted, side (−1 over, 0 til højre, 1 under, 2 til venstre)]
   const liste = [
-    ['pil', klar && trin !== 'ampere' && trin !== 'ohm' && !fk && t.pil[0] > 0.5, bord.punkt('pil', mPil).setY(5.6), -1],
+    ['pil', klar && trin !== 'ampere' && trin !== 'ohm' && !fk && !t.brudt && t.pil[0] > 0.5, bord.punkt('pil', mPil).setY(5.6), -1],
     ['før', klar && !t.bytter && (lab || trin === 'ampere' || trin === 'ohm'), bord.punkt('før', mFør).setY(HØJDE + 2), -1],
     ['efter', klar && !t.bytter && (lab || trin === 'ampere'), bord.punkt('efter', mEfter).setY(HØJDE + 2), -1],
     ['ny', klar && tråd && lab && bord.tråd.klarTilNy(), bord.punkt('ny', mNy).setY(HØJDE + 2), -1],
-    ['klemme', klar && tråd && !t.brudt && (lab || trin === 'ohm'), bord.punkt('klemme', mKlem).setY(HØJDE + (trin === 'ohm' ? 2.9 : 2)), -1],
+    ['klemme', klar && tråd && !t.brudt && (lab || trin === 'ohm'), bord.punkt('klemme', mKlem).setY(HØJDE + (trin === 'ohm' ? 2.9 : fk ? -0.9 : 2)), fk ? 1 : -1], // (under klemmen, så firkanten er fri)
     ['fv', klar && fk, fo.punkt(0, 0.5, mFv).setX(mFv.x - 0.5), 2],
     ['fa', klar && fk, fo.punkt(0.5, 0, mFa).setY(mFa.y - 0.35), 1],
     ['fw', klar && fk, fo.punkt(0.5, 1, mFw).setY(mFw.y + 0.25), -1],
@@ -787,6 +798,7 @@ function tegnMærker() {
   }
   mærker.get('før').querySelector('small').textContent = t.element === 'tråd' ? 'Før tråden' : 'Før lampen';
   mærker.get('efter').querySelector('small').textContent = t.element === 'tråd' ? 'Efter tråden' : 'Efter lampen';
+  mærker.get('klemme').classList.toggle('volt-linje', fk);
   skriv('klemme', `${fastTal(t.ohm, 1)} ohm`);
   skriv('fv', voltTekst(t.volt));
   skriv('fa', `${kort2(t.ampere, 2)} ampere`);
@@ -889,6 +901,7 @@ function trinStart(id, opsæt) {
   målUr = 0;
   nået = null;
   trin = id;
+  tegnSti();
   advaret = false;
   bord.tråd.lås(true); // (i turen stopper klemmen ved 4 ohm)
   bord.firkant.vis(id === 'watt', id !== 'watt');

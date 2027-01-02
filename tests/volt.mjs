@@ -1,4 +1,4 @@
-// Volt og ampere (#volt, docs/plan-volt.md): fysikken og teksterne, turens fem trin med musen og med en finger, at svaret på gættet ikke
+// Volt og ampere (#volt, docs/arkiv/plan-volt.md): fysikken og teksterne, turens fem trin med musen og med en finger, at svaret på gættet ikke
 // kan ses, før man har gættet, slutkortet, laboratoriet med begge borde, bordet med filen holdt tilbage, og at mærkerne står i scenen på telefonen.
 import { chromium, ADRESSE, ARGS, læsSlutKort, sætningerI } from './hjaelp.mjs';
 import { SKUBBET } from '../js/data/forloeb/volt.js';
@@ -435,9 +435,65 @@ async function udenElkedel() {
   await uk.close();
 }
 
+// Links begge veje (PR 5). Alt er nyt for siden, så turene starter af sig selv, hvor de skal
+async function links() {
+  const { side: p } = await åbn(PC, { tur: false });
+  const tryk = (v) => p.evaluate((x) => { const k = document.querySelector(x); k?.click(); return Boolean(k); }, v);
+  const link = () => p.evaluate(() => { const l = document.querySelector('.hk-link'); return l.hidden ? null : [l.textContent, l.dataset.gaa]; });
+  const videre = () => p.evaluate(() => document.querySelector('.hk-link').click());
+  const strøm = (lab) => vent(p, (x) => atomlabTest.aktiv() === 'strom' && atomlabTest.strom?.synlig() && atomlabTest.strom.lab() === x, lab);
+  const nu = () => p.evaluate(() => { const l = atomlabTest.strom; l.spol(0.5); const t = l.tilstand(); return { kører: l.forløb.kører() ?? null, strøm: t.strøm, felt: t.felt }; });
+  const tilbage = async () => { await p.evaluate(() => history.back()); return vent(p, () => atomlabTest.aktiv() === 'volt' && atomlabTest.volt.synlig()); };
+  await tryk('[data-volt-kort="ohm"]');
+  const l1 = await link();
+  await videre();
+  const felt = await strøm('bord') && await nu();
+  const hjem1 = await tilbage();
+  await tryk('[data-volt-kort="straks"]');
+  const uden = await link();
+  tjek('kortet om Georg Ohm fører til kompasnålen med strøm i ledningen (turen dér starter ikke), og man kan gå tilbage', l1?.[1] === 'strom:felt' && felt.strøm !== 0 && felt.felt && !felt.kører && hjem1 && uden === null, JSON.stringify([l1, felt, hjem1, uden]));
+  await p.evaluate(() => atomlabTest.volt.vælgBord('hjem'));
+  await tryk('[data-volt-kort="kwh"]');
+  const l2 = await link();
+  await videre();
+  const mølle = await strøm('moelle') && await nu();
+  const hjem2 = await tilbage();
+  tjek('kortet om kilowatt-timen fører til vindmøllen, og man kan gå tilbage', l2?.[1] === 'strom:moelle' && !mølle.kører && hjem2, JSON.stringify([l2, mølle, hjem2]));
+  // Ind i delen: første gang starter turen
+  const ind = async (skærm, vælger) => {
+    await p.evaluate((x) => { location.hash = `#${x}`; }, skærm);
+    await vent(p, (x) => atomlabTest.aktiv() === x && !document.getElementById(x).classList.contains('skjult'), skærm);
+    const fandt = await tryk(vælger), l = await link();
+    await videre();
+    return [fandt, l?.[1], await vent(p, () => atomlabTest.aktiv() === 'volt' && atomlabTest.volt.synlig())];
+  };
+  const fraBatteri = await ind('batteri', '#batteri [data-hvorfor="batterisag"]');
+  const fraStrøm = await ind('strom', '[data-strom-kort="tvaers"]');
+  tjek('Batteriet ("Hvorfor falder spændingen?") og Strøm ("Hvorfor drejer nålen ikke helt på tværs?") fører til Volt og ampere', [fraBatteri, fraStrøm].every((x) => x[0] && x[1] === 'volt' && x[2]), JSON.stringify([fraBatteri, fraStrøm]));
+  await p.close();
+}
+
+// Tabletten på højkant: Folden "Udfordringer" gør scenen lavere, og de løse batterier skal stadig være fri af panelet
+async function højkant() {
+  const { side: p } = await åbn({ ...TELEFON, viewport: { width: 800, height: 1340 } }, { tur: false });
+  const mål = () => p.evaluate(() => { atomlabTest.volt.spol(1); return { bund: document.getElementById('voltVindue').getBoundingClientRect().bottom, batteri: atomlabTest.volt.plads('batteri3').y }; });
+  const før = await mål();
+  await p.click('#volt .strom-udf-fold summary');
+  await stille(p);
+  const åben = await mål();
+  await p.evaluate(() => atomlabTest.volt.startUdf('watt'));
+  await stille(p);
+  const udf = await mål();
+  tjek('på højkant flytter scenen sig, når "Udfordringer" åbnes, så batterierne ikke havner bag panelet', åben.bund < før.bund - 50 && [før, åben, udf].every((x) => x.batteri < x.bund - 15), JSON.stringify([før, åben, udf]));
+  const sti = await p.evaluate(async () => { (await import('/js/fremgang.js')).markérForløb('volt', 'taget'); atomlabTest.volt.startTur(); const f = document.querySelector('#volt .topbjælke').textContent; document.querySelectorAll('#volt .fl-prik')[4].click(); return [f, document.querySelector('#volt .topbjælke').textContent]; });
+  tjek('stien siger "Derhjemme" i trin 5', sti[0].includes('Kredsløbet') && sti[1].includes('Derhjemme') && !sti[1].includes('Kredsløbet'), JSON.stringify(sti));
+  await p.close();
+}
+
 const kør = (dele) => Promise.all(Object.entries(dele).map(([navn, f]) => f().catch((e) => tjek(`${navn} kørte til ende`, false, e.message.slice(0, 700)))));
 await kør({ pc, telefon, nødløsning });
 await kør({ udenElkedel, derhjemme, smelter, udfordringer }); // (for sig, så der højst er fire sider i gang)
+await kør({ links, højkant });
 tjek('ingen fejl i konsollen', fejl.length === 0, [...new Set(fejl)].join('\n').slice(0, 1500));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} fejl`);

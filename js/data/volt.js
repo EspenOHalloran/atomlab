@@ -119,6 +119,7 @@ export const KORT = [
     id: 'ohm',
     spørgsmål: 'Hvordan ved vi, at en lang tråd bremser mere?',
     svar: 'Tyskeren Georg Ohm prøvede tråde med forskellig længde, tykkelse og metal. En kompasnål ved ledningen drejede mere, når der løb mere strøm. I 1827 skrev han reglen i en bog, og ohm er opkaldt efter ham.',
+    link: { tekst: 'Se strømmen dreje en kompasnål ›', gaa: 'strom:felt' },
   },
 ];
 
@@ -134,6 +135,7 @@ export const KORT_HJEM = [
     id: 'kwh',
     spørgsmål: 'Hvad er en kilowatt-time?',
     svar: 'Det er 1.000 watt i en time, altså ti cyklister, der træder i en time. En familie i et hus bruger typisk ca. 4.500 kilowatt-timer om året. Så skulle fem cyklister træde dag og nat hele året.',
+    link: { tekst: 'Lad vinden gøre arbejdet ›', gaa: 'strom:moelle' },
   },
 ];
 

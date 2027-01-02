@@ -1,6 +1,8 @@
 # Plan: Volt og ampere (`#volt`)
 
-*Drejebogen er [drejebog-volt.md](drejebog-volt.md) (med jeres svar), fakta [fakta-volt-og-ampere.md](fakta-volt-og-ampere.md). Startet 31. december 2026.*
+*Drejebogen er [drejebog-volt.md](../drejebog-volt.md) (med jeres svar), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Startet 31. december 2026.*
+
+**Alle fem PR'er er lavet, og delen er hel (2. januar 2027).** Den er ikke prøvet på Tab A11 fra trin 3 og frem (punkt X i [Ikke afprøvet](../ikke-afproevet.md)), og målingen på tabletten mangler.
 
 **Det første wow er:** Rummet er næsten sort. For hvert batteri vokser lyset fra glødetråden frem over messing, glas, træ og til sidst reolen bag bordet.
 
@@ -9,11 +11,11 @@
 | **1. Bordet, volt og ampere** | Delen, bordet i Blender, trin 1-2, en foreløbig slutning og et lille laboratorium | Lavet 31. december 2026 (status prøve) |
 | **2. Bremsen og watt** | Varmetråden, turen ind i ledningen, firkanten, trin 3-4 | Lavet 1. januar 2027 (status prøve) |
 | **3a. Derhjemme: formerne** | Elkedlen, cyklisten og det lille bord i Blender | Lavet 1. januar 2027 |
-| **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-3b.md)) |
-| **4a. De to borde** | "Kredsløbet" og "Derhjemme" med elkedel, spilcomputer og oplader, og "sluk" | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4.md)) |
-| **4b. Kortslutningen** | Tråden, der smelter over, advarslen, to kort og ordet i Ordbogen | Lavet 1. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4b.md)) |
-| **4c. Udfordringerne** | Tre udfordringer med ★ | Lavet 2. januar 2027 (status prøve, [prompten](arkiv/prompt-volt-4c.md)) |
-| **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | Kræver jeres go ([prompten](prompt-volt-5.md)) |
+| **3b. Derhjemme: trin 5** | Trin 5 med det andet gæt og hele kernesætningen (kortet ned) | Lavet 1. januar 2027 (status prøve, [prompten](prompt-volt-3b.md)) |
+| **4a. De to borde** | "Kredsløbet" og "Derhjemme" med elkedel, spilcomputer og oplader, og "sluk" | Lavet 1. januar 2027 (status prøve, [prompten](prompt-volt-4.md)) |
+| **4b. Kortslutningen** | Tråden, der smelter over, advarslen, to kort og ordet i Ordbogen | Lavet 1. januar 2027 (status prøve, [prompten](prompt-volt-4b.md)) |
+| **4c. Udfordringerne** | Tre udfordringer med ★ | Lavet 2. januar 2027 (status prøve, [prompten](prompt-volt-4c.md)) |
+| **5. Links og eftersyn** | Links begge veje, alle størrelser, ydelse og en wow-runde | Lavet 2. januar 2027 (status prøve, [prompten](prompt-volt-5.md)) |
 
 ## Valg i PR 1 (valgt af sessionerne, 1-7 godkendt af orkestratoren, kan ændres af jer)
 1. **Opstillingen er symmetrisk** i stedet for røret til venstre og lampen til højre: røret forrest, lampen bagest i midten og en ring på hver side af lampen. Så fylder scenen mindre i bredden på telefonen, man ser "før" og "efter" på hver sin side i trin 2, og lyset kommer bagfra, så træ, glas og messing får glans.
@@ -104,3 +106,27 @@
 **Koden, ikke Blender:** tråden, glimtet og gnisterne, fordi de følger strømmen.
 
 **Wow-runden (1. januar 2027):** Wow'et er sekundet, hvor tråden går fra orange til hvid, lyser hele bordet op og går over i et glimt med gnister, og de to ender hænger og køler af i mørket. Ændret: Den gule ring kom med det samme og dækkede glimtet, så den venter nu 1,3 sekunder.
+
+## Valg i PR 5 (2. januar 2027, kan ændres af jer)
+**Fire links (valgt af orkestratoren 2. januar 2027, kan ændres af jer).** De står nederst på "Hvorfor?"-kort, så der er ikke kommet mere i panelerne:
+| Fra | Kort | Link | Til |
+|---|---|---|---|
+| Batteriet | Hvorfor falder spændingen, når batteriet arbejder? | Hvad er volt og ampere? | `volt` |
+| Strøm og magneter | Hvorfor drejer nålen ikke helt på tværs? | Hvad er en ampere? | `volt` |
+| Volt og ampere | Hvordan ved vi, at en lang tråd bremser mere? | Se strømmen dreje en kompasnål | `strom:felt` |
+| Volt og ampere (Derhjemme) | Hvad er en kilowatt-time? | Lad vinden gøre arbejdet | `strom:moelle` |
+
+**Fravalgt:** et link direkte til bordet "Derhjemme" (`volt:hjem`), fordi det ville røbe svaret på gættet i trin 5 for en, der ikke har taget turen.
+
+**Eftersynet** (pc, tablet og telefon på begge leder) fandt fire fejl, og de er rettet:
+1. Stien sagde "Kredsløbet" i trin 5, hvor man er ved elkedlen. Nu siger den "Derhjemme".
+2. På tabletten på højkant lå de løse batterier bag panelet, når "Udfordringer" blev åbnet. Det samme skete med scenen i Strøm og magneter, og begge er rettet.
+3. Mærket "Klemme" dækkede en del af firkanten i udfordringen om watt. Nu står det under klemmen på én linje.
+4. "3 volt" lå oven i ringen, hvor den nye tråd sættes i. Det er væk, mens tråden er smeltet.
+
+**Ydelsen er ikke målt på Tab A11.** PR 5 tilføjer ingen grafik.
+
+**Wow-runden for hele delen** (sessionens vurdering efter billederne, ikke en prøve):
+- **Det, han nok husker:** de 20 cyklister rundt om elkedlen, og tråden, der smelter i et glimt.
+- **Det kedeligste sted:** svaret i trin 2. Man trykker på ringen, og det, man får, er det samme tal én gang til ("0,5 ampere"). Det er delens vigtigste overraskelse, men den ses som et tal og ikke som en bevægelse.
+- **Forslag til jer, ikke bygget:** "Følg én elektron" i trin 2. Én kugle får en gul ring, løber gennem den første ring, gennem lampen og ud gennem den anden. Så ser man, at lampen ikke beholder den. Batteriets tur har allerede "Følg én ion". Kræver jeres go (står også i [Idéer](../ideer.md)).

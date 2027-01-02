@@ -1,4 +1,4 @@
-# "Derhjemme" i Volt og ampere fra Blender (docs/drejebog-volt.md trin 5 og docs/plan-volt.md, PR 3): et lille, rundt bord med en elkedel af
+# "Derhjemme" i Volt og ampere fra Blender (docs/drejebog-volt.md trin 5 og docs/arkiv/plan-volt.md, PR 3): et lille, rundt bord med en elkedel af
 # stål, en skinne af messing hele vejen rundt om den og en cyklist som optrækkeligt legetøj. Lampens lys på bordet er bagt.
 # Alt er lavet her: ingen færdige modeller, billeder eller teksturer. Det fælles for modellerne fra Blender står i ../blender_faelles.py.
 #

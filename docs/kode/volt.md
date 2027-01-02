@@ -1,6 +1,6 @@
 # Kode: Volt og ampere (`#volt`)
 
-Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og laboratoriet har to borde: "Kredsløbet" (trin 1-4, kortslutningen er fra PR 4b og udfordringerne fra PR 4c) og "Derhjemme" (PR 4a).
+Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-volt.md](../arkiv/plan-volt.md), fakta [fakta-volt-og-ampere.md](../fakta-volt-og-ampere.md). Turen har fem trin (trin 5 er fra PR 3b, 1. januar 2027), og laboratoriet har to borde: "Kredsløbet" (trin 1-4, kortslutningen er fra PR 4b og udfordringerne fra PR 4c) og "Derhjemme" (PR 4a). Delen er hel (PR 5, 2. januar 2027).
 
 | Fil | Hvad |
 |---|---|
@@ -43,6 +43,13 @@ Første del i Elektricitet (31. december 2026, status prøve). Planen er [plan-v
 - **Turen ind i ledningen** (ca. 8 sekunder) starter af sig selv i trin 3, hvis man ikke selv er gået i gang, og kan tages igen med "Kig ind i tråden" (i laboratoriet er det linket i kortet `gloed`, `kigFraKort`, som først sætter en hel varmetråd i). Et tryk i scenen eller en af knapperne fører ud. Bordet er skjult imens, og et tæppe foran kameraet toner imellem. `opdater` i `js/volt.js` standser bordet.
 - **Alle atomer og elektroner er runde skiver i to tegnekald** med én shader. Den laves i trin 2 (`forbered`), mens scenen er i ro, så der er lige så mange shadere ved indlæsningen som før PR 2 (34). Elektronerne i varmetråden flyver fra atom til atom (`sigt`), og et ramt atom lyser op.
 - **En varm tråd hænger i en bue,** fordi den bliver længere. Det står ingen steder i programmet.
+
+## Links og scenens størrelse (PR 5)
+- **Ind:** `data-gaa="volt"` (`js/gaa.js`) åbner delen, og turen starter første gang. Brugt i `batterisag` (`js/data/hvorfor.js`) og `tvaers` (`js/data/strom.js`). Der er med vilje intet `volt:hjem`: Det ville røbe svaret i trin 5.
+- **Ud:** `link` på kortene `ohm` (`strom:felt`) og `kwh` (`strom:moelle`) i `js/data/volt.js`.
+- **Stien** sættes af `tegnSti()`, som også kaldes ved hvert trin: Trin 5 er "Derhjemme".
+- **Folden "Udfordringer"** gør scenen lavere på tabletten på højkant. `toggle` og `startUdf` kalder derfor `centrerVindue()`, før kameraet stilles (også i `js/strom.js`).
+- **Mærket ved klemmen** står under den og på én linje (`volt-linje`), når firkanten er fremme. Pilens "volt" er skjult, mens tråden er smeltet.
 
 ## Kortslutningen (laboratoriet, PR 4b)
 - **Grænsen er ampere:** `SMELTER` (2,2) i `js/data/volt.js`, for watt pr. centimeter følger kun ampere. Det er 2,7 ohm med fire batterier, 2 med tre, 1,4 med to og 0,7 med ét. `bord.js` ser efter i hvert billede, så et ekstra batteri kan også smelte tråden.

@@ -1,6 +1,6 @@
 # Drejebog: Volt og ampere
 
-*Skrevet 30. december 2026, **lavet af Opus xhigh i stedet for Fable**. Jeres ord: "en ekstremt pædagogisk og flot 3d animation der forklarer forholdet mellem strømstyrke, spænding og effekt. Og evt ohms lov mv." (25. december) og "Start den nu" (30. december). Fakta: [fakta-volt-og-ampere.md](fakta-volt-og-ampere.md). Spørgsmålene til jer står i afsnit 10. **PR 1 er lavet 31. december 2026 ([plan-volt.md](plan-volt.md)).***
+*Skrevet 30. december 2026, **lavet af Opus xhigh i stedet for Fable**. Jeres ord: "en ekstremt pædagogisk og flot 3d animation der forklarer forholdet mellem strømstyrke, spænding og effekt. Og evt ohms lov mv." (25. december) og "Start den nu" (30. december). Fakta: [fakta-volt-og-ampere.md](fakta-volt-og-ampere.md). Spørgsmålene til jer står i afsnit 10. **Delen er hel: PR 1-5 er lavet 31. december 2026 - 2. januar 2027 ([planen](arkiv/plan-volt.md), status prøve).***
 
 ## 1. Kernesætningen
 *Efter fem minutter kan brugeren sige:*

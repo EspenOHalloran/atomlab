@@ -1,5 +1,7 @@
 # Prompt: Volt og ampere PR 5 (links og eftersyn)
 
+*Kørt 2. januar 2027, alt er lavet undtagen målingen på Tab A11.*
+
 *Skrevet 2. januar 2027 efter PR 4c (udfordringerne). **Kræver jeres go,** og helst efter prøven på Tab A11 (punkt X i `docs/ikke-afproevet.md`), så fundene kan rettes i samme omgang.*
 
 > Spor Strøm og magneter, "Volt og ampere" PR 5, den sidste. Navngiv chatten "Volt · PR 5: Links og eftersyn". Opus, høj. Ny gren fra `origin/main`. Er der svar på punkt X, så ret fundene først.
