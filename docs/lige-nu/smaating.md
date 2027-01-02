@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 31. december 2026 (testen `kvante`).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (testen `opdagelser`).*
 
-**Senest lavet (31. december 2026): Testen `kvante` og lyset ved Bakken** (kendt fejl, valgt af orkestratoren). Koden var rigtig, og kun testen er ændret: Bakken har sin egen lampe med vilje. Lyset er målt i alle scenerne: 4,3 i menuen og ved Kuglen (uden skygger), 1,72 på bænken og 1,46 ved Bakken, det samme hver gang. `volt` kunne ikke fås til at fejle ([Åbne punkter](aabne-punkter.md)).
+**Senest lavet (2. januar 2027): Testen `opdagelser` og trykket på et gæt** (valgt af orkestratoren). Testen trak i kikkertens ring i Galileis trin 1, før himlen var tegnet, så turen aldrig nåede gættet i trin 2. Testen venter nu på himlen (også i Newtons tur). Programmet havde en lille fejl samme sted: Et tryk, før himlen var tegnet, gjorde ringen væk. Den er rettet, men man møder den næsten aldrig ([løst](../arkiv/aabne-punkter-dec-2026.md)).
 
 **Hakkene, næste:** Jeres måling (punkt W). Er den god, er hakkene færdige.
 
