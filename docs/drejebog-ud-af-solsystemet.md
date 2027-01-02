@@ -145,4 +145,4 @@ Efter ti minutter: 1) Hvad er der uden for Neptun? 2) Hvornår får man svar fra
 2. **Én tur eller to?** Én tur i 6 trin, der deles efter trin 2, hvis prøven viser over fem minutter. Eller to korte ture fra start.
 3. **Hvor bor det?** Ét nyt fænomen "Yderst ude" efter Pluto plus mærket i overblikket. Eller kun som steder i overblikket (billigere, men uden plads til Arrokoth og Voyager tæt på).
 4. **Besøg på Eris, Haumea og Makemake?** Nej, kun navne og en kort tekst, for ingen har set dem tæt på, og alt ville være gættet. Eller tegnede kloder med et "gættet"-mærke.
-5. **Start på U1:** nu, som den ene store nye del i Solsystemet. Eller efter at Mørkt stof MS1 er merget, hvis kun én session må skrive i sporets fil (Solsystemet og Kosmos deler den).
+5. **Start på U1:** nu, som den ene store nye del i Solsystemet (Mørkt stof MS1 er merget 2. januar 2027). Eller efter MS2-MS4, for Solsystemet og Kosmos deler sporets fil.
