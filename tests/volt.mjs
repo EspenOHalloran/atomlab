@@ -129,20 +129,24 @@ async function pc() {
   await stille(p);
   const r = await plads(p, 'efter');
   await p.mouse.click(r.x, r.y);
-  const e0 = await spol(p, 0.1);
-  const e1 = await spol(p, 4);
+  // De 4 sekunder spoles og tælles i ét kald: Mellem to kald tegner siden videre, og 0,4 s ekstra gav 15 kugler (2. januar 2027)
+  const [e0, e1] = await p.evaluate(() => [0.1, 4].map((sek) => { atomlabTest.volt.spol(sek); return structuredClone(atomlabTest.volt.tilstand()); }));
   tjek('… efter gættet tændes ringen med et tryk, og begge tæller lige mange (ca. 12 kugler på 4 sekunder)',
     e1.tændt[1] && !e1.skjult && Math.abs((e1.talt[1] - e0.talt[1]) - (e1.talt[0] - e0.talt[0])) <= 1 && Math.abs(e1.talt[1] - e0.talt[1] - 12.5) <= 1.5 && await fase(p, 'så'), JSON.stringify([e0.talt, e1.talt]));
   // Trin 3: Varmetråden kommer, kameraet flyver ind i ledningen, og et tryk i scenen fører ud igen
+  // Byttet og turen gennem kobberet varer kun kort, så de læses i selve trykket og i det kald, der ser dem
+  await p.evaluate(() => addEventListener('click', () => { atomlabTest.volt.spol(0.5); window.byttet = structuredClone(atomlabTest.volt.tilstand()); }, { once: true }));
   await p.click('#volt button:has-text("Næste")');
-  const bytter = await spol(p, 0.5);
-  const ind = (f) => vent(p, (x) => { atomlabTest.volt.spol(0.1); return atomlabTest.volt.inde().hvor === x; }, f);
-  const kobber = await ind(1), fremme = await p.evaluate(() => atomlabTest.volt.synlig());
-  const skilt1 = (await mærker(p)).map((x) => x.tekst).join();
-  const uorden = await ind(2);
-  await spol(p, 1.5);
-  const i2 = await p.evaluate(() => atomlabTest.volt.inde());
-  const skilt2 = (await mærker(p)).map((x) => x.tekst).join();
+  const bytter = await p.evaluate(() => window.byttet);
+  const ind = (f, mere = 0) => vent(p, ([x, mere]) => {
+    atomlabTest.volt.spol(0.1);
+    if (atomlabTest.volt.inde().hvor !== x) return false;
+    if (mere) atomlabTest.volt.spol(mere);
+    window.derinde = { inde: { ...atomlabTest.volt.inde() }, synlig: atomlabTest.volt.synlig(), skilte: [...document.querySelectorAll('#voltVindue .volt-mærke')].filter((m) => !m.hidden).map((m) => m.textContent).join() };
+    return true;
+  }, [f, mere]);
+  const kobber = await ind(1), { synlig: fremme, skilte: skilt1 } = await p.evaluate(() => window.derinde ?? {});
+  const uorden = await ind(2, 1.5), { inde: i2, skilte: skilt2 } = await p.evaluate(() => window.derinde);
   tjek('trin 3: Varmetråden tager lampens plads (kredsen er åben imens), og turen går gennem kobber og varmetråd uden bordet',
     bytter.bytter && bytter.ampere === 0 && kobber && !fremme && uorden && skilt1.includes('1 Kobber') && skilt2.includes('2 Varmetråd') && i2.atomer > 1500 && i2.sammenstød > 30, JSON.stringify([bytter.bytter, kobber, fremme, uorden, skilt1, skilt2, i2]));
   await p.mouse.click(640, 300);
@@ -178,8 +182,7 @@ async function pc() {
   await vent(p, () => atomlabTest.volt.ting().includes('taend'));
   const kn = await plads(p, 'taend');
   await p.mouse.click(kn.x, kn.y);
-  await spol(p, 2.5);
-  const h1 = await hjemme(p);
+  const h1 = await p.evaluate(() => { atomlabTest.volt.spol(2.5); return structuredClone(atomlabTest.volt.hjem()); });
   await spol(p, 9);
   const h2 = await hjemme(p), m2 = (await mærker(p)).map((x) => x.tekst).join(' ').replace(/\s+/g, ' ');
   tjek('… et tryk på knappen: Cyklisterne kommer én ad gangen, til der er 20 og 2.000 watt, vandet koger, og dampen står op',
@@ -348,6 +351,15 @@ async function smelter() {
   await k.evaluate(() => { const l = atomlabTest.volt; l.vælgDel('tråd'); l.spol(3); l.glidTil(0.5); l.spol(5); l.startTur(); document.querySelectorAll('#volt .fl-prik')[2]?.click(); l.spol(3); l.udIgen(); l.glidTil(0.5); l.spol(4); });
   const tur = await spol(k, 0.1);
   tjek('… i turen er tråden hel, og klemmen stopper ved 4 ohm', !tur.brudt && !tur.smelter && tur.ohm === 4, JSON.stringify([tur.brudt, tur.ohm]));
+  // Et hurtigt "Næste ›" lige efter trykket på ringen: Det kaldte "Vis mig", som slukkede ringen igen, så svaret var dækket under Så
+  const ring = await k.evaluate(() => {
+    const l = atomlabTest.volt;
+    document.querySelectorAll('#volt .fl-prik')[1].click(); l.spol(0.5);
+    l.trykRing('efter'); l.spol(0.3);
+    document.querySelector('#volt .fl-næste').click(); l.spol(3);
+    return { trin: l.forløb.trin(), tændt: l.tilstand().tændt[1], dæk: l.tilstand().dæk };
+  });
+  tjek('… og trykkes "Næste ›" lige efter ringen i trin 2, bliver ringen ved med at være tændt, og svaret kan ses', ring.trin === 'ampere' && ring.tændt && ring.dæk === 0, JSON.stringify(ring));
   await k.close();
 }
 
