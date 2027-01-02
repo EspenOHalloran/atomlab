@@ -352,8 +352,10 @@ async function smelter() {
   const tur = await spol(k, 0.1);
   tjek('… i turen er tråden hel, og klemmen stopper ved 4 ohm', !tur.brudt && !tur.smelter && tur.ohm === 4, JSON.stringify([tur.brudt, tur.ohm]));
   // Et hurtigt "Næste ›" lige efter trykket på ringen: Det kaldte "Vis mig", som slukkede ringen igen, så svaret var dækket under Så
-  const ring = await k.evaluate(() => {
+  const ring = await k.evaluate(async () => {
     const l = atomlabTest.volt;
+    (await import('/js/fremgang.js')).markérForløb('volt', 'taget'); // (prikkerne kan først trykkes på, når turen er taget)
+    l.startTur();
     document.querySelectorAll('#volt .fl-prik')[1].click(); l.spol(0.5);
     l.trykRing('efter'); l.spol(0.3);
     document.querySelector('#volt .fl-næste').click(); l.spol(3);
