@@ -96,3 +96,6 @@
   - *Hvor:* Solsystemet › Mars › Olympus Mons, "▶ Se filmen", med lyden slået til. *Kig efter:* Kører den glat på tabletten, og hvor længe tager det at hente den? Føles farten rigtig? Forstyrrer den korte, lige kant af lys ca. 6 sekunder inde?
   - *Lyt efter (ny, prøv både tablettens højttaler og høretelefoner):* Lyder det godt og roligt, eller kunstigt? Kan man høre vinden, og bliver den kraftigere, når man flyver ud over kanten (ca. 38 sekunder inde)? Er noget for højt eller for lavt? Claude kan ikke høre og har kun målt den. Lydknappen står øverst til højre ved krydset.
   - *Med din søn:* Når han at læse teksterne? *Spørg:* Hvorfor er der et hul i toppen, og hvad i filmen er ikke målt?
+- **Æ. Kortet om mørkt stof, mørk energi og antistof** (ny, 2. januar 2027, Tab A11, ca. 3 minutter)
+  - *Hvor:* Biblioteket › Gåderne › Mørkt stof. Svar på trin 1, og tryk på den gule pille "Mørkt stof, mørk energi og antistof: Hvad er forskellen?".
+  - *Med din søn:* Forstår han prikkerne (fyldt, halv og stiplet)? Åbner han selv "Forveksles ofte med"? *Spørg:* Hvad trækker, og hvad skubber? Er et sort hul mørkt stof?

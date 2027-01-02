@@ -1,10 +1,14 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (Olympus-filmen, lyden).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (Mørkt stof MS1).*
 
-**Senest lavet (2. januar 2027): Filmen over Olympus Mons har fået lyd** (status **prøve**, punkt Z i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/mars.md), [planen](../plan-olympus-film.md), "Session 5"). Svag vind og dybe toner, lavet i browseren, med en lydknap i filmen. **Lyden er godkendt** ("lyden er god", 2. januar 2027). Se filmen ved Solsystemet › Mars › Olympus Mons ("▶ Se filmen"). **Kan ændres af jer:** tonerne og styrken, titlen "Morgen på Mars", og hvornår teksterne kommer. Kanten af lys ca. 6 sekunder inde rettes ikke (I så den ikke, 2. januar 2027). Billedgrenen `claude/olympus-film-billeder` slettes først, når I har sagt ja til filmen.
+**Senest lavet (2. januar 2027): Kortet "Mørkt stof, mørk energi og antistof: Hvad er forskellen?"** (Mørkt stof MS1, jeres go samme dag, status **prøve**, punkt Æ i [Ikke afprøvet](../ikke-afproevet.md), [planen](../plan-moerkt-stof.md)). Det åbnes fra tre gåder, Big Bang, Hvid dværg og Ordbogen. Syv ord i Ordbogen har fået "Ikke det samme som …", og "Sort hul" og "Negativ masse" er nye ord.
+
+**Filmen over Olympus Mons** (punkt Z): lyden er godkendt ("lyden er god", 2. januar 2027), og kanten af lys rettes ikke. Det videre står i [planen](../plan-olympus-film.md). Billedgrenen `claude/olympus-film-billeder` slettes først, når I har sagt ja til filmen.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
+
+**Ud af solsystemet (jeres idé og go 2. januar 2027):** Fakta, drejebog og prompter er skrevet ([drejebogen](../drejebog-ud-af-solsystemet.md), én tur i 6 trin, byggetrin U1-U4). Næste: jeres svar på de fem spørgsmål i afsnit 12, så U1 ([prompterne](../prompt-ud-af-solsystemet-byg.md)).
 
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
@@ -20,7 +24,7 @@
 3. **Månen:** "Lys på hele Månen" og højderne i 2k/4k er lavet (19. november 2026, venter på jeres prøve, se "Ikke afprøvet"). Saturn S3 og S3b (formen på alle månerne undtagen Titan) er lavet 19.-20. november 2026. Tilbage herfra: **Jorden og Månen flottere** (se [ideer.md](../ideer.md)).
 4. **Tabletrunden** (6. november 2026): Fund 2-4 hører til G1 i [plan-grafik.md](../plan-grafik.md), M8c del 3 og L2 i [plan-mars.md](../plan-mars.md).
 
-4b. **Mørkt stof (køreplanen nr. 8):** MS1-MS4 i [plan-moerkt-stof.md](../plan-moerkt-stof.md), start med MS1 efter jeres go (efter prøven).
+4b. **Mørkt stof (køreplanen nr. 8):** MS1 er lavet. MS2-MS4 (fænomenet i Kosmos) i [plan-moerkt-stof.md](../plan-moerkt-stof.md) venter på jeres go. Prompten til MS2 står i planen.
 5. **Jeres ønsker 17. november 2026:** Rumrejsen (tyngdekraftsspillet, den oprindelige idé) og Planet X/9 står i [ideer.md](../ideer.md) og venter på rækkefølge og go. Landing på månerne kører i sporet Måner.
 
 **Kosmos:** Det seneste (Betelgeuse set fra Jorden, 13. november 2026) står nu i [historikken](../arkiv/historik/solsystemet.md).

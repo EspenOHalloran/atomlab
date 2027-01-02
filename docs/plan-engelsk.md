@@ -1,6 +1,17 @@
 # Plan: AtomLab på engelsk
 
-Status: **plan, ikke lavet endnu.** Vi venter med at gå i gang.
+Status: **plan, ikke lavet endnu. Besluttet 2. januar 2027: engelsk venter, til version 1 er prøvet** (jeres svar: "Ja, vent med engelsk til version 1 er prøvet").
+
+## Set på igen 2. januar 2027 (orkestrator (63))
+**Jeres ord:** "Overvej også hvad det ville kræve at lave mulighed for engelsk og evt flere sprog."
+
+- **Mængden er vokset ca. 8 gange:** ca. 170.000 ord nu mod 21.500 i oktober 2026 (`js/data/` ca. 131.000, resten af `js/` ca. 25.000, `index.html` ca. 13.000). Groft talt med et script, der finder hele sætninger i koden. Enkelte ord på knapper er ikke med, og noget kan være talt forkert.
+- **Skal der kunne komme flere sprog, ændres mønster 1:** Engelsk skal ikke stå i `en: {…}` ved siden af dansk, for så henter alle alle sprog. I stedet én fil pr. del og sprog (fx `js/sprog/en/volt.js`) med de samme id'er, som kun hentes, når sproget er valgt.
+- **Forslag til rækkefølge:** version 1 på dansk først (prøverne giver ændrede tekster, som ellers skal oversættes to gange). Så en prøve: fundamentet, forsiden, introturen og "Dit første atom" på engelsk. Derefter én verden ad gangen. Et tredje sprog først, når engelsk er helt færdigt.
+- **Skøn:** ca. 12-15 sessioner for engelsk (ca. 10-15.000 ord pr. session). Ikke målt. Prøven giver et bedre tal.
+- **Hvilken model (jeres spørgsmål 2. januar 2027: "Ville sonnet kunne lave oversættelse til engelsk eller kræver det opus?"):** Anbefalingen fra orkestrator (64), ikke afprøvet: Sonnet oversætter hovedparten med en fast ordliste. Opus laver fundamentet i koden, ordlisten, citaterne og ordbogens bøjninger og læser kernesætninger og svær fysik igennem. Prøven afgør det: Sonnet og Opus oversætter den samme tekst, og de sammenlignes.
+- **Det dyre bagefter:** Hver ny eller rettet tekst skal laves på alle sprog.
+- **Gælder allerede nu:** Ny grafik og film må ikke have tekst i selve billedet. Den lægges på i koden.
 
 ## Hvad det går ud på
 Man skal kunne vælge mellem dansk og engelsk, og alt skal oversættes: knapper, paneler, opgaver, hjælp, fakta om alle 118 grundstoffer, Kosmos, citater og den tekst, der er tegnet ind i 3D-billedet.
