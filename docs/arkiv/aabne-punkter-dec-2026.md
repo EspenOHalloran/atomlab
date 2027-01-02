@@ -2,6 +2,12 @@
 
 *Flyttet ordret fra [lige-nu/aabne-punkter.md](../lige-nu/aabne-punkter.md) 26. december 2026. Links er skrevet, som de stod dér. Ældre punkter står i [aabne-punkter-nov-2026.md](aabne-punkter-nov-2026.md).*
 
+## Løst 2. januar 2027 (Småting · opdagelser: trykket på et gæt)
+*Punkterne er flyttet ordret, med løsningen først.*
+- **Løst:** Fejlen lå i trin 1, ikke i trykket på gættet. Testen læste ringens plads lige efter "Begynd", før browseren havde tegnet et billede og lærredet var målt. Så stod ringen på (0, 0), trækket ramte ved siden af, turen blev i trin 1, og dér er der intet gæt at trykke på. **Genskabt:** Med browserens grafikproces presset stod ringen på (0, 0) i 24 af 28 starter (0 af 12 uden pres), og den gamle ventetid gav den kendte fejlbesked 2 af 2 gange. Med rettelsen bestod 3 af 3 under samme pres. De tre gamle kørsler skrev ikke tilstanden ned, så det er samme symptom, men ikke bevist for hver af dem. **Også en lille fejl i programmet:** Et tryk på himlen i samme øjeblik gav ringen stedet 0/0, så den var væk, og "Næste ›" kunne ikke vise trinet (først et nyt tryk efter 6 s gik videre). Det kræver et tryk, før himlen er tegnet, så en bruger møder det næsten aldrig. Rettet i `js/bog/galilei.js` med et nyt tjek.
+- **`opdagelser` gik ned én gang under dobbelt belastning** (29. december 2026, Iapetus): Et tryk ved linje 1462 ventede over 30 sekunder, mens to samlede testkørsler kørte samtidig. Alene består den (162 af 162), og også i den anden kørsel.
+- **`opdagelser`, linje 1462 igen** (2. januar 2027, Volt PR 4c): Trykket på et gæt i Galileis trin 2 (`.fl-gæt >> nth=1`) ventede over 30 sekunder, både i samlingen og i genkørslen alene lige efter. Lidt senere bestod hele testen alene på både grenen og ren `main` (162 af 162 på begge), og blokken for sig selv bestod to ud af to gange på begge. Årsagen er ikke fundet. Sker det igen, så skriv trin, fase og `.forløb-linje` ned i det øjeblik, trykket fejler (i en midlertidig kopi af testen).
+
 ## Løst 2. januar 2027 (Batteriet · Skiltene om køen på telefonen)
 *Punkterne er flyttet ordret, med løsningen først.*
 - **Løst:** Genskabt i normal fart i trin 1, trin 2 (390×844) og laboratoriet. Skiltene voksede om deres midte, så der ikke var bredde til begge. På telefonen står "Plads længere inde" nu i to linjer, og skiltene holdes fri af hinanden, af grafen og af kanten (`telefonSkilte` i `js/batteri.js`). I trin 1 og 2 står de ikke på telefonen. Testen `batteri-forloeb` fejler uden rettelsen.
