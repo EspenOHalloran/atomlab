@@ -4,6 +4,8 @@ Billederne bruges af Opdagelserne ([docs/plan-videnskabsfolk.md](../../docs/plan
 
 `lav_portraet.py` laver portrætterne ud fra kilderne (adresserne står øverst i filen), og `lav_bogsider.py` henter bøgernes sider fra archive.org og gør dem mindre (højst fire sider pr. bog, ca. 150-200 KB hver). Kildebillederne ligger ikke i repoet (mappen `kilder/` er i `.gitignore`).
 
+**BnF's vilkår (Curies fem billeder, læst hos [bnf.fr](https://www.bnf.fr/fr/faire-une-utilisation-commerciale-dune-reproduction) 2. januar 2027):** Ikke-kommerciel brug er fri og gratis, når kilden nævnes. Men "Les publications destinées à l'enseignement scolaire […] ne bénéficient pas de cette gratuité": Udgivelser til skoleundervisning er ikke gratis. Se [eftersynet](../../docs/eftersyn-kilder-2027-01.md), fund 1.
+
 `hylde/` er hyldens omslag, reolen og den grå ryg, lavet af `lav_hylde.mjs` ud fra introturens bøger (`js/bog/intro-hylde.js`) og portrætterne nedenfor. Læderet, guldet og reolen er vores egen tegning og ikke en kopi af de rigtige bøgers bind. Træet er fra `billeder/strom/` ([KILDER.md](../strom/KILDER.md)).
 
 | Fil | Hvad | Kilde | Licens |
