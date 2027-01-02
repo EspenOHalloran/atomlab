@@ -9,11 +9,10 @@
 2. **Stå på månerne** (jeres ønske 6. december 2026: "virkelig give den gas med flot 3d"). ✓ **Drejebogen** ([drejebog-maaner-landing.md](../drejebog-maaner-landing.md)), ✓ **L1-L4** (Europa, landingen og turen, Enceladus og Titan, 6.-8. december 2026), ✓ **Jorden tæt på** (11.-12. december 2026), ✓ **L5** eftersyn og ydelse (17. december 2026, Opus xhigh i stedet for Fable).
 
 ## Senest lavet
-**1. januar 2027: Cassini kommer frem uden et hak i "Under isen"** (fundet i koden 25. december, valgt af orkestratoren).
-- **Før:** Sondens egen lampe kom frem sammen med den, så "Flyv gennem fontænen" i laboratoriet lavede 2 shaderprogrammer i samme billede. **Nu** er lampen altid med og har styrke 0, når Cassini ikke ses: 0 nye.
-- **Målt i testbrowseren** (en shader efterlignet til 250 ms): længste pause ca. 320 → 130 ms. I selve turen var der næsten intet hak ved Cassini, for shaderen var allerede lavet i trin 2.
-- **Udseendet er uændret:** [før til venstre, efter til højre](../skitser/cassini-lampe-1jan.jpg), ens pixel for pixel i scenen på pc og tablet.
-- **Set, ikke rettet:** Galileos lampe har samme fejl, når magnetfeltet vises ([Åbne punkter](aabne-punkter.md)).
+**1.-2. januar 2027: Cassini og magnetfeltet kommer frem uden et hak i "Under isen"** (valgt af orkestratoren).
+- **Før:** Cassini og Galileo havde hver sin lampe, der kom frem sammen med dem, og så blev 2 shaderprogrammer lavet i samme billede. **Nu** er lamperne altid med og har styrke 0, når sonden ikke ses: 0 nye.
+- **Målt i testbrowseren** (en shader efterlignet til 250 ms), længste pause: turens trin 2, når feltet vises, ca. 340 → 120 ms. "Flyv gennem fontænen" i laboratoriet ca. 320 → 130 ms.
+- **Udseendet er uændret**, ens pixel for pixel i scenen på pc og tablet (før til venstre, efter til højre): [Cassini](../skitser/cassini-lampe-1jan.jpg) og [Galileo](../skitser/galileo-lampe-2jan.jpg).
 - **Ikke afprøvet:** på en rigtig tablet.
 
 ## Næste
