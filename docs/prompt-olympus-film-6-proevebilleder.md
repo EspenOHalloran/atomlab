@@ -10,7 +10,7 @@
 1. **Profilen** (2-3 billeder): hele bjerget fra siden i rigtigt forhold mellem højde og bredde, med Mount Everest og Danmark i samme mål. Pointen er, at det er meget bredt og fladt. Højden må ikke overdrives, medmindre det står på billedet. Prøv også en udgave, hvor filmens fem steder er mærket på bjerget.
 2. **Slutningen** (3-4 billeder i forskellig højde): op af calderaen og højt op over toppen, så calderaen ligger under os, og siderne falder væk mod horisonten. Ikke fra jorden på toppen (horisonten er kun ca. 3 km væk). Find højden, og sig ærligt, hvis ingen af dem virker.
 3. **Kortet, "hvor er vi?"** (en skitse oven på et billede fra filmen): et lille kort over bjerget med en prik og kameraets retning ud fra banerne. Det må ikke tage blikket fra filmen: Vis det, som det ser ud i de få sekunder efter et klipskift. Det skal ikke stå der hele tiden.
-4. **Teksten** (samme to billeder fra filmen i hver udgave, på pc og telefon): nu, og de udgaver, der står under "Teksten i filmen" i planen. Har brugeren valgt dér, så vis kun den valgte.
+4. **Teksten** (samme to billeder fra filmen i hver udgave, på pc og telefon): nu, og med korte ord (brugeren har valgt A, se "Teksten i filmen" i planen): 3-6 ord pr. klip, små i et hjørne, uden boks, ca. 3 sekunder. Brugerens bekymring er, at teksten tager fokus fra filmen. Skriv forslag til ordene i alle klip, også de nye, og gerne med stedet på bjerget. Lav også en skitse af kortet efter filmen, hvor forklaringerne flyttes hen. Ordene skal kunne læses på lys og mørk baggrund.
 
 Tal og påstande på billederne faktatjekkes (`/faktatjek`).
 

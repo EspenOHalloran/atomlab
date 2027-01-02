@@ -17,7 +17,9 @@
 
 **Jeres svar senere samme dag:** "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder stillbillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)), som startes, når Mørkt stof MS1 er merget.
 
-### Teksten i filmen (til diskussion, intet er valgt)
+### Teksten i filmen (jeres valg 2. januar 2027: A, korte ord)
+**Jeres svar:** "A". Det gælder prøvebillederne. Programmet ændres først, når I har set dem og givet et go. Ordene nævner gerne stedet på bjerget.
+
 **Jeres ord (2. januar 2027):** "en anden ting er at måske skriften i overlay kan gentænkes. min bekymring går på at det fjerner fokus fra den flotte film. blot et input, lad os diskutere muligheder."
 
 **Talt op:** Teksten er fremme i ca. 38 af 45 sekunder, i hele sætninger (op til 126 tegn) i en mørk boks.
