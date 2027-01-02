@@ -1299,11 +1299,16 @@
       <div class="volt-antal" id="voltAntal" role="group" aria-labelledby="voltAntalNavn" data-volt-ved="kreds"></div>
       <h4 class="panel-overskrift" id="voltDelNavn" data-volt-ved="kreds">I kredsen</h4>
       <div class="volt-del" id="voltDel" data-volt-ved="kreds" role="group" aria-labelledby="voltDelNavn"><button class="knap lille svag" data-volt-del="lampe">Lampe</button><button class="knap lille svag" data-volt-del="tråd">Varmetråd</button></div>
-      <button class="knap lille svag" id="voltKig" hidden>Kig ind i tråden</button>
       <button class="knap lille svag" id="voltFlade" data-volt-ved="kreds">Firkanten (watt)</button>
+      <details class="strom-udf-fold" data-volt-ved="kreds">
+        <summary>Udfordringer <span id="voltUdfAntal"></span></summary>
+        <div class="strom-valg en" id="voltUdfListe" role="group" aria-label="Udfordringer"></div>
+      </details>
       <button class="knap lille svag" id="voltForfra">Forfra</button>
     </aside>
-    <div class="vindue" id="voltVindue" data-log></div>
+    <div class="vindue" id="voltVindue" data-log>
+      <div class="strom-udf" id="voltUdf" hidden><p><b id="voltUdfOpgave"></b><span id="voltUdfStatus"></span></p><button id="voltUdfLuk" aria-label="Stop udfordringen">×</button></div>
+    </div>
     <aside class="panel side-panel højre-panel">
       <h3 class="liv-titel" id="voltTitel"></h3>
       <p class="liv-tekst" id="voltTekst"></p>
@@ -1327,8 +1332,9 @@
         <p><strong>Turen "Skubbet, bremsen og watt"</strong> viser i fem korte trin, hvad volt, ampere, ohm og watt er, og hvor mange cyklister der skal til en elkedel. <button class="knap lille" id="voltHjælpTur">Tag turen ›</button></p>
         <p><strong>Batterierne:</strong> Tryk på et batteri, eller træk det hen i røret. Tryk på et batteri i røret for at tage det sidste ud igen.</p>
         <p><strong>Ringene:</strong> De tæller elektronerne i ledningen, før og efter lampen. Tryk på en ring for at slukke eller tænde den.</p>
-        <p><strong>Varmetråden:</strong> Træk i klemmen for at gøre tråden kortere eller længere. "Kig ind i tråden" viser atomerne i ledningen, og et tryk i scenen fører dig ud igen.</p>
+        <p><strong>Varmetråden:</strong> Træk i klemmen for at gøre tråden kortere eller længere. Atomerne i ledningen ser du med "Kig ind i tråden" i kortet "Hvorfor gløder varmetråden, men ikke ledningen?". Et tryk i scenen fører dig ud igen.</p>
         <p><strong>Firkanten:</strong> Den er så høj som volt og så bred som ampere. Hver rude er 1 watt.</p>
+        <p><strong>Udfordringer:</strong> Vælg en af de tre til venstre. Opgaven står øverst i scenen, og × stopper den.</p>
         <p><strong>Derhjemme:</strong> Vælg bordet "Derhjemme", sæt en oplader, en spilcomputer eller en elkedel på det, og tryk på den røde knap. Så ser du, hvor mange cyklister der skal til.</p>
         <p><strong>Kameraet:</strong> Træk ved siden af tingene for at se bordet fra en anden vinkel, og zoom med hjulet eller to fingre.</p>
       </div>

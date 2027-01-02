@@ -1,5 +1,11 @@
 # Historik: Strøm og magneter
 
+## Volt og ampere PR 4b (flyttet 2. januar 2027)
+**Senest lavet (Volt og ampere PR 4b, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Kortslutningen og to nye kort.
+- **Kortslutningen** finder man selv i laboratoriet: Trækkes klemmen langt ned, bliver tråden hvid og smelter over i et glimt med gnister. Advarslen siger hvorfor (man kan brænde sig, og nogle typer batterier kan gå i brand), og panelet forklarer, hvad en sikring gør. Et tryk på "Ny tråd" sætter en ny i. I turen kan det ikke ske.
+- **Kort:** "Hvordan ved vi, at en lang tråd bremser mere?" (Georg Ohm, 1827) og "Hvad er en kilowatt-time?". "Kortslutning" står i Ordbogen.
+- **Koden** står i [kode/volt.md](../../kode/volt.md) og valgene i [plan-volt.md](../../plan-volt.md). PR 4a (de to borde) står i [historikken](strom.md).
+
 ## Volt og ampere PR 4a (flyttet 1. januar 2027)
 **Senest lavet (Volt og ampere PR 4a, 1. januar 2027, status prøve, punkt X i [Ikke afprøvet](../../ikke-afproevet.md)):** Laboratoriet har to borde.
 - **"Derhjemme":** Man vælger en telefonoplader (en tiendedel cyklist), en spilcomputer (4) eller en elkedel (20) og trykker på den røde knap. Spilcomputeren har et lille spil på skærmen.
