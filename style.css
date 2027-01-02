@@ -4450,7 +4450,7 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #solsystem .yd-navne .venstre .ob-tekst { transform: translate(calc(-100% - 10px), -1px); }
 #solsystem .yd-navne .yd-sol .ob-tekst { transform: translate(26px, -1px); } /* (uden for Solens glød) */
 #solsystem .yd-navne .yd-sol.venstre .ob-tekst { transform: translate(calc(-100% - 26px), -1px); }
-#solsystem .yd-felt { position: absolute; inset: 0; pointer-events: none; visibility: hidden; } /* det frie felt, 3D-billedet står midt i */
+#solsystem .yd-felt { position: absolute; inset: 0; pointer-events: none; visibility: hidden; transition: none !important; } /* det frie felt, 3D-billedet står midt i. Måles lige efter, det er ændret, så aldrig en overgang (heller ikke de 0,01 ms ved Reducer bevægelse) */
 #solsystem .yd-navne .yd-sonde .ob-tekst { font-weight: 600; color: #ffe9b8; font-variant-numeric: tabular-nums; }
 #solsystem .yd-maal { position: absolute; left: 0; top: 0; z-index: 1; pointer-events: none; max-width: 340px; font-size: 13px; line-height: 1.35; color: rgba(225, 233, 255, 0.85); text-shadow: 0 1px 3px #000, 0 0 6px #000; font-variant-numeric: tabular-nums; }
 #solsystem .yd-streg { height: 7px; border: 2px solid rgba(225, 233, 255, 0.9); border-top: 0; box-sizing: border-box; margin-bottom: 2px; } /* linealen: en streg med to ender, som på et kort */
