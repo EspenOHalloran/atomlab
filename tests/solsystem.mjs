@@ -6,7 +6,7 @@ const b = await chromium.launch({ args: ARGS });
 const fejl = []; let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
 const FLYTTET = ['solstorm', 'solensfremtid', 'aarstider', 'formoerkelser', 'mars', 'saturn'];
-const ALLE = ['overblik', 'solen', 'solstorm', 'solensfremtid', 'merkur', 'venus', 'jorden', 'aarstider', 'formoerkelser', 'mars', 'asteroider', 'jupiter', 'saturn', 'underisen', 'landhuygens', 'staamaaner', 'uranus', 'neptun', 'pluto']; // (underisen, landhuygens og staamaaner står under Saturn, spor Måner)
+const ALLE = ['overblik', 'solen', 'solstorm', 'solensfremtid', 'merkur', 'venus', 'jorden', 'aarstider', 'formoerkelser', 'mars', 'asteroider', 'jupiter', 'saturn', 'underisen', 'landhuygens', 'staamaaner', 'uranus', 'neptun', 'pluto', 'yderst']; // (underisen, landhuygens og staamaaner står under Saturn, spor Måner)
 
 async function side(vp, gemt, opt = {}) {
   const s = await (await b.newContext({ viewport: vp, ...opt })).newPage();
@@ -36,7 +36,7 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   tjek('Solsystemet åbner på forsiden (overblikket) og tæller den som set: 3 af 20 set', sol.valgt === 'overblik' && sol.set === '3 af 20 set', JSON.stringify(sol));
   tjek('Solsystemet har Solen, Jorden, Jupiter, Uranus, Neptun og de seks flyttede fænomener i rækkefølge', sol.ider.join() === ALLE.join(), JSON.stringify(sol.ider));
   const prikker = await s.evaluate(() => [...document.querySelectorAll('#solsystem .kosmos-valg.ny')].map((k) => k.dataset.id));
-  tjek('de sete kloder (Mars og Saturn) har ingen prik, de andre har', prikker.join() === 'solen,merkur,venus,jorden,asteroider,jupiter,uranus,neptun,pluto', JSON.stringify(prikker));
+  tjek('de sete kloder (Mars og Saturn) har ingen prik, de andre har', prikker.join() === 'solen,merkur,venus,jorden,asteroider,jupiter,uranus,neptun,pluto,yderst', JSON.stringify(prikker));
   // Solsystemets forside beholder sine paneler (kun Kosmos har forsideAlene)
   tjek('Solsystemets forside har stadig listen til venstre', !(await s.evaluate(() => document.getElementById('solsystem').classList.contains('kun-forside'))) && await s.isVisible('#solsystem .venstre-panel'));
   await s.click('#solsystem .sol-klode[data-id="solen"]');
@@ -67,7 +67,7 @@ const vis = (s, skærm) => s.evaluate((sk) => { location.hash = `#${sk}`; }, sk�
   await vis(s, 'solsystem');
   // U1 (docs/plan-ux.md): kloderne på én række og et træ med den valgte klodes steder, måner og forsøg
   const kloder = await s.evaluate(() => [...document.querySelectorAll('#solsystem .sol-klode')].map((k) => k.textContent));
-  tjek('kloderne: Solsystemet (overblikket), Solen, Merkur, Venus, Jorden, Mars, Asteroidebæltet, Jupiter, Saturn, Uranus, Neptun og Pluto (efter afstanden til Solen)', kloder.join() === '🪐Solsystemet,☀️Solen,🌑Merkur,🟡Venus,🌍Jorden,🔴Mars,🪨Asteroidebæltet,🟠Jupiter,🪐Saturn,Uranus,🔵Neptun,🤍Pluto', JSON.stringify(kloder));
+  tjek('kloderne: Solsystemet (overblikket), Solen, Merkur, Venus, Jorden, Mars, Asteroidebæltet, Jupiter, Saturn, Uranus, Neptun, Pluto og Yderst ude (efter afstanden til Solen)', kloder.join() === '🪐Solsystemet,☀️Solen,🌑Merkur,🟡Venus,🌍Jorden,🔴Mars,🪨Asteroidebæltet,🟠Jupiter,🪐Saturn,Uranus,🔵Neptun,🤍Pluto,❄️Yderst ude', JSON.stringify(kloder));
   tjek('Uranus har et rundt, tegnet ikon og intet hjerte (29. december 2026)', await s.evaluate(() => Boolean(document.querySelector('#solsystem .sol-klode[data-id="uranus"] .kosmos-valg-ikon svg circle'))));
   tjek('Solsystemet åbner på overblikket (forsiden, 15. november 2026)', (await s.evaluate(() => atomlabTest.solsystem.valgt())) === 'overblik');
   tjek('"Indstillinger" er foldet sammen fra start, også på pc (eftersynet, fund 5)', !(await s.evaluate(() => atomlabTest.solsystem.styrÅben())));
@@ -150,9 +150,10 @@ for (const [navn, vp] of STØRRELSER) {
   // Ti kloder (Venus kom med 9. november 2026, Merkur og Pluto 17. november 2026) i et gitter (fem pr. række på pc, tre ved smalle
   // paneler): alle rækker er fulde undtagen den sidste. "Solsystemet" (den første) har to felter (E14, 16. november 2026),
   // så der er 12 felter i alt. Asteroidebæltet (A1, 7. december 2026) har også to felter: 12 kloder i 14 felter.
+  // Yderst ude (U1, 2. januar 2027) er den 13. og har hele den sidste række.
   const iRække1 = hoveder.filter((h) => h.y === hoveder[0].y).length + 1; // felter i første række
-  const klodeRækker = Math.ceil((hoveder.length + 2) / iRække1);
-  tjek(`${navn}: de ${hoveder.length} kloder står i ${klodeRækker} rækker med ${iRække1} felter i hver`, hoveder.length === 12 && iRække1 >= 3 && new Set(hoveder.map((h) => h.y)).size === klodeRækker && hoveder.every((h) => h.synlig), JSON.stringify(hoveder));
+  const klodeRækker = Math.ceil((hoveder.length - 1 + 2) / iRække1) + 1;
+  tjek(`${navn}: de ${hoveder.length} kloder står i ${klodeRækker} rækker med ${iRække1} felter i hver`, hoveder.length === 13 && iRække1 >= 3 && new Set(hoveder.map((h) => h.y)).size === klodeRækker && hoveder.every((h) => h.synlig), JSON.stringify(hoveder));
   tjek(`${navn}: kun Jordens forsøg står i træet`, (await s.isVisible('#solsystemTræ button[data-id="aarstider"]')) && !(await s.$('#solsystemTræ button[data-id="solstorm"]')));
   const vindue = await s.evaluate(() => document.getElementById('solsystemVindue').getBoundingClientRect().height);
   tjek(`${navn}: 3D-billedet har plads`, vindue > 150, vindue);

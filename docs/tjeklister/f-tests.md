@@ -54,3 +54,4 @@
 - [ ] Et `await`, der skal vente på turens næste fase, står ikke sidst i en `&&`-kæde: Er noget før det forkert, springes ventetiden over, og de næste tjek fejler også (`volt`, 2. januar 2027).
 - [ ] Kan en handling i en tur både slås til og fra, så prøv "Næste ›" lige efter handlingen: `visMig` må ikke slå den fra igen (`volt`, 2. januar 2027).
 - [ ] Skal testen se noget, *før* en fil er hentet, så hold filen tilbage med et løfte, og slip den bagefter. En fast forsinkelse i `page.route` er et kapløb (`hentning`, 2. januar 2027).
+- [ ] En ny klode i Solsystemets liste ændrer andre tests: Ret dem, før hele samlingen køres. Det er `solsystem` (antal, rækkefølge, prikker, navne og rækker), `jupiter` (rækkerne), `pluto` (hvem der står sidst) og `gaader` (stederne i `seDet`). Det kostede en ekstra runde ved Venus, Merkur og Yderst ude (2. januar 2027).

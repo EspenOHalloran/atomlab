@@ -10,6 +10,7 @@ import { LINKS } from '../js/data/ordbogliste.js';
 import { FÆNOMEN_IDER } from '../js/data/faenomener.js';
 import { SKÆRME } from '../js/skaerme.js';
 import { SIDER as MARS } from '../js/data/sider/mars.js';
+import { lavSider as yderstSider } from '../js/data/yderst/tekster.js';
 import { SIDER as SATURN } from '../js/data/sider/saturn.js';
 import { TRIN_PROTEIN } from '../js/data/liv/protein.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
@@ -47,7 +48,7 @@ for (const g of kort) {
   });
   const [skærm, id] = g.seDet[0].split(':');
   const [, , sted] = g.seDet[0].split(':');
-  if (sted && !(skærm === 'solsystem' && id === 'mars' && MARS[sted])) fejlTekst.push(`${g.id}: stedet ${sted} findes ikke`);
+  if (sted && !(skærm === 'solsystem' && ((id === 'mars' && MARS[sted]) || (id === 'yderst' && (sted === 'yderst' || yderstSider()[sted]))))) fejlTekst.push(`${g.id}: stedet ${sted} findes ikke`);
   if (!(FÆNOMEN_IDER[skærm]?.includes(id) || g.seDet[0] === 'liv:protein' || g.seDet[0] === 'kvante:stor' || (skærm === 'system' && id >= 1 && id <= 118) || (!id && SKÆRME.some((s) => s.id === skærm)))) fejlTekst.push(`${g.id}: "Se det selv" peger på ${g.seDet[0]}`);
   if (g.ord.length > 2 || !g.ord.every((o) => ORDBOG.some((x) => x.id === o))) fejlTekst.push(`${g.id}: fagordene ${g.ord.join()}`);
   for (const t of g.trin) if (t.hvorfor && !HVORFOR[t.hvorfor]) fejlTekst.push(`${g.id}: "Hvorfor?" ${t.hvorfor} findes ikke`);
