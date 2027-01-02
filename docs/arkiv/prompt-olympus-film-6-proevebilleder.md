@@ -1,10 +1,12 @@
 # Prompt: Olympus Mons-filmen, session 6: prøvebilleder
 
+*Lavet 2. januar 2027, se "Session 6" i [planen](../plan-olympus-film.md).*
+
 *Skrevet 2. januar 2027 af orkestrator (63). Brugerens go samme dag: "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder **kun stillbilleder**. Nye klip kræver et nyt go. **Model: Opus. Effort: high.***
 
 **Spor:** Solsystemet og Kosmos. Startes, når Mørkt stof MS1 er merget (kun én session pr. spor). **Gren:** `claude/olympus-film-6` fra `origin/main` (hent kun grene ved navn). Chatten hedder "Solsystemet · Olympus-filmen 6: prøvebilleder". Ret kun `docs/` og `billeder/solsystem/`, intet i programmet.
 
-**Læs først:** I [plan-olympus-film.md](plan-olympus-film.md): "Jeres prøve af filmen", "Teksten i filmen", "Udkast til hele filmen", "Prøve 2, del A" (åbningen og bjerget) og "Sådan laves det igen". [erfaringer/blender-film.md](erfaringer/blender-film.md) og [fakta-fælderne](erfaringer/fakta-faelder.md).
+**Læs først:** I [plan-olympus-film.md](../plan-olympus-film.md): "Jeres prøve af filmen", "Teksten i filmen", "Udkast til hele filmen", "Prøve 2, del A" (åbningen og bjerget) og "Sådan laves det igen". [erfaringer/blender-film.md](../erfaringer/blender-film.md) og [fakta-fælderne](../erfaringer/fakta-faelder.md).
 
 **Lav:**
 1. **Profilen** (2-3 billeder): hele bjerget fra siden i rigtigt forhold mellem højde og bredde, med Mount Everest og Danmark i samme mål. Pointen er, at det er meget bredt og fladt. Højden må ikke overdrives, medmindre det står på billedet. Prøv også en udgave, hvor filmens fem steder er mærket på bjerget.
@@ -14,7 +16,7 @@
 
 5. **Kompressionen** (brugeren vil gerne have højere bitrate, hvis det kan ses): Komprimér den nuværende film i 1080p med crf 21 (nu), 18 og 16 fra den samme master (`olympus_film_saml.sh`, billederne ligger på `claude/olympus-film-billeder`, intet regnes om). Vis udsnit 1:1 ved siden af hinanden fra de hurtigste steder (siden og dykket) og himlen i åbningen, og skriv størrelsen for 45 og ca. 70 sekunder. Anbefal den mindste, hvor man ikke kan se forskel til masteren. Læg ikke filmene i repoet.
 
-**Ingen tekst brændes ind i filmen** (den skal kunne oversættes, [plan-engelsk.md](plan-engelsk.md)): Mål, navne og korte ord lægges på i koden. På prøvebillederne må de gerne være tegnet på.
+**Ingen tekst brændes ind i filmen** (den skal kunne oversættes, [plan-engelsk.md](../plan-engelsk.md)): Mål, navne og korte ord lægges på i koden. På prøvebillederne må de gerne være tegnet på.
 
 Tal og påstande på billederne faktatjekkes (`/faktatjek`).
 

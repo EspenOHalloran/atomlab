@@ -19,7 +19,7 @@
 
  **Lyskanten ca. 6 sekunder inde rettes ikke:** I så den ikke ("Jeg så ingenting med lys efter ca 6 sekunder", 2. januar 2027).
 
-**Jeres svar senere samme dag:** "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder stillbillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)), som startes, når Mørkt stof MS1 er merget.
+**Jeres svar senere samme dag:** "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder stillbillederne ([prompten](arkiv/prompt-olympus-film-6-proevebilleder.md)), lavet samme dag, se "Session 6" herunder.
 
 ### Teksten i filmen (jeres valg 2. januar 2027: A, korte ord)
 **Jeres svar:** "A". Det gælder prøvebillederne. Programmet ændres først, når I har set dem og givet et go. Ordene nævner gerne stedet på bjerget.
@@ -35,6 +35,90 @@
 
 Kortet "hvor er vi?" må have samme regel: kun et par sekunder efter hvert klipskift, ikke hele tiden.
 
+## Session 6: prøvebilleder til den længere film (2. januar 2027, venter på jeres valg)
+*Kun stillbilleder. Filmen og programmet er ikke ændret. Intet nyt klip er regnet.*
+
+**Kort sagt:** Slutningen og profilen virker begge, og jeg vil anbefale at lave dem. Kortet og de korte ord virker bedst samlet ét sted. En højere bitrate kan ikke ses.
+
+### 1. Profilen: ja
+| Billede | Dom |
+|---|---|
+| ![Danmark på bjerget](blender-proeve/olympus-6-profil-danmark.jpg) | **Det stærkeste.** Hele Danmark med Bornholm kan ligge på bjerget. Det forstår man uden at læse noget |
+| ![Helt fra siden](blender-proeve/olympus-6-profil-siden.jpg) | Ærligt og overraskende fladt, men som stillbillede er det næsten kun sort. Det virker som slutningen på en bevægelse, ikke alene |
+| ![Med Mount Everest](blender-proeve/olympus-6-profil-everest.jpg) | Det samme tættere på. Mount Everest når kun omtrent op til skræntens overkant. Bedre end billedet ovenfor |
+| ![De fem steder](blender-proeve/olympus-6-profil-steder.jpg) | Tydeligt, men det er et kort og ikke film. Det lille kort (punkt 3) gør det samme undervejs. Jeg ville ikke bruge det i filmen |
+
+**Forslag til klippet (10 s):** Vi ser bjerget skråt oppefra med Danmark på. Omridset toner ud, kameraet synker, til vi ser helt fra siden, og glider tættere på Mount Everest. Det skal ligge lige efter solopgangen, så man kender størrelsen, før turen begynder ved skrænten.
+**Det svage:** Det er en model på sort baggrund og skifter stemning fra resten af filmen. Synes I, det bryder drømmen, kan klippet i stedet ligge på kortet efter filmen.
+
+**Ærligt om billederne:** Højde og bredde har det samme mål. Klodens krumning er rettet ud, og der er ingen luft. Danmark er vendt, så nord er opad i billedet, selv om vi ser bjerget fra nord. Mount Everest er målt fra havets overflade. Toppen er de rigtige højder, men foden er skåret til af os, for i virkeligheden står bjerget på et højt land. **Fundet undervejs:** Set bare 2 grader oppefra løftes toppen 13 km i billedet, fordi den ligger længere væk end Mount Everest. Derfor er billederne fra siden helt vandrette.
+
+### 2. Slutningen: ja, og det er det flotteste af det nye
+| Kameraets højde over nulpunktet (toppen er ca. 21 km) | Dom |
+|---|---|
+| [55 km](blender-proeve/olympus-6-slut-1-55-km.jpg) | Calderaen fylder billedet. Man ser ikke, at siderne falder. God som begyndelse |
+| [100 km](blender-proeve/olympus-6-slut-2-100-km.jpg) | Hele calderaen ligger under os, og siderne begynder at falde væk |
+| [180 km](blender-proeve/olympus-6-slut-3-180-km.jpg) | Siderne falder mod horisonten, og skrænten ses i disen. **Her virker jeres idé** |
+| [320 km](blender-proeve/olympus-6-slut-4-320-km.jpg) | Hele bjerget i ét blik, med skrænten, skyggerne og Mars' runde kant. **Det bedste sidste billede** |
+
+![Slutningen](blender-proeve/olympus-6-slut-4-320-km.jpg)
+
+15 udsigter blev prøvet i lille størrelse: fem højder (32-320 km), set mod nord, nordvest og syd. Mod nordvest var bedst, for dér giver Solen skygger i calderaen. 32 km virker ikke: Man ser kun fladt land og ikke et bjerg.
+**Forslag til klippet (12 s):** Fra ca. 55 km og op til 320 km mod nordvest, hurtigst i midten og næsten stille til sidst. Det blødes ind fra klippevæggen. **Ikke prøvet:** selve vejen op af calderaen under 30 km. Den kræver de fine felter fra klip 5, så jeg foreslår at springe den over.
+**Skal pudses i klippet:** Ved 16° nord, hvor to felter i fotokortet mødes, kan man stadig ane nogle få svage streger (jævnet ud i `uden_søm`, men ikke helt).
+**"Ærligt talt" skal rettes:** 265 km på 12 sekunder er i snit ca. 80.000 km/t, og i dag står der "op til ca. 6.500 km/t".
+
+### 3. Kortet "hvor er vi?": ja, sammen med ordene
+![Kortet](blender-proeve/olympus-6-kort.jpg)
+Flere steder: [pc](blender-proeve/olympus-6-kort-pc.jpg) og [telefon](blender-proeve/olympus-6-kort-tlf.jpg). Prikken og retningen er regnet ud fra filmens egne baner, og nord er opad. Kort og ord står samlet nede til venstre, så øjet kun skal ét sted hen. Det toner frem efter et klipskift og er væk igen efter ca. 3 sekunder.
+**Det svage:** Sletten og skrænten ligger næsten samme sted, så prikken flytter sig knap mellem klip 2 og 3. I solopgangen er kameraet uden for kortet (ca. 580 km fra midten), så prikken står på kanten.
+
+### 4. Teksten: korte ord er klart bedre
+Nu (øverst) og korte ord (nederst): [pc](blender-proeve/olympus-6-tekst-pc.jpg) og [telefon](blender-proeve/olympus-6-tekst-tlf.jpg). Den mørke boks dækker i dag midten af billedet. Ordene har i stedet en blød skygge bag sig, så de også kan læses på den lyse himmel. Uden skyggen var de for svage.
+
+| Klip | Ord |
+|---|---|
+| Solopgangen | **Olympus Mons** · ved solopgang |
+| Profilen (ny) | **Olympus Mons** · ca. 600 km bred. Ved omridset "Danmark", ved bjerget "Mount Everest". Fra siden: **Helt fra siden** · ca. 22 km høj |
+| Sletten | **Sletten** · foran skrænten |
+| Skrænten | **Skrænten** · ca. 7 km høj |
+| Siden | **Siden** · størknet lava |
+| Calderaen | **Toppen** · ved calderaens kant |
+| Slutningen (ny) | **Olympus Mons** · set fra 320 km oppe |
+
+Forklaringerne flyttes til [et kort efter filmen](blender-proeve/olympus-6-slutkort.jpg) med de samme, faktatjekkede sætninger. "Ærligt talt" bliver en knap på kortet. På en telefon på langs fylder kortet næsten hele højden, så der er ikke plads til mere end fire punkter.
+
+### 5. Kompressionen: bliv på crf 21
+![Kompressionen](blender-proeve/olympus-6-kompression.jpg)
+| | 45 s (målt) | ca. 67 s (skøn) | Forskel til masteren i de hurtige steder (PSNR) |
+|---|---|---|---|
+| **crf 21 (nu)** | 33,6 MB | 42-52 MB | 39-42 dB |
+| crf 18 | 52,3 MB | 65-80 MB | 41-44 dB |
+| crf 16 | 70,5 MB | 90-110 MB | 42-45 dB |
+
+Udsnittene er 1:1 fra de steder, hvor crf 21 er længst fra masteren. Jeg kan ikke se forskel på dem i almindelig størrelse. Himlen har flere små firkanter i crf 21, men kun når den forstærkes seks gange. **Anbefaling: crf 21**, som er den mindste. crf 16 kan også ramme GitHubs grænse på 100 MB, og i de hurtigste steder er den tæt på det, en billig tablet kan afkode (ca. 23 Mbit/s i snit i klippet Siden, og grænsen for level 4.0 er 25). Billederne er stillbilleder fra filmen, så jeg har ikke set forskellen i bevægelse.
+
+### Regnetid, hvis I siger ja
+| Klip | Pr. billede (målt, 1920 × 1080, 16 samples) | I alt |
+|---|---|---|
+| Profilen, 10 s (+ 1 s til overgange) | ca. 20-36 s (Blender 19-35 s, ingen luft) | ca. 2 timer |
+| Slutningen, 12 s (+ 1 s til overgange) | ca. 41 s (Blender 31-34 s, luften 7 s) | ca. 3½ timer |
+
+**Min anbefaling:** Lav begge klip i én session, og saml så filmen igen (ca. 67 s, crf 21, én fil i 1080p) med kortet, de korte ord og kortet efter filmen. Lyden forlænges i samme stil.
+
+### Faktatjek af det nye
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Ca. 600 km bred og ca. 22 km høj | OK, tjekket før | [Faktafilen](fakta-solsystemet/del3a-mars-kloden.md), afsnit 2. I kortet er toppen 21,4 km, og landet rundt om ligger i midten på -1,2 km (22,7 km forskel) |
+| Mount Everest er 8,85 km over havet | OK, tjekket før | Samme. Højdekortet viste 8,74 km og er ganget op til 8,849 |
+| Hele Danmark kan ligge på bjerget | OK, målt: ca. 450 km fra vest til øst med Bornholm og ca. 365 km fra nord til syd | Natural Earth, 1:10 mio. |
+| Skrænten er ca. 7 km høj, størknet lava på siden, calderaen | OK, samme som i filmen nu | "Udkast til hele filmen" og session 2-3 |
+| Kamerahøjderne og stederne på kortet | Regnet ud fra banerne i koden | `BANER`, `bane()` og `kamera()` |
+
+**Nye kilder, hvis profilen laves:** Danmarks omrids er fra Natural Earth (public domain). Mount Everest er fra Copernicus DEM (30 m), som er gratis at bruge, når kilden nævnes: "produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved". Ordlyden gælder ændrede data (søgeuddrag fra [Copernicus Data Space](https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM) og Google Earth Engine; [licensen](https://documentation.dataspace.copernicus.eu/APIs/SentinelHub/Data/DEM/resources/license/License-COPDEM-30.pdf) selv er ikke læst).
+
+**Laves igen:** `lav_olympus_film.py bjerg <mappe>` (ca. 6 minutter) og `olympus_film_data.alt('<mappe>', 'caldera')`, så `olympus_film_profil.py <mappe> skraat,siden,taet,kort` og `olympus_film_slut.py <mappe> nv55,nv100,nv180,nv320`. Ordene og kortet på billederne er skitser lagt på bagefter og ligger ikke i koden.
+
 ## Filmen, én session ad gangen
 *Jeres svar 1. januar 2027: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." Delingen er valgt af orkestratoren og kan ændres af jer. Hver session afleverer færdige klip, så de ca. 11 timers regnetid også bliver delt.*
 
@@ -45,6 +129,8 @@ Kortet "hvor er vi?" må have samme regel: kun et par sekunder efter hvert klips
 | 3. Siden og åbningen: **færdig** ([siden](blender-proeve/olympus-siden-klip-1920x1080.mp4), [åbningen](blender-proeve/olympus-aabningen-klip-1920x1080.mp4)), prompterne [3](arkiv/prompt-olympus-film-3.md) og [3b](arkiv/prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | målt: 4,8 timer |
 | 4. Samlingen: **færdig** ([prompt 4](arkiv/prompt-olympus-film-4.md)) | Overgange, undertekster og pladsen i programmet | ca. 5 minutter |
 | 5. Lyden: **færdig** ([prompt 5](arkiv/prompt-olympus-film-5-lyd.md)) | Svag vind og dybe toner, lavet i koden | ingen |
+| 6. Prøvebilleder: **færdig**, venter på jeres valg ([prompt 6](arkiv/prompt-olympus-film-6-proevebilleder.md)) | Profilen, slutningen, kortet, ordene og kompressionen | kun stillbilleder |
+| 7. De to nye klip og samlingen (**venter på jeres go**) | Profilen 10 s og slutningen 12 s | ca. 5½ timer (skøn) |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars.
 

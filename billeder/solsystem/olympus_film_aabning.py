@@ -111,8 +111,8 @@ def udsnit(D, navn, n, px, glat=0.0):
 
 
 class Aabning:
-    """kameraer: [(plads, akser, synsfelt)]. hele: kortet over hele bjerget (Kort). tau: støvets dybde."""
-    def __init__(s, D, hele, kameraer, B, H, samples, grænse=.5, tau=.22, mat=None, isdis=.008, halv=1300.0, d=.8):
+    """kameraer: [(plads, akser, synsfelt)]. hele: kortet over hele bjerget (Kort). tau: støvets dybde. fin: et finere kort inde i det (calderaen)."""
+    def __init__(s, D, hele, kameraer, B, H, samples, grænse=.5, tau=.22, mat=None, isdis=.008, halv=1300.0, d=.8, fin=None):
         import bpy
         import olympus_film_blender as bl
         s.bpy, s.bl, s.D, s.B, s.H, s.t0 = bpy, bl, D, B, H, time.time(); s.halv, s.dd, s.isdis = halv, d, isdis
@@ -120,9 +120,10 @@ class Aabning:
         s.sc = sc = bl.ryd(); pix = min(math.radians(c[2]) for c in kameraer) / B
         alle = [(c[0], c[1][2]) for c in kameraer]; åb = min(math.cos(math.radians(c[2]) * .62) for c in kameraer)
         fil = lambda x: os.path.join(D, x); farve, *F = farvekort_vid(D); s.antal = 0
-        for hvad, ko in (('bjerg', hele), ('vid', y)):
+        for hvad, ko, inde in (('fin', fin, None), ('bjerg', hele, fin), ('vid', y, hele)):
+            if ko is None: continue
             n = ko.h.shape[0]; e = .03; N = n * ko.px; f = f'n_{hvad}_ude.exr'
-            hul = None if hvad == 'bjerg' else (hele.y0 / K - e, (hele.y0 - hele.h.shape[0] * hele.px) / K + e, hele.x0 / K + e, (hele.x0 + hele.h.shape[1] * hele.px) / K - e)
+            hul = None if inde is None else (inde.y0 / K - e, (inde.y0 - inde.h.shape[0] * inde.px) / K + e, inde.x0 / K + e, (inde.x0 + inde.h.shape[1] * inde.px) / K - e)
             bl.gem_exr(fil(f), bl.normalkort(ko, ra, 0, 0, n)); P, t, b, l = bl.trekanter(ko, ra, 0, 0, n - 1, 1, alle, pix, grænse, åb, hul)
             m = bl.materiale(hvad, fil(f), None, farve, 0, **(mat or {})); o = bl.læg_net(hvad, P, t, np.stack([(l * K - ko.x0) / N, 1 - (ko.y0 - b * K) / N], 1), m); s.antal += len(t)
             bl.ekstra_uv(o, 'farve', np.stack([(l - F[0]) / F[1], 1 - (F[2] - b) / F[3]], 1), t)
