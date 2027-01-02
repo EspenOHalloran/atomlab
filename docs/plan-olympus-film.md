@@ -4,6 +4,17 @@
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
+## Jeres prøve af filmen (2. januar 2027)
+**Jeres ord:** "ok, vi har set filmen et par tanker: * den må gerne være længere - tænk på om der kan sættes nye sekvenser ind * jeg er lidt i tvivl om hvor på vulkanen vi er i de forskellige sekvenser - kan man lave noget der? * måske noget der viser vulkanen i profil, så man forstår størrelsen. * Kan vi slutte på toppen med et view ud over landskabet? Det er blot idéer, du er velkommen til at udfordre dem eller sige, hvis det ikke flugter med det der er lavet."
+
+**Orkestratorens forslag (venter på jeres go, intet er bygget):**
+1. **Hvor er vi?** Et lille kort over bjerget i hjørnet med en prik og kameraets retning. Lægges oven på filmen i koden ud fra banerne, så intet skal regnes om. Det skal også vise ærligt, at klippene springer mellem forskellige steder.
+2. **Profilen** (ny sekvens, ca. 10 s): bjerget fra siden i rigtigt forhold, med Mount Everest og Danmark i samme mål. Pointen er, at det er meget bredt og fladt. Overdrives højden, skal det stå der.
+3. **Slutningen** (ny sekvens, ca. 12 s): op af calderaen og højt op over toppen, så calderaen ligger under os, og siderne falder væk mod horisonten. **Ikke fra jorden på toppen:** Der er horisonten kun ca. 3 km væk, og man kan ikke se, at man står på et bjerg (`js/data/sider/mars.js`). Højden er ikke prøvet, så den skal findes med stillbilleder først.
+4. **Længden:** ca. 45 → ca. 65-70 sekunder. Filen vokser (skønnet fra 34 til ca. 45 MB på pc).
+
+**Rækkefølge:** Først stillbilleder af profilen og slutningen og en skitse af kortet, som I ser. Så regnes klippene. Lyden, underteksterne, `LÆNGDE` og testen følger med. Ikke svaret på endnu: om lyden er god, om filmen kører glat på tabletten, og om lyskanten ca. 6 sekunder inde generer.
+
 ## Filmen, én session ad gangen
 *Jeres svar 1. januar 2027: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." Delingen er valgt af orkestratoren og kan ændres af jer. Hver session afleverer færdige klip, så de ca. 11 timers regnetid også bliver delt.*
 

@@ -29,8 +29,9 @@ Begge opgaver er merget: kernesætningen (#1286) og Volt PR 5 (#1287, delen er h
 2. Opgaverne ovenfor er valgt som kendte fejl.
 
 ## Spørgsmål, ét ad gangen
-1. Filmen, når brugeren har set den: Er bevægelsen rolig, er lyden god, og skal lyskanten rettes (ca. 1,6 timers regning, kun hvis den generer)?
-2. Når MS1 er merget: Skal MS2 (galaksen og lysbøjningen) startes?
+1. **Stillet af (62), svaret kan stå i den chat eller komme her:** Skal der laves stillbilleder af profilen og slutningen og en skitse af kortet til filmen? Brugeren har set filmen og har fire idéer ([ordene og forslaget](plan-olympus-film.md), "Jeres prøve af filmen"). Den hører til samme spor som MS1, så den startes først, når MS1 er merget. Opus, høj.
+2. Filmen: Er lyden god, kører den glat på tabletten, og generer lyskanten ca. 6 sekunder inde? Skal den regnes om, så gør det sammen med det nye.
+3. Når MS1 er merget: Skal MS2 startes, eller skal filmen først? (Anbefaling: filmen først, for det er brugerens eget ønske.)
 
 ## Grene, der kan slettes med brugerens ja
 `claude/olympus-film-lyd-kladde` (kladde, kunne ikke slettes af sessionen). `claude/olympus-film-billeder` først, når filmen er godkendt.
