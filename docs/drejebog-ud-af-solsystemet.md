@@ -4,6 +4,8 @@
 
 **Jeres idé (2. januar 2027, ordret):** "Mangler vi noget om kuiperbæltet I solsystemet? Og ville det være muligt at vise hvor langt voyager er nu og hvor den er mellem solsystemet og den stjerne som den er på vej imod." **Jeres go:** "Start turen ud af solsystemet".
 
+**Jeres go 2. januar 2027:** Bygges med anbefalingerne i afsnittet om valgene (kernesætning A, én tur i 6 trin, et nyt sted "Yderst ude", navn og kort tekst til Eris, Haumea og Makemake).
+
 ## 0. Kort fortalt
 - **Én tur i 6 trin** med den røde tråd **"Hvor slutter solsystemet, og hvor langt er der til den næste stjerne?"**
 - **Svaret på jeres spørgsmål har en drejning:** Voyager er ikke sendt mod en stjerne. En stjerne er på vej forbi *den*. Det er turens slutning, og den spoler man selv frem til.
