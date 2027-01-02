@@ -130,7 +130,7 @@ Udsnittene er 1:1 fra de steder, hvor crf 21 er længst fra masteren. Jeg kan ik
 | 4. Samlingen: **færdig** ([prompt 4](arkiv/prompt-olympus-film-4.md)) | Overgange, undertekster og pladsen i programmet | ca. 5 minutter |
 | 5. Lyden: **færdig** ([prompt 5](arkiv/prompt-olympus-film-5-lyd.md)) | Svag vind og dybe toner, lavet i koden | ingen |
 | 6. Prøvebilleder: **færdig**, venter på jeres valg ([prompt 6](arkiv/prompt-olympus-film-6-proevebilleder.md)) | Profilen, slutningen, kortet, ordene og kompressionen | kun stillbilleder |
-| 7. De to nye klip og samlingen (**venter på jeres go**) | Profilen 10 s og slutningen 12 s | ca. 5½ timer (skøn) |
+| 7. De to nye klip og samlingen (**venter på jeres go**, [prompt 7](prompt-olympus-film-7-klip.md)) | Profilen 10 s og slutningen 12 s | ca. 5½ timer (skøn) |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars.
 
