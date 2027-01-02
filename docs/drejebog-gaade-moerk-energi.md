@@ -6,7 +6,7 @@
 **Det første wow:** De hvide prikker (det, alle ventede) bremser. De rigtige galakser suser forbi dem og forbi kameraet, og til sidst er der tomt omkring os.
 
 ## Bygget 23. december 2026, med disse ændringer
-- `hvorfor: 'moerktAnti'` på trin 1 er udeladt: Kortet findes kun i [plan-moerkt-stof.md](plan-moerkt-stof.md) og er ikke bygget. I stedet står "Er det det samme som mørkt stof?" i nørd.
+- `hvorfor: 'moerktAnti'` på trin 1 er udeladt: Kortet findes kun i [plan-moerkt-stof.md](plan-moerkt-stof.md) og er ikke bygget (bygget 2. januar 2027 i MS1, og knappen står nu på trin 1). I stedet står "Er det det samme som mørkt stof?" i nørd.
 - Teksterne i Så er samlet til to sætninger (reglen for alle kort). Indholdet er det samme.
 - "Er alle enige?": "De fleste er ikke overbevist" havde ingen kilde. Nu står der, at et andet hold regnede efter og fandt, at alderen næsten ikke ændrer noget (arXiv:2601.13785).
 - "Om" er kortere, så "Næste ›" kan ses på telefonen på langs. At stof trækker, står i linjen lige under.

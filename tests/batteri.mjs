@@ -237,7 +237,7 @@ await page.context().close();
   await s.screenshot({ path: UD + '/b5-spaendingsfald.png' });
   // Pillen ved grafen åbner kortet, og det gamle kort om kulde er væk fra panelet (det står nu i kortets "Vil du vide mere?")
   await s.click('#batteriSagHvorfor');
-  const k = await trin(() => ({ titel: document.querySelector('#hvorforKort:not(.skjult) .hk-titel')?.textContent, nørd: document.querySelector('#hvorforKort .hk-nørd p').textContent,
+  const k = await trin(() => ({ titel: document.querySelector('#hvorforKort:not(.skjult) .hk-titel')?.textContent, nørd: document.querySelector('#hvorforKort .hk-mere p').textContent,
     kulde: Boolean(document.querySelector('[data-lag="batteri-kulde"]')), bokse: document.querySelectorAll('#batteri .højre-panel details.forklaring-boks').length }));
   tjek('pillen ved grafen åbner kortet "Hvorfor falder spændingen, når batteriet arbejder?"', k.titel === 'Hvorfor falder spændingen, når batteriet arbejder?', JSON.stringify(k));
   tjek('kuldekortet er lagt ind i det nye kort (ikke i panelet)', !k.kulde && k.bokse === 2 && /kulde/.test(k.nørd) && /frostkoldt/.test(k.nørd), JSON.stringify(k));

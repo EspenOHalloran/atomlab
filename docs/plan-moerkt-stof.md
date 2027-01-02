@@ -1,6 +1,8 @@
 # Plan: Mørkt stof i Kosmos og oversigten "Mørkt, anti og ukendt"
 
-*Køreplanen nr. 8. Skrevet 28. november 2026 af Opus (effort high) i sporet Solsystemet og Kosmos, startet af orkestratoren. Kun dokumenter, intet er bygget. **Bygningen venter på jeres go efter prøven med jeres søn.** Faktagrundlaget er [fakta-moerkt-anti-ukendt.md](fakta-moerkt-anti-ukendt.md), og **jeres svar 28. november 2026 var A til alle fire** (filens "Jeres svar"). Teksterne herunder er udkast, der er tjekket mod faktagrundlaget (afsnit "Faktatjek" nederst). Hver session tjekker "Tjek igen" før sine tekster.*
+*Køreplanen nr. 8. Skrevet 28. november 2026 af Opus (effort high) i sporet Solsystemet og Kosmos, startet af orkestratoren. Kun dokumenter, intet er bygget. **MS1 er lavet 2. januar 2027 (jeres go samme dag: "Ja, start MS1", status prøve). MS2-MS4 har ikke fået go.** Faktagrundlaget er [fakta-moerkt-anti-ukendt.md](fakta-moerkt-anti-ukendt.md), og **jeres svar 28. november 2026 var A til alle fire** (filens "Jeres svar"). Teksterne herunder er udkast, der er tjekket mod faktagrundlaget (afsnit "Faktatjek" nederst). Hver session tjekker "Tjek igen" før sine tekster.*
+
+**Sådan blev MS1 (2. januar 2027), hvor det afviger fra planen:** Rækkerne står over svaret. Kortet kan også åbnes fra gåden om mørk energi, og dens nørd-afsnit "Er det det samme som mørkt stof?" er fjernet, fordi kortet svarer på det. Tre tekster er skrevet mere forsigtigt (antistof "falder nedad", neutrinoerne "højst en lille del", sorte huller fra døde stjerner, se [fakta-hvorfor.md](fakta-hvorfor.md)). Teksterne herunder er udkastene, og de rigtige står i `js/data/hvorfor.js` og `js/data/ordbog.js`. **MS3 skal bruge** `MÆRKER` og klassen `.vished` til tegnforklaringen.
 
 ## Kernesætning og wow
 - **Efter fem minutter kan brugeren sige:** "Det meste af universet kan vi ikke se. Vi ved, at det er der, fordi det trækker i galakserne og bøjer lyset."

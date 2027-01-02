@@ -543,13 +543,13 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await vent(page, påSkinne, null, 15000);
   await T(() => atomlabTest.gaader.visGåde('moerktstof'));
   await page.click('#gaadeTrin .fl-næste');
-  const trin1 = await T(() => !!document.querySelector('#gaadeTrin button.hvorfor'));
+  const trin1 = await T(() => [...document.querySelectorAll('#gaadeTrin button.hvorfor')].map((k) => k.dataset.hvorfor).join());
   await page.click('#gaadeTrin .fl-næste');
   const før = await T(() => !!document.querySelector('#gaadeTrin button.hvorfor'));
   await page.click('#gaadeTrin .fl-gæt[data-gaet="1"]');
   await page.click('#gaadeTrin button.hvorfor[data-hvorfor="opdaget"]');
   const kortet = await vent(page, () => !document.getElementById('hvorforKort')?.classList.contains('skjult') && document.querySelector('#hvorforKort .hk-titel').textContent === 'Hvornår er noget opdaget?');
-  tjek('mørkt stof: "Hvornår er noget opdaget?" står først efter gættet i trin 2 og åbner "Hvorfor?"-kortet', !trin1 && !før && kortet, JSON.stringify({ trin1, før, kortet }));
+  tjek('mørkt stof: trin 1 har kortet om mørkt stof, mørk energi og antistof, og "Hvornår er noget opdaget?" står først efter gættet i trin 2 og åbner "Hvorfor?"-kortet', trin1 === 'moerktAnti' && !før && kortet, JSON.stringify({ trin1, før, kortet }));
   await page.keyboard.press('Escape');
   for (let i = 0; i < 3; i++) await page.click('#gaadeTrin .fl-næste');
   await page.click('#gaadeTrin [data-gaa="kosmos:rumtid"]');

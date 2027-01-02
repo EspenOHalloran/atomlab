@@ -6,7 +6,7 @@
 //   kommer det op nedefra. "Og hvorfor det?" går et lag dybere, og "‹ Tilbage" går tilbage.
 // - "Næste skridt": lavNæsteSkridt(kort, { visMig }) styrer kortet øverst til venstre i 3D-billedet (fold sammen og "Vis mig").
 
-import { HVORFOR } from './data/hvorfor.js';
+import { HVORFOR, MÆRKER } from './data/hvorfor.js';
 import { lyd } from './lyd.js';
 
 const NØGLE = 'atomlabLag';
@@ -87,7 +87,8 @@ function lavKort() {
   kort.setAttribute('role', 'dialog');
   kort.innerHTML = `<div class="hk-top"><strong class="hk-titel"></strong><button class="hk-luk" title="Luk (Esc)" aria-label="Luk">×</button></div>
     <div class="hk-tekst"></div>
-    <details class="hk-nørd"><summary>Vil du vide mere?</summary><p></p></details>
+    <details class="hk-nørd hk-forveksles"><summary></summary><div></div></details>
+    <details class="hk-nørd hk-mere"><summary>Vil du vide mere?</summary><p></p></details>
     <div class="hk-knapper"><button class="knap lille svag hk-tilbage">‹ Tilbage</button><button class="knap lille hk-næste"></button><button class="knap lille hk-link"></button></div>`;
   document.body.append(kort);
   kort.querySelector('.hk-luk').addEventListener('click', () => {
@@ -107,6 +108,8 @@ function lavKort() {
     historik.push(næste);
     vis(næste);
   });
+  // Kortet bliver højere, når en boks foldes ud, så det flyttes, så det stadig er inde på skærmen
+  for (const boks of kort.querySelectorAll('details')) boks.addEventListener('toggle', () => placer());
   // Et link nederst (fx "Se hele kategorien ›") lukker kortet og går videre
   kort.querySelector('.hk-link').addEventListener('click', (h) => {
     if (h.currentTarget.dataset.gaa) return lukHvorfor(); // js/gaa.js lytter på hele dokumentet og går derhen
@@ -139,7 +142,8 @@ function lavKort() {
   });
 }
 
-// Viser et kort. indhold er et id i HVORFOR eller { spørgsmål, svar, næste, nørd, link: { tekst, handling } }.
+// Viser et kort. indhold er et id i HVORFOR eller { spørgsmål, svar, næste, nørd, link: { tekst, handling } }
+// (og rækker og forveksles, se js/data/hvorfor.js).
 // I stedet for handling kan linket have gaa: 'strom:felt' (samme mål som data-gaa, js/gaa.js). knap er det, kortet hører til.
 export function visHvorfor(indhold, knap = null) {
   if (!kort) lavKort();
@@ -152,11 +156,31 @@ export function visHvorfor(indhold, knap = null) {
   vis(k);
 }
 
+// En liste over ting, der sammenlignes: navnet, mærket (Ved vi, at det findes?) og én linje om hver
+function lavRækker(rækker) {
+  const ul = Object.assign(document.createElement('ul'), { className: 'hk-rækker' });
+  for (const r of rækker) {
+    const li = document.createElement('li');
+    const navn = Object.assign(document.createElement('strong'), { textContent: r.navn });
+    const mærke = Object.assign(document.createElement('span'), { className: 'vished', textContent: MÆRKER[r.mærke] });
+    mærke.dataset.vished = r.mærke;
+    li.append(navn, ' ', mærke, Object.assign(document.createElement('p'), { textContent: r.tekst }));
+    ul.append(li);
+  }
+  return ul;
+}
+
 function vis(k) {
   kort.querySelector('.hk-titel').textContent = k.spørgsmål;
   const tekst = kort.querySelector('.hk-tekst');
   tekst.replaceChildren(...String(k.svar).split('\n\n').map((afsnit) => Object.assign(document.createElement('p'), { textContent: afsnit })));
-  const nørd = kort.querySelector('.hk-nørd');
+  if (k.rækker) tekst.prepend(lavRækker(k.rækker));
+  const forveksles = kort.querySelector('.hk-forveksles');
+  forveksles.hidden = !k.forveksles;
+  forveksles.open = false;
+  forveksles.querySelector('summary').textContent = k.forveksles?.titel ?? '';
+  forveksles.querySelector('div').replaceChildren(...(k.forveksles ? [lavRækker(k.forveksles.rækker)] : []));
+  const nørd = kort.querySelector('.hk-mere');
   nørd.hidden = !k.nørd;
   nørd.open = false;
   nørd.querySelector('p').textContent = k.nørd ?? '';
