@@ -130,7 +130,7 @@ Turens id `udafsolsystemet`, titel **"Ud af solsystemet"**, `om`: *"hvor solsyst
 ## 10. Byggetrinene (et go pr. trin)
 *Model: Opus. Én session og én PR pr. trin. Status "prøve" til jeres søn har prøvet. Hver PR har sin wow-runde, skærmbilleder af det ændrede, 5-10 tjek og en linje i "Ikke afprøvet".*
 
-- [ ] **U1: Yderst ude med Kuiperbæltet** (stor, xhigh). Værktøjet og banefilen fra JPL, sondernes tal, fænomenet `yderst` med Neptun, iskloderne, navnene, linealen og mærket, Voyager 1, 2 og New Horizons som prikker på de rigtige steder, overblikkets rigtige bælte og mærket "Voyager 1 ›".
+- [x] **U1: Yderst ude med Kuiperbæltet** (stor, xhigh, lavet 2. januar 2027, status prøve). Værktøjet og banefilen fra JPL, sondernes tal, fænomenet `yderst` med Neptun, iskloderne, navnene, linealen og mærket, Voyager 1, 2 og New Horizons som prikker på de rigtige steder, overblikkets rigtige bælte og mærket "Voyager 1 ›".
 - [ ] **U2: Arrokoth og Voyager** (stor, høj). Begge modeller fra Blender, dykket til Arrokoth, de to klumper, der mødes, Voyager tæt på med "Hjem", og "Send hej" med uret.
 - [ ] **U3: Boblen, vejen og stjernerne** (stor, xhigh). Zoomet fra 200 AU til 20 lysår, Solens boble, Oorts sky, vejen på 1 km og de 44.000 år.
 - [ ] **U4: Turen og eftersynet** (mellem-stor, xhigh). De 6 trin i Forløb-klodsen, opsamlingen, ordene, links begge veje, billedet til forsidens ring, skærmbilleder i alle størrelser, faktatjek af alle tekster, målepakken til Tab A11 og hele testsamlingen.

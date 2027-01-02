@@ -99,3 +99,7 @@
 - **Æ. Kortet om mørkt stof, mørk energi og antistof** (ny, 2. januar 2027, Tab A11, ca. 3 minutter)
   - *Hvor:* Biblioteket › Gåderne › Mørkt stof. Svar på trin 1, og tryk på den gule pille "Mørkt stof, mørk energi og antistof: Hvad er forskellen?".
   - *Med din søn:* Forstår han prikkerne (fyldt, halv og stiplet)? Åbner han selv "Forveksles ofte med"? *Spørg:* Hvad trækker, og hvad skubber? Er et sort hul mørkt stof?
+- **Ø. Yderst ude: Kuiperbæltet og Voyager** (ny, 2. januar 2027, Tab A11 og telefonen, ca. 5 minutter)
+  1. Solsystemet → Yderst ude. Tryk på den gule ring ved Neptun. Er det tydeligt, at man er kommet længere ud, og er bølgen flot? Hakker det (`?maal`)?
+  2. "Hvor er Voyager?" Forstår han, hvor langt væk den er? Træk i "År" under Indstillinger fra 1978 til 2099.
+  3. Kan navnene og linealen læses på telefonen på langs? Slå "Vis også dem, vi ikke kender" til.

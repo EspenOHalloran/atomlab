@@ -1,6 +1,6 @@
 # Prompt: Yderst ude U1, anden halvdel (gør den færdig)
 
-*Skrevet 2. januar 2027. Første session stoppede ved ca. 360.000 tokens, som reglen siger. Spor: Solsystemet. Model: Opus, effort xhigh. Gren: `claude/yderst-u1` (pushet, ikke merget). Go er givet.*
+*Brugt 2. januar 2027, U1 er færdig. Skrevet 2. januar 2027. Første session stoppede ved ca. 360.000 tokens, som reglen siger. Spor: Solsystemet. Model: Opus, effort xhigh. Gren: `claude/yderst-u1` (pushet, ikke merget). Go er givet.*
 
 > Spor Solsystemet: gør byggetrin U1 ("Yderst ude med Kuiperbæltet") færdigt på grenen claude/yderst-u1. Læs docs/prompt-ud-af-solsystemet-u1-faerdig.md, docs/kode/yderst.md og "Ud af solsystemet" i docs/lige-nu/solsystemet.md. Læs kun drejebogens afsnit 4, 6 og 8 og faktagrundlagets afsnit 1, 3 og 7. Merge origin/main ind først.
 

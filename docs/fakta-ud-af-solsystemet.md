@@ -150,8 +150,10 @@ Proxima Centauri: 4,2465 lysår = 4,2465 · 63.241 = **268.553 AU**.
 6. **"Voyager fløj gennem Kuiperbæltet."** Voyager 1 fløj højt over det.
 7. **Afstanden til Jorden falder hvert forår.** Skriv ikke "længere væk for hvert sekund" om Jorden. Fra Solen passer det.
 8. **NASA's "over ni timer" til Eris** er middelafstanden (67,9 AU = 9,4 t). I dag er det 13 timer.
-9. **Huller i kortet over bæltet:** Der er få kendte kloder i to retninger (længde 90-150° og 270-330°: ca. 120 pr. 30° mod 280-720 ellers). Det er sandsynligvis, fordi Mælkevejen står der og gør det svært at lede, ikke fordi bæltet er tomt (**R** for tallene, forklaringen skal have en kilde i U1).
+9. **Huller i kortet over bæltet:** Der er få kendte kloder i to retninger (længde 90-150° og 270-330°: ca. 120 pr. 30° mod 280-720 ellers). Det er sandsynligvis, fordi Mælkevejen står der og gør det svært at lede, ikke fordi bæltet er tomt (**R** for tallene. Forklaringen har fået kilder i U1: OSSOS, Bannister m.fl. 2016, arXiv:1511.02895: "We also avoid placement near the galactic plane, due to severe stellar crowding in this region", og figur 1 i den samlede OSSOS-artikel, arXiv:1805.11740, har to "galactic plane avoidance zones". Palomar-eftersøgningen, arXiv:1007.2954, undgik alt under 15° fra planet, kun set i et søgeresultat).
 10. **"Arrokoths to klumper stødte sammen."** De rørte hinanden blidt (A6).
 
 ## 8. Skal tjekkes, når teksterne skrives
 Haumeas og Eris' bredde, hvorfor Arrokoth er rød (A8), Oorts sky "aldrig set" (O4), forklaringen på hullerne (fælde 9), Voyagers mål (antennen ca. 3,7 m, 722 kg) og guldpladen. Og om sonderne stadig sender (NASA's blog).
+
+**Tjekket i U1 (2. januar 2027):** hullerne (fælde 9), antennen på 3,7 m (NASA's side "Spacecraft"), Voyager 1 ved Titan og Voyager 2 over Neptuns nordpol (NASA's Voyager-side og PDS, søgeresultater), Jewitt og Luu 1992 (IAU Circular 5611 og NASA, søgeresultater), Eris fundet i 2005 og debatten, der endte med dværgplanet i 2006 (NASA "Eris"), Makemake fundet 31. marts 2005 og en af de klareste (NASA, søgeresultat), Haumeas form (ellipsoide) og 4 timer, mindst en halv time mellem billederne, når man leder (OSSOS). Regnet: 450 gange fuldmånen ved Neptun (10^(0,4 · 6,65) = 457) og 6 minutter til New York (6.190 km med 60.900 km/t). Oorts sky, Arrokoths farve og guldpladen mangler stadig (U2 og U3).
