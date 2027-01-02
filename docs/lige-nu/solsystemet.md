@@ -6,7 +6,7 @@
 
 **Næste i Ud af solsystemet: U2 "Arrokoth og Voyager"** (Blender, effort høj, venter på jeres go, [prompten](../prompt-ud-af-solsystemet-byg.md)). Så U3 og U4 (turen).
 
-**Filmen over Olympus Mons** (punkt Z): lyden er godkendt ("lyden er god", 2. januar 2027), og kanten af lys rettes ikke. **Prøvebillederne til den længere film er lavet** (session 6) og venter på jeres valg. Anbefalingen er at lave begge nye klip (ca. 5½ timers regnetid), se "Session 6" i [planen](../plan-olympus-film.md) ([prompt 7](../prompt-olympus-film-7-klip.md)). Billedgrenen `claude/olympus-film-billeder` slettes først, når I har sagt ja til filmen.
+**Filmen over Olympus Mons** (punkt Z): **den længere film (67 s) er i gang** (session 7, gren `claude/olympus-film-7`). Kortet, ordene, lyden og kilderne er lavet, og billederne til de to nye klip regnes og gemmes på `claude/olympus-film-billeder`. Samlingen mangler ([prompt 7b](../prompt-olympus-film-7b-samling.md), samme spor, før U2). Billedgrenen slettes først, når I har sagt ja til filmen.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 
