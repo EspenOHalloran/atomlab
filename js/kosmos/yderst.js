@@ -59,7 +59,7 @@ void main() {
   float kant = pow(1.0 - nv, 3.0);
   // sunlight through the haze at the limb, strongest when the Sun is behind the planet
   float modlys = pow(max(dot(-V, uSol), 0.0), 3.0);
-  vec3 f = c * (0.10 + 1.9 * dag) + vec3(0.35, 0.62, 1.0) * kant * (0.10 + smoothstep(-0.55, 0.5, nl) * (0.6 + 1.5 * modlys));
+  vec3 f = c * (0.26 + 2.5 * dag) + vec3(0.35, 0.62, 1.0) * kant * (0.10 + smoothstep(-0.55, 0.5, nl) * (0.6 + 1.5 * modlys));
   gl_FragColor = vec4(f, 1.0);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
@@ -288,7 +288,18 @@ export default {
     const skærm = new THREE.Vector3(), pkt = new THREE.Vector3(), hjælp = new THREE.Vector3();
     const tekstSæt = (e, t) => { if (e.textContent !== t) e.textContent = t; };
     const optaget = [];
+    // Det, der står oven på billedet (datoen, knapperne, Indstillinger og fanerne): navnene skjules ikke bag det. Måles 4 gange i sekundet
+    let spærret = [], spærretTid = 0;
+    function målSpærret() {
+      if (performance.now() - spærretTid < 250) return;
+      spærretTid = performance.now();
+      const felt = (e, bund = false) => { const r = e?.getBoundingClientRect(); return r?.width ? [{ l: r.left - 4, r: r.right + 4, t: r.top - 4, b: r.bottom + 4, bund }] : []; };
+      spærret = [...felt(tidLag, true), ...[...document.querySelectorAll('#solsystemBjælke button, #solsystem .tidsknap')].flatMap((e) => felt(e, true)),
+        ...[...document.querySelectorAll('#solsystemStyr, #solsystem .panel-fane')].flatMap((e) => felt(e))];
+    }
+    const fri = (l, r, y) => !optaget.some((o) => l < o.r && r > o.l && Math.abs(y - o.y) < 19) && !spærret.some((o) => l < o.r && r > o.l && y + 9 > o.t && y - 9 < o.b);
     function visNavne() {
+      målSpærret();
       const b = navneLag.getBoundingClientRect();
       const { hul } = verden;
       optaget.length = 0;
@@ -300,14 +311,13 @@ export default {
         let vis = navneTil && !flyvning?.skjul && x.vis() && skærm.z < 1 && sx > hul.left + 4 && sx < hul.left + hul.width - 4 && sy > hul.top + 4 && sy < hul.top + hul.height - 4;
         if (vis && x.sonde) tekstSæt(x.e.lastChild, `${SONDER[x.sonde.id].navn} · ${miaKm(sondeTal(x.sonde.id, dato).km)}`);
         if (vis) {
-          // To navne oven i hinanden: det første vinder. Går det ud over hullet til højre, står det til venstre.
-          x.b ??= {};
+          // To navne oven i hinanden: det første vinder. Er der ikke plads til højre for prikken, står navnet til venstre.
           if (x.e.textContent !== x.bt) { x.e.hidden = false; x.bt = x.e.textContent; x.bredde = x.e.lastChild.offsetWidth + 18; }
-          const venstre = sx + x.bredde > hul.left + hul.width;
+          const højre = sx + x.bredde < hul.left + hul.width && fri(sx - 8, sx + x.bredde, sy);
+          const venstre = !højre && sx - x.bredde > hul.left && fri(sx - x.bredde, sx + 8, sy);
           x.e.classList.toggle('venstre', venstre);
-          const l = venstre ? sx - x.bredde : sx - 8, r = l + x.bredde + 8;
-          if (optaget.some((o) => l < o.r && r > o.l && Math.abs(sy - o.y) < 19)) vis = false;
-          else optaget.push({ l, r, y: sy });
+          if (!højre && !venstre) vis = false;
+          else optaget.push({ l: venstre ? sx - x.bredde : sx - 8, r: venstre ? sx + 8 : sx + x.bredde, y: sy });
         }
         x.e.classList.toggle('puls', x.id === stedNu);
         if (x.e.hidden === vis) x.e.hidden = !vis;
@@ -320,7 +330,8 @@ export default {
         const r = NEPTUN_R * k / pxPr(kamera.position.length());
         const højkant = hul.width < hul.height;
         const mx = hul.left + hul.width / 2, my = hul.top + hul.height / 2;
-        const rx = højkant ? mx : Math.max(hul.left + 200, mx - r * 1.5), ry = højkant ? Math.min(my + r * 1.5, hul.top + hul.height - 120) : my + r * 0.55;
+        ring.classList.toggle('midt', højkant); // (teksten står til venstre for ringen, på højkant over den)
+        const rx = højkant ? mx : mx - r * 1.35 - 24, ry = højkant ? Math.min(my + r * 1.5, hul.top + hul.height - 120) : my + r * 0.3;
         ring.style.transform = `translate(${(rx - b.left).toFixed(0)}px, ${(ry - b.top).toFixed(0)}px)`;
       }
       // Linealen nederst til venstre i hullet: så lang en AU (eller km) er midt i billedet
@@ -331,8 +342,10 @@ export default {
       tekstSæt(længde, l.tekst);
       tekstSæt(au, l.tekst.endsWith('AU') ? `(${TEKST.au})` : '');
       tekstSæt(maal.lastChild, stedNu === 'kant' && !flyvning ? TEKST.note.kant : TEKST.note.ude);
-      const o = overlag().getBoundingClientRect();
-      maal.style.transform = `translate(${(hul.left + 12 - b.left).toFixed(0)}px, ${(Math.min(hul.top + hul.height, o.height ? o.top : Infinity) - b.top - maal.offsetHeight - 10).toFixed(0)}px)`;
+      // Nederst til venstre ved siden af datoen og knapperne, hvis der er plads, ellers over dem
+      const o = spærret.filter((x) => x.bund).reduce((m, x) => ({ l: Math.min(m.l, x.l), t: Math.min(m.t, x.t) }), { l: Infinity, t: Infinity });
+      const ved = hul.left + 12 + maal.offsetWidth + 10 < o.l;
+      maal.style.transform = `translate(${(hul.left + 12 - b.left).toFixed(0)}px, ${((ved ? hul.top + hul.height : Math.min(hul.top + hul.height, o.t)) - b.top - maal.offsetHeight - 10).toFixed(0)}px)`;
       visNavne.lineal = l;
       tekstSæt(tidLag.firstChild, spoler || dato !== nu ? `${spoler ? `${Math.floor(årAf(dato))} · ${TEKST.fart}` : datoTekst(dato)}` : `${datoTekst(dato)} · ${TEKST.iDag}`);
     }
@@ -347,7 +360,7 @@ export default {
         const højkant = verden.hul.width < verden.hul.height;
         // Vinklen mellem Neptun og Solen på himlen: så Solen står i hullet (halvdelen af hullet minus lidt)
         const vx = Math.atan(t20 * verden.hul.width / innerHeight) * (højkant ? 0.5 : 0.74), vy = Math.atan(t20 * verden.hul.height / innerHeight) * (højkant ? 0.68 : 0.6);
-        const r = ud.clone().addScaledVector(side, Math.tan(vx)).addScaledVector(op, -Math.tan(vy)).normalize();
+        const r = ud.clone().addScaledVector(side, Math.tan(vx)).addScaledVector(op, Math.tan(vy)).normalize();
         const mindst = Math.min(verden.hul.width, verden.hul.height);
         return { mål: neptun.au.clone(), retning: r, w: NEPTUN_R / (t20 * 0.36 * mindst / innerHeight) };
       }
@@ -457,9 +470,9 @@ export default {
         u.uDag.value = dagFraEpoke(dato);
         u.uFront.value = front;
         u.uD0.value = afstandForBoks(52, 37) * K0;
-        u.uPx.value = verden.renderer.getPixelRatio();
+        u.uPx.value = verden.renderer.getPixelRatio() * THREE.MathUtils.clamp(innerHeight / 720, 1, 1.5); // (lidt større på en stor skærm)
         u.uTid.value = tidNu;
-        u.uLys.value = (TEST_HURTIG ? 1.2 : LAV_KVALITET ? 1.1 : 1) * THREE.MathUtils.clamp((260 / w) ** 0.5, 0.55, 1);
+        u.uLys.value = (TEST_HURTIG ? 1.2 : LAV_KVALITET ? 1.1 : 1) * THREE.MathUtils.clamp((45 / pxPr(w) / 300) ** 0.9, 0.12, 1); // (er bæltet lille på skærmen, ligger prikkerne oven i hinanden)
       }
       if (ukendt) {
         ukendtLys += ((ukendtTil ? 1 : 0) - ukendtLys) * Math.min(1, dt * (ROLIG ? 1e3 : 2.5));
