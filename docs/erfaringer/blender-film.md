@@ -79,3 +79,8 @@
 - **HiRISE i 0,5 m som hældninger i lyset** (`fine_hældninger`) gør jorden skarp tæt på uden flere trekanter. Det koster ca. 15 % mere pr. billede (47 mod 54 s, målt mens en anden regning kørte).
 - **Prikker langs horisonten** kommer, når farven er renset for korn, men andelen af land i pixlen ikke er. Bland de rene naboer i stedet (`horisont`).
 - **En flyvetur over mønstre (lavastrømme, kanaler) skal begynde højt og slutte lavt:** Fra 900 m ses mønstret, fra 400 m mærkes farten.
+
+## Siden regnet færdig (Olympus-filmen, session 3b, 2. januar 2027)
+- **Et klip, hvor hele billedet er fuldt af små former i fart, fylder 2-3 gange så meget:** 22,4 MB for 9 sekunder med crf 16 mod ca. 8 MB for skrænten. crf 19 gav 13,9 MB, og himlen blev ikke værre. Prøv altså kompressionen for hvert klip, og sammenlign himlen forstærket seks gange.
+- **Et højt flimmertal er ikke altid flimmer:** Flyt ét billede en halv pixel frem og tilbage, og mål forskellen. Den kommer af målingen selv og skal trækkes fra i tankerne (her 1,0-1,3 af de 1,3-1,5).
+- **Hold øje med regningen med én vagt i baggrunden,** der kun melder sig ved slut, stop (intet nyt billede i 400 s) eller efter knap to timer. Det kostede tre korte ture på tre timer.
