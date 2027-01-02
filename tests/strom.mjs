@@ -548,15 +548,15 @@ await Promise.all([['på langs', 844, 390], ['på højkant', 390, 844]].map(asyn
   const møllen = await klar('moelle') && await nu();
   tjek('Reaktoren: "Hvordan bliver varmen til strøm?" fører til vindmøllen, uden at turen starter', kortet.titel === 'Hvordan bliver varmen til strøm?' && kortet.link === 'Drej en generator selv ›' && møllen.lab === 'moelle' && !møllen.kører, JSON.stringify([kortet, møllen]));
 
-  // Er man der allerede, skifter bordet, og et almindeligt kort har ikke linket fra det forrige
+  // Er man der allerede, skifter bordet
   await t.evaluate(() => { const k = document.createElement('button'); k.dataset.gaa = 'strom:felt'; document.body.append(k); k.click(); k.remove(); });
   const feltet = await klar('bord') && await nu();
   await tryk('#stromHvorfor [data-strom-kort="tvaers"]');
-  const uden = await t.evaluate(() => { const l = document.querySelector('.hk-link'); return l.hidden && !l.dataset.gaa; });
+  const ampere = await t.evaluate(() => { const l = document.querySelector('.hk-link'); return !l.hidden && l.dataset.gaa === 'volt'; });
   await tryk('#stromHvorfor [data-strom-kort="fart"]');
   await t.evaluate(() => document.querySelector('.hk-link').click());
   const batteriet = await vent(t, () => atomlabTest.aktiv() === 'batteri' && document.getElementById('hvorforKort').classList.contains('skjult'));
-  tjek('"Se et magnetfelt" tænder strømmen og de små nåle, og kortet om elektronerne fører til Batteriet', feltet.strøm !== 0 && feltet.felt && !feltet.kører && uden && batteriet, JSON.stringify([feltet, uden, batteriet]));
+  tjek('"Se et magnetfelt" tænder strømmen og de små nåle, og kortet om elektronerne fører til Batteriet', feltet.strøm !== 0 && feltet.felt && !feltet.kører && ampere && batteriet, JSON.stringify([feltet, ampere, batteriet]));
 
   const spolen = await tryk('#batteri [data-gaa="strom:spole"]') && await klar('spole') && await nu();
   await til('system');

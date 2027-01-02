@@ -186,6 +186,7 @@ export const KORT = [
   {
     id: 'tvaers', bord: 'naal', spørgsmål: 'Hvorfor drejer nålen ikke helt på tværs?',
     svar: 'To ting drejer nålen på samme tid. Ledningens magnetfelt vil have den på tværs, og Jordens magnetfelt vil have den til at pege mod nord. Nålen stiller sig midt imellem, tættest på den stærkeste. Jo mere strøm, og jo tættere ledningen er, jo mere drejer den, men Jorden slipper aldrig helt.',
+    link: { tekst: 'Hvad er en ampere? ›', gaa: 'volt' },
   },
   {
     // 1 A i 0,75 mm² kobber: 35 cm i timen. Skubbet: 50-99 % af lysets fart

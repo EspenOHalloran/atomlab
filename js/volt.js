@@ -780,7 +780,7 @@ function tegnMærker() {
     ['før', klar && !t.bytter && (lab || trin === 'ampere' || trin === 'ohm'), bord.punkt('før', mFør).setY(HØJDE + 2), -1],
     ['efter', klar && !t.bytter && (lab || trin === 'ampere'), bord.punkt('efter', mEfter).setY(HØJDE + 2), -1],
     ['ny', klar && tråd && lab && bord.tråd.klarTilNy(), bord.punkt('ny', mNy).setY(HØJDE + 2), -1],
-    ['klemme', klar && tråd && !t.brudt && (lab || trin === 'ohm'), bord.punkt('klemme', mKlem).setY(HØJDE + (trin === 'ohm' ? 2.9 : fk ? -1.5 : 2)), fk ? 1 : -1], // (under klemmen, så firkanten er fri)
+    ['klemme', klar && tråd && !t.brudt && (lab || trin === 'ohm'), bord.punkt('klemme', mKlem).setY(HØJDE + (trin === 'ohm' ? 2.9 : fk ? -0.9 : 2)), fk ? 1 : -1], // (under klemmen, så firkanten er fri)
     ['fv', klar && fk, fo.punkt(0, 0.5, mFv).setX(mFv.x - 0.5), 2],
     ['fa', klar && fk, fo.punkt(0.5, 0, mFa).setY(mFa.y - 0.35), 1],
     ['fw', klar && fk, fo.punkt(0.5, 1, mFw).setY(mFw.y + 0.25), -1],

@@ -197,10 +197,10 @@ document.addEventListener('click', (h) => {
     }
     return;
   }
-  // Batteriet i Elektricitet (data-gaa="batteri", fra Strøm og magneter)
-  if (skærm === 'batteri') {
+  // Batteriet og Volt og ampere i Elektricitet (data-gaa="batteri" og "volt"). Turen starter af sig selv første gang
+  if (skærm === 'batteri' || skærm === 'volt') {
     lyd.klik();
-    location.hash = '#batteri';
+    location.hash = `#${skærm}`;
     return;
   }
   if (!NØGLER[skærm]) return;
