@@ -11,6 +11,8 @@
 // M7a: Over Olympus Mons ligger et fint net med skarpere højder (LOKALE), og flybyen besøger også calderaen og skrænten.
 
 import * as THREE from 'three';
+import { FILM_KNAP, FILER } from '../data/olympus-film.js';
+import { visBesked } from '../beskeder.js';
 import { LAV_KVALITET, TEST_HURTIG, ROLIG, passerTil, drejHimmel, stedHimmel } from '../scene3d.js';
 import { glød, skilt } from './faelles.js';
 import { lavKlippeplanet } from '../solsystem/klippeplanet.js';
@@ -806,7 +808,7 @@ export default {
       // max: Man kan selv zoome ud til 3.000 km, og mindst en fjerdedel længere ud end stoppet (Hellas og Tharsis på
       // tablet står længere væk end 3.000 km, se rejse.js)
       const afstand = passer(st.størrelse);
-      flyv({ fokus: fokusVed(st), op: opVed(st), afstand, retning: fraSted(st, drej, st.kompas, st.vinkel), min: 0.003, max: Math.max(3, afstand * 1.25), færdig: () => { aktivér([st.lokalt]); if (LANDSKAB[st.id]) lavKnapper(); } });
+      flyv({ fokus: fokusVed(st), op: opVed(st), afstand, retning: fraSted(st, drej, st.kompas, st.vinkel), min: 0.003, max: Math.max(3, afstand * 1.25), færdig: () => { aktivér([st.lokalt]); if (LANDSKAB[st.id] || st.id === 'olympus') lavKnapper(); } }); // (Stå på Mars og filmen)
     }
 
     // ---------- Flybyen (js/solsystem/flyby.js) ----------
@@ -1260,6 +1262,15 @@ export default {
       }
     }
 
+    // ---------- Filmen over Olympus Mons ----------
+    let film = null; // (modulet, til testene)
+    function seFilmen() {
+      import('../solsystem/film.js').then((m) => {
+        film = m;
+        if (visning === 'olympus') m.åbnFilm();
+      }, () => visBesked({ titel: 'Filmen kunne ikke hentes', tekst: 'Tjek forbindelsen til nettet, og genindlæs siden.', type: 'advarsel', log: false }));
+    }
+
     // ---------- Knapperne ----------
     let høj = false;
     let modlys = false;
@@ -1281,6 +1292,8 @@ export default {
         flyby.afslut();
         ståPå(krater, LANDSKAB[krater][0]);
       } });
+      // Filmen over Olympus Mons (js/solsystem/film.js): modulet og filmen hentes først ved trykket
+      if (visning === 'olympus' && !rejse.flyver) knapper.push({ tekst: FILM_KNAP(LAV_KVALITET ? FILER.lille : FILER.stor), vigtig: !flyby.kører, handling: seFilmen });
       // Flybyen står i træet og bjælken (tur og trin nedenfor), og tiden styres med tidsknappen
       knapper.push(
         { tekst: 'Bjergene 10 gange højere', til: høj, skift: (til) => { høj = til; } },
@@ -1674,6 +1687,7 @@ export default {
           omdrejning.rotation.y = vinkel - THREE.MathUtils.degToRad(længde);
         },
         ved: () => visning,
+        film: () => film?.filmTest() ?? null,
         tur: () => ({ trin: flyby.trin, flyver: rejse.flyver, skala: rejse.skala, afstand: rejse.afstand, skubbet: rejse.skubbet }),
         hop: () => { if (landing) landing.t = landing.T; rejse.hop(); }, // gør den igangværende flyvning (eller landing) færdig
         vedSted,

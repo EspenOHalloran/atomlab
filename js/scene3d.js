@@ -127,6 +127,10 @@ export function lavVerden(lærred) {
   let sidst = performance.now();
   let forrigeNu = sidst;
   renderer.setAnimationLoop((nu) => {
+    if (holdt) { // (en film dækker scenen: intet tegnes, og tiden står stille)
+      sidst = forrigeNu = nu;
+      return;
+    }
     noterBillede(nu - sidst);
     // (aldrig negativ: efter en langsom start kan det første billedes tidsstempel være ældre end sidst, og så blev forsiden hvid)
     const dt = verden.stille ? 0 : Math.max(0, Math.min(0.05, (nu - sidst) / 1000));
@@ -151,6 +155,15 @@ export function lavVerden(lærred) {
   });
   return true;
 }
+
+// Stopper tegningen helt, mens noget andet dækker hele skærmen (filmen over Olympus Mons, js/solsystem/film.js). Bagefter
+// går scenen videre, hvor den slap, og kvalitetsvagterne får ro til de første billeder.
+let holdt = false;
+export function holdTegning(til) {
+  if (holdt && !til) grafikRo = performance.now() + TRIN_GRÆNSER.ro * 1000;
+  holdt = til;
+}
+export const tegningHoldt = () => holdt; // (til testene)
 
 // Skærmens loft og nye shadere (rettelser efter målingen på Tab A11, 22. november 2026, docs/maalinger/): Værnene måler
 // billeder i sekundet. Men (1) skærmen sætter et loft (Tab A11: ca. 90 med fingre på skærmen og 60 uden), så en fast
