@@ -92,6 +92,7 @@ export default {
         // Gåderne G3. "Hvem fandt på navnet?" er flyttet ned i "Vil du vide mere?", så der stadig er fire spørgsmål.
         titel: 'Hvor blev antistoffet af?',
         tekst: `<p>Big Bang burde have lavet lige meget stof og antistof, og når de mødes, bliver begge til stråling. Alligevel er næsten alt i universet stof. Hvorfor der blev noget tilovers, ved ingen. ${gå('gaader:antistof', 'Gåden: Hvor blev antistoffet af?')}</p>`,
+        hvorfor: ['moerktAnti'], // Mørkt stof MS1
       },
     ],
     videre: [handling('Start universet', '▶ Start universet'), gå('kosmos:stjernefoedsel', 'Ny stjerne'), skærm('#fusion', 'Stjerneovnen')],

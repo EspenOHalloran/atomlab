@@ -3,6 +3,12 @@
 // Teksterne er faktatjekket (kilderne står i docs/fakta-hvorfor.md). Ret dem dér først, og hold dem ens.
 // Bruges med <button class="hvorfor" data-hvorfor="id">…</button> eller visHvorfor(id) fra js/lag.js.
 
+// rækker: [{ navn, mærke, tekst }] (valgfrit) er en kort liste over svaret, når kortet sammenligner nogle ting. mærke er et
+// id i MÆRKER. forveksles: { titel, rækker } er en lukket foldeboks før "Vil du vide mere?" med samme slags rækker.
+
+// Ved vi, at det findes? Prikken ved ordet skifter form, ikke farve (.vished i style.css), så den også kan ses af farveblinde.
+export const MÆRKER = { fundet: 'Fundet', maalt: 'Virkningen er målt', ide: 'Kun en idé' };
+
 export const HVORFOR = {
   farligt: {
     spørgsmål: 'Er det farligt?',
@@ -400,6 +406,26 @@ export const HVORFOR = {
   // OPERA 2011: "six sigma", og "A link from a GPS receiver to the OPERA master clock was loose" (Wikipedia
   // "2011 OPERA faster-than-light neutrino anomaly"). LZ 2,6σ (arXiv:2609.02823), DMS 3σ (Madhusudhan 2025, ikke
   // bekræftet), DESI DR2 2,8-4,2σ (arXiv:2503.14738), i 2026 2,7-3,3σ (docs/fakta-gaader-moerk-energi.md nr. 10-12).
+  // Mørkt stof MS1 (2. januar 2027, docs/plan-moerkt-stof.md afsnit (a)). Kilder: docs/fakta-hvorfor.md, "Mørkt, anti og ukendt"
+  moerktAnti: {
+    spørgsmål: 'Mørkt stof, mørk energi og antistof: Hvad er forskellen?',
+    rækker: [
+      { navn: 'Antistof', mærke: 'fundet', tekst: 'Tvillinger til de almindelige partikler, og når de to mødes, bliver begge til stråling.' },
+      { navn: 'Mørkt stof', mærke: 'maalt', tekst: 'Noget usynligt, der trækker i galakserne, men ingen ved, hvad det er.' },
+      { navn: 'Mørk energi', mærke: 'maalt', tekst: 'Noget ukendt, der får universet til at udvide sig hurtigere og hurtigere.' },
+    ],
+    svar: 'Mørkt stof trækker, mens mørk energi skubber, men kun i det allerstørste, mellem hobene af galakser. Antistof vejer det samme som almindeligt stof og falder også nedad.',
+    forveksles: {
+      titel: 'Forveksles ofte med',
+      rækker: [
+        { navn: 'Sort hul', mærke: 'fundet', tekst: 'Det er også mørkt og trækker, men når en død stjerne bliver til et sort hul, er det lavet af almindeligt stof.' },
+        { navn: 'Neutrino', mærke: 'fundet', tekst: 'En rigtig partikel, der næsten ikke vejer noget. Neutrinoerne kan højst være en lille del af det mørke stof.' },
+        { navn: 'Negativ masse', mærke: 'ide', tekst: 'Tænkt stof, der ville skubbe i stedet for at trække. Ingen har fundet det, og antistof er det ikke.' },
+      ],
+    },
+    nørd: '»Fundet« betyder, at man har set det eller fanget det. »Virkningen er målt« betyder, at man på flere måder har målt, hvad det gør, men ikke ved, hvad det er. Et lille mindretal af forskerne tror, at det i stedet er tyngdeloven, der skal ændres. »Kun en idé« betyder, at det står i regnestykker, men aldrig er set. Sådan stod det i januar 2027.',
+    næste: 'opdaget',
+  },
   opdaget: {
     spørgsmål: 'Hvornår er noget opdaget?',
     svar: 'Målinger svinger altid lidt tilfældigt, og et tilfældigt udsving kan ligne et fund. Derfor regner forskerne ud, hvor tit tilfældet alene ville give et signal, der er så stort. Det måles i sigma. Ved 3 sigma siger fysikerne kun »tegn på«, og først ved 5 sigma siger de »opdaget«. 5 sigma er lige så sjældent som at slå plat ca. 22 gange i træk med en ærlig mønt.\n\nLige nu er der flere spændende signaler under grænsen, fx den ene hændelse i LZ (2,6 sigma). De fleste små signaler forsvinder igen, når der bliver målt mere.',

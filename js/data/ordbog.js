@@ -3,6 +3,7 @@
 // Hold teksterne korte (2-3 sætninger) og i et sprog, en 13-årig forstår. Tal skal være tjekket (se docs/erfaringer.md, tjekliste B).
 // mere: [[spørgsmål, svar], ...] står kun i Ordbogen ("Hvorfor?" og "Hvordan?", brugerens ønske 7. november 2026), ikke i boblerne.
 // Boblen viser så et link "Mere i Ordbogen ›". Kilderne til mere står i docs/fakta-ordbog.md (PR B, 20 ord).
+// ikke: "Ikke det samme som …" ved ord, der tit forveksles (højst ca. 120 tegn). Står også kun i Ordbogen (Mørkt stof MS1).
 // tegning: en lille tegning i Ordbogen (se TEGNINGER i js/ordbog.js).
 
 export const ORDBOG = [
@@ -119,6 +120,7 @@ export const ORDBOG = [
     former: ['neutrino', 'neutrinoen', 'neutrinoer', 'neutrinoerne'],
     // Neutrinoer fra Solen: ca. 6,5·10¹⁰ pr. cm² pr. sekund ved Jorden
     tekst: 'En bittelille partikel uden ladning, som næsten ikke vejer noget. Den reagerer næsten aldrig med noget og flyver lige gennem hele Jorden. Hvert sekund suser ca. 65 milliarder neutrinoer fra Solen gennem et område på størrelse med din tommelfingernegl (1 cm²).',
+    ikke: 'Ikke det samme som mørkt stof: Neutrinoerne kan højst være en lille del af det.',
     // Kilder: docs/fakta-ordbog.md, "Neutrino"
     mere: [
       ['Hvordan kan man opdage noget, der flyver gennem alt?', 'Man bygger kæmpestore detektorer og venter. I Japan står Super-Kamiokande, en tank med 50.000 ton rent vand ca. 1 km nede i en mine. En sjælden gang rammer en neutrino en partikel i vandet, og så kommer der et svagt blåt lysglimt, som tusindvis af lysmålere ser. Dybt under jorden er detektoren skærmet mod den anden stråling fra rummet.'],
@@ -139,6 +141,7 @@ export const ORDBOG = [
     id: 'antistof', ord: 'Antistof',
     former: ['antistof', 'antistoffet'],
     tekst: 'Stof lavet af antipartikler: tvillinger til de almindelige partikler med samme masse, men modsat ladning (fx positronen, en plusladet elektron). Også neutronen og neutrinoen har en antitvilling. Mødes stof og antistof, bliver begge til stråling.',
+    ikke: 'Ikke det samme som negativ masse: Antistof vejer det samme som almindeligt stof og falder nedad.',
     // Kilder: docs/fakta-ordbog.md, "Antistof"
     mere: [
       ['Hvorfor er der næsten ikke noget antistof?', 'Det er et af fysikkens store ubesvarede spørgsmål. Big Bang burde have lavet lige meget stof og antistof, og så ville de have udslettet hinanden og kun efterladt stråling. Men af en grund, man ikke kender, var der en lille smule mere stof, ca. én ekstra partikel for hver milliard par. Alt det, vi og stjernerne er lavet af, er den lille rest.'],
@@ -752,6 +755,19 @@ export const ORDBOG = [
     former: ['dopplereffekt', 'dopplereffekten'],
     tekst: 'Lys og lyd fra noget, der kommer mod os, får kortere bølger (lyset bliver mere blåt, tonen lysere). Fra noget, der fjerner sig, bliver bølgerne længere (mere rødt, dybere tone). Man hører det, når en ambulance kører forbi: Sirenens tone falder.',
   },
+  // Mørkt stof MS1 (2. januar 2027): ordene fra kortet moerktAnti. Kilder: docs/fakta-moerkt-anti-ukendt.md, afsnit 2.4 og 2.6
+  {
+    id: 'sorthul', ord: 'Sort hul',
+    former: ['sort hul', 'sorte hul', 'sorte huls', 'sorte huller'],
+    tekst: 'Et sted, hvor stof er presset så tæt sammen, at intet slipper ud, ikke engang lys.',
+    ikke: 'Ikke det samme som mørkt stof: Sorte huller fra døde stjerner er lavet af almindeligt stof.',
+  },
+  {
+    id: 'negativmasse', ord: 'Negativ masse',
+    former: ['negativ masse'],
+    tekst: 'Tænkt stof med »minus masse«, som ville skubbe til andre ting i stedet for at trække. Det bruges i nogle regnestykker om ormehuller, men ingen har fundet det.',
+    ikke: 'Ikke det samme som antistof, som vejer det samme som almindeligt stof og falder nedad.',
+  },
   {
     id: 'horisont', ord: 'Begivenhedshorisont',
     former: ['begivenhedshorisont', 'begivenhedshorisonten'],
@@ -780,6 +796,7 @@ export const ORDBOG = [
     id: 'moerktstof', ord: 'Mørkt stof',
     former: ['mørkt stof', 'mørke stof'],
     tekst: 'Usynligt stof, der kun mærkes på sin tyngdekraft. Der er ca. fem gange så meget af det som af almindeligt stof, og det holder sammen på galakserne. Ingen ved, hvad det er. Det er ikke det samme som mørk energi.',
+    ikke: 'Heller ikke det samme som sorte huller eller antistof.',
   },
   {
     // Gåderne G3. 3 sigma: 1 ud af 741, 5 sigma: 1 ud af 3,5 millioner (ensidet)
@@ -791,6 +808,7 @@ export const ORDBOG = [
     id: 'moerkenergi', ord: 'Mørk energi',
     former: ['mørk energi', 'mørke energi'],
     tekst: 'Navnet på det ukendte, der får universet til at udvide sig hurtigere og hurtigere. Ingen ved endnu, hvad det er.',
+    ikke: 'Ikke det samme som mørkt stof: Mørkt stof trækker, mørk energi skubber.',
   },
   {
     id: 'jaevndoegn', ord: 'Jævndøgn',
@@ -817,6 +835,7 @@ export const ORDBOG = [
     id: 'moerketid', ord: 'Mørketid',
     former: ['mørketid', 'mørketiden'],
     tekst: 'Når Solen slet ikke kommer over horisonten, hele døgnet. Det sker om vinteren nord for polarcirklen. Tæt på polarcirklen er der tusmørke midt på dagen, men tæt på polen er det mørkt i flere måneder.',
+    ikke: 'Har intet med mørkt stof eller mørk energi at gøre.',
   },
   {
     id: 'baneplan', ord: 'Baneplan',
