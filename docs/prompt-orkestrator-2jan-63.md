@@ -40,5 +40,5 @@ Begge opgaver er merget: kernesætningen (#1286) og Volt PR 5 (#1287, delen er h
 - (63) har overtaget og har bestilt sine egne tjek.
 - **Spørgsmål 1 er besvaret:** go til prøvebillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)). De startes, når MS1 er merget, og kommer før MS2.
 - **Teksten i filmen:** brugeren har valgt A, korte ord ([planen](plan-olympus-film.md), "Teksten i filmen"). Det vises på prøvebillederne. Programmet ændres først efter et nyt go.
-- **Lyskanten** rettes ikke, brugeren så den ikke. Tilbage af spørgsmål 2: lyden, og om filmen kører glat på tabletten.
+- **Lyskanten** rettes ikke, brugeren så den ikke. **Lyden** er god (brugerens ord). Tilbage af spørgsmål 2: om filmen kører glat på tabletten.
 - (62) er arkiveret.
