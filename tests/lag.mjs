@@ -139,7 +139,7 @@ const synlig = (page, sel) => page.evaluate((s) => { const e = document.querySel
   tjek('pc: "Og hvorfor det?" går et lag dybere', (await page.evaluate(() => atomlabTest.hvorfor.vist())) === 'Hvad gør strålingen ved DNA\'et?');
   await page.click('.hvorfor-kort .hk-næste');
   tjek('pc: og et lag mere', (await page.evaluate(() => atomlabTest.hvorfor.vist())) === 'Hvor meget skal der til?');
-  tjek('pc: det dybeste lag har "Vil du vide mere?"', await synlig(page, '.hvorfor-kort .hk-nørd'));
+  tjek('pc: det dybeste lag har "Vil du vide mere?"', await synlig(page, '.hvorfor-kort .hk-mere'));
   await page.click('.hvorfor-kort .hk-tilbage');
   tjek('pc: "‹ Tilbage" går tilbage', (await page.evaluate(() => atomlabTest.hvorfor.vist())) === 'Hvad gør strålingen ved DNA\'et?');
   await page.mouse.click(640, 400);

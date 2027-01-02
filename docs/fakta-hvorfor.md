@@ -186,3 +186,15 @@ Forenkling: I Solens yderste ca. 30 % bæres energien op af strømmende gas (kon
 - Damp gennem en turbine, der drejer en generator, og ca. en tredjedel af varmen bliver til strøm: samme tal som i boksen "En rigtig reaktor" og [fakta-strom-og-lys.md](fakta-strom-og-lys.md) afsnit 5.
 - I en trykvandsreaktor er vandet ca. 325 °C ved ca. 150 gange luftens tryk, og det varmer andet vand op i en dampgenerator: World Nuclear Association og US NRC. De fleste af verdens reaktorer er af den slags (Wikipedia "Pressurized water reactor", WNA: 316). Teksten siger "over 300 grader" og "ca. 150 gange".
 - I en kogendevandsreaktor koger vandet i selve reaktoren: fra lærebøger, ikke slået op.
+
+## Mørkt, anti og ukendt (`moerktAnti`, 2. januar 2027)
+**Hvor:** Gåderne om antistof, mørkt stof og mørk energi (trin 1), Big Bang, Hvid dværg og Ordbogen. Lavet i Mørkt stof MS1 ([planen](plan-moerkt-stof.md)). Kilderne står i [fakta-moerkt-anti-ukendt.md](fakta-moerkt-anti-ukendt.md), afsnit 2. Tjekket igen 2. januar 2027 (søgeresultater, siderne er ikke åbnet):
+
+| Påstand | Resultat | Kilde |
+|---|---|---|
+| Antistof falder som almindeligt stof | **Rettet** til "falder også nedad". ALPHA-g målte 0,75 ± 0,13 ± 0,16 g: retningen er sikker, ikke at farten er præcis den samme | Nature 2023, doi.org/10.1038/s41586-023-06527-1, og news.berkeley.edu |
+| Neutrinoerne er en lille smule af det mørke stof | **Rettet** til "kan højst være en lille del". De er for lette til at være det hele | arXiv:hep-ph/0208024, 1004.0695 og faktagrundlaget afsnit 2.5 |
+| Et sort hul er lavet af almindeligt stof | **Rettet** til "når en død stjerne bliver til et sort hul", for små sorte huller fra Big Bang er et bud på mørkt stof | Faktagrundlaget afsnit 2.4 |
+| Ingen ved, hvad mørkt stof er | OK. Intet fund meldt efter LZ's ene hændelse 1. september 2026 | lz.lbl.gov, CNN 14. september 2026 |
+| Mørkt stof: "Virkningen er målt" | OK, og nørd-teksten siger nu, at et lille mindretal hellere vil ændre tyngdeloven | Faktagrundlaget afsnit 3.3 |
+| Mørk energi skubber kun i det allerstørste | OK | Faktagrundlaget afsnit 2.3 |
