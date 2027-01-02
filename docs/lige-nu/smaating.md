@@ -2,11 +2,11 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 ("Om AtomLab").*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (hakkene i Toner og Bakken).*
 
-**Senest lavet (2. januar 2027): "Om AtomLab" er gjort færdig.** Den siger nu, hvem der har lavet AtomLab og hvorfor, at kode, tekster og grafik er lavet med hjælp fra AI, hvad der gemmes (kun i browseren, og at GitHub gemmer besøgendes IP-adresse), og hvordan man melder en fejl. **Jeres svar:** "Ja, med rettelsen" ("alt omkring os er bygget af atomer"), og fejl meldes til den, man fik linket af, indtil I opretter en mailadresse ("Vent med mailen", navnet skal først ligge fast, se [foer-vi-deler.md](../foer-vi-deler.md)). Røgtesten tjekker nu, at siden ikke kalder ud af huset og ikke har cookies.
+**Senest lavet (2. januar 2027): Hakkene i Atomets toner og Gennem bakken.** *Ikke målt på tabletten endnu (punkt AA i [Ikke afprøvet](../ikke-afproevet.md)), så det er ikke løst, før I har målt.* Lampen på bordet blev tændt for sent, så shaderne på forhånd var de forkerte, og de rigtige blev lavet, netop når bordet kom frem. I testbrowseren er ventetiden, når scenen ses, faldet fra 1.350 til 150 ms (Toner), fra 900 til 0 ("Udforsk selv") og fra 2.100 til 0 (Bakken). Grafikken er uændret. Ny test: `kvante-shadere`. `kvante-trappe` var allerede rettet. Alle tal står i [løst](../arkiv/aabne-punkter-dec-2026.md).
 
-**Hakkene, næste:** Jeres måling (punkt W). Er den god, er hakkene færdige.
+**Hakkene, næste:** Jeres måling (punkt AA). Er den god, er hakkene færdige.
 
 **Venter på jeres prøve:** "▶ Se introen" på forsiden (punkt A).
 

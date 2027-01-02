@@ -99,3 +99,7 @@
 - **Æ. Kortet om mørkt stof, mørk energi og antistof** (ny, 2. januar 2027, Tab A11, ca. 3 minutter)
   - *Hvor:* Biblioteket › Gåderne › Mørkt stof. Svar på trin 1, og tryk på den gule pille "Mørkt stof, mørk energi og antistof: Hvad er forskellen?".
   - *Med din søn:* Forstår han prikkerne (fyldt, halv og stiplet)? Åbner han selv "Forveksles ofte med"? *Spørg:* Hvad trækker, og hvad skubber? Er et sort hul mørkt stof?
+- **AA. Hakkene i Atomets toner og Gennem bakken** (ny, 2. januar 2027, dig alene, Tab A11, ca. 4 minutter)
+  - *Toner:* Åbn `?maal&forloeb=toner#kvante`, vent 10 sekunder, og tryk "Kopiér" (uden "Nulstil", for det er starten, der måles). Tryk så "Nulstil" og "Udforsk selv ›", vent 5 sekunder, og tryk "Kopiér" igen. Før: 293 ms (8 nye shadere) og 250 ms (6 nye).
+  - *Bakken:* Åbn `?maal&forloeb=bakken#kvante`, vent 10 sekunder, og tryk "Kopiér". Før: 442 ms (13 nye shadere).
+  - *Svar også på:* Så du noget hakke? Et kort stop, mens skærmen er tom, er i orden.

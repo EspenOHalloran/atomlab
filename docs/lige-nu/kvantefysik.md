@@ -15,7 +15,7 @@ Planen er [plan-kvante-forloeb-2-3.md](../plan-kvante-forloeb-2-3.md) med alle a
 ## Senest lavet
 **Kernesætningen i "Pilen på kuglen" er mere præcis (jeres ja 2. januar 2027, forslag 1 i [eftersynet](../eftersyn-omstridt-2027-01.md)):** Den slutter nu "En kvantecomputer finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar." Sætningen vises kun på kortet "Det så du", og kortet passer uden at rulle på telefon, tablet og pc. Forslag 2 (en linje om metoden mod gitrene) venter.
 
-**Åbent fra Atomets toner og Gennem bakken fra Blender (i arkivet):** Hak, når de åbnes (op til 442 ms, [Åbne punkter](aabne-punkter.md)). Om hele turen i bakken blev kørt på tabletten, vides ikke.
+**Åbent fra Atomets toner og Gennem bakken fra Blender (i arkivet):** Hakkene, når de åbnes (op til 442 ms), er rettet 2. januar 2027, men ikke målt på tabletten (punkt AA i [Ikke afprøvet](../ikke-afproevet.md)). Om hele turen i bakken blev kørt på tabletten, vides ikke.
 
 Atomets toner og Gennem bakken fra Blender til alle, de samme to, da de kun var fremme med en adresse, låsen L2b (hele turen fremme for alle, status prøve), L2a (trin 4 og 5), L1 (trin 1-3), K3 (hele turen "Pilen på kuglen", fremme for alle, status prøve), K2 (turen ned gennem maskinen) og K1 (kuglen med pilen) er flyttet til [arkivet](../arkiv/historik/kvantefysik.md).
 Det ældre (B1, B2, T1-T3, W2, "To steder" og bænken fra Blender, nr. 69) står også dér.

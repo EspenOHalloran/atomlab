@@ -29,6 +29,7 @@ import { lavStreng, LÆNGDE, HØJDE, SKINNE_Y } from './kvante/streng.js';
 import { lavTrappe, ATOM_Y, SKY } from './kvante/trappe.js';
 import { lavLampe } from './kvante/lampe.js';
 import { lavHentModel } from './blender/hent.js';
+import { klargør } from './kvante/klargoer.js';
 import {
   TONE, tone, toneSkyder, buer, svingninger, LYS, lysNm, lysSkyder, farve, løfterTil, springNm, faldTil, VENT, VENT_PÅ_2, PAUSE,
   lysFarve, synlig, erLinje, skiltTekst, panelTekst, panelTal, MÆRKER, lampeTekst, faldTekst, nmTekst, TONER_KORT, TRIN_HØJST,
@@ -204,6 +205,7 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
   // ---------- Apparaterne fra Blender (ikke med ?toner=gammel) ----------
   // De hentes, når scenen åbnes første gang. Imens er scenen skjult, og kommer de ikke i tide, vises de gamle former uden den nye lampe
   let ny = null; // modellen, når den er på
+  let kopier = null; // til shaderne på forhånd (klargoer.js)
   let skyggeNøgle = '';
   const bordlampe = VIL_HAVE ? lavLampe(gruppe, BORDLAMPE) : null;
   let henter = null;
@@ -226,14 +228,15 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
       toning.streng = lavToning([streng.gruppe]);
       toning.lys = lavToning([lampe, skærm], [strålMat.kerne, strålMat.glød, strålMat.uvKerne, strålMat.uvGlød, plet.material]);
       toning.trappe = lavToning([trappe.trappeDel]);
+      kopier = klargør(gruppe, { toner: [streng.gruppe, lampe, skærm, trappe.trappeDel], teksturer: p.teksturer() });
       tegnDele(0, true);
     },
   });
   const klar = () => gruppe.visible; // falsk, mens modellen hentes
   function frem() {
     gruppe.visible = true;
-    if (bordlampe) bordlampe.lys.visible = Boolean(ny); // (de gamle former har ingen lampe, og næste gang kan den nye være klar)
-    if (ny) bordlampe.tænd();
+    kopier?.removeFromParent();
+    if (bordlampe && !ny) { bordlampe.sluk(); bordlampe.lys.visible = false; } // (de gamle former har ingen lampe)
     skyggeNøgle = '';
     tegnLampe(0, true);
     if (aktiv) kamera({ straks: !turTrin, blødt: Boolean(turTrin) });
@@ -312,7 +315,13 @@ export function lavTonerDel({ vindue, skilt, efterTur = () => {}, startBakken })
 
   function start() {
     aktiv = true;
-    if (VIL_HAVE) henter ??= hentModel();
+    if (VIL_HAVE) {
+      // Lampen tændes, før modellen hentes (som bænken og låsen): Skyggerne er med i shaderne, så ellers laves de forkerte på forhånd, og de rigtige,
+      // netop når bordet kommer frem (293 og 442 ms på tabletten, 26. december 2026)
+      bordlampe.lys.visible = true;
+      bordlampe.tænd();
+      henter ??= hentModel();
+    }
     gruppe.visible = !henter || henter.åbn();
     verden.styring.autoRotate = false;
     begrænsDrejning({ vandret: 0.6, lodret: 0.7 });
