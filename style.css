@@ -4422,7 +4422,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #film .film-bund input { flex: 1; min-width: 0; height: 44px; accent-color: var(--accent); }
 #film .film-tid { font-variant-numeric: tabular-nums; white-space: nowrap; }
 #film .film-luk { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); transition: opacity 0.4s; }
-#film.ro .film-bund, #film.ro .film-luk { opacity: 0; }
+#film .film-lyd { position: absolute; top: max(12px, env(safe-area-inset-top)); right: calc(max(12px, env(safe-area-inset-right)) + 56px); transition: opacity 0.4s; }
+#film.ro .film-bund, #film.ro .film-luk, #film.ro .film-lyd { opacity: 0; }
 #film svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 #film svg.fyldt { fill: currentColor; stroke: none; }
 @media (orientation: portrait) { #film .film-tekst { bottom: auto; top: calc(100% + 16px); max-width: 92vw; font-size: clamp(17px, 2.6vw, 26px); background: none; } }

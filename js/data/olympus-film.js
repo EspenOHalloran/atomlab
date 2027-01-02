@@ -23,6 +23,29 @@ export const TEKSTER = [
 export const tekstVed = (t) => TEKSTER.find(([fra, til]) => t >= fra && t < til)?.[2] ?? '';
 
 // "Ærligt talt" ved filmen. Solen: 38 minutter vist på 9 s = ca. 250 gange. Farten: højst 1.794 m/s = ca. 6.500 km/t
-// (op ad siden), målt i banerne. Det, der er lagt til, står i planen under "Målt og tilføjet" ved hvert klip.
-export const ÆRLIGT = 'Bjergets form er målt af rumsonder. Men småstenene, klippelagene, farverne og disen har vi lagt til. Solen står op ca. 250 gange for hurtigt, og vi flyver op til ca. 6.500 km/t. Det kan ingen fugl.';
+// (op ad siden), målt i banerne. Lyden: js/solsystem/filmlyd.js. Det, der er lagt til, står i planen under "Målt og tilføjet" ved hvert klip.
+export const ÆRLIGT = 'Bjergets form er målt af rumsonder. Men småstenene, klippelagene, farverne og disen har vi lagt til. Solen står op ca. 250 gange for hurtigt, og vi flyver op til ca. 6.500 km/t. Det kan ingen fugl. Lyden er lavet på en computer og er ikke optaget på Mars.';
 export const KILDE = 'Filmen er lavet af AtomLab i Blender ud fra målinger og fotos fra NASA/JPL-Caltech/MSSS (CTX), NASA/JPL-Caltech/UArizona (HiRISE), NASA/GSFC (MOLA) og NASA/JPL/USGS (Viking). CTX-fotokortet i åbningen: Robbins, Kirchoff og Hoover 2023.';
+
+// Lyden (js/solsystem/filmlyd.js): vindens styrke (0-1) ved et sekund i filmen. Mest, når kameraet går ud over kanten.
+export const VIND = [[0, 0.25], [4, 0.35], [8, 0.4], [12, 0.5], [17, 0.5], [22, 0.75], [26, 0.6], [30, 0.8], [34, 0.45], [36.5, 0.4], [38.5, 1], [42, 0.75], [45, 0.5]];
+// Tonerne: én rolig, dyb klang pr. klip, [fra, til, [Hz …]]. De lapper over hinanden, så skiftet er blødt som i billedet.
+export const KLANGE = [
+  [0, 9.5, [73.4, 110, 146.8]], // D, A, D
+  [7.5, 18.5, [58.3, 116.5, 174.6]], // B, B, F
+  [16.5, 27.5, [87.3, 130.8, 220]], // F, C, A
+  [25.5, 35.5, [98, 146.8, 233.1]], // G, D, B
+  [33.5, 45, [73.4, 110, 185]], // D, A, Fis
+];
+const KLANG_TON = 2.5; // sekunder: så længe er en klang om at komme og gå
+// Klangens styrke (0-1) ved et sekund i filmen. Buen (sinus) gør, at lyden ikke dykker, hvor to klange skifter
+export const klangVed = ([fra, til], t) => Math.sin((Math.PI / 2) * Math.max(0, Math.min(1, (t - fra) / KLANG_TON, (til - t) / KLANG_TON)));
+// Tallet ved et sekund i en liste [[t, værdi] …] med rette linjer imellem
+function kurveVed(liste, t) {
+  const i = liste.findIndex(([x]) => x > t);
+  if (i < 0) return liste.at(-1)[1];
+  const [a, x] = liste[i - 1], [b, y] = liste[i];
+  return x + ((y - x) * (t - a)) / (b - a);
+}
+// Vindens styrke med små pust oven i
+export const vindVed = (t) => kurveVed(VIND, t) * (0.78 + 0.14 * Math.sin(t * 0.9 + 1) + 0.08 * Math.sin(t * 2.3));

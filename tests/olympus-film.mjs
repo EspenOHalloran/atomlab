@@ -1,5 +1,5 @@
 // Filmen over Olympus Mons (js/solsystem/film.js, docs/plan-olympus-film.md): knappen findes kun ved Olympus Mons, intet
-// hentes før trykket, filmen kører med undertekster, og scenen står stille imens. Lukkes med Escape, knappen og tilbage,
+// hentes før trykket, filmen kører med undertekster og lyd, og scenen står stille imens. Lukkes med Escape, knappen og tilbage,
 // og en fejl i hentningen giver en besked. På touch hentes den lille udgave, og ROLIG starter den ikke af sig selv.
 import { stat } from 'node:fs/promises';
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
@@ -21,6 +21,8 @@ async function åbn(valg, fil) {
   const c = await b.newContext(valg);
   const s = await c.newPage();
   const hentede = [];
+  // Filmens eget lydkort (det eneste med latencyHint 'playback' her) huskes, så testen kan se, at det lukkes
+  await s.addInitScript(() => { const Org = window.AudioContext; window.filmkort = []; window.AudioContext = class extends Org { constructor(v) { super(v); if (v?.latencyHint === 'playback') window.filmkort.push(this); } }; });
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   s.on('console', (m) => { if (m.type() === 'error') fejl.push('error: ' + m.text()); });
   s.on('request', (r) => { if (/film/.test(r.url())) hentede.push(r.url().split('/').pop()); });
@@ -65,13 +67,22 @@ async function åbn(valg, fil) {
   const under = await billeder();
   tjek('scenen bagved tegnes ikke imens', await holdt() && under === 0, under);
 
+  // Lyden (js/solsystem/filmlyd.js) følger filmen. Målt på det, der sendes til højttaleren
+  const lyden = (til) => s.waitForFunction((x) => { const f = atomlabTest.solsystem.fænomen().film(); return x ? f.lyd && f.styrke > 0.005 : !f.lyd && f.styrke === 0; }, til, { timeout: 20000, polling: 100 }).then(() => true, () => false);
+  tjek('lyden spiller, når filmen kører', await lyden(true), JSON.stringify(await film()));
+  await s.locator('#film .film-lyd').click();
+  const slukket = await lyden(false), knapper = await s.evaluate(() => [localStorage.getItem('atomlabLyd'), document.querySelector('#solsystem [data-lyd-knap]').textContent, document.querySelector('#film .film-lyd').title]);
+  tjek('lydknappen slår lyden fra i hele AtomLab, og toplinjen viser det samme', slukket && (await film()).spiller && knapper.join() === 'fra,🔇,Slå lyden til', knapper.join());
+  await s.locator('#film .film-lyd').click();
+  tjek('og til igen midt i filmen', await lyden(true));
+
   // Spol: teksten følger filmen
   await s.locator('#film input').fill('20');
   await s.waitForFunction((t) => atomlabTest.solsystem.fænomen().film().tekst === t, tekstVed(20), { timeout: 20000, polling: 100 });
   tjek('underteksten følger, når man spoler', true);
   await s.keyboard.press(' ');
   await s.waitForFunction(() => !atomlabTest.solsystem.fænomen().film().spiller, null, { polling: 100 });
-  tjek('mellemrum holder pause', true);
+  tjek('mellemrum holder pause, og lyden stopper', await lyden(false), JSON.stringify(await film()));
   await s.locator('#film .film-ærligt').click();
   tjek('"Ærligt talt" viser, hvad der er målt, og kilderne', await s.locator('#film .film-slut').isVisible() && /MOLA/.test(await s.textContent('#film .film-kilde')));
 
@@ -79,6 +90,7 @@ async function åbn(valg, fil) {
   await s.waitForFunction(() => !document.getElementById('film'), null, { polling: 100 });
   const efter = await billeder();
   tjek('Escape lukker, scenen går i gang igen, og man er stadig ved Olympus Mons', !(await holdt()) && efter > 0 && await findes(), efter);
+  tjek('og filmens lydkort lukkes', await s.waitForFunction(() => window.filmkort.length === 1 && window.filmkort[0].state === 'closed', null, { timeout: 10000, polling: 100 }).then(() => true, () => false));
 
   await tryk();
   await s.waitForSelector('#film');
@@ -103,6 +115,17 @@ async function åbn(valg, fil) {
   await s.waitForTimeout(700);
   const f = await film();
   tjek('touch: den lille udgave hentes, og med "reducer bevægelse" starter den ikke selv', hentede.at(-1) === 'olympus-film-720p.mp4' && f.bredde === 1280 && !f.spiller && f.t === 0, JSON.stringify(f));
+  await c.close();
+}
+{
+  // Lyden er slået fra i forvejen: Der laves slet intet lydkort
+  const { c, s, gåTil, tryk, film, vent } = await åbn({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, storageState: { cookies: [], origins: [{ origin: ADRESSE, localStorage: [{ name: 'atomlabLyd', value: 'fra' }] }] } }, FILER.lille);
+  await gåTil('olympus');
+  await tryk();
+  await vent('klar');
+  await s.waitForFunction(() => atomlabTest.solsystem.fænomen().film()?.t > 0.5, null, { timeout: 30000, polling: 100 });
+  const f = await film();
+  tjek('er lyden slået fra, er filmen stille', !f.lyd && f.styrke === null && f.spiller, JSON.stringify(f));
   await c.close();
 }
 await b.close();

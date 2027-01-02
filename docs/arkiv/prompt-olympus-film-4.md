@@ -1,6 +1,6 @@
 # Prompt: Olympus Mons-filmen, session 4 af 4: samlingen og pladsen ved Olympus Mons
 
-**Kørt 2. januar 2027:** filmen og pladsen er lavet. Lyden (punkt 6) blev delt ud i [sin egen prompt](../prompt-olympus-film-5-lyd.md), fordi samtalen blev for stor.
+**Kørt 2. januar 2027:** filmen og pladsen er lavet. Lyden (punkt 6) blev delt ud i [sin egen prompt](prompt-olympus-film-5-lyd.md), fordi samtalen blev for stor.
 
 *Skrevet 1. januar 2027 af session 3b. Brugerens go til hele filmen, én session ad gangen, gælder. **Model: Opus. Effort: høj.** Alle fem klip er regnet, og der skal ikke regnes i Blender.*
 
