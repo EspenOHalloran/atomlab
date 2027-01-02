@@ -13,7 +13,8 @@ Navngiv chatten "Orkestrator (64)". Læs [prompt-orkestrator.md](prompt-orkestra
 1. **Prøvebillederne til Olympus-filmen** ([prompt](prompt-olympus-film-6-proevebilleder.md), Opus, high, brugeren har givet go): så snart MS1 er merget. Vis billederne til brugeren her i chatten. Nye klip kræver et nyt go.
 2. **Hak i Atomets toner og Gennem bakken** på tabletten ([åbne punkter](lige-nu/aabne-punkter.md)): kendt fejl, anbefalet til brugeren som nr. 3. Start den, når en plads er fri (Småting, high).
 3. **Hele testsamlingen** søndag 3. januar til sidst.
-4. En kort lærervejledning venter, til en lærer skal prøve AtomLab.
+4. **Engelsk og flere sprog** (brugerens ord: "Overvej også hvad det ville kræve"): vurderingen står øverst i [plan-engelsk.md](plan-engelsk.md). Anbefalingen er at vente til efter version 1. Intet er besluttet.
+5. En kort lærervejledning venter, til en lærer skal prøve AtomLab.
 
 ## Brugerens svar 2. januar (alle er skrevet ind i [planen](plan-olympus-film.md))
 Go til prøvebilleder. Teksten i filmen: A, korte ord, fordi den ikke må tage fokus fra filmen. Lyskanten rettes ikke. Lyden er god. Filmen kører uden hak. Én fil i 1080p til alle enheder, og højere bitrate, hvis det kan ses. Om filmen mangler der intet fra brugeren, før prøvebillederne er klar.
