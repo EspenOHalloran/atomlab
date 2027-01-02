@@ -54,6 +54,7 @@ await page.waitForFunction(() => atomlabTest.aktiv?.() === 'kvante' && atomlabTe
 // Et rigtigt tryk på "Gennem bakken" i listen øverst i venstre panel (efter toningen er bakken fremme)
 await page.click('#kvante [data-kv-scene="bakke"]');
 await page.waitForFunction(() => atomlabTest.kvante.scene() === 'bakke', null, { timeout: 10000, polling: 100 });
+await page.waitForFunction(() => atomlabTest.kvante.bakke.synlig() && !atomlabTest.kvante.synlig(), null, { timeout: 10000, polling: 100 }).catch(() => {});
 await page.waitForTimeout(400);
 const s1 = await T(() => {
   const k = atomlabTest.kvante;
@@ -100,7 +101,8 @@ tjek('tællerne: ca. 1 ud af 20 protoner kommer igennem, næsten alle elektroner
 await T(() => atomlabTest.kvante.bakke.sæt({ bølgen: false }));
 await page.hover('#kvbSkyd');
 await page.mouse.down();
-await page.waitForTimeout(2500);
+// (Skuddene følger billederne: Med 4 billeder i sekundet kom der kun to på 2,5 s, 2. januar 2027. Derfor ventes der på det tredje)
+await page.waitForFunction(() => { const t = atomlabTest.kvante.bakke.tal(); return t.tilbage + t.igennem + t.påVej > 2; }, null, { timeout: 15000, polling: 100 }).catch(() => {});
 const holdt = await T(() => ({ holder: atomlabTest.kvante.bakke.holder(), tal: atomlabTest.kvante.bakke.tal() }));
 await page.mouse.up();
 await page.waitForTimeout(300);
