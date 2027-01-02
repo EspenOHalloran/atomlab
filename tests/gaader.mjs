@@ -195,7 +195,7 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
     && seks.every((x) => afvig(x) < 70) && of && afvig(of) > 90, JSON.stringify({ antal: SMÅKLODER.length, seks: seks.map(afvig).map(Math.round), of: of && Math.round(afvig(of)) }));
   const tomt = OVERBLIK.emner.find((e) => e.titel === 'Hvor tomt er her egentlig?')?.tekst ?? '';
   tjek('Planet 9: spørgsmålet "Er der en planet mere derude?" står i overblikket ("Hvor tomt er her egentlig?") med en knap til gåden',
-    /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:overblik');
+    /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:yderst:yderst');
 }
 tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver med et kort navn',
   påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,tyngdekraft,liv,planet9,sorthul,moerktstof,moerkenergi,foerbigbang' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));

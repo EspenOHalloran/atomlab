@@ -123,6 +123,7 @@ export default {
       k = kFor(w);
       orbit.target.set(0, 0, 0);
       kamera.position.copy(retning).multiplyScalar(w * k);
+      kamera.lookAt(0, 0, 0); // (nu og ikke først i næste billede, så navnene sidder rigtigt under flyvningen)
       stilSystem();
     }
     // Et punkt (AU) i scenen. Længere væk end HIMMEL lægges det ind på himlen i samme retning. Giver afstanden til kameraet.

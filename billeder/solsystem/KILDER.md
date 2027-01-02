@@ -163,3 +163,11 @@ NASA's billeder er normalt offentligt ejede (public domain) i USA, men NASA skal
 | `asteroider/ceres-hoejde-4k.png`, `-2k`, `ceres-occator-hoejde-1k.png` og `ceres-ahuna-hoejde-1k.png` | Ceres' højder (16 bit, -30 til 20 km fra en kugle på 470 km) | Dawn FC HAMO DTM 60 ppd, oktober 2016 (DLR) via USGS | Som ovenfor |
 | `asteroider/ceres-kort-4k.jpg`, `-2k`, `ceres-occator-kort-1k.jpg`, `ceres-ahuna-kort-1k.jpg` og `ceres-pletter-1k.png` | Hvor lys jorden er på Ceres, uden fotoets skygger. Mod polerne er forskellene dæmpet, og syd for ca. 80° S er farven jævn (intet billede). Pletterne er de lyse steder midt i Occator | Dawn FC-mosaik 59 ppd, februar 2016 (DLR) via USGS | Som ovenfor |
 | `js/data/asteroider/dawn-vej-tal.js` | Dawns plads hver 10. dag 2007-2015, og Vesta og Ceres, da Dawn kom | NASA/JPL Solar System Dynamics, Horizons (hentet 21. december 2026) | Krediteres |
+
+## Yderst ude (Kuiperbæltet og sonderne)
+`yderst/lav_yderst.py` laver filerne. Kør `python3 -I lav_yderst.py` (ca. 1 min, henter fra JPL).
+
+| Fil | Hvad | Kilde | Licens |
+|---|---|---|---|
+| `yderst/baner.bin` (50 KB) og `js/data/yderst/banefil.js` | Banerne for de 3.938 kloder uden for Neptun med en bane, der er kendt godt nok (condition code højst 5, a 28-400 AU, e under 0,97, og Pluto), regnet om til solsystemets tyngdepunkt og gemt med 16 bit. Hentet 2. januar 2027 | NASA/JPL Solar System Dynamics, Small-Body Database Query API, klassen TNO | Offentlige data, "NASA/JPL" nævnes |
+| `js/data/yderst/sonder.js` | Plads og fart for Voyager 1, Voyager 2 (til 2100) og New Horizons (til 2050) på ca. 90 dage for hver sonde. Hentet 2. januar 2027 | NASA/JPL Solar System Dynamics, Horizons (-31, -32 og -98) | Som ovenfor |

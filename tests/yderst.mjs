@@ -1,12 +1,14 @@
-// "Yderst ude" (docs/drejebog-ud-af-solsystemet.md, U1). Kør: node tests/yderst.mjs --uden-browser
-// Her er kun tallene (uden browser): sonderne, Pluto og Arrokoth mod JPL Horizons, lystiden og linealen. Delen i browseren
-// mangler (se docs/prompt-ud-af-solsystemet-u1-faerdig.md). Facit er hentet fra Horizons 2. januar 2027 (centrum Solen,
-// ekliptikken J2000, AU, kl. 0 TDB).
+// "Yderst ude" (docs/drejebog-ud-af-solsystemet.md, U1). Kør: node tests/yderst.mjs (--uden-browser: kun tallene)
+// Uden browser: sonderne, Pluto og Arrokoth mod JPL Horizons, lystiden og linealen. Facit er hentet fra Horizons 2. januar
+// 2027 (centrum Solen, ekliptikken J2000, AU, kl. 0 TDB).
+// I browseren: starten ved Neptun med ringen, turen ud (bølgen og navnene), linealen mod pixelafstanden, sondernes plads,
+// skyderen "År" og "Til i dag", kameraet, der følger sonderne, telefonen på langs, og oprydningen til overblikket.
 import { readFileSync } from 'node:fs';
 import { sondePlads, sondeTal } from '../js/data/yderst/sonder-plads.js';
 import { afkod, kendtPlads, pladsAf, dagFraEpoke, KENDTE, ANTAL } from '../js/data/yderst/baner.js';
 import { lineal, lysTidTekst, iDag, NORMAL_DAG } from '../js/data/yderst/maal.js';
 import { lavSider } from '../js/data/yderst/tekster.js';
+import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
 
 let ok = 0, fejl = 0;
 const tjek = (navn, sandt, info = '') => { if (sandt) ok++; else fejl++; console.log(`${sandt ? 'OK  ' : 'FEJL'} ${navn}${info ? ` (${info})` : ''}`); };
@@ -43,6 +45,84 @@ tjek('et ur, der står forkert, giver 2. januar 2027', iDag(0) === NORMAL_DAG &&
 for (const år of [2027, 2030, 2040, 2099]) {
   const t = JSON.stringify(lavSider(ms(`${år}-01-02`)));
   tjek(`teksterne i ${år} har rigtige tal`, !/NaN|undefined|null/.test(t), lavSider(ms(`${år}-01-02`)).sonderne.tal[0][1]);
+}
+
+// ---------- I browseren ----------
+async function åbn(browser, valg, sted = 'yderst') {
+  const side = await browser.newPage(valg);
+  const fejlene = [];
+  side.on('pageerror', (e) => fejlene.push(e.message));
+  side.on('console', (m) => { if (m.type() === 'error') fejlene.push(m.text().slice(0, 200)); });
+  await side.goto(`${ADRESSE}/?test#solsystem:${sted}`);
+  await side.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen?.()?.antal?.() > 0, null, { timeout: 90000, polling: 100 });
+  const f = (fn, arg) => side.evaluate(`(${fn})(atomlabTest.solsystem.fænomen(), ${JSON.stringify(arg ?? null)})`);
+  await side.waitForFunction(() => !atomlabTest.solsystem.fænomen().flyver(), null, { timeout: 30000, polling: 100 });
+  return { side, f, fejlene };
+}
+async function pc(browser) {
+  const { side, f, fejlene } = await åbn(browser, { viewport: { width: 1280, height: 800 } });
+  const start = await f((t) => ({ sted: t.sted(), ring: t.ring(), front: t.front(), neptun: t.neptunPx(), navne: t.navne().map((x) => x.id) }));
+  tjek('man starter ved Neptun i den rigtige størrelse med den gule ring, og bæltet er ikke tændt', start.sted === 'kant' && start.ring && start.front === 0 && start.neptun > 150, JSON.stringify(start));
+  // Turen ud: ringen fører til bæltet, som tændes indefra og ud
+  const ud = await side.evaluate(() => {
+    const t = atomlabTest.solsystem.fænomen();
+    document.querySelector('#solsystem .yd-ud').click();
+    t.spol(0.5);
+    const a = { front: t.front(), w: t.w(), ring: t.ring() };
+    t.spol(5.5);
+    const b = { front: t.front(), w: t.w() };
+    t.spol(8);
+    return { a, b, c: { front: t.front(), w: t.w(), sted: t.sted(), flyver: t.flyver() }, navne: t.navne().map((x) => x.tekst) };
+  });
+  tjek('ringen fører ud til hele bæltet, og det tændes som en bølge, når kameraet er langt nok væk', ud.a.front === 0 && !ud.a.ring && ud.b.w > 25 && ud.b.front > 26 && ud.b.front < 1000 && ud.c.front >= 1000 && ud.c.sted === 'yderst' && !ud.c.flyver, JSON.stringify(ud));
+  tjek('de fire dværgplaneter har deres navne', ['Pluto', 'Haumea', 'Makemake'].every((n) => ud.navne.includes(n)) && ud.navne.includes('Neptun'), ud.navne.join());
+  const eris = await f((t) => { t.gå('eris'); t.spol(4); return t.navne().map((x) => x.tekst); });
+  tjek('Eris har sit navn, når man vælger den', eris.includes('Eris'), eris.join());
+  const mål = await f((t) => ['yderst', 'kant', 'sonderne'].map((s) => { t.gå(s); t.hop(); t.spol(0.2); const l = t.lineal(); return { s, tekst: l.tekst, bredde: l.bredde, facit: t.afstandPx(l.au) }; }));
+  tjek('linealen er så lang, som dens tekst siger (alle tre steder)', mål.every((m) => Math.abs(m.bredde - m.facit) < 2) && mål[1].tekst.endsWith('km'), JSON.stringify(mål));
+  const s = await f((t) => ({ dag: t.iDag(), v: ['voyager1', 'voyager2', 'newhorizons'].map((id) => t.sonde(id).au), navne: t.navne().map((x) => x.tekst) }));
+  const rigtig = ['voyager1', 'voyager2', 'newhorizons'].every((id, n) => { const [x, y, z] = sondePlads(id, s.dag).plads; return afstand(s.v[n], [y, z, x]) < 1e-6; });
+  tjek('de tre sonder står på deres rigtige plads i dag, med navn og afstand', rigtig && s.v[0][1] > 90 && s.v[1][1] < -80 && s.navne.some((n) => /^Voyager 1 · \d+,\d mia\. km$/.test(n)) && s.navne.some((n) => n.startsWith('Voyager 2')) && s.navne.includes('New Horizons'), s.navne.join());
+  const sæt = (å) => f((t, år) => { if (år) t.sætDato(Date.UTC(år, 0, 1)); t.spol(4); return { w: t.w(), dato: t.dato(), v1: t.sonde('voyager1').fremme, nh: t.sonde('newhorizons').fremme }; }, å);
+  const tid = { nu: await sæt(0), a: await sæt(1980), b: await sæt(2060) };
+  tid.knap = await side.waitForFunction(() => { const k = [...document.querySelectorAll('#solsystemBjælke button')].find((x) => /Til i dag/.test(x.textContent) && x.offsetWidth); k?.click(); return Boolean(k); }, null, { timeout: 10000, polling: 100 }).then(() => true, () => false);
+  tid.igen = await sæt(0);
+  tjek('i 1980 er New Horizons ikke sendt op, og kameraet følger sonderne ud til 2060 og tilbage til i dag', tid.a.v1 && !tid.a.nh && tid.b.nh && tid.a.w < tid.nu.w * 0.75 && tid.b.w > tid.nu.w * 1.2 && tid.knap && tid.igen.dato === tid.nu.dato && Math.abs(tid.igen.w / tid.nu.w - 1) < 0.02, JSON.stringify(tid));
+  // Tilbage til overblikket: alt er ryddet, bæltet er det rigtige, og mærket fører til sonderne
+  await side.evaluate(() => atomlabTest.solsystem.vælg('overblik'));
+  await side.waitForFunction(() => { const t = atomlabTest.solsystem.fænomen(); return atomlabTest.solsystem.valgt() === 'overblik' && t?.kuiper?.().antal > 0 && !t.flyver() && t.voyager().vist; }, null, { timeout: 60000, polling: 100 });
+  const rest = await side.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); return { rest: document.querySelectorAll('.yd-navne, .yd-maal, .yd-ud, .yd-tid, .yd-felt').length, fuldt: verden.vindue.id, kuiper: atomlabTest.solsystem.fænomen().kuiper().antal }; });
+  tjek('tilbage i overblikket: intet ligger tilbage, og Kuiperbæltet er de rigtige iskloder', rest.rest === 0 && rest.fuldt === 'solsystemVindue' && rest.kuiper === 2000, JSON.stringify(rest));
+  await side.evaluate(() => atomlabTest.solsystem.fænomen().voyager().tryk());
+  const fremme = await side.waitForFunction(() => atomlabTest.solsystem.valgt() === 'yderst' && atomlabTest.solsystem.fænomen()?.sted?.() === 'sonderne', null, { timeout: 30000, polling: 100 }).then(() => true, () => false);
+  tjek('mærket "Voyager 1 ›" i overblikket fører til sonderne', fremme);
+  tjek('ingen fejl i konsollen (pc)', fejlene.length === 0, fejlene.join(' | '));
+  await side.close();
+}
+async function telefon(browser) {
+  const { side, f, fejlene } = await åbn(browser, { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const ring = await side.evaluate(() => {
+    const boks = (e) => e.getBoundingClientRect(), v = boks(document.getElementById('solsystemVindue'));
+    const navn = boks(document.querySelector('#solsystem .yd-ud .ab-dyk-navn'));
+    return navn.left >= v.left && navn.width > 50;
+  });
+  await f((t) => { t.gå('sonderne'); t.hop(); });
+  await side.waitForFunction(() => !atomlabTest.solsystem.fænomen().flyver(), null, { timeout: 20000, polling: 100 });
+  await side.waitForTimeout(400); // (det, navnene skal undgå, måles 4 gange i sekundet)
+  const r = await side.evaluate((ring) => {
+    const t = atomlabTest.solsystem.fænomen();
+    t.spol(0.5);
+    const dato = document.querySelector('#solsystem .yd-tid').getBoundingClientRect();
+    return { ring, dato: dato.top, v: t.navne().filter((n) => /^Voyager/.test(n.tekst)).map((n) => n.y), flyver: t.flyver(), sted: t.sted() };
+  }, ring);
+  tjek('telefon på langs uden bevægelse: ringens tekst er hel, og begge Voyager har navn over datoen', r.ring && !r.flyver && r.v.length === 2 && r.v.every((y) => y < r.dato), JSON.stringify(r));
+  tjek('ingen fejl i konsollen (telefon)', fejlene.length === 0, fejlene.join(' | '));
+  await side.close();
+}
+if (!process.argv.includes('--uden-browser')) {
+  const browser = await chromium.launch({ args: ARGS });
+  await Promise.all([pc(browser), telefon(browser)]);
+  await browser.close();
 }
 console.log(`\n${ok} OK, ${fejl} FEJL`);
 process.exit(fejl ? 1 : 0);

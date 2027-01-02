@@ -24,8 +24,8 @@ export const TEKST = {
 };
 
 const ÆRLIGT = '<p><b>Størrelserne:</b> Afstandene er rigtige, men kloderne og sonderne er tegnet meget større, når man ser dem udefra. I den rigtige størrelse ville ingen af dem kunne ses. Ved Neptun er kloden i den rigtige størrelse, men sollyset er gjort stærkere.</p>'
-  + `<p><b>Prikkerne</b> er de ca. ${tusind(Math.round(ANTAL / 100) * 100)} kloder, hvis baner man kender godt. Der er mange flere, og nogle steder er der huller, fordi det er svært at lede dér. Farverne er vores valg.</p>`
-  + '<p><b>"Dem, vi ikke kender"</b> er opdigtede. De viser kun, hvor mange der kan gemme sig. Ingen ved, hvor de er.</p>';
+  + `<p><b>Prikkerne</b> er de ca. ${tusind(Math.round(ANTAL / 100) * 100)} kloder, hvis baner man kender godt. Der er mange flere, og nogle steder er der huller, nok fordi det er svært at lede dér. Farverne er vores valg.</p>`
+  + '<p><b>"Dem, vi ikke kender"</b> er opdigtede. De viser kun, at der er mange flere, end vi har fundet. Ingen ved, hvor de er.</p>';
 
 export const SIDE = {
   kort: 'Uden for Neptun ligger <b>Kuiperbæltet</b>: en kæmpe ring af iskloder, der går rundt om Solen. Hver prik er en rigtig klode på det sted, hvor den er i dag. Pluto er en af dem.',
@@ -40,11 +40,11 @@ export const SIDE = {
     },
     {
       titel: 'Hvorfor er der huller i ringen?',
-      tekst: '<p>Se ringen oppefra: To steder er der næsten ingen prikker. Det er nok ikke, fordi der er tomt. Set fra Jorden ligger <b>Mælkevejen</b> bag ved netop de to steder, og dér er der så mange stjerner, at det er svært at få øje på en lille, svag prik.</p>',
+      tekst: '<p>Se ringen oppefra: To steder er der næsten ingen prikker. Det er nok ikke, fordi der er tomt. Set fra Jorden ligger <b>Mælkevejen</b> bag ved netop de to steder. Dér er der så mange stjerner, at det er svært at få øje på en lille, svag prik, så astronomerne leder mest andre steder.</p>',
     },
     {
       titel: 'Hvordan finder man en isklode?',
-      tekst: '<p>Man tager billeder af det samme sted på himlen med nogle timer imellem. Stjernerne står stille, men en isklode har flyttet sig en lille smule. Sådan fandt David Jewitt og Jane Luu i 1992 den første ud over Pluto og dens måne.</p>'
+      tekst: '<p>Man tager billeder af det samme sted på himlen med en time eller mere imellem. Stjernerne står stille, men en isklode har flyttet sig en lille smule. Sådan fandt David Jewitt og Jane Luu i 1992 den første ud over Pluto og dens måne.</p>'
         + `<p>I dag kender man ca. ${tusind(Math.round(KENDT_I_ALT / 100) * 100)}.</p>`,
     },
   ],
@@ -98,11 +98,11 @@ export function lavSider(ms = iDag()) {
       videre: [sted('yderst', 'Hele bæltet'), gå('solsystem:pluto', 'Besøg Pluto'), gå('solsystem:neptun', 'Besøg Neptun')],
       nørd: `<p><b>Tallene i dag:</b> Voyager 1 er ${Math.round(v1.solAU)} AU fra Solen, Voyager 2 er ${Math.round(v2.solAU)} AU, og New Horizons er ${Math.round(nh.solAU)} AU.</p>`
         + '<p><b>Hvor ved vi det fra?</b> NASA\'s JPL følger sonderne med store antenner og regner deres baner ud til år 2100 (New Horizons til 2050). AtomLab har gemt deres plads og fart på ca. 90 dage for hver sonde og regner en blød kurve imellem. Fejlen er mindre end prikken. Intet hentes fra nettet.</p>'
-        + '<p><b>Afstanden til Jorden falder lidt hvert forår,</b> selv om Voyager 1 hele tiden flyver væk fra Solen. Jorden flyver nemlig hurtigere rundt om Solen, end Voyager flyver udad.</p>',
+        + '<p><b>Afstanden til Jorden falder lidt i begyndelsen af hvert år,</b> selv om Voyager 1 hele tiden flyver væk fra Solen. Jorden flyver nemlig hurtigere rundt om Solen, end Voyager flyver udad.</p>',
       ærligt: '<p>Afstandene og sporene er rigtige, men sonderne er tegnet som prikker, der er mange milliarder gange for store. I virkeligheden er deres store antenne 3,7 meter bred. De stiplede streger er hjælpelinjer: De viser, hvor langt sonderne er over eller under planeternes baner.</p>',
     },
-    eris: dværg('<b>Eris</b> er næsten lige så stor som Pluto, men lige nu mere end dobbelt så langt væk. Den blev fundet i 2005, og det var den, der fik astronomerne til at finde på ordet dværgplanet.', [['Fra Solen', 'ca. 95 AU'], ['Et år på Eris', 'ca. 560 år']]),
-    haumea: dværg('<b>Haumea</b> snurrer rundt på kun 4 timer. Så hurtigt, at den er blevet aflang som et æg. Og den har en ring om sig, som Saturn.', [['Fra Solen', 'ca. 50 AU'], ['Et døgn på Haumea', 'ca. 4 timer']]),
-    makemake: dværg('<b>Makemake</b> er en af de klareste iskloder derude, men den er så langt væk, at den først blev fundet i 2005. Den er ca. 1.430 km bred, lidt under halvdelen af Månen.', [['Fra Solen', 'ca. 53 AU'], ['Et år på Makemake', 'ca. 305 år']]),
+    eris: dværg('<b>Eris</b> er næsten lige så stor som Pluto, men lige nu mere end dobbelt så langt væk. Den blev fundet i 2005, og så begyndte astronomerne at diskutere, hvad en planet er. Det endte med et nyt ord: dværgplanet.', [['Fra Solen', 'ca. 95 AU'], ['Et år på Eris', 'ca. 560 år']]),
+    haumea: dværg('<b>Haumea</b> snurrer rundt på kun 4 timer. Så hurtigt, at den er blevet aflang, næsten som en rugbybold. Og den har en ring om sig.', [['Fra Solen', 'ca. 50 AU'], ['Et døgn på Haumea', 'ca. 4 timer']]),
+    makemake: dværg('<b>Makemake</b> er en af de klareste iskloder derude. Alligevel blev den først fundet i 2005. Den er ca. 1.430 km bred, lidt under halvt så bred som Månen.', [['Fra Solen', 'ca. 53 AU'], ['Et år på Makemake', 'ca. 305 år']]),
   };
 }

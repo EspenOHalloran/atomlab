@@ -52,7 +52,7 @@ export const SIDE = {
         + '<p>Da sonden var fløjet forbi og så sig tilbage mod Solen, lyste en blå ring om Pluto. Det var dis i mange tynde lag i en luft af mest kvælstof, der er ca. 100.000 gange tyndere end Jordens. Prøv ' + MODLYS + '.</p>',
     },
   ],
-  videre: [gå('solsystem:overblik', 'Hvorfor er Pluto ikke en planet?'), gå('solsystem:neptun', 'Neptun og Triton'), gå('system:7', 'Kvælstof')],
+  videre: [gå('solsystem:overblik', 'Hvorfor er Pluto ikke en planet?'), gå('solsystem:yderst:yderst', 'Hele Kuiperbæltet'), gå('solsystem:neptun', 'Neptun og Triton'), gå('system:7', 'Kvælstof')],
   nørd: '<p><b>Døgnet:</b> Pluto drejer én gang på 6,387 jorddøgn, og Charon går rundt på præcis samme tid. Pluto og Charon er bundet til hinanden begge veje. Plutos akse hælder ca. 120°, så den ligger næsten ned og drejer baglæns.</p>'
     + '<p><b>Tyngdepunktet:</b> Charon vejer ca. 12 % af Pluto. Tyngdepunktet ligger derfor 19.596 km · 1,586 / 14,62 ≈ 2.126 km fra Plutos midte. Pluto er 1.188 km i radius, så punktet ligger ca. 940 km over overfladen. Fra Pluto ser Charon ca. 3,8° bred ud, ca. syv gange så bred som vores måne fra Jorden.</p>'
     + '<p><b>Solens retning</b> og hvor langt Pluto har drejet, regnes for datoen ud fra banen fra NASA\'s JPL Horizons og den internationale astronomiske unions (IAU) formel for drejningen. Punktet under Solen passer med Horizons inden for ca. 0,1°. Længde 0° er den side, der vender mod Charon.</p>',

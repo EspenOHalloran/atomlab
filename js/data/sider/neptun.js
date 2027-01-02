@@ -33,7 +33,7 @@ export const SIDE = {
         + `<p>William Lassell fandt Triton den 10. oktober 1846, kun 17 dage efter Neptun. Se ${sted('maaner', 'Tritons bane')}, eller besøg ${sted('triton', 'Triton')}.</p>`,
     },
   ],
-  videre: [sted('triton', 'Triton'), sted('plet', 'Den Store Mørke Plet'), sted('buer', 'Ringbuerne')],
+  videre: [sted('triton', 'Triton'), sted('plet', 'Den Store Mørke Plet'), sted('buer', 'Ringbuerne'), gå('solsystem:yderst', 'Hvad er der udenfor?')],
   nørd: '<p><b>Vindene</b> er Voyager 2\'s målinger fra 1989 (Sromovsky m.fl. 1993): u = −398 + 0,188 φ² − 0,000012 φ⁴ m/s, hvor φ er bredden i grader. Ved ækvator blæser det ca. 400 m/s mod vest, mod Neptuns drejning, og omkring 70° bredde over 200 m/s mod øst. Omkring 50° bredde er der næsten stille. Enkelte målinger giver op til ca. 580 m/s.</p>'
     + '<p><b>Døgnet</b> er 16 t 7 min ifølge Voyagers radiomålinger. Erich Karkoschka fandt i 2011 15 t 58 min ud fra to skyer ved sydpolen, der holdt takten i over 20 år. Det er ikke det officielle tal.</p>'
     + '<p><b>Magnetfeltet</b> (NASA) hælder ca. 47° i forhold til aksen, og dets midte ligger ca. halvdelen af radius væk fra planetens midte.</p>',
