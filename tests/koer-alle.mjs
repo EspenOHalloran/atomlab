@@ -196,6 +196,7 @@ function skærmeForLinjer(fil, mod, git, jsFiler, importører, SKÆRME) {
     for (const m of nåede) for (const i of importører.get(m) ?? []) if (i !== 'js/main.js') nåede.add(i);
     const s = new Set([...nåede].map((m) => SKÆRME[m]).filter(Boolean));
     if (['js/karrusel.js', 'js/turlinje.js', 'js/turekort.js', 'js/menuboble.js'].includes(f)) s.add('menu'); // menuens egne filer (hentes af main.js)
+    if (f === 'js/solsystem/film.js') s.add('solsystem'); // filmen over Olympus Mons (hentes af mars.js med import())
     if (f === 'js/main.js' || !s.size) s.add('*'); // bruges også uden for skærmene
     jsSkærme.set(f, s);
   }

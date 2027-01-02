@@ -6,7 +6,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-lyd` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 5: lyden".
 
-**Læs først:** "Session 4" i [plan-olympus-film.md](plan-olympus-film.md), filmen i [kode/mars.md](kode/mars.md), [erfaringer/lyd.md](erfaringer/lyd.md), og `js/solsystem/film.js` og `js/data/olympus-film.js` (begge korte).
+**Læs først:** "Session 4" i [plan-olympus-film.md](../plan-olympus-film.md), filmen i [kode/mars.md](../kode/mars.md), [erfaringer/lyd.md](../erfaringer/lyd.md), og `js/solsystem/film.js` og `js/data/olympus-film.js` (begge korte).
 
 ## Der er en kladde
 Den er skrevet, men **aldrig kørt**: `git fetch origin claude/olympus-film-lyd-kladde`, og så `git show FETCH_HEAD:kladde/filmlyd.js` og `git show FETCH_HEAD:kladde/olympus-film-lyd-data.js`. Den første skal ligge som `js/solsystem/filmlyd.js`, den anden er linjerne til enden af `js/data/olympus-film.js` (vindens styrke og de fem klange, én pr. klip). Lyden bygges ud fra sekundet i filmen (`bygLyd(c, t, rum)`), så den kan begynde hvor som helst.
@@ -20,4 +20,4 @@ Den er skrevet, men **aldrig kørt**: `git fetch origin claude/olympus-film-lyd-
 
 **Claude kan ikke høre.** Sig det ærligt, og lad brugeren høre den. Send gerne lyden som en fil i chatten.
 
-**Aflevering:** lyden i programmet (status prøve, føj den til punktet om filmen i [ikke-afproevet.md](ikke-afproevet.md)), `docs/kode/mars.md`, sporets fil, planen, denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Kladdegrenen kan slettes, når lyden er merget. Billedgrenen `claude/olympus-film-billeder` slettes **ikke**, før brugeren har set filmen og sagt ja.
+**Aflevering:** lyden i programmet (status prøve, føj den til punktet om filmen i [ikke-afproevet.md](../ikke-afproevet.md)), `docs/kode/mars.md`, sporets fil, planen, denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Kladdegrenen kan slettes, når lyden er merget. Billedgrenen `claude/olympus-film-billeder` slettes **ikke**, før brugeren har set filmen og sagt ja.

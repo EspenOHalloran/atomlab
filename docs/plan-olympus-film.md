@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: filmen er samlet og ligger ved Olympus Mons på Mars (2. januar 2027, se "Session 4"). Den er færdig og venter på jeres prøve. Kun lyden mangler** ([prompten](prompt-olympus-film-5-lyd.md)). **Session 3** (siden og åbningen, to klip på 9 sekunder, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). **Pladsen og lyden er besvaret** (ved Olympus Mons på Mars, og rolig lyd).
+**Status: filmen er samlet og ligger ved Olympus Mons på Mars (2. januar 2027, se "Session 4"). Lyden er også lavet (se "Session 5"). Den er færdig og venter på jeres prøve.** **Session 3** (siden og åbningen, to klip på 9 sekunder, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). **Pladsen og lyden er besvaret** (ved Olympus Mons på Mars, og rolig lyd).
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -13,9 +13,28 @@
 | 2. Skrænten: **færdig** ([sletten](blender-proeve/olympus-sletten-klip-1920x1080.mp4), [op over kanten](blender-proeve/olympus-skraent-op-klip-1920x1080.mp4)), prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](arkiv/prompt-olympus-film-2b.md) | 8-26 s: sletten, skrænten og op over kanten | målt: 5,2 timer |
 | 3. Siden og åbningen: **færdig** ([siden](blender-proeve/olympus-siden-klip-1920x1080.mp4), [åbningen](blender-proeve/olympus-aabningen-klip-1920x1080.mp4)), prompterne [3](arkiv/prompt-olympus-film-3.md) og [3b](arkiv/prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | målt: 4,8 timer |
 | 4. Samlingen: **færdig** ([prompt 4](arkiv/prompt-olympus-film-4.md)) | Overgange, undertekster og pladsen i programmet | ca. 5 minutter |
-| 5. Lyden ([prompt 5](prompt-olympus-film-5-lyd.md)) | Svag vind og dybe toner, lavet i koden | ingen |
+| 5. Lyden: **færdig** ([prompt 5](arkiv/prompt-olympus-film-5-lyd.md)) | Svag vind og dybe toner, lavet i koden | ingen |
 
 Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars.
+
+## Session 5: lyden (2. januar 2027, færdig, I skal selv høre den)
+**Claude kan ikke høre, så lyden er kun målt. Om den lyder godt, skal I afgøre.** Den bliver lavet i browseren, mens filmen kører, og fylder intet at hente ([koden](kode/mars.md)).
+
+**Sådan er den:** én rolig, dyb klang pr. klip (på D, B, F, g-mol og til sidst D-dur), der glider over i hinanden sammen med billedet. Vinden er svagest i åbningen og kraftigst, når kameraet går ud over kanten ca. 38 sekunder inde. De sidste tre sekunder toner den ud.
+
+**Målt:**
+| | Resultat |
+|---|---|
+| Højeste top | ca. -10 dBFS (grænsen var -6) |
+| Styrken | jævn, -21 til -25 dBFS fra 1. til 42. sekund |
+| Over 120 Hz (det, små højttalere kan spille) | ca. 2-5 dB under det hele |
+| Vinden mod det hele, som øret hører det | 3-17 dB svagere |
+| Start, pause, spol, lyd til og fra, seks hurtige tryk | ingen knald |
+| Hele filmen i rigtig tid i testbrowseren | lyden begynder én gang og følger billedet |
+
+**Rettet i kladden, før den blev brugt:** Vinden lå 20-30 dB under tonerne og kunne næppe høres. Lyden dykkede ved hvert skift mellem klip. Den kunne knalde ved et stop lige før slutningen, og støjen gentog sig hvert 4. sekund.
+
+**Valgt af sessionen, kan ændres af jer:** tonerne, styrken, og at lydknappen står øverst til højre ved krydset. "Ærligt talt" siger nu, at lyden er lavet på en computer og ikke er optaget på Mars.
 
 ## Session 4: samlingen og pladsen (2. januar 2027, færdig, venter på jeres prøve)
 **Se den:** Solsystemet › Mars › Olympus Mons, "▶ Se filmen (45 sek., 34 MB)". På tablet og telefon hentes en mindre udgave (17 MB).
