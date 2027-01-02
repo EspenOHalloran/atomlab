@@ -130,7 +130,7 @@
 | "Partiklen er to steder på én gang" | "Bølgen breder sig over begge veje. Partiklen bliver altid fundet ét sted" | Ingen måling har fundet en partikel to steder |
 | "Observatøren er en bevidsthed", "elektronen ved, at vi kigger" | "At måle er, at noget (lys, luft, en måler) mærker, hvilken vej partiklen tog. Det virker også, når ingen kigger" | C₇₀-forsøget (afsnit 1) |
 | "Sammenfiltring sender beskeder hurtigere end lyset" | "Svarene passer sammen, men hvert svar er tilfældigt. Man kan ikke bestemme sit eget svar, så man kan ikke sende noget" | Mønstret ses først, når de to sammenligner med en almindelig besked |
-| "Kvantecomputeren prøver alle svar på én gang" | "Den får de forkerte svar til at udslukke hinanden og de rigtige til at forstærke hinanden. Det kan kun lade sig gøre for få slags opgaver" | Prøvede den alle, gav målingen bare et tilfældigt af dem |
+| "Kvantecomputeren prøver alle svar på én gang" | "Den får bølgerne til at slukke hinanden ved de forkerte svar og forstærke hinanden ved de rigtige. Det kan kun lade sig gøre for få slags opgaver" | Prøvede den alle, gav målingen bare et tilfældigt af dem |
 | "En qubit er 0 og 1 på samme tid" | "En qubit er en pil, der kan pege i alle retninger. En måling giver 0 eller 1, og retningen bestemmer chancen" | Afsnit 5 |
 | "Elektronen kredser om kernen som en planet" | "Elektronen er en stående bølge om kernen" | I det laveste trin har elektronen slet ingen omdrejning |
 | "Elektronen falder ikke ind, fordi den er så hurtig", "Bohr forklarede hvorfor" | Afsnit 2: Der er intet lavere trin. Bohr satte det som en regel i 1913, forklaringen kom i 1925-26 | |

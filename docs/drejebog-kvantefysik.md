@@ -10,7 +10,7 @@
 | 1 | **Prikker bliver til striber** (dobbeltspalten) | "Elektroner lander én ad gangen som prikker, men prikkerne danner striber, som kun bølger kan lave. Måler man, hvilken vej elektronen tog, forsvinder striberne." |
 | 2 | **Atomets toner** (energitrin, spektrallinjer og skyerne) | "En bølge, der er spærret inde, kan kun have bestemte former. Derfor har atomet energitrin, derfor falder elektronen ikke ind i kernen, og derfor lyser hvert grundstof med sine egne farver." |
 | 3 | **Gennem bakken** (tunneleffekten) | "En bølge stopper ikke brat ved en forhindring. Derfor kan en partikel en sjælden gang dukke op på den anden side, og uden det ville Solen ikke lyse." |
-| 4 | **Pilen på kuglen** (kvantecomputeren, sidste kapitel) | "En qubit er en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En kvantecomputer får de forkerte svar til at udslukke hinanden. Den prøver ikke alle svar på én gang." |
+| 4 | **Pilen på kuglen** (kvantecomputeren, sidste kapitel) | "En qubit er en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En kvantecomputer finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar." |
 
 Alle fire sætninger er målt fysik. Ingen af dem tager stilling til, hvad bølgen *er* (det er fortolkning, afsnit 6 i faktagrundlaget).
 

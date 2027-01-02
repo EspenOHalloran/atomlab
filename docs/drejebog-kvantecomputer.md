@@ -11,7 +11,7 @@
 ## 2. Kernesætningerne
 | Forløb | Efter fem minutter kan brugeren sige: |
 |---|---|
-| **4. Pilen på kuglen** | "En qubit er en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En kvantecomputer finder svaret ved at få de forkerte svar til at slukke hinanden." |
+| **4. Pilen på kuglen** | "En qubit er en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En kvantecomputer finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar." |
 | **5. Låsen, alle kan smække** | "Alle kan smække låsen, men kun den med nøglen kan åbne den. En stor nok kvantecomputer kunne regne nøglen ud, og derfor er man i gang med at skifte låsene." |
 
 "Den prøver ikke alle svar på én gang" er flyttet fra kernesætningen til trin 5, hvor man lige har set hvorfor.

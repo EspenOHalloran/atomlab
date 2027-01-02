@@ -200,8 +200,8 @@ const kort = await læsSlutKort(p, 'kvante'); // (bladrer til side 2 med vejene)
 await p.locator('#kvante .fl-vej', { hasText: 'Leg frit' }).click();
 await spol(0.2);
 const efter = await tal();
-tjek('turens trin 3: gæt, to kvarte omgange og 10 gange 1, og turen slutter i laboratoriet ved den ene kugle med tomme rør og pilen op',
-  trin3.svar.join() === '0,10' && /^Nej/.test(svar) && efter.svar.join() === '0,0' && efter.pil[2] === 1 && efter.trin === null && Boolean(kort) && await T(() => atomlabTest.kvante.kugle.måde() === 'en' && atomlabTest.kvante.kugle.synlig()), JSON.stringify({ trin3, svar, efter }));
+tjek('turens trin 3: gæt, to kvarte omgange og 10 gange 1, kortet "Det så du" har hele kernesætningen uden at rulle, og turen slutter i laboratoriet ved den ene kugle med tomme rør og pilen op',
+  trin3.svar.join() === '0,10' && /^Nej/.test(svar) && efter.svar.join() === '0,0' && efter.pil[2] === 1 && efter.trin === null && kort.ok && kort.side1.tekst.includes(KUGLEN.kernesætning) && await T(() => atomlabTest.kvante.kugle.måde() === 'en' && atomlabTest.kvante.kugle.synlig()), JSON.stringify({ trin3, svar, efter }));
 
 // Laboratoriets andre måder: løse qubits er kun ens en gang imellem, "Mål for tidligt" giver en tilfældig kasse, og maskinen kan ses frit
 await p.click('[data-kvk-maade="to"]'); await p.click('#kvkParKvart'); await spol(1.5); await p.click('#kvkParMål'); await spol(10);
