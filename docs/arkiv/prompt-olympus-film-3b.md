@@ -1,10 +1,10 @@
 # Prompt: Olympus Mons-filmen, session 3b: regn siden, og saml begge klip
 
-*Skrevet 1. januar 2027 af session 3. Brugerens go til hele filmen, én session ad gangen, gælder. **Model: Opus. Effort: høj.** Stedet, lyset og banerne er færdige og skal ikke laves om.*
+*Færdig 2. januar 2027 (siden er samlet med kompression 19, fordi 16 fyldte 22,4 MB). Skrevet 1. januar 2027 af session 3. Brugerens go til hele filmen, én session ad gangen, gælder. **Model: Opus. Effort: høj.** Stedet, lyset og banerne er færdige og skal ikke laves om.*
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-3b` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 3b: regningen". Ret kun `docs/` og `billeder/solsystem/`. Intet i programmet.
 
-**Læs først:** "Session 3" og "Sådan laves det igen" i [plan-olympus-film.md](plan-olympus-film.md), og de to sidste afsnit i [erfaringer/blender-film.md](erfaringer/blender-film.md). Læs ikke al koden.
+**Læs først:** "Session 3" og "Sådan laves det igen" i [plan-olympus-film.md](../plan-olympus-film.md), og de to sidste afsnit i [erfaringer/blender-film.md](../erfaringer/blender-film.md). Læs ikke al koden.
 
 **Rækkefølgen:**
 1. `python3 -m venv <scratchpad>/bl`, `pip install bpy==5.3.1 numpy scipy numba pillow rasterio OpenEXR scikit-image`. Data til siden: `python -c "import olympus_film_data as d; d.alt('<mappe>', 'side')"` fra `billeder/solsystem/` (ca. 7 minutter).
