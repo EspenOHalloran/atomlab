@@ -3,8 +3,9 @@
 // den starter, så den ikke går i stå, og så man kan spole. Imens tegnes scenen ikke (holdTegning i js/scene3d.js).
 // Lukkes med knappen, Escape, tilbage-knappen, og når man skifter skærm.
 import { LAV_KVALITET, ROLIG, holdTegning } from '../scene3d.js';
-import { lyd } from '../lyd.js';
+import { lyd, lydErTændt, skiftLyd } from '../lyd.js';
 import { MAPPE } from './hent.js';
+import { lavFilmlyd } from './filmlyd.js';
 import { LÆNGDE, FILER, TITEL, ÆRLIGT, KILDE, tekstVed } from '../data/olympus-film.js';
 
 const RO = 2600; // ms: så længe står knapperne fremme, når man ikke rører noget
@@ -13,6 +14,8 @@ const IKON = {
   spil: tegn('<path d="M7 4l13 8-13 8z"/>', ' class="fyldt"'),
   pause: tegn('<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>', ' class="fyldt"'),
   luk: tegn('<path d="M5 5l14 14M19 5L5 19"/>'),
+  lydTil: tegn('<path d="M3 9.5h3.5L12 5v14l-5.5-4.5H3z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.2a8.2 8.2 0 0 1 0 11.6"/>'),
+  lydFra: tegn('<path d="M3 9.5h3.5L12 5v14l-5.5-4.5H3z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/>'),
 };
 const tal = (s) => `0:${String(Math.floor(s)).padStart(2, '0')}`;
 export const filmFil = () => (LAV_KVALITET ? FILER.lille : FILER.stor);
@@ -44,6 +47,7 @@ export function åbnFilm() {
       <span class="film-tid">0:00 / ${tal(LÆNGDE)}</span>
       <button class="knap film-ærligt">Ærligt talt</button>
     </div>
+    <button class="knap film-lyd"></button>
     <button class="knap film-luk" title="Luk filmen" aria-label="Luk filmen">${IKON.luk}</button>`;
   document.body.append(lag);
   const $ = (v) => lag.querySelector(v);
@@ -54,7 +58,9 @@ export function åbnFilm() {
   const skjulte = [...document.body.children].filter((el) => el !== lag && !el.inert);
   for (const el of skjulte) el.inert = true;
   let adresse = null, roTimer = 0, billedNr = 0;
-  åben = { lag, video, luk };
+  const filmlyd = lavFilmlyd();
+  filmlyd.klargør(); // (her, i trykket på "Se filmen")
+  åben = { lag, video, luk, filmlyd };
   holdTegning(true);
   if (!history.state?.atomlabFilm) history.pushState({ atomlabFilm: true }, ''); // så tilbage-knappen lukker filmen
 
@@ -139,6 +145,14 @@ export function åbnFilm() {
     if (ny && tekst.textContent !== ny) tekst.textContent = ny; // (den gamle tekst bliver stående, mens den toner ud)
     $('.film-titel').classList.toggle('vist', lag.dataset.tilstand === 'klar' && t > 0.2 && t < 2);
   }
+  // Filmen dækker lydknappen i toplinjen, så den har sin egen. Indstillingen er den samme, og de andre knapper følger med
+  function visLyd() {
+    const til = lydErTændt(), b = $('.film-lyd');
+    b.innerHTML = til ? IKON.lydTil : IKON.lydFra;
+    b.title = til ? 'Slå lyden fra' : 'Slå lyden til';
+    b.setAttribute('aria-label', b.title);
+    for (const knap of document.querySelectorAll('[data-lyd-knap], #knapLyd')) knap.textContent = til ? '🔊' : '🔇';
+  }
   // Knapperne toner væk, mens filmen kører, og kommer frem, så snart man rører skærmen
   function rør() {
     lag.classList.remove('ro');
@@ -181,6 +195,7 @@ export function åbnFilm() {
     stop.abort();
     clearTimeout(roTimer);
     cancelAnimationFrame(billedNr);
+    filmlyd.luk();
     video.pause();
     video.removeAttribute('src');
     video.load(); // (slipper videoens hukommelse)
@@ -193,11 +208,19 @@ export function åbnFilm() {
 
   for (const h of ['play', 'pause']) video.addEventListener(h, visKnap, med);
   video.addEventListener('ended', ærligt, med);
-  const følg = () => { visTid(); billedNr = requestAnimationFrame(følg); };
+  const følg = () => {
+    visTid();
+    // (readyState under 3: filmen er gået i stå)
+    filmlyd.følg(video.currentTime, lag.dataset.tilstand === 'klar' && !video.paused && !video.ended && !video.seeking && video.readyState > 2 && !document.hidden);
+    billedNr = requestAnimationFrame(følg);
+  };
   følg();
   $('.film-billede').addEventListener('click', skift, med);
   $('.film-spil').addEventListener('click', skift, med);
   $('.film-ærligt').addEventListener('click', ærligt, med);
+  $('.film-lyd').addEventListener('click', () => { skiftLyd(); visLyd(); lyd.klik(); }, med);
+  lag.addEventListener('click', filmlyd.klargør, med); // (måtte lyden ikke begynde før, eller er den lige slået til)
+  document.addEventListener('visibilitychange', () => { if (document.hidden) filmlyd.stille(); }, med); // (billederne stopper, så følg kaldes ikke)
   $('.film-luk').addEventListener('click', () => { lyd.klik(); luk(); }, med);
   $('input').addEventListener('input', (h) => spol(Number(h.target.value)), med);
   lag.addEventListener('pointermove', rør, med);
@@ -206,6 +229,7 @@ export function åbnFilm() {
   addEventListener('keydown', (h) => {
     h.stopPropagation();
     rør();
+    filmlyd.klargør();
     if (h.ctrlKey || h.metaKey || h.altKey) return;
     if (h.key === 'Escape') luk();
     else if (h.key === ' ' && !h.target.closest?.('button')) skift();
@@ -215,6 +239,7 @@ export function åbnFilm() {
   }, { capture: true, ...med });
   addEventListener('popstate', () => luk(true), med);
   addEventListener('hashchange', () => luk(true), med);
+  visLyd();
   $('.film-luk').focus({ preventScroll: true });
   hentFilm();
 }
@@ -222,5 +247,6 @@ export function åbnFilm() {
 // Til testene
 export const filmTest = () => åben && {
   tilstand: åben.lag.dataset.tilstand, t: åben.video.currentTime, spiller: !åben.video.paused && !åben.video.ended,
+  lyd: åben.filmlyd.spiller(), styrke: åben.filmlyd.styrke(),
   længde: åben.video.duration, bredde: åben.video.videoWidth, tekst: åben.lag.querySelector('.film-tekst.vist')?.textContent ?? '',
 };
