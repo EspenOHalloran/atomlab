@@ -2,7 +2,7 @@
 
 *Startet 24. december 2026. Drejebogen er [drejebog-introtur.md](../drejebog-introtur.md). En film, der selv skifter mellem delene. Adresserne er `#introtur` (hele turen, `HEL`) og `#introtur:kort` (den korte udgave, `KORT`).*
 
-**Vejen ind og ud** (26. december 2026): "▶ Se introen" på forsiden (`.se-intro`, [menu.md](menu.md)) og i menuens hjælp er almindelige links til `#introtur`. Intet hentes før trykket, og turen starter aldrig selv: Startkortet venter på Start, så lyden må spille. Turens adresse bliver ikke i browserens historik, når man går ud: `ud()` bruger `location.replace('#menu')`, og vejene på slutkortet skifter den til `#menu`, før de går videre. Så fører tilbage-knappen til forsiden. Kan `js/introtur.js` ikke hentes, sker der intet (`visIntro` i `main.js` har ingen besked, [åbne punkter](../lige-nu/aabne-punkter.md)).
+**Vejen ind og ud** (26. december 2026): "▶ Se introen" på forsiden (`.se-intro`, [menu.md](menu.md)) og i menuens hjælp er almindelige links til `#introtur`. Intet hentes før trykket, og turen starter aldrig selv: Startkortet venter på Start, så lyden må spille. Turens adresse bliver ikke i browserens historik, når man går ud: `ud()` bruger `location.replace('#menu')`, og vejene på slutkortet skifter den til `#menu`, før de går videre. Så fører tilbage-knappen til forsiden. `js/introtur.js` hentes som en skærm (`hentMedBjælke` i `main.js`): "Henter introen …" efter et sekund, og kan den ikke hentes, kommer "Introen kunne ikke hentes", og adressen ryddes, så man kan trykke igen (2. januar 2027, testet i `skaermliste`).
 
 ## Filerne
 - `js/introtur.js`: motoren. Hentes kun, når turen startes. `start({ kort, åbn })`, `stop()` og `testAdgang()`.

@@ -53,3 +53,4 @@
 - [ ] Et træk eller tryk på et lærred lige efter, at en scene er startet, venter på to tegnede billeder (`toBilleder`), for før det er lærredet ikke målt. Og en `vent`, der løber ud, må ikke bare glemmes: Skriv tilstanden, ellers ser fejlen ud til at ligge et andet sted (`opdagelser`, 2. januar 2027).
 - [ ] Et `await`, der skal vente på turens næste fase, står ikke sidst i en `&&`-kæde: Er noget før det forkert, springes ventetiden over, og de næste tjek fejler også (`volt`, 2. januar 2027).
 - [ ] Kan en handling i en tur både slås til og fra, så prøv "Næste ›" lige efter handlingen: `visMig` må ikke slå den fra igen (`volt`, 2. januar 2027).
+- [ ] Skal testen se noget, *før* en fil er hentet, så hold filen tilbage med et løfte, og slip den bagefter. En fast forsinkelse i `page.route` er et kapløb (`hentning`, 2. januar 2027).

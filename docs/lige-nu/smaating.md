@@ -2,9 +2,9 @@
 
 **Orkestratoren:** status, køen og natten til 19. november står i [orkestrator-status.md](../orkestrator-status.md).
 
-*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (fem ustabile tests).*
+*Spor i [oversigten](../lige-nu.md) til små rettelser på tværs, tests, dokumenterne og arbejdsgangen. Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/smaating.md](../arkiv/historik/smaating.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 ("Se introen" uden net).*
 
-**Senest lavet (2. januar 2027): Fem ustabile tests** (valgt af orkestratoren, før hele samlingen til version 1). `opdagelser-2`, `reaktor`, `batteri`, `isgiganter` og `volt` (pc) er genskabt, og årsagen er fundet til dem alle ([løst](../arkiv/aabne-punkter-dec-2026.md)). Fire var kun testens fejl. I Volt og ampere var der også en rigtig fejl: Trykkede man "Næste ›" lige efter ringen i trin 2, slukkede den igen, og svaret var dækket. Den er rettet. **Ikke løst:** `volt` på telefonen (begge ringe og skilte), som er undersøgt før uden resultat.
+**Senest lavet (2. januar 2027): "Se introen" uden net og de sidste ustabile tests** (valgt af orkestratoren). Kan introen ikke hentes, kommer der nu den samme besked som ved de andre skærme, og man kan trykke igen. Før skete der ingenting. Beskeden ses også, når man trykker inde i hjælpen. `lys`, `gaader`, `hentning` og `kvante-bakke` er genskabt under pres og rettet, og `stjerneovn` var allerede løst 25. december ([løst](../arkiv/aabne-punkter-dec-2026.md)). Alle fem var testens fejl. **Ikke løst:** `volt` på telefonen (begge ringe og skilte), undersøgt to gange uden resultat.
 
 **Hakkene, næste:** Jeres måling (punkt W). Er den god, er hakkene færdige.
 
