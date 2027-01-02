@@ -1120,6 +1120,7 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
   await page.click('#opdBog .bog-begynd');
   const startet = await vent(page, () => atomlabTest.opdagelser.forløb.kører() === 'stenen-og-maanen' && atomlabTest.opdagelser.scene()?.tilstand().trin === 'bjerg');
+  await toBilleder(page); // lærredet er målt, så ringens plads er rigtig (se Galileis tur)
   const kapitel = await O(() => document.querySelector('#opdBog .bog-kapitel')?.textContent);
   const kastMus = async (fart) => {
     await klar();
@@ -1441,8 +1442,19 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   await vent(page, påHylden, null, 15000);
   await O(() => atomlabTest.opdagelser.åbn('galilei'));
   await vent(page, () => atomlabTest.opdagelser.vist()?.opslag === 'forside');
-  await page.click('#opdBog .bog-begynd');
+  // "Begynd" og et lille træk på himlen i samme øjeblik, før browseren har tegnet et billede og lærredet er målt: Ringen fik
+  // stedet 0/0 og var tabt, og "Næste ›" kunne ikke flytte den (2. januar 2027)
+  await O(() => {
+    document.querySelector('#opdBog .bog-begynd').click();
+    const c = document.querySelector('#opdBog canvas'), r = c.getBoundingClientRect();
+    for (const [navn, x] of [['pointerdown', 0], ['pointermove', 20], ['pointerup', 20]]) c.dispatchEvent(new PointerEvent(navn, { pointerId: 1, isPrimary: true, bubbles: true, clientX: r.left + x, clientY: r.top }));
+  });
   const startet = await vent(page, () => atomlabTest.opdagelser.forløb.kører() === 'tre-smaa-stjerner' && atomlabTest.opdagelser.scene()?.tilstand().trin === 'kikkert');
+  // Ringens plads findes først, når lærredet er målt (første billede). Blev den læst før, stod den på (0, 0), trækket ramte ved
+  // siden af, turen blev i trin 1, og trykket på gættet i trin 2 ventede i 30 s (set tre gange under belastning)
+  await toBilleder(page);
+  const tidlig = (await T()).ring;
+  tjek('Galileis tur: Et tryk på himlen, før den er tegnet, flytter ikke ringen', tidlig.x > 0 && tidlig.y > 0, JSON.stringify(tidlig));
   const kapitel = await O(() => document.querySelector('#opdBog .bog-kapitel')?.textContent);
   // Trin 1: træk ringen med musen hen over Jupiter
   const før1 = await T();
@@ -1457,8 +1469,8 @@ const udFraTest = (r) => Math.log(r / (6881 / 6371)) / Math.log(60.3 / (6881 / 6
   const trin1 = await fase('så');
   const så1 = { ...(await T()), ...(await linje()) };
   await page.click('.forløb-linje .fl-næste');
-  // Trin 2: 8. og 7. januar
-  await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'flytter');
+  // Trin 2: 8. og 7. januar. Kom turen ikke så langt, så skriv, hvor den står, før trykket på gættet giver op
+  if (!await vent(page, () => atomlabTest.opdagelser.forløb.trin() === 'flytter')) console.log('Galileis tur nåede ikke trin 2:', JSON.stringify({ før1, så1, nu: await T(), ...(await linje()) }));
   await page.click('.forløb-linje .fl-gæt >> nth=1');
   const knapper2 = await O(() => [...document.querySelectorAll('.forløb-linje .fl-handling')].map((b) => b.textContent));
   const nat8 = await T();

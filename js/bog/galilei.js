@@ -898,7 +898,8 @@ export function lavFortælling(felt, { rolig = false, tekster = {}, påIgen = nu
   // ---------- Fingeren ----------
   const lokal = (h) => { const r = lærred.getBoundingClientRect(); return [h.clientX - r.left, h.clientY - r.top]; };
   const ned = (h) => {
-    if (!h.isPrimary) return;
+    // Før tilpas har målt lærredet (H er 0), ville et træk give ringen stedet 0/0, og så er den tabt: "Næste ›" kan heller ikke flytte den
+    if (!h.isPrimary || !W) return;
     const [x, y] = lokal(h);
     let hvad = 'tryk';
     if (s.trin === 'kikkert' && s.zoomFra == null && !s.glider && Math.hypot(x - s.ring.x * W, y - s.ring.y * H) < ringR() * 1.7) hvad = 'ring';
