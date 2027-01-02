@@ -1,8 +1,8 @@
 # Plan: AtomLab på engelsk
 
-Status: **plan, ikke lavet endnu.** Vi venter med at gå i gang.
+Status: **plan, ikke lavet endnu. Besluttet 2. januar 2027: engelsk venter, til version 1 er prøvet** (jeres svar: "Ja, vent med engelsk til version 1 er prøvet").
 
-## Set på igen 2. januar 2027 (orkestrator (63), intet besluttet)
+## Set på igen 2. januar 2027 (orkestrator (63))
 **Jeres ord:** "Overvej også hvad det ville kræve at lave mulighed for engelsk og evt flere sprog."
 
 - **Mængden er vokset ca. 8 gange:** ca. 170.000 ord nu mod 21.500 i oktober 2026 (`js/data/` ca. 131.000, resten af `js/` ca. 25.000, `index.html` ca. 13.000). Groft talt med et script, der finder hele sætninger i koden. Enkelte ord på knapper er ikke med, og noget kan være talt forkert.
