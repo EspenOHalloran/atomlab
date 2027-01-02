@@ -20,7 +20,7 @@ export function bygLyd(c, t, rum, til = c.destination) {
   const n = Math.max(2, Math.ceil(rest * 8)); // otte punkter i sekundet
   const kurve = (f) => Float32Array.from({ length: n }, (_, i) => f(t + (rest * i) / (n - 1)));
   // To led: "hele" følger filmen (ind og ud til sidst), og "luk" bruges kun til at stoppe, så man ikke skal vide, hvor
-  // langt den første toning er nået (Firefox siger det ikke)
+  // langt den første toning er nået (det kan man ikke regne med i alle browsere)
   const hele = c.createGain(), luk = c.createGain();
   const ind = Math.min(IND, rest / 2), slut = Math.min(SLUT_TON, rest - ind);
   hele.gain.setValueAtTime(0, nu);
