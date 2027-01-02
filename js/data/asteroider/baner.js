@@ -107,7 +107,7 @@ export const erHilda = (b, k) => !b.trojaner[k] && b.a[k] > 3.7 && b.a[k] < 4.2 
 export function bevægelse(b, k) {
   if (b.trojaner[k]) return N_JUPITER;
   if (erHilda(b, k)) return 1.5 * N_JUPITER;
-  return middelBevægelse(b.a[k]);
+  return middelBevægelse(b.a[k]) * (b.nFaktor ?? 1); // (nFaktor: iskloderne uden for Neptun, js/data/yderst/baner.js)
 }
 
 // Pladsen (AU, ekliptikkens retninger X, Y, Z) af asteroide k i listerne b, dag døgn efter epoken (som bæltet tegner den)

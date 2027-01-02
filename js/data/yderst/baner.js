@@ -9,10 +9,13 @@
 //   attributter i js/asteroider/baelte.js) bruges til begge.
 
 import { EPOKE, GRÆNSER, FIL, ANTAL, KENDT_I_ALT, KENDTE } from './banefil.js';
-import { banePlads, pladsAf, dagFraEpoke } from '../asteroider/baner.js';
+import { banePlads, pladsAf, dagFraEpoke, middelBevægelse } from '../asteroider/baner.js';
 
 export { ANTAL, KENDT_I_ALT, KENDTE, EPOKE, FIL, pladsAf, dagFraEpoke };
 const RAD = Math.PI / 180;
+// Langt ude trækker Solen og alle planeterne sammen (de store planeter vejer 0,13 % af Solen), så omløbet er lidt hurtigere
+// end for Solen alene. Uden det er kloderne 0,04 AU forkert i 2090. Masserne: IAU/JPL (Solen delt med planeten).
+export const N_FAKTOR = Math.sqrt(1 + 1 / 1047.3486 + 1 / 3497.898 + 1 / 22902.98 + 1 / 19412.24 + 1 / 332946);
 
 // Afkoder filen til lister: a (AU), e, i, Ω, ω og M (radianer) og H. De første antal.
 export function afkod(buffer, antal = ANTAL) {
@@ -27,6 +30,7 @@ export function afkod(buffer, antal = ANTAL) {
     e: lin(u(1), GRÆNSER.e), i: lin(u(2), GRÆNSER.i, RAD), Ω: vinkel(u(3)), ω: vinkel(u(4)), M: vinkel(u(5)),
     H: Float64Array.from(new Uint8Array(buffer, 12 * ANTAL, n), (x) => x / 8 - 2),
     trojaner: new Uint8Array(n), // (ingen: feltet hører til asteroidebæltets lister)
+    nFaktor: N_FAKTOR,
   };
 }
 
@@ -43,7 +47,7 @@ export function hentIskloder(antal = ANTAL) {
 // En af de kendte (pluto, eris, haumea, makemake, arrokoth) med fuld præcision: pladsen i AU, ekliptikkens retninger
 export function kendtPlads(id, dag) {
   const k = KENDTE[id];
-  return banePlads(k.a, k.e, k.i * RAD, k.Ω * RAD, k.ω * RAD, k.M * RAD, dag);
+  return banePlads(k.a, k.e, k.i * RAD, k.Ω * RAD, k.ω * RAD, k.M * RAD, dag, [0, 0, 0], middelBevægelse(k.a) * N_FAKTOR);
 }
 
 // De kloder, ingen har fundet endnu ("Vis også dem, vi ikke kender"): tilfældige baner med den form, bæltet har, og et
