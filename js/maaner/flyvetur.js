@@ -17,9 +17,10 @@ const CASSINI_SKALA = 0.6; // Cassini er mindre under turen, så den ikke dække
 const BAG = 1.3, OVER = 0.12; // kameraet: så mange radier bag og over Cassini
 const STREG_FRA = -1.4, STREG_LÆNGDE = 5; // kornenes rum langs banen (radier fra Cassini)
 
-// midte: Enceladus' midte, radius: dens radius og kmPrEnhed i scenen, sol: Solens retning. fund(id, tekst) kaldes for
-// hvert fund, færdig() når Cassini er ude af sprøjtet med alle fundene, vink(tekst) hvis man ikke styrer.
-export function lavFlyvetur({ gruppe, cassini, midte, radius, kmPrEnhed, sol, vindue, lærred, fund, færdig, vink }) {
+// visCassini(til) viser og skjuler Cassini med dens lampe. midte: Enceladus' midte, radius: dens radius og kmPrEnhed i
+// scenen, sol: Solens retning. fund(id, tekst) kaldes for hvert fund, færdig() når Cassini er ude af sprøjtet med alle
+// fundene, vink(tekst) hvis man ikke styrer.
+export function lavFlyvetur({ gruppe, cassini, visCassini, midte, radius, kmPrEnhed, sol, vindue, lærred, fund, færdig, vink }) {
   const KM = 1 / kmPrEnhed;
   const R = radius;
   const frem = new THREE.Vector3(sol.x, 0, sol.z).normalize(); // Cassini flyver mod Solen
@@ -141,7 +142,7 @@ export function lavFlyvetur({ gruppe, cassini, midte, radius, kmPrEnhed, sol, vi
     aktiv = false;
     træk = null;
     streger.visible = false;
-    cassini.visible = false;
+    visCassini(false);
     cassini.scale.setScalar(1);
     ui.hidden = true;
     vindue.classList.remove('flyver');
@@ -167,7 +168,7 @@ export function lavFlyvetur({ gruppe, cassini, midte, radius, kmPrEnhed, sol, vi
       styret = auto = bundSagt = false;
       udenStyr = 0;
       uiTid = 0;
-      cassini.visible = true;
+      visCassini(true);
       if (!ROLIG) cassini.scale.setScalar(CASSINI_SKALA);
       streger.visible = !ROLIG;
       ui.hidden = false;

@@ -68,6 +68,7 @@ const FELT_MIN_S = 2; // trin 2: så længe skal feltet være set med og uden ha
 const MODLYS_HOLD_S = 0.6; // trin 3: så længe skal modlyset holdes, før trinet er færdigt
 const ÅBN_EFTER_S = 2.0; // trin 3: så længe efter modlyset åbner snittet sig selv gennem Enceladus
 const CASSINI_S = 4.5; // trin 4: Cassinis bue
+const CASSINI_LYS = 1.8; // Cassinis egen lampe, når sonden ses
 const SLIP_VED = [0.36, 0.44, 0.52, 0.6]; // trin 4: her på buen falder kortene ud (midt i sprøjtet)
 const PUNKT_I_TUREN = 0.3; // fontænernes punkter er mindre under flyveturen (tæt på ville de fylde hele skærmen)
 const KORT_STR = TEST_HURTIG ? '2k' : '4k';
@@ -126,7 +127,12 @@ export default {
     hent('enceladus-form.png', (t) => { if (aktiv && !enceladus.harForm) enceladus.sætForm(t.image, FORM_NET); }, { farve: false, rundt: false });
 
     // ---------- Cassini (trin 4): en lille sonde med parabol og magnetometerets stang, tegnet meget større end den var ----------
-    const cassini = new THREE.Group();
+    // Lampen er altid med i scenen og har styrke 0, når Cassini ikke ses: Antallet af lamper står i shaderne, så en lampe,
+    // der kom frem sammen med Cassini, gav nye shadere i det samme billede (et hak, når turen startede, 1. januar 2027).
+    const cassini = new THREE.Group(); // pladsen, altid synlig. Sonden vises og skjules med visCassini
+    const sonde = new THREE.Group();
+    const cassiniLys = new THREE.DirectionalLight(0xffffff, 0);
+    const visCassini = (til) => { sonde.visible = til; cassiniLys.intensity = til ? CASSINI_LYS : 0; };
     {
       // (dæmpet, så parabolen og stangen ikke gløder, de samme farver som i lavCassini i landhuygens.js)
       const metal = new THREE.MeshStandardMaterial({ color: 0x9c9fa4, metalness: 0.3, roughness: 0.7 });
@@ -138,12 +144,11 @@ export default {
       const stang = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.05, s * 0.05, s * 4.5, 6), metal);
       stang.rotation.z = Math.PI / 2;
       stang.position.set(s * 2.4, s * 0.9, 0);
-      cassini.add(krop, skål, stang);
-      const lys = new THREE.DirectionalLight(0xffffff, 1.8);
-      lys.position.copy(SOL);
-      cassini.add(lys);
+      sonde.add(krop, skål, stang);
+      cassiniLys.position.copy(SOL);
+      cassini.add(sonde, cassiniLys);
     }
-    cassini.visible = false;
+    visCassini(false);
     gruppe.add(cassini);
     let cassiniT = null; // 0-1 på buen, mens Cassini flyver, ellers null
     let cassiniSendt = false;
@@ -184,7 +189,7 @@ export default {
 
     // Flyveturen gennem fontænen (M4): kameraet bag Cassini, og fundene falder ud på tavlen
     const tur = lavFlyvetur({
-      gruppe, cassini, midte: new THREE.Vector3(ENCELADUS_X, 0, 0), radius: RN, kmPrEnhed: KM_PR_ENHED, sol: SOL,
+      gruppe, cassini, visCassini, midte: new THREE.Vector3(ENCELADUS_X, 0, 0), radius: RN, kmPrEnhed: KM_PR_ENHED, sol: SOL,
       vindue, lærred: verden.renderer.domElement,
       fund: (id) => {
         if (tavle.lagte.includes(id)) return; // (i laboratoriet ligger kortet der måske allerede)
@@ -435,7 +440,7 @@ export default {
       tavle.sæt(kortEfter('fontæner'));
       cassiniSendt = false;
       cassiniT = null;
-      cassini.visible = false;
+      visCassini(false);
       autoLæg = false;
     }
 
@@ -537,7 +542,7 @@ export default {
             sætFokus('begge');
             sætSnit(1);
             sætSnitE(1);
-            cassini.visible = false;
+            visCassini(false);
             cassiniT = null;
             tavle.sæt(KORT.map((k) => k.id));
             tavleTil('forløb');
@@ -669,7 +674,7 @@ export default {
         if (cassiniT !== null) {
           const før = cassiniT;
           cassiniT = Math.min(1, cassiniT + dt / CASSINI_S);
-          cassini.visible = true;
+          visCassini(true);
           bue(før, forrige);
           bue(cassiniT, buePunkt);
           cassini.position.copy(buePunkt);
@@ -677,7 +682,7 @@ export default {
           SELV.forEach((k, i) => {
             if (før < SLIP_VED[i] && cassiniT >= SLIP_VED[i]) { tavle.slip(k.id); if (autoLæg) tavle.læg(k.id); }
           });
-          if (cassiniT >= 1) { cassiniT = null; cassini.visible = false; }
+          if (cassiniT >= 1) { cassiniT = null; visCassini(false); }
         }
         // Trin 4: et vink, hvis Cassini ikke er sendt, eller hvis kortene ligger i bunken efter turen
         if (trin === 'tavle' && forløbVenter() && !tur.aktiv && cassiniT === null && (!cassiniSendt || tavle.bunke.length) && (ventVink -= dt) <= 0) {
@@ -788,7 +793,7 @@ export default {
         drejKamera: (r) => { flyvning = null; const s = verden.styring; const d = verden.kamera.position.distanceTo(s.target); verden.kamera.position.copy(s.target).addScaledVector(new THREE.Vector3(...r).normalize(), -d); s.update(); },
         snitE: () => snitE,
         snitNVist: () => snitN.gruppe.visible,
-        cassini: () => ({ sendt: cassiniSendt, t: cassiniT, vist: cassini.visible }),
+        cassini: () => ({ sendt: cassiniSendt, t: cassiniT, vist: sonde.visible, lys: cassiniLys.intensity }),
         sendCassini,
         flyvMedCassini,
         flyvLab,
