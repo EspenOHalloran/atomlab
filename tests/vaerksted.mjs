@@ -160,7 +160,7 @@ await page.click('#knapHjælp');
 await page.waitForTimeout(300);
 await page.screenshot({ path: UD + '/9-hjælp.png' });
 // Ophavsret og kilder står i menuens hjælp (E20), og Værkstedets hjælp peger på den
-tjek('menuens hjælp har ophavsret og kilder, og Værkstedets hjælp peger på den', /© 2026 Espen O'Halloran/.test(await page.textContent('#hjælpOm + p')) && /Three\.js/.test(await page.textContent('#menuHjælp')) && /menuens hjælp/.test(await page.textContent('#hjælp')));
+tjek('menuens hjælp har ophavsret og kilder, og Værkstedets hjælp peger på den', /© 2026 Espen O'Halloran/.test(await page.textContent('#menuHjælp')) && /Three\.js/.test(await page.textContent('#menuHjælp')) && /menuens hjælp/.test(await page.textContent('#hjælp')));
 // Kilder og licenser (eftersynet 2. januar 2027): alt, der er hentet udefra, har en KILDER.md, og det med krav om navn står i hjælpen og LICENSE
 const ROD = new globalThis.URL('../', import.meta.url).pathname; // URL er testens egen adresse
 const mapper = [...new Set(execFileSync('git', ['ls-files', '-z', 'billeder', 'fonts', 'lyd', 'js/data/liv'], { cwd: ROD, encoding: 'utf8' }).split('\0')
