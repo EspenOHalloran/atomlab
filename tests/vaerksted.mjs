@@ -1,5 +1,7 @@
 // Atomværkstedet: menu, byg atomer, stabile og ustabile kerner, tællere og fanerne
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
+import { execFileSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 const UD = billedmappe('vaerksted');
 const URL = `${ADRESSE}/index.html?test`;
 const browser = await chromium.launch({ args: ARGS });
@@ -159,6 +161,15 @@ await page.waitForTimeout(300);
 await page.screenshot({ path: UD + '/9-hjælp.png' });
 // Ophavsret og kilder står i menuens hjælp (E20), og Værkstedets hjælp peger på den
 tjek('menuens hjælp har ophavsret og kilder, og Værkstedets hjælp peger på den', /© 2026 Espen O'Halloran/.test(await page.textContent('#menuHjælp')) && /Three\.js/.test(await page.textContent('#menuHjælp')) && /menuens hjælp/.test(await page.textContent('#hjælp')));
+// Kilder og licenser (eftersynet 2. januar 2027): alt, der er hentet udefra, har en KILDER.md, og det med krav om navn står i hjælpen og LICENSE
+const ROD = new globalThis.URL('../', import.meta.url).pathname; // URL er testens egen adresse
+const mapper = [...new Set(execFileSync('git', ['ls-files', '-z', 'billeder', 'fonts', 'lyd', 'js/data/liv'], { cwd: ROD, encoding: 'utf8' }).split('\0')
+  .filter((f) => /\.(jpe?g|png|webp|svg|glb|bin|mp[34]|woff2|pdb)$/.test(f)).map((f) => f.slice(0, f.lastIndexOf('/'))))];
+const harKilder = (m) => { for (let d = m; d.includes('/') || d; d = d.slice(0, Math.max(0, d.lastIndexOf('/')))) if (existsSync(`${ROD}${d}/KILDER.md`)) return true; return false; };
+tjek('hver mappe med billeder, modeller, lyd, skrifter og målte molekyler har en KILDER.md (eller mappen over den)', mapper.length > 15 && mapper.every(harKilder), mapper.filter((m) => !harKilder(m)).join(', '));
+const krav = ['ESA/DLR/FU Berlin', 'CC BY-SA 3.0 IGO', 'A. Simon', 'Solar System Scope', 'Hipparcos', 'CC BY-NC 3.0 IGO', 'ESA/Gaia/DPAC', 'ISAS/JAXA', 'Musopen', 'global-land-mask'];
+const licens = readFileSync(ROD + 'LICENSE', 'utf8'), liste = await page.textContent('.kilde-liste');
+tjek('de krediteringer, licenserne kræver, står både i LICENSE og i hjælpen', krav.every((k) => licens.includes(k) && liste.includes(k)), krav.filter((k) => !licens.includes(k) || !liste.includes(k)).join(', '));
 await ctx.close();
 
 // Tablet på langs og på højkant

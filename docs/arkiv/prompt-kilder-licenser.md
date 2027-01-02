@@ -1,8 +1,8 @@
 # Prompt: Tjek af kilder, citater og licenser
 
-*Skrevet 2. januar 2027 af orkestrator (63). Brugerens go samme dag: "ja, start Om AtomLab og tjekket af kilder og licenser". **Model: Opus. Effort: xhigh** (en fejl her er dyr, når AtomLab deles).*
+*✅ Kørt 2. januar 2027, se [eftersynet](../eftersyn-kilder-2027-01.md). Skrevet samme dag af orkestrator (63). Brugerens go samme dag: "ja, start Om AtomLab og tjekket af kilder og licenser". **Model: Opus. Effort: xhigh** (en fejl her er dyr, når AtomLab deles).*
 
-**Spor:** Før vi deler (status kun i [foer-vi-deler.md](foer-vi-deler.md)). **Gren:** `claude/kilder-licenser` fra `origin/main` (hent kun grene ved navn). Chatten hedder "Før vi deler · Kilder og licenser".
+**Spor:** Før vi deler (status kun i [foer-vi-deler.md](../foer-vi-deler.md)). **Gren:** `claude/kilder-licenser` fra `origin/main` (hent kun grene ved navn). Chatten hedder "Før vi deler · Kilder og licenser".
 
 **Mål:** Det sidste tjek, før AtomLab deles bredt. Alt, der ikke er vores eget, skal have en kilde og en licens, som vi overholder.
 
@@ -11,6 +11,6 @@
 3. **Citater:** ordlyd, person og kilde. Et citat uden en god kilde er et fund.
 4. **Ret det, der er klart** (en manglende kreditering eller en forkert licens). **Fjern eller udskift ikke noget selv:** Skriv det som et fund med en anbefaling til brugeren. Det er ikke juridisk rådgivning, så skriv, hvor det er usikkert.
 
-**Filer:** Du ejer `KILDER.md`-filerne, `LICENSE`, afsnittet om kilder i README og kun afsnittet "Kilder og licenser" i `#hjælpOm` i `index.html`. Resten af "Om AtomLab" hører til [den anden session](prompt-om-atomlab.md). Hold afsnittet kort: Er det blevet langt, så læg detaljerne i `KILDER.md`, hvor licensen tillader det.
+**Filer:** Du ejer `KILDER.md`-filerne, `LICENSE`, afsnittet om kilder i README og kun afsnittet "Kilder og licenser" i `#hjælpOm` i `index.html`. Resten af "Om AtomLab" hører til [den anden session](../prompt-om-atomlab.md). Hold afsnittet kort: Er det blevet langt, så læg detaljerne i `KILDER.md`, hvor licensen tillader det.
 
-**Aflevering:** `docs/eftersyn-kilder-2027-01.md` (tabel: hvad, kilde, licens, hvordan tjekket, fund), de sikre rettelser, kryds eller status i [foer-vi-deler.md](foer-vi-deler.md), denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Send orkestratoren en kort liste med de fund, brugeren skal tage stilling til, det vigtigste først.
+**Aflevering:** `docs/eftersyn-kilder-2027-01.md` (tabel: hvad, kilde, licens, hvordan tjekket, fund), de sikre rettelser, kryds eller status i [foer-vi-deler.md](../foer-vi-deler.md), denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Send orkestratoren en kort liste med de fund, brugeren skal tage stilling til, det vigtigste først.
