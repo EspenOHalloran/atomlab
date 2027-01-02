@@ -18,6 +18,7 @@ import { øvelse } from './paneler.js';
 import { lavBakke, DYBDE } from './kvante/bakke.js';
 import { lavLampe } from './kvante/lampe.js';
 import { lavHentModel } from './blender/hent.js';
+import { klargør } from './kvante/klargoer.js';
 import { startForløb, forløbVenter, forløbRørt, forløbVink, kørerForløb } from './forloeb.js';
 import { BAKKEN } from './data/forloeb/kvante-bakken.js';
 import {
@@ -69,19 +70,20 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
   // ---------- Apparaterne fra Blender (ikke med ?bakke=gammel) ----------
   // De hentes, når scenen åbnes første gang. Imens er scenen skjult, opdater venter, og kommer de ikke i tide, vises de gamle former uden lampen
   let ny = null; // modellen, når den er på
+  let kopier = null; // til shaderne på forhånd (klargoer.js)
   let henter = null;
   let rullede = false; // var der kugler på banen i sidste billede? (så regnes skyggen igen)
   const bordlampe = VIL_HAVE ? lavLampe(bakke.gruppe, BORDLAMPE) : null;
   const hentModel = () => lavHentModel({
     navn: 'Bordet', tekst: 'Henter bordet …', hent: () => import('./kvante/bakke-blender.js').then((m) => m.hentPynt()),
     gruppe: bakke.gruppe, aktiv: () => aktiv, vis: () => frem(),
-    klæd(p) { ny = p; bakke.klædOm(p); },
+    klæd(p) { ny = p; bakke.klædOm(p); kopier = klargør(bakke.gruppe, { teksturer: p.teksturer() }); },
   });
   const klar = () => bakke.gruppe.visible; // falsk, mens modellen hentes
   function frem() {
     bakke.gruppe.visible = true;
-    if (bordlampe) bordlampe.lys.visible = Boolean(ny); // (de gamle former har ingen lampe, og næste gang kan den nye være klar)
-    if (ny) bordlampe.tænd();
+    kopier?.removeFromParent();
+    if (bordlampe && !ny) { bordlampe.sluk(); bordlampe.lys.visible = false; } // (de gamle former har ingen lampe)
     tegnLampe(0, true);
     if (!aktiv) return;
     kamera({ straks: !turTrin, blødt: Boolean(turTrin) });
@@ -130,7 +132,13 @@ export function lavBakkeDel({ vindue, skilt, ikoner, efterTur = () => {}, startS
 
   function start() {
     aktiv = true;
-    if (VIL_HAVE) henter ??= hentModel();
+    if (VIL_HAVE) {
+      // Lampen tændes, før modellen hentes (som bænken og låsen): Skyggerne er med i shaderne, så ellers laves de forkerte på forhånd, og de rigtige,
+      // netop når bordet kommer frem (293 og 442 ms på tabletten, 26. december 2026)
+      bordlampe.lys.visible = true;
+      bordlampe.tænd();
+      henter ??= hentModel();
+    }
     bakke.gruppe.visible = !henter || henter.åbn();
     verden.styring.autoRotate = false;
     begrænsDrejning({ vandret: 0.55, lodret: 0.7 });

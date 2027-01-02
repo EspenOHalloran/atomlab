@@ -103,3 +103,7 @@
   1. Solsystemet → Yderst ude. Tryk på den gule ring ved Neptun. Er det tydeligt, at man er kommet længere ud, og er bølgen flot? Hakker det (`?maal`)?
   2. "Hvor er Voyager?" Forstår han, hvor langt væk den er? Træk i "År" under Indstillinger fra 1978 til 2099.
   3. Kan navnene og linealen læses på telefonen på langs? Slå "Vis også dem, vi ikke kender" til.
+- **AA. Hakkene i Atomets toner og Gennem bakken** (ny, 2. januar 2027, dig alene, Tab A11, ca. 4 minutter)
+  - *Toner:* Åbn `?maal&forloeb=toner#kvante`, vent 10 sekunder, og tryk "Kopiér" (uden "Nulstil", for det er starten, der måles). Tryk så "Nulstil" og "Udforsk selv ›", vent 5 sekunder, og tryk "Kopiér" igen. Før: 293 ms (8 nye shadere) og 250 ms (6 nye).
+  - *Bakken:* Åbn `?maal&forloeb=bakken#kvante`, vent 10 sekunder, og tryk "Kopiér". Før: 442 ms (13 nye shadere).
+  - *Svar også på:* Så du noget hakke? Et kort stop, mens skærmen er tom, er i orden.
