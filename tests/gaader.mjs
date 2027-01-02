@@ -10,6 +10,7 @@ import { LINKS } from '../js/data/ordbogliste.js';
 import { FÆNOMEN_IDER } from '../js/data/faenomener.js';
 import { SKÆRME } from '../js/skaerme.js';
 import { SIDER as MARS } from '../js/data/sider/mars.js';
+import { lavSider as yderstSider } from '../js/data/yderst/tekster.js';
 import { SIDER as SATURN } from '../js/data/sider/saturn.js';
 import { TRIN_PROTEIN } from '../js/data/liv/protein.js';
 import { HVORFOR } from '../js/data/hvorfor.js';
@@ -47,7 +48,7 @@ for (const g of kort) {
   });
   const [skærm, id] = g.seDet[0].split(':');
   const [, , sted] = g.seDet[0].split(':');
-  if (sted && !(skærm === 'solsystem' && id === 'mars' && MARS[sted])) fejlTekst.push(`${g.id}: stedet ${sted} findes ikke`);
+  if (sted && !(skærm === 'solsystem' && ((id === 'mars' && MARS[sted]) || (id === 'yderst' && (sted === 'yderst' || yderstSider()[sted]))))) fejlTekst.push(`${g.id}: stedet ${sted} findes ikke`);
   if (!(FÆNOMEN_IDER[skærm]?.includes(id) || g.seDet[0] === 'liv:protein' || g.seDet[0] === 'kvante:stor' || (skærm === 'system' && id >= 1 && id <= 118) || (!id && SKÆRME.some((s) => s.id === skærm)))) fejlTekst.push(`${g.id}: "Se det selv" peger på ${g.seDet[0]}`);
   if (g.ord.length > 2 || !g.ord.every((o) => ORDBOG.some((x) => x.id === o))) fejlTekst.push(`${g.id}: fagordene ${g.ord.join()}`);
   for (const t of g.trin) if (t.hvorfor && !HVORFOR[t.hvorfor]) fejlTekst.push(`${g.id}: "Hvorfor?" ${t.hvorfor} findes ikke`);
@@ -195,7 +196,7 @@ tjek('"Hvornår er noget opdaget?" står på kortene om mørkt stof og liv',
     && seks.every((x) => afvig(x) < 70) && of && afvig(of) > 90, JSON.stringify({ antal: SMÅKLODER.length, seks: seks.map(afvig).map(Math.round), of: of && Math.round(afvig(of)) }));
   const tomt = OVERBLIK.emner.find((e) => e.titel === 'Hvor tomt er her egentlig?')?.tekst ?? '';
   tjek('Planet 9: spørgsmålet "Er der en planet mere derude?" står i overblikket ("Hvor tomt er her egentlig?") med en knap til gåden',
-    /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:overblik');
+    /Er der en planet mere derude\?/.test(tomt) && tomt.includes('gaader:planet9') && g.seDet[0] === 'solsystem:yderst:yderst');
 }
 tjek('G4b: skinnen har de byggede gåder fra det mindste til det største, hver med et kort navn',
   påSkinnen().map((g) => g.id).join() === 'antistof,grundstof119,kvante,begyndelsen,tyngdekraft,liv,planet9,sorthul,moerktstof,moerkenergi,foerbigbang' && påSkinnen().every((g) => g.navn && g.navn.length <= 20));

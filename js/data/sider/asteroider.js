@@ -47,7 +47,7 @@ export const SIDE = {
   videre: [sted('vesta', 'Vesta'), sted('ceres', 'Ceres'), gå('solsystem:mars', 'Besøg Mars'), gå('solsystem:jupiter', 'Besøg Jupiter')],
   nørd: '<p><b>Prikkerne:</b> På en pc er det de ca. 64.000 klareste asteroider i bæltet (på en tablet ca. 20.000). De er alle ca. 2 km brede eller større. Over en million mindre er for svage til at være med.</p>'
     + '<p><b>Den første måne om en asteroide:</b> Rumsonden Galileo fløj forbi asteroiden Ida i 1993 og fandt en lille måne om den. Den hedder Dactyl.</p>'
-    + '<p><b>Kuiperbæltet:</b> Langt ude bag Neptun er der et andet bælte, af is og sten. Pluto er en af de største kloder derude. ' + gå('solsystem:pluto', 'Besøg Pluto') + '</p>',
+    + '<p><b>Kuiperbæltet:</b> Langt ude bag Neptun er der et andet bælte, af is og sten. Pluto er en af de største kloder derude. ' + gå('solsystem:yderst:yderst', 'Se Kuiperbæltet') + ' ' + gå('solsystem:pluto', 'Besøg Pluto') + '</p>',
   ærligt: ÆRLIGT,
 };
 

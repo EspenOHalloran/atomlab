@@ -580,7 +580,7 @@ export const GÅDER = [
     ven: 'Måske er der en planet mere langt ude bag Neptun, men ingen har set den, og et nyt teleskop i Chile kan måske afgøre det.',
     nyt: null,
     løst: null,
-    seDet: ['solsystem:overblik', 'Se det selv: Solsystemet'],
+    seDet: ['solsystem:yderst:yderst', 'Se det selv: Yderst ude'],
     nørd: `
       <p><b>Navnet:</b> Batygin og Brown kaldte den Planet Nine (Planet 9) i 2016, for siden Pluto blev en dværgplanet, er der otte planeter, og den nye ville blive nummer ni. Nogle forskere vil hellere sige Planet X, og hvis den bliver fundet, får den et rigtigt navn. "Planet X" bruges også om andet: Percival Lowell ledte fra 1906 efter en Planet X bag Neptun, og i 1930 fandt Clyde Tombaugh Pluto i stedet, som var alt for lille. På nettet bruges navnet også om en opdigtet planet, der skulle ramme Jorden. Planet 9 er ikke den: Hvis den findes, kommer den aldrig nærmere Solen end ca. 200 gange Jordens afstand.</p>
       <p><b>"Peger samme vej":</b> Hver småklode går i en lang ellipse og kommer tættest på Solen i én retning. For de seks fra 2016 lå den retning i samme side af Solen, og banerne hældte omtrent samme vej. Batygin og Brown regnede ud, at det kun ville ske ved et tilfælde i 0,007 % af tilfældene, og at en planet på over ca. 10 gange Jordens masse kunne holde banerne sådan, med sin egen bane drejet den modsatte vej.</p>

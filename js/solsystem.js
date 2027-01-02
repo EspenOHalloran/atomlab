@@ -1,4 +1,4 @@
-// Solsystemet: Solen, Merkur, Venus, Jorden, Mars, Jupiter, Saturn, Uranus, Neptun og Pluto i den rigtige størrelse (trin 1 i docs/plan-solsystemet.md og Mars M4).
+// Solsystemet: Solen, Merkur, Venus, Jorden, Mars, Jupiter, Saturn, Uranus, Neptun, Pluto og Yderst ude i den rigtige størrelse (trin 1 i docs/plan-solsystemet.md og Mars M4).
 // Skallen (listen, panelet, knapperne, pausen og underteksterne) er fælles med Kosmos (faenomenskaerm.js).
 
 import { lavFænomenSkærm } from './faenomenskaerm.js';
@@ -21,6 +21,7 @@ import staamaaner from './maaner/staamaaner.js'; // spor Måner (L1): under Satu
 import uranus from './kosmos/uranus.js';
 import neptun from './kosmos/neptun.js';
 import pluto from './kosmos/pluto.js';
+import yderst from './kosmos/yderst.js'; // Kuiperbæltet og Voyager (docs/drejebog-ud-af-solsystemet.md, U1)
 
 // Efter afstanden til Solen. Solen og Jorden har deres egne visninger (M4b), og under dem står de fænomener, der hører til.
 // Overblikket (docs/drejebog-overblik.md) er den første klode og forsiden: Solsystemet starter dér, medmindre et link
@@ -42,6 +43,7 @@ const skærm = lavFænomenSkærm({
     uranus,
     neptun,
     pluto,
+    yderst,
   ],
 });
 

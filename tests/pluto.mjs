@@ -51,7 +51,7 @@ const F = (navn, ...a) => fm(([navn, a]) => atomlabTest.solsystem.fænomen()[nav
 const flyvFærdig = () => s.waitForFunction(() => !atomlabTest.solsystem.fænomen().tur().flyver, null, { timeout: 120000, polling: 200 });
 
 const ids = await fm(() => atomlabTest.solsystem.fænomener);
-tjek('Pluto står sidst i listen, efter Neptun', ids.at(-1) === 'pluto' && ids.at(-2) === 'neptun', JSON.stringify(ids));
+tjek('Pluto står i listen efter Neptun og før Yderst ude, der er sidst', ids.slice(-3).join() === 'neptun,pluto,yderst', JSON.stringify(ids));
 await s.click('#solsystem .sol-klode[data-id="pluto"]');
 await s.waitForFunction(() => { const h = atomlabTest.solsystem.fænomen()?.billeder?.().hentet; return h && Object.values(h).every(Boolean); }, null, { timeout: 30000, polling: 200 });
 const bi = await F('billeder');

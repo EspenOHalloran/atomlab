@@ -12,6 +12,7 @@
 | K2 | Udenfor går "den spredte skive" ud til næsten 1.000 AU og overlapper bæltets yderkant | S | Samme |
 | K3 | Kloderne er af is og sten. NASA regner med millioner, og hundredtusinder over 100 km | S (skøn) | Samme |
 | K4 | JPL kender 9.686 kloder uden for Neptun (2. januar 2027). 3.938 af dem har en bane, der er god nok til at tegne (condition code højst 5, a 28-400 AU, e under 0,97) | S, optalt | JPL SBDB Query API, klassen TNO |
+| K4b | Pluto har ingen condition code hos JPL og er ikke med i de 3.938. I U1 er den lagt til, og én klode faldt uden for grænserne, da banerne blev regnet om til solsystemets tyngdepunkt, så der tegnes stadig 3.938 | S, optalt | SBDB, `lav_yderst.py` |
 | K5 | NASA's "more than 2,000" er forældet | S | K4 |
 | K6 | Hele bæltet vejer ca. 2 % af Jorden (1,97 ± 0,03 · 10⁻² jordmasser), ca. 50 gange asteroidebæltet. Det er ca. 1,6 gange Månen (0,0197 / 0,0123). NASA skriver "højst ca. 10 %" | S for tallet, **U** i alt: skøn mellem ca. 2 og 10 %. Skriv "nogle få procent af Jorden" | Pitjeva og Pitjev 2018 (arXiv:1811.05191, abstract), NASA |
 | K7 | Der er titals millioner km mellem de store kloder (over 100 km) | R, groft | Ringen 39-48 AU, ±10°: π · (48² − 39²) · 2 · 43 · tan 10° = 37.000 AU³. Med 100.000 kloder er nærmeste nabo i middel 0,554 · (V/N)^⅓ = 0,40 AU = 60 mio. km, med 300.000 er det 41 mio. km |
@@ -51,7 +52,7 @@ Hentet fra JPL Horizons (−31 og −32, centrum Solen og Jorden) 2. januar 2027
 |---|---|---|
 | Afstand fra Solen | 172,82 AU | 144,89 AU |
 | Afstand fra Jorden | 173,56 AU = **25,96 mia. km** | 145,65 AU = **21,79 mia. km** |
-| Lyset undervejs (én vej) | **24 t 4 min** | 20 t 11 min |
+| Lyset undervejs (én vej) | **24 t 3 min** (rettet i U1: Horizons giver 24 t 3,44 min, før stod der 4) | 20 t 11 min |
 | Fart i forhold til Solen | 16,9 km/s = 60.900 km/t = 3,57 AU om året | 15,3 km/s = 54.900 km/t = 3,22 AU om året |
 | Retning (ekliptikken) | længde 256,8°, 35,2° nord | længde 290,7°, 38,6° syd |
 | Plads (AU, ekliptikken J2000) | −32,274 / −137,556 / 99,523 | 40,116 / −105,966 / −90,311 |
@@ -149,8 +150,10 @@ Proxima Centauri: 4,2465 lysår = 4,2465 · 63.241 = **268.553 AU**.
 6. **"Voyager fløj gennem Kuiperbæltet."** Voyager 1 fløj højt over det.
 7. **Afstanden til Jorden falder hvert forår.** Skriv ikke "længere væk for hvert sekund" om Jorden. Fra Solen passer det.
 8. **NASA's "over ni timer" til Eris** er middelafstanden (67,9 AU = 9,4 t). I dag er det 13 timer.
-9. **Huller i kortet over bæltet:** Der er få kendte kloder i to retninger (længde 90-150° og 270-330°: ca. 120 pr. 30° mod 280-720 ellers). Det er sandsynligvis, fordi Mælkevejen står der og gør det svært at lede, ikke fordi bæltet er tomt (**R** for tallene, forklaringen skal have en kilde i U1).
+9. **Huller i kortet over bæltet:** Der er få kendte kloder i to retninger (længde 90-150° og 270-330°: ca. 120 pr. 30° mod 280-720 ellers). Det er sandsynligvis, fordi Mælkevejen står der og gør det svært at lede, ikke fordi bæltet er tomt (**R** for tallene. Forklaringen har fået kilder i U1: OSSOS, Bannister m.fl. 2016, arXiv:1511.02895: "We also avoid placement near the galactic plane, due to severe stellar crowding in this region", og figur 1 i den samlede OSSOS-artikel, arXiv:1805.11740, har to "galactic plane avoidance zones". Palomar-eftersøgningen, arXiv:1007.2954, undgik alt under 15° fra planet, kun set i et søgeresultat).
 10. **"Arrokoths to klumper stødte sammen."** De rørte hinanden blidt (A6).
 
 ## 8. Skal tjekkes, når teksterne skrives
 Haumeas og Eris' bredde, hvorfor Arrokoth er rød (A8), Oorts sky "aldrig set" (O4), forklaringen på hullerne (fælde 9), Voyagers mål (antennen ca. 3,7 m, 722 kg) og guldpladen. Og om sonderne stadig sender (NASA's blog).
+
+**Tjekket i U1 (2. januar 2027):** hullerne (fælde 9), antennen på 3,7 m (NASA's side "Spacecraft"), Voyager 1 ved Titan og Voyager 2 over Neptuns nordpol (NASA's Voyager-side og PDS, søgeresultater), Jewitt og Luu 1992 (IAU Circular 5611 og NASA, søgeresultater), Eris fundet i 2005 og debatten, der endte med dværgplanet i 2006 (NASA "Eris"), Makemake fundet 31. marts 2005 og en af de klareste (NASA, søgeresultat), Haumeas form (ellipsoide) og 4 timer, mindst en halv time mellem billederne, når man leder (OSSOS). Regnet: 450 gange fuldmånen ved Neptun (10^(0,4 · 6,65) = 457) og 6 minutter til New York (6.190 km med 60.900 km/t). Oorts sky, Arrokoths farve og guldpladen mangler stadig (U2 og U3).

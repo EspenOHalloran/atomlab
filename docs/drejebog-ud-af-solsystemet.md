@@ -49,7 +49,7 @@ Turens id `udafsolsystemet`, titel **"Ud af solsystemet"**, `om`: *"hvor solsyst
 ## 3. Wow og billede pr. trin
 1. **Ud over Neptun:** Kameraet starter 5 Neptun-bredder ude med Solen bag kanten. Ved trykket trækker det sig ud på 6 s, og kloderne tændes indefra og ud som en bølge (30, 40, 50 AU). Navne på Pluto, Eris, Haumea og Makemake.
 2. **Snemanden:** Dykket fra 40 AU til 90 km på ca. 9 s, som i Asteroidebæltet: Prikkerne fejer forbi, så kun sort, så én prik, der vokser til to røde klumper med lav sol fra siden. Halsen imellem ligger i skygge. Så glider de to klumper fra hinanden og **langsomt sammen igen** (4 s, "1, 2", mærket "Tegnet: sådan kan det være sket").
-3. **Et hej:** Kameraet lander 12 m fra Voyager: den store hvide skål, den lange arm og guldpladen, i lys fra en Sol, der kun er en stjerne. "Send hej" klipper ikke: Kameraet trækker sig ud, og en lysende prik løber fra Jorden til Voyager og hjem, mens uret tæller 24 t 4 min og 48 t 8 min (8 s, "spolet frem"). Skålen lyser kort op, når den bliver ramt.
+3. **Et hej:** Kameraet lander 12 m fra Voyager: den store hvide skål, den lange arm og guldpladen, i lys fra en Sol, der kun er en stjerne. "Send hej" klipper ikke: Kameraet trækker sig ud, og en lysende prik løber fra Jorden til Voyager og hjem, mens uret tæller 24 t 3 min og 48 t 7 min (8 s, "spolet frem"). Skålen lyser kort op, når den bliver ramt.
 4. **To svar:** Solens boble er en svag, blålig hinde, og Voyager 1 og 2 sidder lige uden for den på hver sin side. Trækker man videre, skrumper boblen til en prik, og **Oorts sky** vokser frem som en kæmpe, kornet kugle med alt det andet inde i midten.
 5. **Ét skridt:** En vej med et streg-mærke for hver 100 m løber fra stjernen hjem mod Solen. Man flyver langs den i 7 s (900 m, 800 m …). De sidste meter bremser kameraet: 64 cm står Voyagers mærke, og ved 11 cm Neptuns bane. Et fodspor ligger ved siden af.
 6. **Stjernen kommer:** Billedet er ca. 20 lysår bredt. Mens man trækker, glider stjernerne med hver sin hale, og Solen står i midten. Gliese 445 kommer ind fra oven og fejer forbi Voyagers korte spor. Når de er tættest, kommer et mål mellem dem: "1,9 lysår".
@@ -130,19 +130,21 @@ Turens id `udafsolsystemet`, titel **"Ud af solsystemet"**, `om`: *"hvor solsyst
 ## 10. Byggetrinene (et go pr. trin)
 *Model: Opus. Én session og én PR pr. trin. Status "prøve" til jeres søn har prøvet. Hver PR har sin wow-runde, skærmbilleder af det ændrede, 5-10 tjek og en linje i "Ikke afprøvet".*
 
-- [ ] **U1: Yderst ude med Kuiperbæltet** (stor, xhigh). Værktøjet og banefilen fra JPL, sondernes tal, fænomenet `yderst` med Neptun, iskloderne, navnene, linealen og mærket, Voyager 1, 2 og New Horizons som prikker på de rigtige steder, overblikkets rigtige bælte og mærket "Voyager 1 ›".
+- [x] **U1: Yderst ude med Kuiperbæltet** (stor, xhigh, lavet 2. januar 2027, status prøve). Værktøjet og banefilen fra JPL, sondernes tal, fænomenet `yderst` med Neptun, iskloderne, navnene, linealen og mærket, Voyager 1, 2 og New Horizons som prikker på de rigtige steder, overblikkets rigtige bælte og mærket "Voyager 1 ›".
 - [ ] **U2: Arrokoth og Voyager** (stor, høj). Begge modeller fra Blender, dykket til Arrokoth, de to klumper, der mødes, Voyager tæt på med "Hjem", og "Send hej" med uret.
 - [ ] **U3: Boblen, vejen og stjernerne** (stor, xhigh). Zoomet fra 200 AU til 20 lysår, Solens boble, Oorts sky, vejen på 1 km og de 44.000 år.
 - [ ] **U4: Turen og eftersynet** (mellem-stor, xhigh). De 6 trin i Forløb-klodsen, opsamlingen, ordene, links begge veje, billedet til forsidens ring, skærmbilleder i alle størrelser, faktatjek af alle tekster, målepakken til Tab A11 og hele testsamlingen.
 
 **Rækkefølge:** U1 først. U2 og U3 kan byttes, men ikke køre samtidig (begge retter `js/kosmos/yderst.js`). Efter U1 kan I allerede se, hvor Voyager er.
 
-**Tjek i testene:** Voyagers afstand mod Horizons på tre datoer (under 0,001 AU), Arrokoth og Pluto i banefilen mod Horizons, lystiden 24 t 4 min 2. januar 2027, 64 cm, mødet med Gliese 445 (44.000 ± 500 år og 1,9 ± 0,05 lysår), linealen passer med billedet, og alt frigives.
+**Tjek i testene:** Voyagers afstand mod Horizons på tre datoer (under 0,001 AU), Arrokoth og Pluto i banefilen mod Horizons, lystiden 24 t 3 min 2. januar 2027, 64 cm, mødet med Gliese 445 (44.000 ± 500 år og 1,9 ± 0,05 lysår), linealen passer med billedet, og alt frigives.
 
 ## 11. Prøven med jeres søn
 Efter ti minutter: 1) Hvad er der uden for Neptun? 2) Hvornår får man svar fra Voyager? 3) Er den ude af solsystemet? (to svar) 4) Hvor langt er den nået mod den nærmeste stjerne? 5) Flyver den hen til stjernen, eller kommer stjernen til den?
 
 ## 12. Spørgsmål (anbefalingen først)
+**Jeres svar 2. januar 2027: ja til anbefalingerne.** 1: A (ét skridt). 2: én tur i 6 trin. 3: et nyt fænomen "Yderst ude" plus mærket i overblikket. 4: nej til besøg på Eris, Haumea og Makemake. 5: start på U1 nu.
+
 1. **Kernesætningen:** A (ét skridt), B (stjernen kommer forbi) eller C (boblen og bæltet).
 2. **Én tur eller to?** Én tur i 6 trin, der deles efter trin 2, hvis prøven viser over fem minutter. Eller to korte ture fra start.
 3. **Hvor bor det?** Ét nyt fænomen "Yderst ude" efter Pluto plus mærket i overblikket. Eller kun som steder i overblikket (billigere, men uden plads til Arrokoth og Voyager tæt på).

@@ -1,14 +1,14 @@
 # Lige nu: Solsystemet og Kosmos
 
-*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (Mørkt stof MS1).*
+*Spor i [oversigten](../lige-nu.md). Kun én session ad gangen skriver her. Det forrige "Senest lavet" flyttes øverst i [arkiv/historik/solsystemet.md](../arkiv/historik/solsystemet.md). Højst ca. 5 KB. Sidst opdateret: 2. januar 2027 (Ud af solsystemet U1).*
 
-**Senest lavet (2. januar 2027): Kortet "Mørkt stof, mørk energi og antistof: Hvad er forskellen?"** (Mørkt stof MS1, jeres go samme dag, status **prøve**, punkt Æ i [Ikke afprøvet](../ikke-afproevet.md), [planen](../plan-moerkt-stof.md)). Det åbnes fra tre gåder, Big Bang, Hvid dværg og Ordbogen. Syv ord i Ordbogen har fået "Ikke det samme som …", og "Sort hul" og "Negativ masse" er nye ord.
+**Senest lavet (2. januar 2027): "Yderst ude" efter Pluto** (Ud af solsystemet U1, status **prøve**, punkt Ø i [Ikke afprøvet](../ikke-afproevet.md), [koden](../kode/yderst.md)). Kuiperbæltet med de 3.938 rigtige iskloder, Voyager 1, Voyager 2 og New Horizons på deres plads i dag, en lineal, årene 1978-2099 og mærket "Voyager 1 ›" i overblikket.
+
+**Næste i Ud af solsystemet: U2 "Arrokoth og Voyager"** (Blender, effort høj, venter på jeres go, [prompten](../prompt-ud-af-solsystemet-byg.md)). Så U3 og U4 (turen).
 
 **Filmen over Olympus Mons** (punkt Z): lyden er godkendt ("lyden er god", 2. januar 2027), og kanten af lys rettes ikke. **Prøvebillederne til den længere film er lavet** (session 6) og venter på jeres valg. Anbefalingen er at lave begge nye klip (ca. 5½ timers regnetid), se "Session 6" i [planen](../plan-olympus-film.md) ([prompt 7](../prompt-olympus-film-7-klip.md)). Billedgrenen `claude/olympus-film-billeder` slettes først, når I har sagt ja til filmen.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
-
-**Ud af solsystemet (jeres idé og go 2. januar 2027):** Fakta, drejebog og prompter er skrevet ([drejebogen](../drejebog-ud-af-solsystemet.md), én tur i 6 trin, byggetrin U1-U4). Næste: jeres svar på de fem spørgsmål i afsnit 12, så U1 ([prompterne](../prompt-ud-af-solsystemet-byg.md)).
 
 **Næste i Asteroidebæltet: jeres prøve** (nr. 76 og nr. 5, Vesta og Ceres). Tager turen over 5 minutter, deles den i to. Ydelsen på Tab A11 er ikke målt, og fotoet af en meteorit fra Vesta er ikke hentet.
 
