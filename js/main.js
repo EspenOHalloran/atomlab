@@ -83,7 +83,7 @@ function start() {
   }
   // Esc lukker hjælp og andre dialoger
   addEventListener('keydown', (h) => {
-    if (h.key === 'Escape') document.querySelectorAll('.overlag').forEach((o) => o.classList.add('skjult'));
+    if (h.key === 'Escape') lukDialoger();
   });
   // "Luk" ([data-luk]) og et tryk ved siden af dialogen lukker hjælpen og de andre dialoger på alle skærme. Lytteren stod før
   // i Værkstedets lav(), så siden skærmene hentes efter behov, virkede "Luk" ikke, hvis man ikke havde været i Værkstedet
@@ -127,6 +127,7 @@ function lavTestAdgang() {
   window.atomlabTest = t;
 }
 
+const lukDialoger = () => document.querySelectorAll('.overlag').forEach((o) => o.classList.add('skjult'));
 let skift = 0; // tæller skærmskift, så en langsom hentning ikke viser en skærm, man allerede har forladt
 let bjælke = null; // "Henter …", mens en skærm hentes
 let bjælkeNr = 0; // det skærmskift, bjælken venter for
@@ -135,9 +136,8 @@ let bjælkeNr = 0; // det skærmskift, bjælken venter for
 // mens adressen står stille. Enhver anden adresse stopper den.
 let intro = null;
 async function visIntro(kort) {
-  const nr = ++skift;
-  const m = await import('./introtur.js');
-  if (nr !== skift) return;
+  const m = await hentMedBjælke(++skift, 'introen', () => import('./introtur.js'));
+  if (!m) return;
   intro = m;
   m.start({ kort, åbn: (id, sted) => åbnSkærm(id, hentetSkærm(id), sted) });
 }
@@ -146,6 +146,29 @@ function forladIntro() {
   intro = null;
   if (aktivSkærm) aktivModul.stop(); // også når den næste skærm er den samme: den startes forfra uden turen
   aktivSkærm = null;
+}
+
+// Henter en skærm eller introen (hent()). Den gamle skærm står imens, og "Henter …" ses først efter 1 sekund (js/hentning.js).
+// nr: det skærmskift, den hører til. Giver null, hvis man er gået videre imens, eller hvis den ikke kunne hentes
+async function hentMedBjælke(nr, titel, hent) {
+  lukDialoger(); // "Se introen" står også i hjælpen, og beskederne ligger bag den
+  bjælke ??= lavHentebjælke();
+  bjælkeNr = nr;
+  bjælke.vent(`Henter ${titel} …`, () => nr === skift);
+  try {
+    const modul = await hent().finally(() => { if (bjælkeNr === nr) bjælke.færdig(); });
+    return nr === skift ? modul : null;
+  } catch (fejl) {
+    console.error(fejl);
+    if (nr === skift) {
+      // Bliv på den skærm, man var på (eller menuen ved start), og sig det. Nogle browsere husker en mislykket import(),
+      // så et nyt forsøg på samme side fejler igen. Derfor siger beskeden, at siden skal genindlæses.
+      history.replaceState(null, '', aktivSkærm && aktivSkærm !== 'menu' ? `#${aktivSkærm}` : location.pathname + location.search);
+      if (!aktivSkærm) await visSkærm();
+      visBesked({ titel: `${titel[0].toUpperCase()}${titel.slice(1)} kunne ikke hentes`, tekst: 'Tjek forbindelsen til nettet, og genindlæs siden.', type: 'advarsel', log: false });
+    }
+    return null;
+  }
 }
 
 async function visSkærm() {
@@ -165,26 +188,8 @@ async function visSkærm() {
   if (ny === aktivSkærm && !tilFænomen) return;
   let modul = ny === 'menu' ? MENU : hentetSkærm(ny);
   if (!modul) {
-    // Den gamle skærm står, mens den nye hentes. "Henter …" ses først efter 1 sekund (js/hentning.js).
-    bjælke ??= lavHentebjælke();
-    bjælkeNr = nr;
-    bjælke.vent(`Henter ${skærmMed(ny).titel} …`, () => nr === skift);
-    try {
-      modul = await hentSkærm(ny);
-    } catch (fejl) {
-      console.error(fejl);
-      if (bjælkeNr === nr) bjælke.færdig();
-      if (nr === skift) {
-        // Bliv på den skærm, man var på (eller menuen ved start), og sig det. Browseren husker en mislykket import(),
-        // så et nyt forsøg på samme side ville fejle igen. Derfor skal siden genindlæses.
-        history.replaceState(null, '', aktivSkærm && aktivSkærm !== 'menu' ? `#${aktivSkærm}` : location.pathname + location.search);
-        if (!aktivSkærm) await visSkærm();
-        visBesked({ titel: `${skærmMed(ny).titel} kunne ikke hentes`, tekst: 'Tjek forbindelsen til nettet, og genindlæs siden.', type: 'advarsel', log: false });
-      }
-      return;
-    }
-    if (bjælkeNr === nr) bjælke.færdig();
-    if (nr !== skift) return; // man er gået videre, mens skærmen blev hentet
+    modul = await hentMedBjælke(nr, skærmMed(ny).titel, () => hentSkærm(ny));
+    if (!modul) return;
   }
   åbnSkærm(ny, modul);
 }
@@ -196,8 +201,7 @@ function åbnSkærm(ny, modul, sted) {
   rydBeskeder(); // beskeder, guiden og "Hvorfor?"-kortet hører til den skærm, de blev vist på
   stopGuide();
   lukHvorfor();
-  // Dialoger (fx hjælpen med linket til Ordbogen) hører til den skærm, de blev åbnet på
-  document.querySelectorAll('.overlag').forEach((o) => o.classList.add('skjult'));
+  lukDialoger(); // (fx hjælpen med linket til Ordbogen) hører til den skærm, de blev åbnet på
   for (const id of SKÆRM_IDER) {
     document.getElementById(id).classList.toggle('skjult', id !== ny);
   }

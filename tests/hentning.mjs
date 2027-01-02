@@ -1,6 +1,6 @@
 // Hentningen af store billeder (js/hentning.js): Mars og Jorden er mørke kugler, indtil kortet er hentet, og toner så
 // ind (ikke den jævne rødbrune kugle eller det tegnede kort). Bjælken "Henter …" ses med langsomt net efter ca. et
-// sekund, tæller MB og forsvinder igen. Mangler kortet, ses nødløsningen. Langsomt net: billederne forsinkes med route.
+// sekund, tæller MB og forsvinder igen. Mangler kortet, ses nødløsningen. Langsomt net: billederne holdes tilbage med route.
 import { chromium, ADRESSE, ARGS, billedmappe } from './hjaelp.mjs';
 const UD = billedmappe('hentning');
 let ok = 0, dårlig = 0;
@@ -8,19 +8,22 @@ const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', 
 const vent = (ms) => new Promise((s) => setTimeout(s, ms));
 const b = await chromium.launch({ args: ARGS });
 
-async function side(forsink, { afvis = null, størrelse = { width: 1280, height: 800 }, start = null } = {}) {
+async function side(forsink, { afvis = null, størrelse = { width: 1280, height: 800 }, start = null, til = null } = {}) {
   const fejl = [];
   const s = await (await b.newContext({ viewport: størrelse })).newPage();
   s.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
   s.on('console', (m) => { if (m.type() === 'error' && !(afvis && m.text().includes('Failed to load'))) fejl.push(m.text()); });
   // (start: fænomenet, Solsystemet åbner med. Solen viser Jorden, så Jordens test starter ved Saturn.)
   if (start) await s.addInitScript((id) => localStorage.setItem('atomlabSolsystem', id), start);
-  await s.route(forsink, async (r) => { await vent(2500); await r.continue(); });
+  // (til: et løfte. Billederne holdes tilbage, til testen har set det mørke, ellers kan toningen nå at begynde først, når
+  // maskinen har travlt: 0,086 den 25. december 2026)
+  await s.route(forsink, async (r) => { await (til ?? vent(2500)); await r.continue(); });
   if (afvis) await s.route(afvis, (r) => r.abort());
   await s.goto(`${ADRESSE}/?test#solsystem`);
   await s.waitForFunction(() => window.atomlabTest && document.querySelector('#solsystem:not(.skjult)'));
   return { s, fejl };
 }
+const holdt = () => { let slip; const til = new Promise((r) => { slip = r; }); return { til, slip }; };
 const bjælke = (s) => s.evaluate(() => {
   const e = [...document.querySelectorAll('.hentebjaelke')].find((x) => x.classList.contains('vist'));
   return e ? e.textContent : null;
@@ -28,7 +31,8 @@ const bjælke = (s) => s.evaluate(() => {
 
 // Mars med langsomt net
 {
-  const { s, fejl } = await side('**/billeder/solsystem/mars-2k.jpg');
+  const { til, slip } = holdt();
+  const { s, fejl } = await side('**/billeder/solsystem/mars-2k.jpg', { til });
   await s.evaluate(() => document.querySelector('#solsystem .kosmos-valg[data-id="mars"]').click());
   await s.waitForFunction(() => atomlabTest.solsystem.fænomen()?.billeder, null, { timeout: 20000 });
   const før = await s.evaluate(() => atomlabTest.solsystem.fænomen().billeder());
@@ -37,6 +41,7 @@ const bjælke = (s) => s.evaluate(() => {
   const tekst = await bjælke(s);
   tjek(`Mars: bjælken ses efter ca. et sekund ("${tekst}")`, /Henter Mars/.test(tekst ?? ''));
   await s.screenshot({ path: `${UD}/mars-henter.png` });
+  slip();
   await s.waitForFunction(() => atomlabTest.solsystem.fænomen().billeder().hentet.kort, null, { timeout: 20000 });
   await s.waitForFunction(() => atomlabTest.solsystem.fænomen().billeder().tone === 1, null, { timeout: 5000, polling: 50 }).catch(() => {});
   const efter = await s.evaluate(() => atomlabTest.solsystem.fænomen().billeder());
@@ -78,7 +83,8 @@ const bjælke = (s) => s.evaluate(() => {
 
 // Jorden (Formørkelser) med langsomt net: mørk kugle, bjælken, og så kortet
 {
-  const { s, fejl } = await side('**/billeder/solsystem/jorden-dag-*', { start: 'saturn' });
+  const { til, slip } = holdt();
+  const { s, fejl } = await side('**/billeder/solsystem/jorden-dag-*', { start: 'saturn', til });
   await s.evaluate(() => atomlabTest.solsystem.vælg('formoerkelser'));
   await s.waitForFunction(() => /Henter Jorden/.test(document.querySelector('.hentebjaelke.vist')?.textContent ?? ''), null, { timeout: 8000, polling: 100 }).catch(() => {});
   tjek(`Jorden: bjælken ses ("${await bjælke(s)}")`, /Henter Jorden/.test((await bjælke(s)) ?? ''));
@@ -87,6 +93,7 @@ const bjælke = (s) => s.evaluate(() => {
   const mørk = await s.evaluate(() => jordenModul.synlighed());
   tjek('Jorden: kuglen er mørk, mens dagbillederne hentes (ikke det tegnede kort)', mørk.jorden.length > 0 && mørk.jorden.every((v) => v === 0), JSON.stringify(mørk));
   await s.screenshot({ path: `${UD}/jorden-henter.png` });
+  slip();
   await s.waitForFunction(() => jordenModul.synlighed().jorden.every((v) => v === 1), null, { timeout: 20000, polling: 200 }).catch(() => {});
   const lys = await s.evaluate(() => jordenModul.synlighed());
   tjek('Jorden: kortet er tonet ind', lys.jorden.every((v) => v === 1) && lys.måne.every((v) => v === 1), JSON.stringify(lys));

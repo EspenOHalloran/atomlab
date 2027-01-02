@@ -1204,17 +1204,18 @@ const påSkinne = () => document.querySelector('#gaader:not(.skjult)') && window
   await ctx.close();
 }
 
-// Sort hul åbnet direkte (fra Kosmos eller Ordbogen) på en pc, hvor linsens shader er 2,5 s om at blive oversat: Kortet og linjen kan bruges imens, og
-// siden venter aldrig på shaderen (26. december 2026, før frøs den 1-2 s)
+// Sort hul åbnet direkte (fra Kosmos eller Ordbogen) på en pc, hvor linsens shader er 6 s om at blive oversat: Kortet og linjen kan bruges imens, og
+// siden venter aldrig på shaderen (26. december 2026, før frøs den 1-2 s). Linjen kommer først efter 1,5 s og kun, hvis shaderen ikke er klar. Derfor er
+// shaderen her 6 s om det: Med 2,5 s stod linjen der kun i ca. 1 s, og det kunne testen nå at overse, når maskinen havde travlt (2. januar 2027)
 {
   const ctx = await b.newContext({ viewport: { width: 640, height: 400 } });
   const page = await ctx.newPage();
   page.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
-  await page.addInitScript(langsomOversættelse, { linse: 2500, andre: 40 });
+  await page.addInitScript(langsomOversættelse, { linse: 6000, andre: 40 });
   await page.goto(`${ADRESSE}/?test#gaader`);
   await vent(page, påSkinne, null, 15000);
   await page.evaluate(() => atomlabTest.gaader.visGåde('sorthul'));
-  const sagt = await vent(page, () => document.getElementById('gaadeLinje').textContent.startsWith('Et øjeblik') && atomlabTest.gaader.scene().scene().linse.tegnet === 0, null, 4000);
+  const sagt = await vent(page, () => document.getElementById('gaadeLinje').textContent.startsWith('Et øjeblik') && atomlabTest.gaader.scene().scene().linse.tegnet === 0, null, 8000);
   const vist = await vent(page, () => atomlabTest.gaader.scene()?.scene()?.linse?.tegnet > 0 && !document.getElementById('gaadeLinje').textContent.startsWith('Et øjeblik'), null, 15000);
   const hak = await page.evaluate(() => window.langsomHak);
   tjek('Sort hul: linsen vises først, når dens shader er klar, og siden fryser ikke imens', sagt && vist && !hak.length, JSON.stringify({ sagt, vist, hak }));

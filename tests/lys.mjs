@@ -62,6 +62,8 @@ async function åbn(valg) {
   side.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
   await side.goto(`${ADRESSE}/?test&forloebstart#lys`);
   await side.waitForFunction(() => atomlabTest.lys?.forløb.kører() === 'stregkode', null, { timeout: 20000, polling: 100 });
+  // Turen kører, før bordet er hentet. Først når det er klar, har tingene en plads (2. januar 2027: "reading 'punkt'")
+  await side.waitForFunction(() => atomlabTest.lys.ting().length > 0, null, { timeout: 20000, polling: 100 });
   return side;
 }
 const vent = (side, f, x) => side.waitForFunction(f, x, { timeout: 15000, polling: 100 }).then(() => true, () => false);

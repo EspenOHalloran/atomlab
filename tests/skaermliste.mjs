@@ -119,6 +119,43 @@ const vist = (p, id) => vent(p, (id) => window.atomlabTest?.aktiv() === id && do
   await luk();
 }
 
+// 4b. "Se introen" siger det samme, når introen er langsom eller ikke kan hentes, og adressen ryddes, så man kan trykke igen.
+// Før stod #introtur tilbage, intet blev sagt, og et nyt tryk gjorde ingenting (2. januar 2027)
+{
+  let slip, langsom = false;
+  const { p, fejl, luk } = await nySide(async (p) => {
+    await p.route('**/js/introtur.js', async (r) => { if (!langsom) return r.abort(); await new Promise((s) => { slip = s; }); await r.continue(); });
+  });
+  const besked = () => p.evaluate(() => [...document.querySelectorAll('.undertekst')].map((e) => e.textContent).join());
+  const sagt = () => vent(p, () => document.querySelector('.undertekst')?.textContent.includes('Introen kunne ikke hentes'), null, 15000).then(() => true, () => false);
+  await p.goto(`${ADRESSE}/?test`);
+  await vist(p, 'menu');
+  await p.click('.se-intro');
+  const første = await sagt();
+  const efter = [await besked(), await p.evaluate(() => [location.hash, atomlabTest.aktiv(), Boolean(atomlabTest.introtur)].join())];
+  tjek('"Se introen" siger det, når introen ikke kan hentes, og man bliver på forsiden', første && /genindlæs siden/.test(efter[0]) && efter[1] === ',menu,false', efter.join(' | '));
+  await p.evaluate(() => document.querySelector('.undertekst')?.remove());
+  await p.click('#menuHjælpKnap');
+  await p.click('#menuHjælp a[href="#introtur"]');
+  const igen = await sagt();
+  tjek('et nyt tryk, her fra hjælpen, prøver igen, og hjælpen dækker ikke beskeden', igen && await p.evaluate(() => document.getElementById('menuHjælp').classList.contains('skjult')), await besked());
+
+  await p.goto(`${ADRESSE}/?test&direkte#introtur`);
+  await vent(p, () => window.atomlabTest?.aktiv() === 'menu', null, 15000).catch(() => {});
+  tjek('et link direkte til introen ender på forsiden med den samme besked', await sagt() && await p.evaluate(() => location.hash === ''), await besked());
+
+  langsom = true;
+  await p.goto(`${ADRESSE}/?test&langsom`);
+  await vist(p, 'menu');
+  await p.click('.se-intro');
+  const venter = await vent(p, () => document.querySelector('.hentebjaelke.vist')?.textContent.includes('Henter introen'), null, 20000).then(() => true, () => false);
+  slip();
+  const åben = await vent(p, () => atomlabTest.introtur?.tilstand().fase === 'start' && !document.querySelector('.hentebjaelke.vist'), null, 60000).then(() => true, () => false);
+  tjek('"Henter introen …" vises, mens den hentes, og så åbner den', venter && åben, JSON.stringify([venter, åben]));
+  tjek('ingen sidefejl ud over introen, der ikke kunne hentes', fejl.every((f) => /introtur\.js|dynamically imported module/i.test(f)), fejl.join('\n'));
+  await luk();
+}
+
 // 5. Hver skærm kan åbnes som den første (et link direkte til skærmen)
 {
   const { p, fejl, luk } = await nySide();
