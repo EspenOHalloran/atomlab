@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: session 1, 2 og 3 af 4 er færdige, så alle fem klip er regnet.** **Session 3** (siden og åbningen, to klip på 9 sekunder, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Næste: session 4**, samlingen, lyden og pladsen i programmet ([prompten](prompt-olympus-film-4.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). **Pladsen og lyden er besvaret** (ved Olympus Mons på Mars, og rolig lyd), men intet er lagt ind i programmet endnu.
+**Status: filmen er samlet og ligger ved Olympus Mons på Mars (2. januar 2027, se "Session 4"). Den er færdig og venter på jeres prøve. Kun lyden mangler** ([prompten](prompt-olympus-film-5-lyd.md)). **Session 3** (siden og åbningen, to klip på 9 sekunder, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). **Pladsen og lyden er besvaret** (ved Olympus Mons på Mars, og rolig lyd).
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -12,9 +12,25 @@
 | 1. Klippevæggen: **færdig** ([klippet](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4), prompterne [1](arkiv/prompt-olympus-film-1.md) og [1b](arkiv/prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | målt: 2,4 timer |
 | 2. Skrænten: **færdig** ([sletten](blender-proeve/olympus-sletten-klip-1920x1080.mp4), [op over kanten](blender-proeve/olympus-skraent-op-klip-1920x1080.mp4)), prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](arkiv/prompt-olympus-film-2b.md) | 8-26 s: sletten, skrænten og op over kanten | målt: 5,2 timer |
 | 3. Siden og åbningen: **færdig** ([siden](blender-proeve/olympus-siden-klip-1920x1080.mp4), [åbningen](blender-proeve/olympus-aabningen-klip-1920x1080.mp4)), prompterne [3](arkiv/prompt-olympus-film-3.md) og [3b](arkiv/prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | målt: 4,8 timer |
-| 4. Samlingen ([prompt 4](prompt-olympus-film-4.md)) | Overgange, undertekster, lyd og pladsen i programmet | kort |
+| 4. Samlingen: **færdig** ([prompt 4](arkiv/prompt-olympus-film-4.md)) | Overgange, undertekster og pladsen i programmet | ca. 5 minutter |
+| 5. Lyden ([prompt 5](prompt-olympus-film-5-lyd.md)) | Svag vind og dybe toner, lavet i koden | ingen |
 
-Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars. Alle klip er færdige, så session 4 kan starte.
+Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars.
+
+## Session 4: samlingen og pladsen (2. januar 2027, færdig, venter på jeres prøve)
+**Se den:** Solsystemet › Mars › Olympus Mons, "▶ Se filmen (45 sek., 34 MB)". På tablet og telefon hentes en mindre udgave (17 MB).
+
+**Filen:** 1920 × 1080 (33,6 MB) og 1280 × 720 (16,9 MB) i `billeder/solsystem/film/`, samlet fra billederne med `billeder/solsystem/olympus_film_saml.sh`. Kompressionen er 21 i hele filmen. Forstærket seks gange har himlen samme svage trin som ved 23, og uden forstærkning ses ingen striber i de billeder, der er set efter. Farverne ligger under 0,3 af 255 fra de oprindelige billeder.
+
+**Overgangene:** fire på 1 sekund. Lyset springer ikke (målt i alle 1.080 billeder: højst 4,4 af 255 fra billede til billede, og det er, hvor filmen toner ned i sort). Overgangene er set billede for billede, men **filmen er ikke set i bevægelse** af en session.
+
+**Valgt af sessionen, kan ændres af jer:** titlen "Morgen på Mars" de første to sekunder, og at teksten om hullet først kommer 36,8 sekunder inde, når man kan se det. Første undertekst er delt: "Morgen på Mars" står som titel og ikke i teksten. Et tryk på billedet holder pause. Til sidst kommer et kort med "Ærligt talt" og kilderne.
+
+**Kanten af lys i åbningen (ca. 6 sekunder inde) er ikke rettet.** I ser hele filmen først.
+
+**Licensen for CTX-fotokortet er fundet:** USGS' egen side siger "Use Constraints: public domain" og "please cite authors" ([Mars CTX Controlled Equatorial Mosaics](https://astrogeology.usgs.gov/search/map/mars_ctx_controlled_equatorial_mosaics), læst direkte 2. januar 2027). Forfatterne står ved filmen. Så er alt i filmen frit.
+
+**Faktatjek (2. januar 2027):** "Less than 1 percent as dense as Earth's" er nu læst direkte hos [NASA](https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/). De andre undertekster er uændrede fra udkastet og er ikke slået op igen. Tallene i "Ærligt talt" (250 gange, 6.500 km/t) er vores egne mål (38 minutter på 9 sekunder, og højst 1.794 m/s).
 
 ## Session 1: ned langs klippevæggen (1. januar 2027, færdig)
 
@@ -289,7 +305,7 @@ Scenen har ca. 143.000 (167.000 i klippet) sten og 2,3 mio. trekanter på jorden
 - **HRSC er væk.** MOLA (NASA, CC0) var lige så god i denne afstand, og HRSC var plettet. Åbningen har derfor ingen krav fra ESA/DLR.
 - **De små former er regnet ud fra skyggerne i et foto** ("skygge til form"): USGS' samlede CTX-fotokort i 100 m (Robbins, Kirchoff og Hoover 2023) dækker hele bjerget. Solen stod i vest (kompas 261), så en skråning mod vest er lys. Det er regnet om til højder og lagt oven på MOLA, så lyset om morgenen falder rigtigt. Sammenlignet med de målte CTX-højder passer det rimeligt (r = 0,61). Former på langs af lyset bliver svagere, og enkelte steder mangler fotoet, så dér er det blødt.
 - CTX-højdekortene i 20 m blev også prøvet (670 striber): De dækker kun 36 % af bjerget og gav lige streger i kanterne. De bruges kun til at kalibrere.
-- **Licensen for fotokortet** er ikke fundet skrevet ud. Kameraet er NASA/JPL/MSSS, og kortet ligger hos USGS. Tjek den, før filmen deles.
+- **Licensen for fotokortet:** public domain, og forfatterne skal nævnes (fundet 2. januar 2027, se "Session 4").
 
 ### Målt og tilføjet
 **Målt:** højderne (MOLA, ikke gjort større), krumningen, lavastrømmene og kraterne (fra fotoet, se ovenfor), farveforskellene i stort (Viking) og Solens bane den dag (Solen 10° nord for ækvator, som om foråret). Bjergets skygge mod vest er regnet med.

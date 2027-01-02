@@ -1,5 +1,7 @@
 # Prompt: Olympus Mons-filmen, session 4 af 4: samlingen og pladsen ved Olympus Mons
 
+**Kørt 2. januar 2027:** filmen og pladsen er lavet. Lyden (punkt 6) blev delt ud i [sin egen prompt](../prompt-olympus-film-5-lyd.md), fordi samtalen blev for stor.
+
 *Skrevet 1. januar 2027 af session 3b. Brugerens go til hele filmen, én session ad gangen, gælder. **Model: Opus. Effort: høj.** Alle fem klip er regnet, og der skal ikke regnes i Blender.*
 
 **Brugerens svar 1. januar 2027 om pladsen:** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den.
@@ -7,7 +9,7 @@
 
 **Spor:** Solsystemet. **Gren:** `claude/olympus-film-4` fra `origin/main`. Navngiv chatten "Solsystemet · Olympus-filmen 4: samlingen".
 
-**Læs først:** I [plan-olympus-film.md](plan-olympus-film.md): "Session 3", "Udkast til hele filmen" (med faktatjekket) og "Kilder og licens". [erfaringer/blender-film.md](erfaringer/blender-film.md) om striber og farvestandarden. [stilguide.md](stilguide.md), [kode/mars.md](kode/mars.md) (stoppene og menuen "Steder") og tjekliste D og F. `js/kosmos/mars.js` er lang: brug `grep`.
+**Læs først:** I [plan-olympus-film.md](../plan-olympus-film.md): "Session 3", "Udkast til hele filmen" (med faktatjekket) og "Kilder og licens". [erfaringer/blender-film.md](../erfaringer/blender-film.md) om striber og farvestandarden. [stilguide.md](../stilguide.md), [kode/mars.md](../kode/mars.md) (stoppene og menuen "Steder") og tjekliste D og F. `js/kosmos/mars.js` er lang: brug `grep`.
 
 ## Klippene (grenen `claude/olympus-film-billeder`, 24 billeder i sekundet, 1920 × 1080)
 Hvert klip har et halvt sekund ekstra i hver ende til overgangene. Fire overgange på 1 sekund giver 45 sekunder: 9 + 10 + 10 + 9 + 11 - 4.
@@ -32,4 +34,4 @@ Hvert klip har et halvt sekund ekstra i hver ende til overgangene. Fire overgang
 7. **Kilden ved filmen:** NASA/JPL-Caltech/MSSS (CTX), NASA/JPL-Caltech/UArizona (HiRISE), NASA/GSFC (MOLA) og NASA/JPL/USGS (Viking), alt behandlet af os. Ingen HRSC i de fem klip. Åbningen bruger USGS' samlede CTX-fotokort i 100 m (Robbins, Kirchoff og Hoover 2023), og dets licens er ikke fundet skrevet ud (se "Data" i prøve 2, del A). Find den, før filmen lægges ind.
 8. **Tests:** 5-8 tjek (lyden følger indstillingen, knappen findes kun ved Olympus Mons, intet hentes før tryk, filmen lukker, scenen går i gang igen). Playwrights Chromium kan muligvis ikke afspille H.264: prøv det først, og test ellers kun, at filen hentes, og at knapperne virker.
 
-**Aflevering:** filmen i programmet med status prøve (linje i [ikke-afproevet.md](ikke-afproevet.md)), koden beskrevet i `docs/kode/mars.md`, linjen i `docs/lige-nu/solsystemet.md`, `KILDER.md`, planen til "færdig, venter på prøven", denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Skriv til orkestratoren, når det er merget. Billedgrenen slettes ikke, før brugeren har set filmen og sagt ja.
+**Aflevering:** filmen i programmet med status prøve (linje i [ikke-afproevet.md](../ikke-afproevet.md)), koden beskrevet i `docs/kode/mars.md`, linjen i `docs/lige-nu/solsystemet.md`, `KILDER.md`, planen til "færdig, venter på prøven", denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Skriv til orkestratoren, når det er merget. Billedgrenen slettes ikke, før brugeren har set filmen og sagt ja.

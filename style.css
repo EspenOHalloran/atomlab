@@ -4393,3 +4393,37 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 @media (max-width: 560px), (max-height: 500px) { #solsystem .ab-lupe { width: 168px; bottom: 6px; } #solsystem .ab-lupe p { font-size: 11px; } #solsystem .ab-skinne { padding: 0 10px 4px; } }
 #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 3; } /* Tre felter, så navnet kan være der i et smalt panel, og gitteret går op i tre hele rækker (jeres fund 7. december 2026). Med tre felter pr. række (telefonen på langs) er to nok. */
 @media (max-height: 500px) and (orientation: landscape) { #solsystem .sol-klode[data-id="asteroider"] { grid-column: span 2; } }
+
+/* ---------- Filmen over Olympus Mons (js/solsystem/film.js) ----------
+   Billedet er altid 16:9 midt på skærmen. Teksten står nederst i billedet, og på højkant lige under det. */
+#film { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; background: #000; color: #fff; overflow: hidden; touch-action: manipulation; }
+#film.ro { cursor: none; }
+#film .film-billede { position: relative; width: min(100vw, 100dvh * 16 / 9); aspect-ratio: 16 / 9; }
+#film video { display: block; width: 100%; height: 100%; }
+#film .film-titel, #film .film-tekst { position: absolute; margin: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none; text-align: center; text-wrap: balance; }
+#film .film-titel { top: 16%; left: 0; right: 0; font-size: clamp(26px, 4.5vw, 64px); font-weight: 300; letter-spacing: 0.06em; }
+#film .film-tekst { left: 50%; bottom: max(8%, 84px); width: max-content; max-width: min(86%, 27em); transform: translateX(-50%); padding: 8px 16px; border-radius: 12px; background: rgba(6, 8, 18, 0.62); font-size: clamp(16px, 1.9vw, 26px); line-height: 1.4; }
+#film .vist { opacity: 1; }
+#film:not([data-tilstand='klar']) video { opacity: 0.25; }
+#film .film-kort { position: absolute; display: flex; flex-direction: column; gap: 14px; width: min(560px, 100vw - 32px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 18px 20px; border-radius: var(--radius); background: #0d1430; border: 1px solid var(--panel-kant); }
+#film[data-tilstand='klar'] .film-kort, #film .film-kort [hidden], #film .film-valg:empty { display: none; }
+#film .film-kort h3 { margin: 0 0 6px; font-size: 20px; }
+#film .film-kort p { margin: 0 0 8px; line-height: 1.5; }
+#film .film-status { font-variant-numeric: tabular-nums; }
+#film .film-kilde { font-size: 13px; color: var(--svag); }
+#film .henter-bjaelke { margin-top: 10px; }
+#film .film-fyld { width: 0; height: 100%; border-radius: inherit; background: var(--accent); }
+#film[data-tilstand='fejl'] .henter-bjaelke { display: none; }
+#film .film-valg { display: flex; flex-wrap: wrap; gap: 10px; }
+#film .knap { min-height: 44px; min-width: 44px; }
+#film .film-vigtig { background: var(--accent); border-color: var(--accent); color: #061018; }
+#film .film-bund { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; gap: 12px; padding: 14px max(16px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left)); background: linear-gradient(transparent, rgba(0, 0, 0, 0.75)); transition: opacity 0.4s; }
+#film:not([data-tilstand='klar']) .film-bund { display: none; }
+#film .film-bund input { flex: 1; min-width: 0; height: 44px; accent-color: var(--accent); }
+#film .film-tid { font-variant-numeric: tabular-nums; white-space: nowrap; }
+#film .film-luk { position: absolute; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); transition: opacity 0.4s; }
+#film.ro .film-bund, #film.ro .film-luk { opacity: 0; }
+#film svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+#film svg.fyldt { fill: currentColor; stroke: none; }
+@media (orientation: portrait) { #film .film-tekst { bottom: auto; top: calc(100% + 16px); max-width: 92vw; font-size: clamp(17px, 2.6vw, 26px); background: none; } }
+@media (max-height: 500px) { #film .film-tekst { bottom: 62px; padding: 5px 12px; max-width: 80%; } }

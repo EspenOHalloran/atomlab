@@ -84,3 +84,9 @@
 - **Et klip, hvor hele billedet er fuldt af små former i fart, fylder 2-3 gange så meget:** 22,4 MB for 9 sekunder med crf 16 mod ca. 8 MB for skrænten. crf 19 gav 13,9 MB, og himlen blev ikke værre. Prøv altså kompressionen for hvert klip, og sammenlign himlen forstærket seks gange.
 - **Et højt flimmertal er ikke altid flimmer:** Flyt ét billede en halv pixel frem og tilbage, og mål forskellen. Den kommer af målingen selv og skal trækkes fra i tankerne (her 1,0-1,3 af de 1,3-1,5).
 - **Hold øje med regningen med én vagt i baggrunden,** der kun melder sig ved slut, stop (intet nyt billede i 400 s) eller efter knap to timer. Det kostede tre korte ture på tre timer.
+
+## Filmen samlet og lagt i programmet (Olympus-filmen, session 4, 2. januar 2027)
+- **`aq-mode=3` og en 10 bit master gjorde filmen mindre og pænere på én gang:** 45 sekunder i 1080p med crf 21 blev 33,6 MB, hvor de fem klip hver for sig fyldte ca. 45 MB. Overgangene regnes i 16 bit, og afrundingen til 8 bit spredes (`sws_dither=ed`).
+- **Se efter `level` i den færdige fil** (`ffprobe`). Uden `-level 4.0` blev den 5.0, som en billig tablet måske ikke kan afkode. `keyint=48` (et nøglebillede hvert andet sekund) gør det hurtigt at spole og kostede ca. 5 %.
+- **SSIM mellem en mkv og en mp4 kan parre de forkerte billeder** (tiderne rundes forskelligt), så tallet blev lavt uden grund. Vælg billederne efter nummer, og sammenlign med de oprindelige PNG-filer.
+- **Testbrowseren kan afspille H.264,** så film kan testes rigtigt (tid, spol og slut).
