@@ -9,7 +9,7 @@
 // "træk"), til man har gjort det. Et tryk på nålen puffer til den (det står ingen steder, stilguiden C3).
 
 import * as THREE from 'three';
-import { verden, sætVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
+import { verden, sætVindue, centrerVindue, passerTilBoks, fokusPå, stopKamera, begrænsDrejning, ROLIG } from './scene3d.js';
 import { lyd } from './lyd.js';
 import { rydBeskeder } from './beskeder.js';
 import { lukHvorfor, visHvorfor } from './lag.js';
@@ -98,6 +98,12 @@ export function lav() {
   for (const b of document.querySelectorAll('[data-strom-maskine]')) b.addEventListener('click', () => { lyd.klik(); vælg(b.dataset.stromMaskine, { udf: true }); });
   for (const b of document.querySelectorAll('[data-strom-ringe]')) b.addEventListener('click', () => { lyd.klik(); sætRinge(Number(b.dataset.stromRinge)); });
   $('stromUdfListe').innerHTML = UDFORDRINGER.map((u) => `<button class="knap lille svag" data-strom-udf="${u.id}">${u.navn}</button>`).join('');
+  // (på tabletten på højkant bliver scenen lavere, når folden åbnes)
+  $('stromUdfListe').closest('details').addEventListener('toggle', () => {
+    const før = verden.hul?.height;
+    centrerVindue();
+    if (aktiv && !trin && !kørerForløb() && Math.abs(verden.hul.height - før) > 1) tilLabSted();
+  });
   $('stromUdfListe').addEventListener('click', (h) => {
     const b = h.target.closest('[data-strom-udf]');
     if (!b) return;
@@ -428,6 +434,7 @@ function startUdf(id) {
   udf = { u, tid: 0, mørkt: Infinity, løst: false, ur: 0, kort: false };
   tegnUdf();
   $('stromUdfListe').closest('details').open = true;
+  centrerVindue(); // (panelet er blevet højere)
   tilLabSted();
   $('strom').scrollTo({ top: 0, behavior: ROLIG ? 'auto' : 'smooth' }); // (på telefonen er folden længere nede end scenen)
 }
