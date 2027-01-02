@@ -43,7 +43,7 @@ Kortet "hvor er vi?" må have samme regel: kun et par sekunder efter hvert klips
 - **Slutningen** (`klip` i `olympus_film_slut.py`): fra 55 til 320 km mod nordvest. Farten er højst 161.800 km/t og 103.000 i snit (skønnet på 80.000 talte kun højden med), så "Ærligt talt" siger "op til ca. 160.000 km/t".
 - **Billeder fra klippene:** [Danmark](blender-proeve/olympus-7-profil-danmark.jpg), [fra siden](blender-proeve/olympus-7-profil-everest.jpg), [slutningens begyndelse](blender-proeve/olympus-7-slut-55-km.jpg) og [det sidste billede](blender-proeve/olympus-7-slut-320-km.jpg).
 - **Stregerne ved 16° nord** lå i MOLA-kortet og ikke i fotokortet, som session 6 troede. Trinnet er målt i hver kolonne og fordelt over 6 km til hver side (`uden_søm`). Målt bagefter: skråningerne ved linjen er de samme som lige ved siden af.
-- **Valgt af sessionen, kan ændres af jer:** I profilen vises kortet ikke, for der ser vi hele bjerget. I slutningen står der "på vej op til 320 km", fordi ordene kommer lige efter klipskiftet, hvor vi kun er 55 km oppe.
+- **Valgt af sessionen, kan ændres af jer:** I profilen vises kortet ikke, for der ser vi hele bjerget. I slutningen står der "på vej op til 320 km", fordi ordene kommer lige efter klipskiftet, hvor vi kun er 55 km oppe. "Ærligt talt" siger "op til ca. 160.000 km/t". (Orkestratoren er enig i alle tre.)
 
 ## Session 6: prøvebilleder til den længere film (2. januar 2027, venter på jeres valg)
 *Kun stillbilleder. Filmen og programmet er ikke ændret. Intet nyt klip er regnet.*
