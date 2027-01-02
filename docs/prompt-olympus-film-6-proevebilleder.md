@@ -14,6 +14,8 @@
 
 5. **Kompressionen** (brugeren vil gerne have højere bitrate, hvis det kan ses): Komprimér den nuværende film i 1080p med crf 21 (nu), 18 og 16 fra den samme master (`olympus_film_saml.sh`, billederne ligger på `claude/olympus-film-billeder`, intet regnes om). Vis udsnit 1:1 ved siden af hinanden fra de hurtigste steder (siden og dykket) og himlen i åbningen, og skriv størrelsen for 45 og ca. 70 sekunder. Anbefal den mindste, hvor man ikke kan se forskel til masteren. Læg ikke filmene i repoet.
 
+**Ingen tekst brændes ind i filmen** (den skal kunne oversættes, [plan-engelsk.md](plan-engelsk.md)): Mål, navne og korte ord lægges på i koden. På prøvebillederne må de gerne være tegnet på.
+
 Tal og påstande på billederne faktatjekkes (`/faktatjek`).
 
 **Aflevering:** billederne i `docs/blender-proeve/` (ca. 1920 × 1080, JPG), et afsnit "Session 6" i planen med en ærlig dom, regnetid for klippene (skøn ud fra de målte) og din anbefaling, linjen i `docs/lige-nu/solsystemet.md`, denne prompt til `docs/arkiv/`, PR og merge. Skriv til orkestratoren med stierne til billederne, så brugeren kan få dem vist.
