@@ -4,8 +4,14 @@
 
 Navngiv chatten "Orkestrator (63)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7, denne fil og i [prompt-orkestrator-2jan-62.md](prompt-orkestrator-2jan-62.md) afsnittene "Merget i nat", "Valgt i nat", "Spørgsmål til brugeren", "Køen" og "Forbrug". Hent kun grene ved navn (`git fetch origin main`).
 
-## Kører (2. januar kl. 04.30)
-Intet. Derfor er der heller ingen tjek bestilt.
+## Kører (2. januar kl. 08.30, slå op med `list_sessions`)
+- **Kvantefysik · Pilen på kuglen: kernesætningen** (session_01VDmQuAa8irYfAdF1wtFRnw, lille).
+- **Volt · PR 5: Links og eftersyn.** Sender et forslag til 3-5 links og venter på orkestratorens svar. Større forslag fra wow-runden skal til brugeren.
+- (62) beholder sine tjek (også kl. 13.25 og 13.55), til (63) har bestilt sine egne. Send dit id til sessionerne og til (62), som derefter sletter sine og kan arkiveres.
+
+## Brugerens svar 2. januar
+1. Kernesætningen: **ja** ("ja, ret sætningen").
+2. Volt PR 5: **ja** ("ja, start den sidste del af Volt"). Punkt X på tabletten er ikke prøvet endnu, så fund derfra rettes bagefter.
 
 ## Merget af (62) i nat (ud over listen i (62)'s prompt)
 - **Lyden til filmen over Olympus Mons** (#1281): svag vind og dybe toner, lydknap. Ingen har hørt den (punkt Z i [Ikke afprøvet](ikke-afproevet.md)).
@@ -18,8 +24,8 @@ Intet. Derfor er der heller ingen tjek bestilt.
 1. Mørkt stof er ikke startet, fordi appen har advaret om, at ugens forbrug løber tør tirsdag nat.
 2. Opgaverne ovenfor er valgt som kendte fejl.
 
-## Spørgsmål, ét ad gangen (ingen er stillet endnu)
-De fire i (62)'s prompt (filmen: spørg også, om lyden er god), og så: Skal mørkt stof bygges i weekenden? (Anbefaling: først efter et nyt skærmbillede af forbruget.)
+## Spørgsmål, ét ad gangen (1 og 2 er besvaret)
+Nr. 3 (linjen om kvantemetoden mod gitrene) og 4 (filmen: spørg også, om lyden er god) i (62)'s prompt, og så: Skal mørkt stof bygges i weekenden? (Anbefaling: først efter et nyt skærmbillede af forbruget.)
 
 ## Grene, der kan slettes med brugerens ja
 `claude/olympus-film-lyd-kladde` (kladde, kunne ikke slettes af sessionen). `claude/olympus-film-billeder` først, når filmen er godkendt.
