@@ -4,8 +4,10 @@
 
 Navngiv chatten "Orkestrator (63)". Læs [prompt-orkestrator.md](prompt-orkestrator.md) afsnit 2-4, 6 og 7, denne fil og i [prompt-orkestrator-2jan-62.md](prompt-orkestrator-2jan-62.md) afsnittene "Merget i nat", "Valgt i nat", "Spørgsmål til brugeren", "Køen" og "Forbrug". Hent kun grene ved navn (`git fetch origin main`).
 
-## Kører (2. januar kl. 10)
-Intet, og ingen tjek er bestilt. Slå op med `list_sessions`, før noget startes.
+## Kører (2. januar kl. 15, slå op med `list_sessions`)
+- **Solsystemet og Kosmos · Mørkt stof MS1** (kortet og Ordbogen, [planen](plan-moerkt-stof.md)). Brugerens go: "Ja, start MS1". **MS2, MS3 og MS4 kræver hver sit go.**
+- (62) beholder sine tjek (også kl. 19.55 og 20.25), til (63) har bestilt sine egne. Send dit id til sessionen og til (62), som så sletter sine og kan arkiveres.
+- **Forbrug** (skærmbillede 2. januar kl. 14.57): 28 % af ugen, 15 % aftenen før. Dobbelt forbrug til og med 4. januar ifølge appen. Skøn for mørkt stof: 5-8 % af ugen.
 
 ## Brugerens svar 2. januar
 1. Kernesætningen: **ja** ("ja, ret sætningen").
@@ -23,12 +25,12 @@ Begge opgaver er merget: kernesætningen (#1286) og Volt PR 5 (#1287, delen er h
 - **Stadig åbent:** `volt` på telefonen (begge ringe og skilte) kan blive rød en gang imellem.
 
 ## Valgt af (62), kan ændres af brugeren
-1. Mørkt stof er ikke startet, fordi appen har advaret om, at ugens forbrug løber tør tirsdag nat.
+1. Mørkt stof blev ikke startet om natten. MS1 er startet 2. januar med brugerens go.
 2. Opgaverne ovenfor er valgt som kendte fejl.
 
 ## Spørgsmål, ét ad gangen
 1. Filmen, når brugeren har set den: Er bevægelsen rolig, er lyden god, og skal lyskanten rettes (ca. 1,6 timers regning, kun hvis den generer)?
-2. Skal mørkt stof bygges i weekenden? (Anbefaling: nej, prøverne først, og kun efter et nyt skærmbillede af forbruget.)
+2. Når MS1 er merget: Skal MS2 (galaksen og lysbøjningen) startes?
 
 ## Grene, der kan slettes med brugerens ja
 `claude/olympus-film-lyd-kladde` (kladde, kunne ikke slettes af sessionen). `claude/olympus-film-billeder` først, når filmen er godkendt.
