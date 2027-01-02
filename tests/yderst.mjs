@@ -101,11 +101,12 @@ async function pc(browser) {
 }
 async function telefon(browser) {
   const { side, f, fejlene } = await åbn(browser, { viewport: { width: 844, height: 390 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
-  const ring = await side.evaluate(() => {
+  // Ringen får sin plads i det første tegnede billede, så der ventes på den (fejlede 1 ud af 12 med fire kopier på én gang, 2. januar 2027)
+  const ring = await side.waitForFunction(() => {
     const boks = (e) => e.getBoundingClientRect(), v = boks(document.getElementById('solsystemVindue'));
-    const navn = boks(document.querySelector('#solsystem .yd-ud .ab-dyk-navn'));
-    return navn.left >= v.left && navn.width > 50;
-  });
+    const navn = document.querySelector('#solsystem .yd-ud .ab-dyk-navn'), n = navn && boks(navn);
+    return n && n.left >= v.left && n.right <= v.right && n.width > 50;
+  }, null, { timeout: 10000, polling: 100 }).then(() => true, () => false);
   await f((t) => { t.gå('sonderne'); t.hop(); });
   await side.waitForFunction(() => !atomlabTest.solsystem.fænomen().flyver(), null, { timeout: 20000, polling: 100 });
   await side.waitForTimeout(400); // (det, navnene skal undgå, måles 4 gange i sekundet)
