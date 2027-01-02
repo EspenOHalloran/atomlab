@@ -10,7 +10,7 @@
 //   træk er et år, og den falder tilbage til midten, når man slipper. ⏪ og ⏩ har tre tempi (en måned, et år og ti år
 //   i sekundet), og "I dag" stiller tilbage. Alt står stille i pause (opdater kaldes kun, når tiden går).
 // - Bælterne: asteroidebæltet er de 5.000 klareste rigtige asteroider (2.000 på tablet) med JPL's baner
-//   (js/data/asteroider/baner.js, Asteroidebæltet A1), og Kuiperbæltet er tilfældige prikker. Begge kredser i shaderen
+//   (js/data/asteroider/baner.js, Asteroidebæltet A1), og Kuiperbæltet er de rigtige iskloder (js/data/yderst/baner.js). Begge kredser i shaderen
 //   (Keplers ligning, KEPLER_GLSL fra js/asteroider/baelte.js), så det koster intet at spole. De tones næsten væk i den
 //   rigtige skala. Et tryk i asteroidebæltets ring (ingen klode inden for TRYK_PX) flyver ind til Asteroidebæltet.
 // - Tryk: den klode, hvis midte er nærmest (inden for TRYK_PX), vælges. Kameraet flyver ind (van Wijk og Nuijs vej,
@@ -37,6 +37,10 @@ import { lavOverblikForløb } from '../solsystem/overblik-forloeb.js';
 import { lavLysRejse } from '../solsystem/overblik-lys.js';
 import { KEPLER_GLSL, elementer } from '../asteroider/baelte.js';
 import { hentBaner, dagFraEpoke } from '../data/asteroider/baner.js';
+import { hentIskloder } from '../data/yderst/baner.js'; // Kuiperbæltet (Yderst ude, U1)
+import { sondePlads } from '../data/yderst/sonder-plads.js';
+import { iDag } from '../data/yderst/maal.js';
+import { startVed } from '../yderst/start.js';
 
 const NEPTUN_A = 30.07; // AU
 export const NEPTUN_U = 20; // enheder: Neptuns afstand i begge skalaer
@@ -156,20 +160,7 @@ void main() {
   gl_FragColor = vec4(uFarve, uAlfa * (1.0 - d * 3.0));
 }`;
 
-// Et bælte af tilfældige små kloder (Kuiperbæltet): a (AU) mellem fra og til, excentricitet op til eMaks og hældning op
-// til iMaks (grader). uDag er døgn siden J2000.
-function lavBælte(antal, fra, til, eMaks, iMaks, farve, frø) {
-  let s = frø;
-  const tilfældig = () => ((s = (s * 16807) % 2147483647) / 2147483647);
-  const el1 = new Float32Array(antal * 4), el2 = new Float32Array(antal * 4);
-  for (let i = 0; i < antal; i++) {
-    const a = fra + (til - fra) * tilfældig();
-    el1.set([a, eMaks * tilfældig(), iMaks * GRAD * tilfældig() ** 2, Math.PI * 2 * tilfældig()], i * 4);
-    el2.set([Math.PI * 2 * tilfældig(), Math.PI * 2 * tilfældig(), (Math.PI * 2) / (365.256 * a ** 1.5), 0], i * 4);
-  }
-  return bæltePunkter(el1, el2, antal, farve);
-}
-// Asteroidebæltet: de første antal (de klareste) rigtige asteroider fra JPL. uDag er døgn efter banernes epoke.
+// Bælterne: de første antal (de klareste) rigtige asteroider eller iskloder fra JPL. uDag er døgn efter banernes epoke.
 function lavRigtigtBælte(b, antal, farve) {
   const { el1, el2 } = elementer(b, Math.min(antal, b.antal));
   return bæltePunkter(el1, el2, Math.min(antal, b.antal), farve);
@@ -314,7 +305,7 @@ export default {
     }
 
     // ---------- Bælterne ----------
-    // Asteroidebæltet er de klareste rigtige asteroider (hentes, ca. 65 KB), Kuiperbæltet er tilfældige prikker
+    // Asteroidebæltet er de klareste rigtige asteroider (hentes, ca. 65 KB), og Kuiperbæltet er de rigtige iskloder (50 KB, U1)
     let asteroider = null;
     hentBaner(LAV_KVALITET || TEST_HURTIG ? 2000 : 5000).then((b) => {
       if (!aktiv) return;
@@ -322,12 +313,52 @@ export default {
       gruppe.add(asteroider);
       placer();
     }).catch(() => { /* uden net: intet asteroidebælte */ });
-    const kuiper = lavBælte(LAV_KVALITET || TEST_HURTIG ? 2000 : 5000, 39, 48, 0.15, 20, 0x9fb3c8, 54321);
-    gruppe.add(kuiper);
+    let kuiper = null;
+    hentIskloder(LAV_KVALITET || TEST_HURTIG ? 2000 : undefined).then((b) => {
+      if (!aktiv) return;
+      kuiper = lavRigtigtBælte(b, b.antal, 0x9fb3c8);
+      gruppe.add(kuiper);
+      placer();
+    }).catch(() => { /* uden net: intet Kuiperbælte */ });
 
     // ---------- Navnene og ringene (HTML oven på 3D-billedet) ----------
     const navneLag = document.createElement('div');
     navneLag.className = 'ob-navne';
+    // Voyager 1 er langt uden for billedet: et mærke ved kanten i den rigtige retning fra Solen (U1)
+    const voyager = document.createElement('button');
+    voyager.type = 'button';
+    voyager.className = 'ob-voyager';
+    voyager.innerHTML = '<span class="ob-pil" aria-hidden="true"></span><span>Voyager 1 ›</span>';
+    voyager.title = 'Hvor er Voyager 1 i dag?';
+    voyager.hidden = true;
+    voyager.addEventListener('click', () => tonOver(() => { startVed('sonderne'); vælgFænomen('yderst'); }));
+    navneLag.append(voyager);
+    const voyagerNu = new THREE.Vector3(), voyagerPkt = new THREE.Vector3();
+    function tegnVoyager(r) {
+      const s = sondePlads('voyager1', dato > Date.UTC(1977, 8, 9) ? dato : iDag());
+      const vis2 = navneTil && !vis.forløb && !vis.besøg && !fokus && !flyvning && !lys.kører() && dato > Date.UTC(1977, 8, 9);
+      if (voyager.hidden === vis2) voyager.hidden = !vis2;
+      if (!vis2) return;
+      voyagerNu.set(...tilProgram(s.plads));
+      const d = voyagerNu.length();
+      voyagerNu.setLength(afstandVed(d, t));
+      const { hul } = verden;
+      // Punktet på linjen fra Solen mod sonden: sonden selv, hvis den kan ses, ellers kanten af hullet
+      const skærm = (p) => { p.project(kamera); return [(p.x + 1) / 2 * innerWidth, (1 - p.y) / 2 * innerHeight, p.z < 1]; };
+      const nær = skærm(voyagerPkt.copy(voyagerNu).setLength(Math.min(voyagerNu.length(), kamera.position.length() * 0.15)));
+      let dx = nær[0] - solSkærm.x, dy = nær[1] - solSkærm.y;
+      const l = Math.hypot(dx, dy) || 1;
+      dx /= l; dy /= l;
+      const bred = (voyager.offsetWidth || 110) / 2 + 6, o = overlag().getBoundingClientRect();
+      const bund = Math.min(hul.top + hul.height, o.height ? o.top : Infinity) - 26;
+      const fx = dx > 0 ? (hul.left + hul.width - bred - solSkærm.x) / dx : dx < 0 ? (hul.left + bred - solSkærm.x) / dx : Infinity;
+      const fy = dy > 0 ? (bund - solSkærm.y) / dy : dy < 0 ? (hul.top + 54 - solSkærm.y) / dy : Infinity;
+      const ende = skærm(voyagerPkt.copy(voyagerNu));
+      const f = Math.max(0, Math.min(fx, fy, ende[2] ? Math.hypot(ende[0] - solSkærm.x, ende[1] - solSkærm.y) : Infinity));
+      voyager.style.transform = `translate(${(solSkærm.x + dx * f - r.left).toFixed(1)}px, ${(solSkærm.y + dy * f - r.top).toFixed(1)}px) translate(-50%, -50%)`;
+      voyager.firstChild.style.transform = `rotate(${Math.atan2(dy, dx).toFixed(3)}rad)`;
+      voyager.dataset.vinkel = Math.atan2(dy, dx).toFixed(3);
+    }
     vindue.append(navneLag);
     const mærke = (tekst) => {
       const e = document.createElement('div');
@@ -443,7 +474,7 @@ export default {
       const pluto = klode('pluto');
       pluto.holder.visible = !vis.forløb && !vis.besøg;
       baner[kloder.indexOf(pluto)].linje.visible = pluto.holder.visible;
-      kuiper.visible = !vis.forløb;
+      if (kuiper) kuiper.visible = !vis.forløb;
       if (asteroider) asteroider.visible = !vis.forløb;
       // Solen: kuglen i "Pustet op", lyset i den rigtige skala
       const sr = radiusVed(null, t);
@@ -452,12 +483,11 @@ export default {
       const lysPx = 14 + 10 * (1 - t);
       solLys.scale.setScalar(Math.max(sr * 3, lysPx * pxPr(kamera.position.length())));
       solLys.material.opacity = 0.35 + 0.55 * t;
-      const dag = (dato - Date.UTC(2000, 0, 1, 12)) / 864e5;
       for (const b of [asteroider, kuiper]) {
         if (!b) continue;
-        b.material.uniforms.uDag.value = b === asteroider ? dagFraEpoke(dato) : dag;
+        b.material.uniforms.uDag.value = dagFraEpoke(dato); // (begge bælter har den samme epoke)
         b.material.uniforms.uT.value = t;
-        b.material.uniforms.uAlfa.value = (b === kuiper ? 0.3 : 0.55) * (1 - t) + 0.05 * t;
+        b.material.uniforms.uAlfa.value = (b === kuiper ? 0.42 : 0.55) * (1 - t) + 0.05 * t;
         b.material.uniforms.uPx.value = (LAV_KVALITET ? 1.5 : 1.8) * verden.renderer.getPixelRatio();
       }
     }
@@ -513,6 +543,7 @@ export default {
         k.mærke.classList.toggle('puls', fremhæv);
         k.mærke.classList.toggle('mat', vis.besøg && !k.p.fænomen);
       }
+      tegnVoyager(r);
       sæt(indersteMærke, solSkærm, solSkærm.synlig && samlet && (navne || ringe) && !flyvning?.skjulNavne, ringe);
       indersteMærke.classList.toggle('uden-tekst', !navne);
     }
@@ -545,40 +576,46 @@ export default {
       }
       const id = nærmest(h.clientX, h.clientY);
       if (id) besøg(id);
-      else if (iBæltet(h.clientX, h.clientY)) besøgBæltet(h.clientX, h.clientY);
+      else {
+        const b = iBæltet(h.clientX, h.clientY);
+        if (b) besøgBæltet(h.clientX, h.clientY, false, b);
+      }
     };
     // Asteroidebæltet (A1): Ligger trykket i bæltets ring på skærmen? Strålen fra kameraet gennem punktet skærer Jordens
     // baneplan (y = 0), og afstanden fra Solen regnes tilbage til AU (afstandVed omvendt: r = 30,07 · (d/20)^(2/(1+t)))
     const stråle = new THREE.Raycaster();
     const plan = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-    const BÆLTE_AU = [2.0, 3.5];
+    // De to bælter: grænserne for trykket, og hvor kameraet flyver ind (AU)
+    const BÆLTER = { asteroider: { fra: 2.0, til: 3.5, ind: 2.8 }, yderst: { fra: 34, til: 52, ind: 44 } };
     function bæltePunkt(x, y, ud) {
       stråle.setFromCamera({ x: (x / innerWidth) * 2 - 1, y: 1 - (y / innerHeight) * 2 }, kamera);
       return stråle.ray.intersectPlane(plan, ud);
     }
     const auFra = (d) => NEPTUN_A * (d / NEPTUN_U) ** (2 / (1 + t));
     function iBæltet(x, y) {
-      if (!asteroider?.visible || vis.forløb || vis.besøg) return false;
+      if (vis.forløb || vis.besøg) return null;
       const p = bæltePunkt(x, y, new THREE.Vector3());
-      if (!p) return false;
+      if (!p) return null;
       const au = auFra(Math.hypot(p.x, p.z));
-      return au >= BÆLTE_AU[0] && au <= BÆLTE_AU[1];
+      if (asteroider?.visible && au >= BÆLTER.asteroider.fra && au <= BÆLTER.asteroider.til) return 'asteroider';
+      return kuiper?.visible && au >= BÆLTER.yderst.fra && au <= BÆLTER.yderst.til ? 'yderst' : null;
     }
     // Flyver ind mod bæltet, hvor man trykkede (2,8 AU ude i den retning), og toner over til Asteroidebæltet. Uden x og y
     // (knappen "Asteroidebæltet" i "Vælg et sted") flyves mod den side af bæltet, der vender mod kameraet.
-    function besøgBæltet(x, y, hop = false) {
+    // id: 'asteroider' eller 'yderst' (Kuiperbæltet). sted: stedet i Yderst ude (mærket "Voyager 1 ›").
+    function besøgBæltet(x, y, hop = false, id = 'asteroider', sted = 'yderst') {
       if (flyvning?.slags === 'ind') return;
       lys.stop();
       flyvning = null; // en anden flyvning (fx hjem fra Pluto) afbrydes
       const p = (x != null && bæltePunkt(x, y, new THREE.Vector3())) || kamera.position.clone().setY(0);
       if (p.lengthSq() < 1e-12) p.set(0, 0, 1);
-      const mål = new THREE.Vector3(p.x, 0, p.z).setLength(afstandVed(2.8, t));
+      const mål = new THREE.Vector3(p.x, 0, p.z).setLength(afstandVed(BÆLTER[id].ind, t));
       gem();
       fokus = null;
       flyvTil({
-        mål: () => mål, afstand: afstandVed(2.8, t) * 0.9, slags: 'ind', skjulNavne: true, varighed: hop ? 0.0001 : null,
+        mål: () => mål, afstand: afstandVed(BÆLTER[id].ind, t) * 0.9, slags: 'ind', skjulNavne: true, varighed: hop ? 0.0001 : null,
         retning: kamera.position.clone().sub(mål).setY(0).normalize().multiplyScalar(0.8).add(new THREE.Vector3(0, 0.6, 0)),
-        færdig: () => tonOver(() => vælgFænomen('asteroider'), hop),
+        færdig: () => tonOver(() => { if (id === 'yderst') startVed(sted); vælgFænomen(id); }, hop),
       });
     }
     lærred.addEventListener('pointerdown', vedNed);
@@ -635,6 +672,7 @@ export default {
       if (flyvning?.slags === 'ind') return;
       // Asteroidebæltet er ingen klode (jeres fund 8. december 2026: knappen i "Vælg et sted" gjorde ingenting herfra)
       if (id === 'asteroider') { besøgBæltet(null, null, hop); return; }
+      if (id === 'yderst') { tonOver(() => vælgFænomen('yderst'), hop); return; } // (fra listen starter man ved Neptun)
       lys.stop();
       flyvning = null; // en anden flyvning (fx hjem fra Pluto) afbrydes
       const k = klode(id);
@@ -755,11 +793,11 @@ export default {
       const k = forrige ? (forrige === 'solen' ? null : kloder.find((x) => x.p.fænomen === forrige)) : undefined;
       const hjemme = { mål: new THREE.Vector3(), retning: new THREE.Vector3(...HJEM.retning).normalize(), afstand: hjemAfstand() };
       verden.målAfstand = null; // skallens passerTil skal ikke trække i kameraet
-      if (forrige === 'asteroider') {
-        // Ud fra asteroidebæltet: kameraet starter tæt over bæltet foran Solen og trækker sig tilbage
-        const p = hjemme.retning.clone().setY(0).normalize().multiplyScalar(afstandVed(2.8, t));
+      if (forrige === 'asteroider' || forrige === 'yderst') {
+        // Ud fra et af bælterne: kameraet starter tæt over bæltet foran Solen og trækker sig tilbage
+        const p = hjemme.retning.clone().setY(0).normalize().multiplyScalar(afstandVed(BÆLTER[forrige].ind, t));
         orbit.target.copy(p);
-        kamera.position.copy(p).addScaledVector(hjemme.retning, afstandVed(2.8, t) * 0.9);
+        kamera.position.copy(p).addScaledVector(hjemme.retning, afstandVed(BÆLTER[forrige].ind, t) * 0.9);
         flyvTil({ mål: () => hjemme.mål, afstand: hjemme.afstand, retning: hjemme.retning, slags: 'ud', varighed: ROLIG ? 0.0001 : 2.8 });
         return;
       }
@@ -944,7 +982,9 @@ export default {
           return { x: s.x, y: s.y, klode: nærmest(s.x, s.y), iBæltet: iBæltet(s.x, s.y) };
         },
         iBæltet: (x, y) => iBæltet(x, y),
-        besøgBælte: (x, y, hop) => besøgBæltet(x, y, hop),
+        besøgBælte: (x, y, hop, id) => besøgBæltet(x, y, hop, id),
+        voyager: () => ({ vist: !voyager.hidden, vinkel: Number(voyager.dataset.vinkel), tryk: () => voyager.click() }),
+        kuiper: () => ({ antal: kuiper?.geometry.attributes.el1.count ?? 0, synlig: Boolean(kuiper?.visible) }),
         flyver: () => Boolean(flyvning),
         // Kameraets mål (afstand fra Solen) og afstanden fra målet, og hjemblikkets afstand
         kameraMål: () => ({ mål: orbit.target.length(), afstand: kamera.position.distanceTo(orbit.target), hjem: hjemAfstand() }),
