@@ -19,7 +19,7 @@ Navngiv chatten "Orkestrator (65)". Læs [prompt-orkestrator.md](prompt-orkestra
 ## Brugerens svar 2. januar
 - Engelsk venter, til version 1 er prøvet ([plan-engelsk.md](plan-engelsk.md)).
 - "Ud af solsystemet" bygges nu, med drejebogens anbefalinger.
-- **Navnet:** "jeg har ikke lagt mig 100% fast på navnet atomlab, men jeg har ikke været helt overbevist om de andre bud der har været." Tilbudt: en ny runde navneforslag med tjek af, om de er optaget ([ideer.md](ideer.md), "Nyt navn"). Ikke besvaret. Navnet bør ligge fast, før linket deles.
+- **Navnet:** "jeg har ikke lagt mig 100% fast på navnet atomlab, men jeg har ikke været helt overbevist om de andre bud der har været." Runde 2-4 fra 29. december står i [ideer.md](ideer.md) ("Nyt navn"): Femto og Glimt er tilbage. Næste er at sige dem til sønnen uden forklaring, ikke flere AI-runder. Navnet bør ligge fast, før linket deles.
 
 ## Spørgsmål, der er stillet og ikke besvaret
 - Er teksten i "Om AtomLab" god, især sætningen "Tanken er …", som ikke er brugerens egne ord?
