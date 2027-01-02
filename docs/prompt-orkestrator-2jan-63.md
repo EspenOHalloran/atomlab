@@ -35,3 +35,8 @@ Begge opgaver er merget: kernesætningen (#1286) og Volt PR 5 (#1287, delen er h
 
 ## Grene, der kan slettes med brugerens ja
 `claude/olympus-film-lyd-kladde` (kladde, kunne ikke slettes af sessionen). `claude/olympus-film-billeder` først, når filmen er godkendt.
+
+## Status fra (63) (2. januar kl. 15.15)
+- (63) har overtaget og har bestilt sine egne tjek.
+- **Spørgsmål 1 er besvaret:** go til prøvebillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)). De startes, når MS1 er merget, og kommer før MS2.
+- **Teksten i filmen** diskuteres med brugeren (A, B eller C i [planen](plan-olympus-film.md), "Teksten i filmen"). Svaret skrives ind dér.
