@@ -63,3 +63,9 @@
 - **Løst: `introtur` fejlede fem tjek sammen med andre** (25. december 2026, "flammen blev ikke klar"): Testen kørte sine fem dele samtidig (ca. ni 3D-sider), så scener blev forsinket. Nu kører den én del ad gangen. En skjult fane i over 30 s gav det samme hos brugeren, og nu tæller ventetiden kun, mens fanen kan ses.
 - **Telefon på højkant: "Næste skridt" med grafen dækker Batteriets pære** (25. december 2026, 390 × 844). Det gjorde det også med det gamle batteri. På tablet og pc er pæren fri.
 - **Lille telefon på langs: batteriet i Ørsteds tur, trin 1, er skåret af i højre side** (25. december 2026, 640 × 360, set på et skærmbillede). Lidt af den lyseblå ring om plus mangler også. Det er ikke sammenlignet med før "Midt i undervisningen", men overskriften fylder stadig kun én linje.
+- **Løst 2. januar 2027: fem ustabile tests** (detaljer i [erfaringerne](../erfaringer/tests-under-belastning-3.md)). Alle er genskabt med den gamle test og består med den nye:
+  - `opdagelser-2` (Ørsteds tur på 640×360, batteriet 220 px uden for siden): læst, før lærredet var målt.
+  - `reaktor` (glimtene med lampen helt tændt): Kæden var tilfældigt gået i stå, så lampen stod stadig ved kernen i del 1.
+  - `batteri` (skiltene og hele batteriet, telefon og tablet på højkant): målt midt i åbningens zoom.
+  - `isgiganter` (gejserne uden "Neptun i 1989"): De er ét billede bagefter kontakten.
+  - `volt` (pc, ringen og skiftet til trin 3): Tællingen var delt over to kald. Her var der også en rigtig fejl: Et hurtigt "Næste ›" lige efter ringen slukkede den igen. Rettet i `js/volt.js`.
