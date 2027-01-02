@@ -91,3 +91,6 @@
 - **Y. Ribosomet og proteinet i Liv** (ny, 1. januar 2027, Tab A11, ca. 5 minutter)
   - *Måling (dig alene):* Åbn `?maal#liv`, tryk "Fra opskrift til protein" og "Se genet blive læst", og lad det køre til proteinet er foldet. Tryk "Kopiér". Hakker det, når ribosomet kommer frem eller åbner sig, når kæden folder sig, eller når de tre andre kæder kommer til?
   - *Kig efter:* Kan man læse bogstaverne foran den blå del? Kan man se, at budbringerne er snoede, og at kæden kommer ud gennem en tunnel? Kan man se spiralerne i den færdige kæde, og at de gule sidder inde i midten? *Med din søn, spørg:* Hvad laver ribosomet? Hvad er de røde plader til?
+- **Z. Filmen over Olympus Mons** (ny, 2. januar 2027, Tab A11 og pc, ca. 5 minutter)
+  - *Hvor:* Solsystemet › Mars › Olympus Mons, "▶ Se filmen". Filmen er uden lyd endnu. *Kig efter:* Kører den glat på tabletten, og hvor længe tager det at hente den? Føles farten rigtig? Forstyrrer den korte, lige kant af lys ca. 6 sekunder inde?
+  - *Med din søn:* Når han at læse teksterne? *Spørg:* Hvorfor er der et hul i toppen, og hvad i filmen er ikke målt?
