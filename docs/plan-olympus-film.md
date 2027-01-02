@@ -1,6 +1,6 @@
 # Filmen over Olympus Mons: "En fugls drøm"
 
-**Status: session 1 og 2 af 4 er færdige, og session 3 er halvvejs** (stedet, lyset og banerne er lavet, klippene skal regnes, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Næste: session 3b**, regningen af siden ([prompten](prompt-olympus-film-3b.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). Der er ikke ja til noget i programmet endnu.
+**Status: session 1, 2 og 3 af 4 er færdige, så alle fem klip er regnet.** **Session 3** (siden og åbningen, to klip på 9 sekunder, se "Session 3"). **Session 1** (turen ned langs klippevæggen, se "Session 1"). **Session 2 er færdig** (sletten og skrænten, to klip på 10 sekunder, se "Session 2"). **Næste: session 4**, samlingen, lyden og pladsen i programmet ([prompten](prompt-olympus-film-4.md)). **Prøve 3 er lavet** (1. januar 2027, sporet Solsystemet): flyveturen lavt over stenene og ud over kanten. Før den kom åbningen (prøve 2, del A) og stenene (del B). **Jeres go til hele filmen 1. januar 2027, én session ad gangen** (se lige herunder). **Pladsen og lyden er besvaret** (ved Olympus Mons på Mars, og rolig lyd), men intet er lagt ind i programmet endnu.
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
@@ -11,10 +11,10 @@
 |---|---|---|
 | 1. Klippevæggen: **færdig** ([klippet](blender-proeve/olympus-vaeggen-klip-1920x1080.mp4), prompterne [1](arkiv/prompt-olympus-film-1.md) og [1b](arkiv/prompt-olympus-film-1b.md)) | 34-45 s: over kanten og ned langs væggen | målt: 2,4 timer |
 | 2. Skrænten: **færdig** ([sletten](blender-proeve/olympus-sletten-klip-1920x1080.mp4), [op over kanten](blender-proeve/olympus-skraent-op-klip-1920x1080.mp4)), prompterne [2](arkiv/prompt-olympus-film-2.md) og [2b](arkiv/prompt-olympus-film-2b.md) | 8-26 s: sletten, skrænten og op over kanten | målt: 5,2 timer |
-| 3. Siden og åbningen: stedet, lyset og banerne er lavet ([prompt 3](arkiv/prompt-olympus-film-3.md)), regningen er [prompt 3b](prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | ca. 4 timer |
-| 4. Samlingen | Overgange, undertekster, lyd og pladsen i programmet | kort |
+| 3. Siden og åbningen: **færdig** ([siden](blender-proeve/olympus-siden-klip-1920x1080.mp4), [åbningen](blender-proeve/olympus-aabningen-klip-1920x1080.mp4)), prompterne [3](arkiv/prompt-olympus-film-3.md) og [3b](arkiv/prompt-olympus-film-3b.md) | 26-34 s og 0-8 s | målt: 4,8 timer |
+| 4. Samlingen ([prompt 4](prompt-olympus-film-4.md)) | Overgange, undertekster, lyd og pladsen i programmet | kort |
 
-Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars. Session 4 kan starte, når klippene er færdige.
+Længden er 45 sekunder (anbefalingen, kan ændres). **Pladsen (jeres svar 1. januar 2027):** "Ja, læg den ved Olympus Mons på Mars", med en knap, man selv trykker på, så filmen først hentes, når man vil se den. **Lyden (jeres svar 1. januar 2027):** "Ja, rolig lyd med svag vind og dybe toner". Den laves af os selv, følger lydindstillingen i AtomLab, og "Ærligt talt" siger, at den ikke er optaget på Mars. Alle klip er færdige, så session 4 kan starte.
 
 ## Session 1: ned langs klippevæggen (1. januar 2027, færdig)
 
@@ -96,9 +96,9 @@ Ingen punkter skifter mere end 20 i de målte billeder (hvert 15.), og lyset spr
 
 **Filmene er samlet med crf 16 og ikke 20,** fordi 20 gav striber i himlen. Farvestandarden (bt709) skrives nu i filen. **Til session 4:** Klippene fra session 1 og prøverne mangler den, så saml dem igen fra billederne.
 
-## Session 3: siden og åbningen (1. januar 2027, banerne er færdige, klippene regnes)
+## Session 3: siden og åbningen (1.-2. januar 2027, færdig)
 
-*Stedet, lyset, terrænet og banerne er lavet af Opus xhigh. Klippene regnes i session 3b (dommen, målingerne og billederne skrives ind dér).*
+*Stedet, lyset, terrænet og banerne er lavet af Opus xhigh. Klippene er regnet og set efter i session 3b.*
 
 ### Siden: stedet
 **19,85° N, 133,49° V, på nordsiden, 14-15 km oppe** (valgt af sessionen, kan ændres af jer). Her løber størknede lavastrømme mod nord med tydelige kanter, kanaler og volde. Morgensolen (kompas 73°, 13° oppe) rammer dem fra siden og giver lange skygger. HiRISE-fotoet ESP_076834_2000 ("Olympus Mons lava flow", 0,5 m) og CTX-højder i 20 m dækker hele turen. 94 HiRISE-fotos mellem skrænten og calderaen blev set igennem. Nummer to var 20,8° N, 133,2° V (ESP_034028_2010), men der er kun lidt CTX-højdekort.
@@ -106,10 +106,26 @@ Ingen punkter skifter mere end 20 i de målte billeder (hvert 15.), og lyset spr
 ### Siden: banen (`side` i `BANER`, 9 sekunder, 216 billeder)
 Mod syd op ad siden, først 970 m over jorden ved et lille krater og så lavere og lavere, til 360 m over jorden ved en bugtet lavakanal. Kameraet krænger 6° til hver side som en fugl. Farten er 1.719-1.794 m/s (6.200-6.500 km/t), turen er 15,7 km lang, og jorden stiger fra 13,85 til 15,30 km (ca. 5°). **Underteksten passer** (lavaen kom op det samme sted igen og igen).
 
+![Lavastrømme og kanaler på siden](blender-proeve/olympus-siden-lava.jpg)
+
+**Klippet:** [1920 × 1080 (13,9 MB)](blender-proeve/olympus-siden-klip-1920x1080.mp4). Billedet er nr. 145.
+
+**Dommen: Ja, den er klar til filmen.** Krateret kommer først, så strømmenes kanter og volde og til sidst den bugtede kanal. De lange skygger viser formerne tydeligt. **Det, der ikke er helt godt:** Alt har næsten den samme orange farve, så klippet lever af skyggerne og ikke af farverne. Helt tæt på kameraet er jorden blød, mest på grund af farten. Det sidste billede (0215) mangler sløringen fra farten og skal ligge i overgangen. Lyset er målt i alle billeder og flimmer 14 steder, men klippet er kun set som enkelte billeder (fem før regningen og fire fra selve filmen). Om bevægelsen føles rigtig, er jeres øjne bedst til at afgøre.
+
+**Målt:** 50,1 s pr. billede, 3,2 timer i alt med 9 samples. Lyset ligger mellem 116 og 122 (af 255) og skifter højst 0,4 pr. billede. Flimmer (14 steder): i snit 1,3-1,5 tæt på og 1,5-1,8 længere væk end 5 km, og højst 0,01 % af det nære skifter mere end 20. Det er mere end i session 2 (0,4-0,8), men det meste kommer af målingen selv: Flyttes ét billede en halv pixel, giver det 1,0-1,3 og 1,9-2,2, fordi jorden er fuld af små skarpe former. **Kompressionen er 19 og ikke 16** (22,4 MB). Himlen ser ens ud med begge, også når forskellene gøres seks gange større.
+
 ### Åbningen (9 sekunder, 216 billeder)
 Som prøven, men to ting er ændret (valgt af sessionen, kan ændres af jer): **Det blå bånd er svagere** (`ISDIS` 0,005 i stedet for 0,008), og **kameraet vipper langsomt fra 0,8 til 3 grader længere ned**. Så er der god plads til en titel på den sorte himmel først og mere bjerg til sidst. Tiden går nu ca. 250 gange for hurtigt (600 i prøven), fordi de samme 38 minutter varer 9 sekunder.
 
 **Underteksten til åbningen er rettet i udkastet:** Solen ses ikke i klippet, og det blå er en tynd dis af is, ikke støvet om Solen.
+
+![Åbningen til sidst](blender-proeve/olympus-aabningen-2.jpg)
+
+**Klippet:** [1920 × 1080 (3,0 MB)](blender-proeve/olympus-aabningen-klip-1920x1080.mp4)
+
+**Dommen: Ja, den er klar til filmen, og den er bedre end prøven.** Kameraets vip giver mere bjerg til sidst, calderaens kant lyser op som det sidste, og det blå bånd ligner ikke længere Jorden. **Det, der ikke er helt godt:** Mens lyset når siden under calderaen (ca. 6 sekunder inde), ses en kort, lodret og lige kant mellem lys og skygge i omkring et sekund. Den er ca. 40 pixel høj og kommer sandsynligvis fra en grænse mellem to striber i fotokortet (ikke undersøgt). Den er lille, og den kan rettes, men så skal klippet regnes igen (ca. 1,6 timer).
+
+**Målt:** 26,3 s pr. billede (21,7 s, når intet andet kørte), 1,6 timer i alt med 16 samples. Lyset vokser jævnt fra 7 til 78 (af 255) og skifter højst 0,4 pr. billede. Flimmer: i snit 0,2-0,3 af 255 (billedet mod gennemsnittet af naboerne, 10 steder), og næsten ingen punkter (højst 0,0001 %) skifter mere end 20.
 
 ### Målt og tilføjet (siden)
 **Målt:** højderne (CTX 20 m, ellers MOLA) og formerne under 250 m fra HiRISE ("skygge til form", 1 m i nettet og 0,5 m i lyset). Skalaen er tjekket: Former på 70-180 m, som CTX måler, findes i HiRISE-formerne med 83-96 % af højden, så intet er gjort større. De to kort lå ca. 57 m forskudt, og det er rettet. CTX glattes, hvor fotoet giver formerne, så intet tælles to gange. Uden for HiRISE-strimlen (6,6 km bred) kommer formerne fra CTX-fotoet, målt op mod HiRISE (r = 0,92).
@@ -350,9 +366,9 @@ Resultat, dom og målinger er flyttet til [arkiv/plan-olympus-film-proeve-1.md](
 ## Spørgsmål til jer
 1. Er turen ud over kanten (prøve 3), åbningen og stenene (prøve 2) flotte nok? Skal det blå bånd i åbningen være svagere?
 1. Skal hele filmen laves? (Min anbefaling: ja. Begynd med klippevæggen tæt på, for den er det svageste nu.)
-2. Hvor skal den bo: som en knap ved stoppet Olympus Mons, eller som en lille film for sig?
+2. **Besvaret 1. januar 2027:** Den skal bo ved Olympus Mons på Mars med en knap.
 3. 30, 45 eller 60 sekunder? (Min anbefaling: 45.)
-4. Skal der være lyd? Sangen må vi ikke bruge. Vind og en rolig, egen lyd kan laves i koden.
+4. **Besvaret 1. januar 2027:** Ja, rolig lyd med svag vind og dybe toner, lavet af os selv.
 
 ## Sådan laves det igen
 **Siden (session 3):** data med `olympus_film_data.alt('<mappe>', 'side')` (ca. 7 minutter), så `skraent-billede <mappe> side 0,108,162` og `skraent <mappe> side`. HiRISE hentes og laves af sig selv første gang (ca. 6 minutter, op til 9 GB hukommelse). Stederne står i `STEDER` i `olympus_film_skraent.py`. `olympus_film_gem.sh` gemmer billederne på en gren undervejs.

@@ -19,11 +19,14 @@ const SKRIDT = 0.03;
 const MAKS = 320; // skridt pr. linje
 const REGN_S = 0.05; // sekunder mellem hver gang, linjerne regnes
 const GALILEO_S = 14; // sekunder for én forbiflyvning
+const GALILEO_LYS = 1.6; // Galileos lampe, når feltet vises
 const GALILEO_X = 1.65; // Galileos bane: så langt til højre for Europas midte (radier)
 
 export function lavMagnetfelt(radius, overlag) {
   const gruppe = new THREE.Group();
-  gruppe.visible = false;
+  const indhold = new THREE.Group(); // linjerne og Galileo, som vises og skjules (gruppen selv er altid synlig, for lampens skyld)
+  indhold.visible = false;
+  gruppe.add(indhold);
 
   // ---------- Feltlinjerne ----------
   const pos = new Float32Array(LINJER * MAKS * 6);
@@ -33,7 +36,7 @@ export function lavMagnetfelt(radius, overlag) {
   const linjer = new LineSegments2(geo, mat);
   linjer.frustumCulled = false;
   linjer.renderOrder = 5;
-  gruppe.add(linjer);
+  indhold.add(linjer);
   const start = geo.attributes.instanceStart.data; // (begyndelse og slutning af hvert stykke deler én buffer)
 
   const B = [0, 0];
@@ -81,8 +84,10 @@ export function lavMagnetfelt(radius, overlag) {
   stang.position.x = s * 2.5;
   galileo.add(krop, skål, stang);
   galileo.rotation.x = 0.35;
-  gruppe.add(galileo);
-  const lys = new THREE.DirectionalLight(0xffffff, 1.6);
+  indhold.add(galileo);
+  // Lampen er altid med i scenen og har styrke 0, når feltet er skjult: Antallet af lamper står i shaderne, så en lampe,
+  // der kom frem sammen med feltet, gav nye shadere i det samme billede (et hak i trin 2, 2. januar 2027)
+  const lys = new THREE.DirectionalLight(0xffffff, 0);
   lys.position.set(-1, 0.6, 1);
   gruppe.add(lys);
 
@@ -112,14 +117,15 @@ export function lavMagnetfelt(radius, overlag) {
     galileo, // (forløbets skilt "Galileo" følger den)
     måler,
     vis(til) {
-      gruppe.visible = til;
+      indhold.visible = til;
+      lys.intensity = til ? GALILEO_LYS : 0;
       måler.hidden = !til;
       if (til) sidst = { bx: null, hav: null };
     },
-    get vist() { return gruppe.visible; },
+    get vist() { return indhold.visible; },
     // tid: fænomenets ur (står stille under pause). hav: er havet slået til?
     opdater(dt, tid, hav) {
-      if (!gruppe.visible) return;
+      if (!indhold.visible) return;
       const bx = FELT.vip * vippen(tid);
       regnOm -= dt;
       if ((regnOm <= 0 && bx !== sidst.bx) || hav !== sidst.hav) {
@@ -140,8 +146,8 @@ export function lavMagnetfelt(radius, overlag) {
       sætBar(barJupiter, målt.jupiter);
       sætBar(barEuropa, målt.europa);
     },
-    // Til tests: det, måleren viser (-1 til 1), og Galileos plads (radier)
-    målt: () => ({ ...målt }),
+    // Til tests: det, måleren viser (-1 til 1), og lampens styrke
+    målt: () => ({ ...målt, lys: lys.intensity }),
     linjePunkt(linje, skridt) {
       const i = (linje * MAKS + skridt) * 6;
       return [pos[i] / radius, pos[i + 1] / radius];
