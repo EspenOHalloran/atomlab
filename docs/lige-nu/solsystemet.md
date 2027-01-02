@@ -4,7 +4,7 @@
 
 **Senest lavet (2. januar 2027): Kortet "Mørkt stof, mørk energi og antistof: Hvad er forskellen?"** (Mørkt stof MS1, jeres go samme dag, status **prøve**, punkt Æ i [Ikke afprøvet](../ikke-afproevet.md), [planen](../plan-moerkt-stof.md)). Det åbnes fra tre gåder, Big Bang, Hvid dværg og Ordbogen. Syv ord i Ordbogen har fået "Ikke det samme som …", og "Sort hul" og "Negativ masse" er nye ord.
 
-**Filmen over Olympus Mons** venter på jeres prøve med lyd (punkt Z). Billedgrenen `claude/olympus-film-billeder` slettes først, når I har sagt ja til filmen.
+**Filmen over Olympus Mons** (punkt Z): lyden er godkendt ("lyden er god", 2. januar 2027), og kanten af lys rettes ikke. Det videre står i [planen](../plan-olympus-film.md). Billedgrenen `claude/olympus-film-billeder` slettes først, når I har sagt ja til filmen.
 
 **Næste:** **Prøv nr. 83 (Jezero) og nr. 84 (Gale) sammen.** Gales flade skiver fra Blender er **ikke** lavet eller prøvet. Forskellen er måske lille ([prompten](../prompt-mars-jord.md), "Prompt til del 3", venter på et go).
 

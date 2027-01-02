@@ -4,6 +4,37 @@
 
 *Jeres ønske 26. december 2026: "Ville det være muligt at lave en super fed flyby af Olympus mons I blender? Super flot, super realistisk?" og "Inspirationen kommer fra sangen bird dream of the Olympus mons af pixies … Det skal være flot og rigtig fedt. Og lærerigt."* Kun stemningen er brugt: lyset, der kommer tilbage efter natten, drømmen om at flyve og turen ned i bjerget. Musik, tekst og omslag er beskyttet og er hverken brugt eller citeret.
 
+## Jeres prøve af filmen (2. januar 2027)
+**Jeres ord:** "ok, vi har set filmen et par tanker: * den må gerne være længere - tænk på om der kan sættes nye sekvenser ind * jeg er lidt i tvivl om hvor på vulkanen vi er i de forskellige sekvenser - kan man lave noget der? * måske noget der viser vulkanen i profil, så man forstår størrelsen. * Kan vi slutte på toppen med et view ud over landskabet? Det er blot idéer, du er velkommen til at udfordre dem eller sige, hvis det ikke flugter med det der er lavet."
+
+**Orkestratorens forslag (venter på jeres go, intet er bygget):**
+1. **Hvor er vi?** Et lille kort over bjerget i hjørnet med en prik og kameraets retning. Lægges oven på filmen i koden ud fra banerne, så intet skal regnes om. Det skal også vise ærligt, at klippene springer mellem forskellige steder.
+2. **Profilen** (ny sekvens, ca. 10 s): bjerget fra siden i rigtigt forhold, med Mount Everest og Danmark i samme mål. Pointen er, at det er meget bredt og fladt. Overdrives højden, skal det stå der.
+3. **Slutningen** (ny sekvens, ca. 12 s): op af calderaen og højt op over toppen, så calderaen ligger under os, og siderne falder væk mod horisonten. **Ikke fra jorden på toppen:** Der er horisonten kun ca. 3 km væk, og man kan ikke se, at man står på et bjerg (`js/data/sider/mars.js`). Højden er ikke prøvet, så den skal findes med stillbilleder først.
+4. **Længden:** ca. 45 → ca. 65-70 sekunder. Filen vokser (skønnet fra 34 til ca. 45 MB på pc).
+
+**Rækkefølge:** Først stillbilleder af profilen og slutningen og en skitse af kortet, som I ser. Så regnes klippene. Lyden, underteksterne, `LÆNGDE` og testen følger med. **Lyden er godkendt** ("lyden er god", 2. januar 2027): Behold stilen, når den forlænges til de nye klip. **Den kører uden hak** (jeres svar samme dag på, om den kørte glat på tabletten).
+
+**Én fil til alle enheder (jeres ønske 2. januar 2027):** "skal vi ikke bare bruge den samme på tværs af enheder? 34mb er jo ingenting. For min skyld kunne bitrate godt sættes op, hvis det ville gøre en positiv forskel." Den længere film laves derfor kun i 1080p (`FILER`, `filmFil`, `olympus_film_saml.sh` og testen rettes ved samlingen, og 720p-filen tages ud). Tabletten har hidtil kun fået 720p, så 1080p skal prøves på Tab A11. Om en højere bitrate kan ses, sammenlignes i session 6. GitHub tager højst 100 MB pr. fil.
+
+ **Lyskanten ca. 6 sekunder inde rettes ikke:** I så den ikke ("Jeg så ingenting med lys efter ca 6 sekunder", 2. januar 2027).
+
+**Jeres svar senere samme dag:** "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder stillbillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)), som startes, når Mørkt stof MS1 er merget.
+
+### Teksten i filmen (jeres valg 2. januar 2027: A, korte ord)
+**Jeres svar:** "A". Det gælder prøvebillederne. Programmet ændres først, når I har set dem og givet et go. Ordene nævner gerne stedet på bjerget.
+
+**Jeres ord (2. januar 2027):** "en anden ting er at måske skriften i overlay kan gentænkes. min bekymring går på at det fjerner fokus fra den flotte film. blot et input, lad os diskutere muligheder."
+
+**Talt op:** Teksten er fremme i ca. 38 af 45 sekunder, i hele sætninger (op til 126 tegn) i en mørk boks.
+
+**Muligheder:**
+- **A. Korte ord (orkestratorens anbefaling):** højst 3-6 ord pr. klip uden boks, lille i et hjørne, ca. 3 sekunder (fx "Skrænten · 7 km høj"). Forklaringerne flyttes til et kort efter filmen.
+- **B. Helt uden tekst,** og forklaringerne på kortet bagefter.
+- **C. En fortællerstemme** i stedet for tekst, indtalt af jer. Teksten kan så slås til.
+
+Kortet "hvor er vi?" må have samme regel: kun et par sekunder efter hvert klipskift, ikke hele tiden.
+
 ## Filmen, én session ad gangen
 *Jeres svar 1. januar 2027: "Kan den laves 1 session ad gangen? Så må du gerne fortsætte." Delingen er valgt af orkestratoren og kan ændres af jer. Hver session afleverer færdige klip, så de ca. 11 timers regnetid også bliver delt.*
 
