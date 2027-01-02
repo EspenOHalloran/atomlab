@@ -13,7 +13,11 @@
 3. **Slutningen** (ny sekvens, ca. 12 s): op af calderaen og højt op over toppen, så calderaen ligger under os, og siderne falder væk mod horisonten. **Ikke fra jorden på toppen:** Der er horisonten kun ca. 3 km væk, og man kan ikke se, at man står på et bjerg (`js/data/sider/mars.js`). Højden er ikke prøvet, så den skal findes med stillbilleder først.
 4. **Længden:** ca. 45 → ca. 65-70 sekunder. Filen vokser (skønnet fra 34 til ca. 45 MB på pc).
 
-**Rækkefølge:** Først stillbilleder af profilen og slutningen og en skitse af kortet, som I ser. Så regnes klippene. Lyden, underteksterne, `LÆNGDE` og testen følger med. **Lyden er godkendt** ("lyden er god", 2. januar 2027): Behold stilen, når den forlænges til de nye klip. Ikke svaret på endnu: om filmen kører glat på tabletten. **Lyskanten ca. 6 sekunder inde rettes ikke:** I så den ikke ("Jeg så ingenting med lys efter ca 6 sekunder", 2. januar 2027).
+**Rækkefølge:** Først stillbilleder af profilen og slutningen og en skitse af kortet, som I ser. Så regnes klippene. Lyden, underteksterne, `LÆNGDE` og testen følger med. **Lyden er godkendt** ("lyden er god", 2. januar 2027): Behold stilen, når den forlænges til de nye klip. **Den kører uden hak** (jeres svar samme dag på, om den kørte glat på tabletten).
+
+**Én fil til alle enheder (jeres ønske 2. januar 2027):** "skal vi ikke bare bruge den samme på tværs af enheder? 34mb er jo ingenting. For min skyld kunne bitrate godt sættes op, hvis det ville gøre en positiv forskel." Den længere film laves derfor kun i 1080p (`FILER`, `filmFil`, `olympus_film_saml.sh` og testen rettes ved samlingen, og 720p-filen tages ud). Tabletten har hidtil kun fået 720p, så 1080p skal prøves på Tab A11. Om en højere bitrate kan ses, sammenlignes i session 6. GitHub tager højst 100 MB pr. fil.
+
+ **Lyskanten ca. 6 sekunder inde rettes ikke:** I så den ikke ("Jeg så ingenting med lys efter ca 6 sekunder", 2. januar 2027).
 
 **Jeres svar senere samme dag:** "go til dine idéer om prøvebilleder. jeg kan godt lide dine idéer." Goet gælder stillbillederne ([prompten](prompt-olympus-film-6-proevebilleder.md)), som startes, når Mørkt stof MS1 er merget.
 

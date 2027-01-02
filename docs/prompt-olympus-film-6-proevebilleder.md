@@ -12,6 +12,8 @@
 3. **Kortet, "hvor er vi?"** (en skitse oven på et billede fra filmen): et lille kort over bjerget med en prik og kameraets retning ud fra banerne. Det må ikke tage blikket fra filmen: Vis det, som det ser ud i de få sekunder efter et klipskift. Det skal ikke stå der hele tiden.
 4. **Teksten** (samme to billeder fra filmen i hver udgave, på pc og telefon): nu, og med korte ord (brugeren har valgt A, se "Teksten i filmen" i planen): 3-6 ord pr. klip, små i et hjørne, uden boks, ca. 3 sekunder. Brugerens bekymring er, at teksten tager fokus fra filmen. Skriv forslag til ordene i alle klip, også de nye, og gerne med stedet på bjerget. Lav også en skitse af kortet efter filmen, hvor forklaringerne flyttes hen. Ordene skal kunne læses på lys og mørk baggrund.
 
+5. **Kompressionen** (brugeren vil gerne have højere bitrate, hvis det kan ses): Komprimér den nuværende film i 1080p med crf 21 (nu), 18 og 16 fra den samme master (`olympus_film_saml.sh`, billederne ligger på `claude/olympus-film-billeder`, intet regnes om). Vis udsnit 1:1 ved siden af hinanden fra de hurtigste steder (siden og dykket) og himlen i åbningen, og skriv størrelsen for 45 og ca. 70 sekunder. Anbefal den mindste, hvor man ikke kan se forskel til masteren. Læg ikke filmene i repoet.
+
 Tal og påstande på billederne faktatjekkes (`/faktatjek`).
 
 **Aflevering:** billederne i `docs/blender-proeve/` (ca. 1920 × 1080, JPG), et afsnit "Session 6" i planen med en ærlig dom, regnetid for klippene (skøn ud fra de målte) og din anbefaling, linjen i `docs/lige-nu/solsystemet.md`, denne prompt til `docs/arkiv/`, PR og merge. Skriv til orkestratoren med stierne til billederne, så brugeren kan få dem vist.
