@@ -39,6 +39,6 @@
 - Wikipedia-siderne om BICEP/Keck og Simons-observatoriet svarede ikke i dag, så r < 0,036 er ikke læst igen. Afstemningens 68 % er læst i resuméet for mødet i København, men ikke i tabellen for de 1.675.
 - **Part i sagen:** Metoden mod gitrene er fra Anthropic, og sessionen kører på en model derfra. Ordlyden bygger derfor på Cloudflare og Wikipedia.
 
-## Forslag til jer (intet er lavet)
-1. **Kernesætningen i "Pilen på kuglen"** siger "få de forkerte svar til at slukke hinanden". Mere præcist: "… finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar." **Anbefaling: ja,** men det er turens hovedsætning, så I bestemmer.
+## Forslag til jer (1 er lavet, 2 venter)
+1. **Kernesætningen i "Pilen på kuglen"** siger "få de forkerte svar til at slukke hinanden". Mere præcist: "… finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar." **Anbefaling: ja,** men det er turens hovedsætning, så I bestemmer. **Lavet: jeres ja 2. januar 2027.**
 2. **En linje om metoden mod gitrene** under "Vil du vide mere?" på kortet "Hvad er de nye låse lavet af?". **Anbefaling: vent,** til den uafhængige vurdering kan læses. Teksten er rigtig uden.
