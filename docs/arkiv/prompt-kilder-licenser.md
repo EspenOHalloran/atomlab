@@ -11,6 +11,6 @@
 3. **Citater:** ordlyd, person og kilde. Et citat uden en god kilde er et fund.
 4. **Ret det, der er klart** (en manglende kreditering eller en forkert licens). **Fjern eller udskift ikke noget selv:** Skriv det som et fund med en anbefaling til brugeren. Det er ikke juridisk rådgivning, så skriv, hvor det er usikkert.
 
-**Filer:** Du ejer `KILDER.md`-filerne, `LICENSE`, afsnittet om kilder i README og kun afsnittet "Kilder og licenser" i `#hjælpOm` i `index.html`. Resten af "Om AtomLab" hører til [den anden session](../prompt-om-atomlab.md). Hold afsnittet kort: Er det blevet langt, så læg detaljerne i `KILDER.md`, hvor licensen tillader det.
+**Filer:** Du ejer `KILDER.md`-filerne, `LICENSE`, afsnittet om kilder i README og kun afsnittet "Kilder og licenser" i `#hjælpOm` i `index.html`. Resten af "Om AtomLab" hører til [den anden session](prompt-om-atomlab.md). Hold afsnittet kort: Er det blevet langt, så læg detaljerne i `KILDER.md`, hvor licensen tillader det.
 
 **Aflevering:** `docs/eftersyn-kilder-2027-01.md` (tabel: hvad, kilde, licens, hvordan tjekket, fund), de sikre rettelser, kryds eller status i [foer-vi-deler.md](../foer-vi-deler.md), denne prompt til `docs/arkiv/`, `/faerdig`, PR og merge. Send orkestratoren en kort liste med de fund, brugeren skal tage stilling til, det vigtigste først.

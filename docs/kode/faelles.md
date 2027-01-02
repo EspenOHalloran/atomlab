@@ -2,7 +2,7 @@
 
 Del 2 (effekter, beskeder, hentning, måleren) står i [faelles-2.md](faelles-2.md).
 
-- `index.html`: alle skærme (menu, Atomværkstedet …), dialoger og importmap. Menuen har 8 kort (4 + 4 på pc, en sidste række med færre kort ville stå i midten, `--kol` i style.css). Hjælpen slutter med "Om AtomLab" (ophavsret, kilder og licenser).
+- `index.html`: alle skærme (menu, Atomværkstedet …), dialoger og importmap. Menuen har 8 kort (4 + 4 på pc, en sidste række med færre kort ville stå i midten, `--kol` i style.css). Hjælpen slutter med "Om AtomLab" (hvem og hvorfor, AI, data, fejl, ophavsret, kilder og licenser).
 - Ikonet i fanen (`billeder/ikon/`, 7. november 2026): et heliumatom (2 protoner, 2 neutroner, 2 elektroner på én ring). `ikon.svg` er originalen. `ikon-192.png` og `apple-touch-icon.png` (180 px) er lavet ud fra den med Playwright, så de skal laves igen, hvis SVG-filen ændres. De står som `<link>` i `<head>` i `index.html`.
 - `LICENSE`: ophavsretten (© 2026 Espen O'Halloran, alle rettigheder forbeholdes, men man må bruge AtomLab i undervisningen og dele linket) og de licenser, Three.js, landkortet, NASA's billeder og HRSC-højderne over Olympus Mons, Valles Marineris, Gale og Jezero og Phobos' form og overflade (CC BY-SA) har, og hvor rovernes fotos kommer fra.
 - `style.css`: mørkt rum-tema. Layoutet tilpasser sig ved 1150 px bredde (tablet på langs), 820 px (tablet på højkant: 3D øverst og panelerne side om side), 560 px (telefon på højkant: alt under hinanden, og hele skærmen ruller) og ved en højde under 500 px (telefon på langs: tre smalle kolonner). Paneler, der kan rulles, får klassen `mere` og toner ud forneden (rullebjælkerne er skjult). Test altid i telefon- og tabletstørrelse, når layoutet ændres.
