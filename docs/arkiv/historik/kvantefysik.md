@@ -1,5 +1,11 @@
 # Historik: Kvantefysik
 
+Flyttet 2. januar 2027 (efter den nye kernesætning i "Pilen på kuglen"):
+
+**Alle får Atomets toner og Gennem bakken med apparater fra Blender (26. december 2026, jeres svar: "ja, skift begge til alle"):** De gamle former er nødløsningen og vises med `?toner=gammel` og `?bakke=gammel` ([billedet](../../blender-proeve/toner.jpg), [billedet](../../blender-proeve/bakke.jpg), [koden](../../kode/kvante-6.md)). Ingen tekster er ændret: "Ærligt talt" passer stadig.
+- **Målt på jeres tablet:** Toner 64 og bakken 73 billeder/s i gennemsnit, 99 % under 43 og 33 ms ([dommene](../../plan-grafisk-loeft.md#atomets-toner-dommen-26-december-2026)).
+- **Åbent:** Hak, når de åbnes (op til 442 ms, [Åbne punkter](../../lige-nu/aabne-punkter.md)). Om hele turen i bakken blev kørt på tabletten, vides ikke.
+
 Flyttet 26. december 2026 (da alle fik Atomets toner og Gennem bakken fra Blender):
 
 **Gennem bakken med apparater fra Blender og en bakke af lys, kun med `?bakke=blender` (26. december 2026):** Bordet, skinnen og fangerne er rigtige apparater, og bakken er rent lys, så den ikke ligner en ting. Bølgen inde i den ses tydeligere (forskellen i lysstyrke er 1,7 gange så stor på pc og dobbelt så stor på tablet) ([billedet](../../blender-proeve/bakke.jpg), [dommen](../../plan-grafisk-loeft.md#gennem-bakken-dommen-26-december-2026), [koden](../../kode/kvante-6.md)). Turen viser det samme som før, og ingen tekster er ændret.

@@ -8,7 +8,7 @@ export const KUGLEN = {
   del: 'kvante',
   titel: 'Pilen på kuglen',
   om: 'hvordan en kvantecomputer regner',
-  kernesætning: 'En qubit er en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En kvantecomputer finder svaret ved at få de forkerte svar til at slukke hinanden.',
+  kernesætning: 'En qubit er en pil, der kan pege i alle retninger, men en måling giver kun 0 eller 1. En kvantecomputer finder svaret ved at få bølgerne til at slukke hinanden ved de forkerte svar.',
   opsamling: {
     hvorfor: 'Fire kasser er let for enhver computer. Men til nogle få slags opgaver, fx at efterligne et molekyle, kan tricket med bølgerne måske en dag slå de største computere i verden.',
     betydning: 'I dag er kvantecomputere små og laver fejl. De gør ikke film, spil og internet hurtigere, så tænk på dem som et særligt værktøj.',
