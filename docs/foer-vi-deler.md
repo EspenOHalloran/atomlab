@@ -5,6 +5,8 @@ AtomLab ligger allerede på GitHub Pages. Før vi deler det bredere:
 - [ ] **Afprøvning:** 3-5 børn og en lærer prøver det. Vi skriver ned, hvor de går i stå, og retter det.
 - [ ] **Skolernes enheder:** afprøvet på ældre iPads og Chromebooks (hastighed og glød).
 - [ ] **"Om AtomLab"-side:** hvem der har lavet det og hvorfor, at der ikke indsamles data (kun det, der gemmes i ens egen browser), hvordan man melder fejl, og at det er lavet med hjælp fra AI.
+  - **Meld en fejl (jeres valg 2. januar 2027):** I opretter selv en mailadresse til fejlmeldinger, når programmets navn ligger fast ("Vent med mailen"). Indtil da står der "Sig det til den, du fik linket af". Ingen knap til GitHub Issues.
+- [ ] **Navnet og mailadressen, før linket deles med andre:** Først afklares navnet ("Nyt navn" i [ideer.md](ideer.md)). Så opretter I mailadressen, og den sættes ind ét sted: `#omFejl` i `index.html` (kommentaren viser hvor).
 - [ ] **Licens og kilder:** vælg en licens, og tjek, at citater og kilder er i orden. **Lavet 23. oktober 2026:** "Alle rettigheder forbeholdes" i README, hjælpen og `LICENSE`, med kilder og licenser i hjælpen. Tilbage: et sidste tjek af citater og kilder, før det deles bredt. Drøftet i oktober 2026:
   - **Kun ikke-kommercielt (22. december 2026):** Stjernerne på himlen er fra ESA's Hipparcos-katalog (CC BY-NC 3.0 IGO). Skal AtomLab en dag tjene penge, skal ESA spørges først (data.licences@esa.int), eller stjernerne skiftes ud. Det samme bør afklares for Mælkevejen, der bygger på Gaia ([kilderne](../billeder/himmel/KILDER.md)).
   - En linje med "© 2026 [navn]" i README og i hjælpen og en licensfil. Ophavsret opstår af sig selv i Danmark og EU, men linjen viser tydeligt, hvem der ejer det.
