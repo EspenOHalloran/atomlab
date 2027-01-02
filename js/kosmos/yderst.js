@@ -21,7 +21,7 @@ import { navneKnap, navneTil as navneTilFra } from '../solsystem/navne.js';
 import { planet, plads, tilProgram, kugleRetning, AU } from '../data/planeter.js';
 import { hentIskloder, ukendte, kendtPlads, dagFraEpoke, KENDTE, ANTAL } from '../data/yderst/baner.js';
 import { SONDER, sondePlads, sondeTal, sondeSpor } from '../data/yderst/sonder-plads.js';
-import { lineal, miaKm, iDag, datoTekst, årAf, msAfÅr } from '../data/yderst/maal.js';
+import { lineal, miaKm, iDag, datoTekst, årAf, msAfÅr, NORMAL_DAG } from '../data/yderst/maal.js';
 import { SIDE, TAL, TEKST, lavSider } from '../data/yderst/tekster.js';
 import { lavIsbælte } from '../yderst/isbaelte.js';
 import { tagStart } from '../yderst/start.js';
@@ -36,6 +36,7 @@ const SPOL = 2; // år i sekundet med ⏩
 const UD_S = 6, FLYV_S = 3; // turen ud fra Neptun og mellem stederne
 const ANTAL_KLODER = TEST_HURTIG ? 1000 : ANTAL;
 const ANTAL_UKENDTE = TEST_HURTIG ? 500 : LAV_KVALITET ? 6000 : 20000;
+const LAVT = 480; // px: er vinduet lavere, holdes datoen og knapperne fri af billedet
 const DVÆRGE = ['pluto', 'eris', 'haumea', 'makemake'];
 const SONDEFARVE = { voyager1: 0xffd98a, voyager2: 0x8fe0ff, newhorizons: 0xc9b8ff };
 const glat = (t) => t * t * (3 - 2 * t);
@@ -93,9 +94,10 @@ export default {
   side: SIDE,
   sider,
 
-  lav(gruppe, { opdaterKnapper, verden, overlag, tiden, vælgFænomen, forrige, fraLink }) {
+  lav(gruppe, { opdaterKnapper, verden, overlag, tiden, vælgFænomen, forrige, fraLink, hul: sætHul }) {
     const { kamera } = verden;
     const orbit = verden.styring;
+    const lærred = verden.renderer.domElement;
     const gammelt = { min: orbit.minDistance, max: orbit.maxDistance, nær: kamera.near, fjern: kamera.far };
     kamera.near = 0.01;
     kamera.far = 4000;
@@ -263,10 +265,10 @@ export default {
     };
     const gå = (id) => () => gåTil(id);
     const navne = [
-      { e: mærke('solen', TEKST.navne.solen), au: solPos, vis: () => true },
-      { e: mærke('neptun', TEKST.navne.neptun, gå('kant')), au: neptun.au, vis: () => stedNu !== 'kant' },
+      { e: mærke('neptun', TEKST.navne.neptun, gå('kant')), au: neptun.au, vis: () => stedNu !== 'kant' && stedNu !== 'sonderne' },
       ...dværge.map((x) => ({ id: x.id, e: mærke(x.id, TEKST.navne[x.id], x.id === 'pluto' ? () => tonOver(() => vælgFænomen('pluto')) : gå(x.id)), au: x.au, vis: () => stedNu !== 'kant' && front > 50 && stedNu !== 'sonderne' })),
       ...sonder.map((s) => ({ id: s.id, sonde: s, e: mærke(s.id, '', gå('sonderne'), 'yd-sonde'), au: s.au, vis: () => s.fremme && stedNu !== 'kant' && front > 50 })),
+      { e: mærke('solen', TEKST.navne.solen, null, 'yd-sol'), au: solPos, vis: () => true }, // (sidst: de andre navne får pladsen først)
     ];
     const ring = document.createElement('button');
     ring.type = 'button';
@@ -278,12 +280,27 @@ export default {
     vindue.append(ring);
     const maal = document.createElement('div');
     maal.className = 'yd-maal';
-    maal.innerHTML = '<div class="yd-streg"></div><div class="yd-laengde"><b></b> <span></span></div><div class="yd-note"></div>';
+    maal.innerHTML = '<div class="yd-streg"></div><div class="yd-laengde"><b></b><span></span></div><div class="yd-note"></div>';
     vindue.append(maal);
     const tidLag = document.createElement('div');
     tidLag.className = 'ab-tid yd-tid';
     tidLag.innerHTML = '<div class="ab-dato"></div>';
     overlag().append(tidLag);
+
+    // 3D-billedet står midt i det frie felt over datoen og knapperne, når vinduet er lavt (telefonen på langs). Kun billedet
+    // flytter sig, ikke kameraets mål, så Solen stadig er midten, når man drejer.
+    const felt = document.createElement('div');
+    felt.className = 'yd-felt';
+    vindue.append(felt);
+    let bund = -1;
+    function målFelt() {
+      const v = vindue.getBoundingClientRect(), d = tidLag.getBoundingClientRect();
+      const ny = v.height < LAVT && d.width ? Math.max(0, Math.round(v.bottom - d.top)) : 0;
+      if (ny === bund) return;
+      bund = ny;
+      felt.style.bottom = `${bund}px`;
+      sætHul(felt);
+    }
 
     const skærm = new THREE.Vector3(), pkt = new THREE.Vector3(), hjælp = new THREE.Vector3();
     const tekstSæt = (e, t) => { if (e.textContent !== t) e.textContent = t; };
@@ -293,9 +310,10 @@ export default {
     function målSpærret() {
       if (performance.now() - spærretTid < 250) return;
       spærretTid = performance.now();
-      const felt = (e, bund = false) => { const r = e?.getBoundingClientRect(); return r?.width ? [{ l: r.left - 4, r: r.right + 4, t: r.top - 4, b: r.bottom + 4, bund }] : []; };
-      spærret = [...felt(tidLag, true), ...[...document.querySelectorAll('#solsystemBjælke button, #solsystem .tidsknap')].flatMap((e) => felt(e, true)),
-        ...[...document.querySelectorAll('#solsystemStyr, #solsystem .panel-fane')].flatMap((e) => felt(e))];
+      if (!flyvning) målFelt();
+      const boks = (e, nede = false) => { const r = e?.getBoundingClientRect(); return r?.width ? [{ l: r.left - 4, r: r.right + 4, t: r.top - 4, b: r.bottom + 4, nede }] : []; };
+      spærret = [...boks(tidLag, true), ...[...document.querySelectorAll('#solsystemBjælke button, #solsystem .tidsknap')].flatMap((e) => boks(e, true)),
+        ...[...document.querySelectorAll('#solsystemStyr, #solsystem .panel-fane')].flatMap((e) => boks(e))];
     }
     const fri = (l, r, y) => !optaget.some((o) => l < o.r && r > o.l && Math.abs(y - o.y) < 19) && !spærret.some((o) => l < o.r && r > o.l && y + 9 > o.t && y - 9 < o.b);
     function visNavne() {
@@ -309,7 +327,7 @@ export default {
         const sx = (skærm.x + 1) / 2 * innerWidth, sy = (1 - skærm.y) / 2 * innerHeight; // (kameraet er stillet for hele vinduet)
         x.x = sx; x.y = sy;
         let vis = navneTil && !flyvning?.skjul && x.vis() && skærm.z < 1 && sx > hul.left + 4 && sx < hul.left + hul.width - 4 && sy > hul.top + 4 && sy < hul.top + hul.height - 4;
-        if (vis && x.sonde) tekstSæt(x.e.lastChild, `${SONDER[x.sonde.id].navn} · ${miaKm(sondeTal(x.sonde.id, dato).km)}`);
+        if (vis && x.sonde) tekstSæt(x.e.lastChild, x.id === 'newhorizons' ? SONDER[x.id].navn : `${SONDER[x.id].navn} · ${miaKm(sondeTal(x.id, dato).km)}`);
         if (vis) {
           // To navne oven i hinanden: det første vinder. Er der ikke plads til højre for prikken, står navnet til venstre.
           if (x.e.textContent !== x.bt) { x.e.hidden = false; x.bt = x.e.textContent; x.bredde = x.e.lastChild.offsetWidth + 18; }
@@ -330,8 +348,10 @@ export default {
         const r = NEPTUN_R * k / pxPr(kamera.position.length());
         const højkant = hul.width < hul.height;
         const mx = hul.left + hul.width / 2, my = hul.top + hul.height / 2;
-        ring.classList.toggle('midt', højkant); // (teksten står til venstre for ringen, på højkant over den)
         const rx = højkant ? mx : mx - r * 1.35 - 24, ry = højkant ? Math.min(my + r * 1.5, hul.top + hul.height - 120) : my + r * 0.3;
+        // Teksten står til venstre for ringen. Er der ikke plads, står den over ringen og ud til venstre, på højkant midt over den
+        ring.classList.toggle('midt', højkant);
+        ring.classList.toggle('over', !højkant && rx - 34 - ring.lastChild.offsetWidth < hul.left);
         ring.style.transform = `translate(${(rx - b.left).toFixed(0)}px, ${(ry - b.top).toFixed(0)}px)`;
       }
       // Linealen nederst til venstre i hullet: så lang en AU (eller km) er midt i billedet
@@ -340,41 +360,68 @@ export default {
       maal.firstChild.style.width = `${l.px.toFixed(0)}px`;
       const [længde, au] = maal.children[1].children;
       tekstSæt(længde, l.tekst);
-      tekstSæt(au, l.tekst.endsWith('AU') ? `(${TEKST.au})` : '');
+      tekstSæt(au, l.tekst.endsWith('AU') ? TEKST.au : '');
       tekstSæt(maal.lastChild, stedNu === 'kant' && !flyvning ? TEKST.note.kant : TEKST.note.ude);
       // Nederst til venstre ved siden af datoen og knapperne, hvis der er plads, ellers over dem
-      const o = spærret.filter((x) => x.bund).reduce((m, x) => ({ l: Math.min(m.l, x.l), t: Math.min(m.t, x.t) }), { l: Infinity, t: Infinity });
+      const o = spærret.filter((x) => x.nede).reduce((m, x) => ({ l: Math.min(m.l, x.l), t: Math.min(m.t, x.t) }), { l: Infinity, t: Infinity });
       const ved = hul.left + 12 + maal.offsetWidth + 10 < o.l;
-      maal.style.transform = `translate(${(hul.left + 12 - b.left).toFixed(0)}px, ${((ved ? hul.top + hul.height : Math.min(hul.top + hul.height, o.t)) - b.top - maal.offsetHeight - 10).toFixed(0)}px)`;
+      maal.style.transform = `translate(${(hul.left + 12 - b.left).toFixed(0)}px, ${((ved ? b.bottom : Math.min(b.bottom, o.t)) - b.top - maal.offsetHeight - 10).toFixed(0)}px)`;
       visNavne.lineal = l;
       tekstSæt(tidLag.firstChild, spoler || dato !== nu ? `${spoler ? `${Math.floor(årAf(dato))} · ${TEKST.fart}` : datoTekst(dato)}` : `${datoTekst(dato)} · ${TEKST.iDag}`);
     }
 
     // ---------- Stederne og flyvningen ----------
     const op = new THREE.Vector3(0, 1, 0);
+    // Voyager-blikket: vinkelret på de to kurser, så den ene går op og den anden ned (r mod kameraet, x og y på skærmen)
+    const sonderBlik = (() => {
+      const [a, b] = ['voyager1', 'voyager2'].map((id) => new THREE.Vector3(...tilProgram(sondePlads(id, NORMAL_DAG).plads)));
+      const r = new THREE.Vector3().crossVectors(b, a).setY(0).normalize();
+      r.y = 0.16;
+      r.normalize();
+      const x = new THREE.Vector3().crossVectors(op, r).normalize();
+      return { r, x, y: new THREE.Vector3().crossVectors(r, x), urørt: false, dato: 0 };
+    })();
+    // Midten (i mål) og afstanden, så bæltet og de sonder, der er sendt op, er i billedet
+    function passSonder(mål) {
+      const { r, x, y } = sonderBlik, R = 46;
+      let x0 = -R, x1 = R, y0 = -R * r.y, y1 = R * r.y;
+      for (const s of sonder) {
+        if (!s.fremme) continue;
+        const a = s.au.dot(x), b = s.au.dot(y);
+        x0 = Math.min(x0, a); x1 = Math.max(x1, a); y0 = Math.min(y0, b); y1 = Math.max(y1, b);
+      }
+      mål.copy(x).multiplyScalar((x0 + x1) / 2).addScaledVector(y, (y0 + y1) / 2);
+      return afstandForBoks((x1 - x0) / 2 + 22, (y1 - y0) / 2 + 34);
+    }
+    // Skifter året, følger kameraet med, så længe man ikke selv har drejet eller zoomet
+    const følgMål = new THREE.Vector3();
+    function følgSonder(dt) {
+      const b = sonderBlik;
+      if (stedNu !== 'sonderne' || !b.urørt || ton) return;
+      if (b.dato === dato && b.ro) return;
+      b.dato = dato;
+      const w1 = passSonder(følgMål), e = ROLIG || spoler ? 1 : 1 - Math.exp(-dt * 4), w = wNu() * (w1 / wNu()) ** e;
+      b.ro = Math.abs(w / w1 - 1) < 1e-3;
+      stilKamera(følgMål.lerpVectors(F, følgMål, e), b.r, w);
+    }
+    const rørt = () => { sonderBlik.urørt = false; };
+    orbit.addEventListener('start', rørt);
+    lærred.addEventListener('wheel', rørt, { passive: true });
     function blik(id) {
       if (id === 'kant') {
         // Kameraet står uden for Neptun og ser indad: Solen står lige over og til højre for kloden
         const ud = neptun.au.clone().normalize();
         const side = new THREE.Vector3().crossVectors(op, ud).normalize();
-        const højkant = verden.hul.width < verden.hul.height;
+        const højkant = verden.hul.width < verden.hul.height, lavt = bund > 0; // (lavt: Solen skal under knappen Indstillinger)
         // Vinklen mellem Neptun og Solen på himlen: så Solen står i hullet (halvdelen af hullet minus lidt)
-        const vx = Math.atan(t20 * verden.hul.width / innerHeight) * (højkant ? 0.5 : 0.74), vy = Math.atan(t20 * verden.hul.height / innerHeight) * (højkant ? 0.68 : 0.6);
+        const vx = Math.atan(t20 * verden.hul.width / innerHeight) * (højkant ? 0.5 : 0.74), vy = Math.atan(t20 * verden.hul.height / innerHeight) * (højkant ? 0.68 : lavt ? 0.3 : 0.6);
         const r = ud.clone().addScaledVector(side, Math.tan(vx)).addScaledVector(op, Math.tan(vy)).normalize();
         const mindst = Math.min(verden.hul.width, verden.hul.height);
-        return { mål: neptun.au.clone(), retning: r, w: NEPTUN_R / (t20 * 0.36 * mindst / innerHeight) };
+        return { mål: neptun.au.clone(), retning: r, w: NEPTUN_R / (t20 * (lavt ? 0.46 : 0.36) * mindst / innerHeight) };
       }
       if (id === 'sonderne') {
-        // Vinkelret på de to Voyager-kurser, så den ene går op og den anden ned. Midten og afstanden, så alt kan ses
-        const [a, b, c] = sonder.map((s) => s.au);
-        const r = new THREE.Vector3().crossVectors(b, a).setY(0).normalize();
-        r.y = 0.16;
-        r.normalize();
-        const x = new THREE.Vector3().crossVectors(op, r).normalize(), y = new THREE.Vector3().crossVectors(r, x);
-        const pkter = [a, b, c, ...[0, 1, 2, 3].map((i) => new THREE.Vector3(Math.cos(i * Math.PI / 2) * 46, 0, Math.sin(i * Math.PI / 2) * 46))];
-        const xs = pkter.map((p) => p.dot(x)), ys = pkter.map((p) => p.dot(y));
-        const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-        return { mål: x.clone().multiplyScalar((x0 + x1) / 2).addScaledVector(y, (y0 + y1) / 2), retning: r, w: afstandForBoks((x1 - x0) / 2 + 22, (y1 - y0) / 2 + 34) };
+        const mål = new THREE.Vector3(), w = passSonder(mål);
+        return { mål, retning: sonderBlik.r.clone(), w };
       }
       // Hele bæltet skråt oppefra. Solen er midten, og Neptun er forrest til højre, så man ser, hvor man kom fra
       const az = Math.atan2(neptun.au.x, neptun.au.z) - 35 * GRAD, h = 40 * GRAD;
@@ -412,11 +459,14 @@ export default {
       const fra = stedNu;
       if (!['kant', 'yderst', 'sonderne', ...DVÆRGE].includes(id)) return;
       stedNu = id;
+      sonderBlik.urørt = id === 'sonderne';
+      sonderBlik.ro = false;
       sætPladser();
+      opdaterKnapper(); // (før kameraet: knapperne bestemmer, hvor højt det frie felt er)
+      målFelt();
       const vedBæltet = (x) => x === 'yderst' || DVÆRGE.includes(x);
       if (fra === 'kant' && id !== 'kant') { front = 0; flyvTil(blik(id), { varighed: UD_S, bølge: true, skjul: true }); }
       else flyvTil(blik(id), { varighed: id === 'kant' ? 4.5 : vedBæltet(id) && vedBæltet(fra) ? 1.6 : FLYV_S, skjul: id === 'kant' });
-      opdaterKnapper();
     }
 
     // ---------- Styringen ----------
@@ -458,6 +508,7 @@ export default {
         orbit.maxDistance = (stedNu === 'kant' ? NEPTUN_R * 60 : 900) * k;
       }
       sætPladser();
+      if (!flyvning) følgSonder(dt);
       kamera.updateMatrixWorld();
       const w = wNu();
       // Bølgen løber ud, når kameraet er kommet så langt væk, at bæltet kan ses
@@ -466,18 +517,19 @@ export default {
         if (klar && front < 1e3) front = front > 110 ? 1e3 : Math.max(front, 26) + dt * (ROLIG ? 1e4 : 15 + Math.max(0, front - 50) * 0.8);
       } else if (!flyvning) front = 0;
       const u = bælte?.u;
+      const tæthed = THREE.MathUtils.clamp((45 / pxPr(w) / 300) ** 0.9, 0.12, 1); // (er bæltet lille på skærmen, ligger prikkerne oven i hinanden)
       if (u) {
         u.uDag.value = dagFraEpoke(dato);
         u.uFront.value = front;
         u.uD0.value = afstandForBoks(52, 37) * K0;
         u.uPx.value = verden.renderer.getPixelRatio() * THREE.MathUtils.clamp(innerHeight / 720, 1, 1.5); // (lidt større på en stor skærm)
         u.uTid.value = tidNu;
-        u.uLys.value = (TEST_HURTIG ? 1.2 : LAV_KVALITET ? 1.1 : 1) * THREE.MathUtils.clamp((45 / pxPr(w) / 300) ** 0.9, 0.12, 1); // (er bæltet lille på skærmen, ligger prikkerne oven i hinanden)
+        u.uLys.value = (TEST_HURTIG ? 1.2 : LAV_KVALITET ? 1.1 : 1) * tæthed;
       }
       if (ukendt) {
         ukendtLys += ((ukendtTil ? 1 : 0) - ukendtLys) * Math.min(1, dt * (ROLIG ? 1e3 : 2.5));
         for (const n of ['uDag', 'uFront', 'uD0', 'uPx', 'uTid']) ukendt.u[n].value = u ? u[n].value : ukendt.u[n].value;
-        ukendt.u.uLys.value = 0.55 * ukendtLys * (ANTAL_UKENDTE < 1e4 ? 1.5 : 1);
+        ukendt.u.uLys.value = 0.55 * ukendtLys * (ANTAL_UKENDTE < 1e4 ? 1.5 : 1) * tæthed;
         ukendt.punkter.visible = ukendtLys > 0.01;
       }
       // Solen: en skarp stjerne ved Neptun, en varm glød set udefra
@@ -535,11 +587,13 @@ export default {
       altid(dt) {
         if (første) {
           første = false;
+          målFelt();
           verden.målAfstand = null;
           orbit.autoRotate = false;
           sætPladser();
           if (start) {
             stedNu = start;
+            sonderBlik.urørt = start === 'sonderne';
             const b = blik(start);
             stilKamera(b.mål, b.retning, b.w * (ROLIG ? 1 : 1.35));
             if (!ROLIG) flyvTil(b, { varighed: 2.6 });
@@ -565,8 +619,10 @@ export default {
       },
       stop() {
         aktiv = false;
-        for (const e of [navneLag, mørke, ring, maal]) e.remove();
+        for (const e of [navneLag, mørke, ring, maal, felt]) e.remove();
         orbit.enabled = true;
+        orbit.removeEventListener('start', rørt);
+        lærred.removeEventListener('wheel', rørt);
         orbit.minDistance = gammelt.min;
         orbit.maxDistance = gammelt.max;
         kamera.near = gammelt.nær;
