@@ -14,6 +14,6 @@
 
 **Brugeren skal se teksten, før den kommer med.** Skriv den på en gren, og send den ordret til orkestratoren med skærmbilleder (pc og telefon) og spørgsmålet om punkt 4. Merge først, når orkestratoren melder brugerens ja. Orkestratoren må ikke selv sige ja til teksten.
 
-**Filer:** Du ejer `#hjælpOm` i `index.html` undtagen afsnittet "Kilder og licenser", som hører til [den anden session](prompt-kilder-licenser.md). Rør ikke `LICENSE`, README og `KILDER.md`.
+**Filer:** Du ejer `#hjælpOm` i `index.html` undtagen afsnittet "Kilder og licenser", som hører til [den anden session](arkiv/prompt-kilder-licenser.md). Rør ikke `LICENSE`, README og `KILDER.md`.
 
 **Afslut:** `/faerdig`, et par tjek i en test, sæt kryds i [foer-vi-deler.md](foer-vi-deler.md), status i `smaating.md`, denne prompt til `docs/arkiv/`, PR og merge.

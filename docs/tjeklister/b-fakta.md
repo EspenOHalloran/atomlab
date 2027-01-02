@@ -16,3 +16,4 @@
 - [ ] Nye fagord kommer i ordbogen (`js/data/ordbog.js`), så de kan trykkes på. Forklaringen er højst 260 tegn.
 - [ ] Flytter en tekst til en anden side eller fil (fx et sted i Solsystemet), så søg efter links til den (Ordbogens `LINKS`, `data-gaa`, `HVORFOR`), og lad dem pege på det sted, teksten står nu (U3).
 - [ ] Undertekster (trin og faser): Pointen står i første sætning, og teksten er under ca. 160 tegn. På tablet og telefon ses kun to linjer, og man trykker sjældent på "Mere". Detaljer hører til i panelet eller "For nørder".
+- [ ] **Noget fra andre** (billede, kort, data, skrift, lyd, kode eller skanning): Skriv filen i mappens `KILDER.md` med kilde, licens og ændringer. Kræver licensen et navn, så sæt det også i `LICENSE` og "Kilder og licenser" i hjælpen (rodårsag 2. januar 2027: de to blev ikke opdateret, når der kom nyt til, [eftersynet](../eftersyn-kilder-2027-01.md)).
