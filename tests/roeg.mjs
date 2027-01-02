@@ -29,6 +29,9 @@ const page = await (await b.newContext({ viewport: { width: 1280, height: 800 } 
 let fejl = [];
 page.on('pageerror', (e) => fejl.push('pageerror: ' + e.message));
 page.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') fejl.push(m.type() + ': ' + m.text()); });
+// "Om AtomLab" lover, at siden ikke henter noget fra andre og ikke har cookies. Her holdes løftet
+const udefra = [];
+page.on('request', (r) => { if (/^(https?|wss?):/.test(r.url()) && new URL(r.url()).host !== new URL(ADRESSE).host) udefra.push(r.url()); });
 const ingenFejl = (navn) => { tjek(`${navn}: ingen fejl i konsollen`, !fejl.length, fejl.slice(0, 3).join(' | ')); fejl = []; };
 // To tegnede billeder, så skærmens første billede også er tegnet
 const toBilleder = () => page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
@@ -60,6 +63,8 @@ for (const skærm of ['vaerksted', 'molekyler', 'system', 'fusion', 'reaktor', '
     console.log(`OK   ${skærm}: ${ids.length} fænomener åbner`);
   }
 }
+const cookies = await page.context().cookies();
+tjek('ingen kald ud af huset og ingen cookies (løftet i "Om AtomLab")', !udefra.length && !cookies.length, [...udefra.slice(0, 3), ...cookies.map((c) => c.name)].join(' | '));
 await b.close();
 console.log(`\n${ok} OK, ${dårlig} FEJL`);
 process.exit(dårlig ? 1 : 0);
