@@ -4413,9 +4413,18 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #film.ro { cursor: none; }
 #film .film-billede { position: relative; width: min(100vw, 100dvh * 16 / 9); aspect-ratio: 16 / 9; }
 #film video { display: block; width: 100%; height: 100%; }
-#film .film-titel, #film .film-tekst { position: absolute; margin: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none; text-align: center; text-wrap: balance; }
+#film .film-titel, #film .film-hvor, #film .film-maerker { position: absolute; margin: 0; opacity: 0; transition: opacity 0.5s; pointer-events: none; text-align: center; text-wrap: balance; }
 #film .film-titel { top: 16%; left: 0; right: 0; font-size: clamp(26px, 4.5vw, 64px); font-weight: 300; letter-spacing: 0.06em; }
-#film .film-tekst { left: 50%; bottom: max(8%, 84px); width: max-content; max-width: min(86%, 27em); transform: translateX(-50%); padding: 8px 16px; border-radius: 12px; background: rgba(6, 8, 18, 0.62); font-size: clamp(16px, 1.9vw, 26px); line-height: 1.4; }
+#film .film-hvor { left: max(3.4%, 16px); bottom: max(5.8%, 76px); display: flex; align-items: center; gap: clamp(10px, 1.6vw, 30px); text-align: left; }
+#film .film-minikort { width: clamp(72px, 10.2vw, 190px); height: auto; margin: 0; overflow: visible; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5)); }
+#film .film-minikort[hidden] { display: none; }
+#film .film-ring { fill: none; stroke: rgba(255, 255, 255, 0.85); stroke-width: 1.2; }
+#film .film-prik { fill: var(--accent); stroke: #061018; stroke-width: 1.4; }
+#film .film-maerker { inset: 0; text-align: left; }
+#film .film-maerker p { position: absolute; margin: 0; transform: translateY(-50%); font-size: clamp(12px, 1.15vw, 22px); }
+#film .film-ord { margin: 0; font-size: clamp(16px, 1.5vw, 28px); }
+#film .film-ord, #film .film-maerker p { line-height: 1.3; text-wrap: nowrap; text-shadow: 0 0 3px rgba(0, 0, 0, 0.85), 0 1px 12px rgba(0, 0, 0, 0.75), 0 0 28px rgba(0, 0, 0, 0.55); }
+#film .film-ord > *, #film .film-maerker p > * { display: block; }
 #film .vist { opacity: 1; }
 #film:not([data-tilstand='klar']) video { opacity: 0.25; }
 #film .film-kort { position: absolute; display: flex; flex-direction: column; gap: 14px; width: min(560px, 100vw - 32px); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 18px 20px; border-radius: var(--radius); background: #0d1430; border: 1px solid var(--panel-kant); }
@@ -4439,8 +4448,8 @@ body.guide-kører .mission:not(.guide-mål) { visibility: hidden; }
 #film.ro .film-bund, #film.ro .film-luk, #film.ro .film-lyd { opacity: 0; }
 #film svg { display: block; width: 20px; height: 20px; margin: auto; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 #film svg.fyldt { fill: currentColor; stroke: none; }
-@media (orientation: portrait) { #film .film-tekst { bottom: auto; top: calc(100% + 16px); max-width: 92vw; font-size: clamp(17px, 2.6vw, 26px); background: none; } }
-@media (max-height: 500px) { #film .film-tekst { bottom: 62px; padding: 5px 12px; max-width: 80%; } }
+@media (orientation: portrait) { #film .film-hvor { bottom: auto; top: calc(100% + 16px); } }
+@media (max-height: 500px) { #film .film-hvor { bottom: 62px; } #film .film-kort { gap: 8px; padding: 12px 16px; width: min(660px, 100vw - 32px); } #film .film-kort p { margin: 0 0 5px; line-height: 1.38; font-size: 15px; } }
 #solsystem .sol-klode[data-id="yderst"] { grid-column: 1 / -1; } /* Yderst ude (js/kosmos/yderst.js, U1): hele den nederste række, yderst i listen som i virkeligheden */
 #solsystem .yd-navne .yd-tryk { pointer-events: auto; cursor: pointer; padding: 0; border: 0; background: none; font: inherit; font-size: 13px; color: rgba(225, 233, 255, 0.92); }
 #solsystem .yd-navne .yd-tryk::after { content: ""; position: absolute; left: -22px; right: auto; top: -22px; width: calc(100% + 30px); min-width: 44px; height: 44px; } /* trykfladen er 44 px høj, også over prikken */

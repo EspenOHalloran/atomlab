@@ -42,12 +42,12 @@ const svar = await side.evaluate(async () => {
     n.connect(c.destination); k.start();
     return (await c.startRendering()).getChannelData(0);
   };
-  const hel = await lav(46, 0), d = hel.getChannelData(0), h = hel.getChannelData(1);
+  const hel = await lav(68, 0), d = hel.getChannelData(0), h = hel.getChannelData(1);
   const over = (await filtrer(hel, 'highpass', 120)).getChannelData(0), lys = (await filtrer(hel, 'highpass', 400)).getChannelData(0);
-  const sekunder = Array.from({ length: 46 }, (_, s) => [s, dB(rms(d, s * SR, SR)), dB(rms(over, s * SR, SR)), dB(rms(lys, s * SR, SR))]);
+  const sekunder = Array.from({ length: 68 }, (_, s) => [s, dB(rms(d, s * SR, SR)), dB(rms(over, s * SR, SR)), dB(rms(lys, s * SR, SR))]);
   // Vinden alene: uden klangene (kun i denne side)
   const { KLANGE } = await import('/js/data/olympus-film.js'), gemt = KLANGE.splice(0);
-  const vind = await lav(46, 0);
+  const vind = await lav(68, 0);
   KLANGE.push(...gemt);
   const serier = [vind.getChannelData(0), await øre(hel), await øre(vind)];
   for (const x of sekunder) x.push(...serier.map((y) => dB(rms(y, x[0] * SR, SR))));
@@ -61,16 +61,16 @@ const svar = await side.evaluate(async () => {
   };
   const stopNu = (c, rum, stop) => { stop(); return () => {}; };
   const spol = (til) => (c, rum, stop) => { stop(); return bygLyd(c, til, rum); };
-  const pause = await lav(6, 20, [[3, stopNu]]), igen = await lav(6, 20, [[3, spol(39)]]);
-  const tidlig = await lav(4, 20, [[2.2, spol(39)], [2.45, stopNu]]);
-  ud.knald = [await knald('pause', pause, 3), await knald('spol', igen, 3), await knald('pause midt i toningen', tidlig, 2.45), await knald('slut', hel, 45)];
+  const pause = await lav(6, 20, [[3, stopNu]]), igen = await lav(6, 20, [[3, spol(49)]]);
+  const tidlig = await lav(4, 20, [[2.2, spol(49)], [2.45, stopNu]]);
+  ud.knald = [await knald('pause', pause, 3), await knald('spol', igen, 3), await knald('pause midt i toningen', tidlig, 2.45), await knald('slut', hel, 67)];
   ud.start = [0, 0.05, 0.1, 0.2, 0.3, 0.5].map((s) => [s, dB(rms(igen.getChannelData(0), Math.round(s * SR), 480))]);
   ud.efterPause = [0, 0.1, 0.2, 0.3, 0.34, 0.4, 0.5, 1].map((s) => [s, dB(rms(pause.getChannelData(0), Math.round((3 + s) * SR), 480))]);
   // Forskellen fra prøve til prøve er stor, hvis lyden springer
   const spring = (x, a, n) => { let m = 0; for (let i = a + 1; i < a + n; i++) m = Math.max(m, Math.abs(x[i] - x[i - 1])); return m; };
   ud.spring = { hele: dB(spring(d, 0, d.length)), pause: dB(spring(pause.getChannelData(0), 2.9 * SR, SR)), spol: dB(spring(igen.getChannelData(0), 2.9 * SR, SR)) };
   ud.rest = [];
-  for (const t of [44.2, 44.6, 44.85]) { const r = await lav(2, t); ud.rest.push([t, dB(top(r.getChannelData(0))), dB(spring(r.getChannelData(0), 0, r.length)), dB(rms(r.getChannelData(0), Math.round((45.1 - t) * SR), 4800))]); }
+  for (const t of [66.2, 66.6, 66.85]) { const r = await lav(2, t); ud.rest.push([t, dB(top(r.getChannelData(0))), dB(spring(r.getChannelData(0), 0, r.length)), dB(rms(r.getChannelData(0), Math.round((67.1 - t) * SR), 4800))]); }
   const i16 = new Int16Array(d.length * 2);
   for (let i = 0; i < d.length; i++) { i16[2 * i] = d[i] * 32767; i16[2 * i + 1] = h[i] * 32767; }
   ud.wav = await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result.split(',')[1]); f.readAsDataURL(new Blob([i16])); });
@@ -84,7 +84,7 @@ console.log('knald (top over 2.500 Hz ved hændelsen, og før den):'); for (cons
 console.log('start:', svar.start.map(([s, x]) => `${s}s ${x.toFixed(0)}`).join(', '));
 console.log('efter pause:', svar.efterPause.map(([s, x]) => `${s}s ${x.toFixed(0)}`).join(', '));
 console.log('største spring fra prøve til prøve:', JSON.stringify(svar.spring));
-console.log('start tæt på slutningen [t, top, spring, rms efter 45 s]:', JSON.stringify(svar.rest));
+console.log('start tæt på slutningen [t, top, spring, rms efter 67 s]:', JSON.stringify(svar.rest));
 if (fil) {
   const data = Buffer.from(svar.wav, 'base64'), h = Buffer.alloc(44);
   h.write('RIFF', 0); h.writeUInt32LE(36 + data.length, 4); h.write('WAVEfmt ', 8); h.writeUInt32LE(16, 16); h.writeUInt16LE(1, 20); h.writeUInt16LE(2, 22);

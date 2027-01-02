@@ -1,23 +1,25 @@
 // Filmen over Olympus Mons (js/solsystem/film.js, docs/plan-olympus-film.md): knappen findes kun ved Olympus Mons, intet
-// hentes før trykket, filmen kører med undertekster og lyd, og scenen står stille imens. Lukkes med Escape, knappen og tilbage,
-// og en fejl i hentningen giver en besked. På touch hentes den lille udgave, og ROLIG starter den ikke af sig selv.
+// hentes før trykket, filmen kører med korte ord, et lille kort og lyd, og scenen står stille imens. Lukkes med Escape, knappen og tilbage,
+// og en fejl i hentningen giver en besked. Den samme fil hentes på alle enheder, og ROLIG starter den ikke af sig selv.
 import { stat } from 'node:fs/promises';
 import { chromium, ADRESSE, ARGS } from './hjaelp.mjs';
-import { FILER, TEKSTER, LÆNGDE, FILM_KNAP, tekstVed } from '../js/data/olympus-film.js';
+import { FILM, ORD, FORKLARING, LÆNGDE, FILM_KNAP, ordVed, påKortet } from '../js/data/olympus-film.js';
 const fejl = []; let ok = 0, dårlig = 0;
 const tjek = (navn, bet, ekstra = '') => { if (bet) { ok++; console.log('OK  ', navn); } else { dårlig++; console.log('FEJL', navn, ekstra); } };
 
-// Data: størrelsen på knappen passer med filen, og teksterne kan nås og står i rækkefølge
-for (const f of Object.values(FILER)) {
-  const { size } = await stat(new URL(`../billeder/solsystem/${f.fil}`, import.meta.url));
-  tjek(`${f.fil}: knappen siger den rigtige størrelse`, Math.round(size / 1e6) === f.mb, size);
-}
-tjek('underteksterne lapper ikke over, slutter før filmen og kan nås (højst 18 tegn i sekundet)',
-  TEKSTER.every(([a, b, t], i) => a < b && b < LÆNGDE && t.length / (b - a) <= 18 && a >= (TEKSTER[i - 1]?.[1] ?? 0)),
-  JSON.stringify(TEKSTER.map(([a, b, t]) => (t.length / (b - a)).toFixed(1))));
+// Data: størrelsen på knappen passer med filen, og ordene er korte og står i rækkefølge
+const { size } = await stat(new URL(`../billeder/solsystem/${FILM.fil}`, import.meta.url));
+tjek('knappen siger filmens rigtige størrelse, og den er under GitHubs 100 MB', Math.round(size / 1e6) === FILM.mb && size < 100e6, size);
+tjek('ordene er korte (højst 6), står ca. 3 sekunder og lapper ikke over', ORD.every((o, i) => o.til - o.fra > 2.5 && o.til - o.fra < 3.6 && o.til < LÆNGDE && o.fra >= (ORD[i - 1]?.til ?? 0) && `${o.navn} ${o.tekst}`.split(' ').length <= 8));
+const skift = [8, 18, 27, 36, 44, 54]; // klipskiftene (1 s overgang), se olympus_film_saml.sh
+tjek('hvert klip har ord lige efter skiftet', skift.every((t) => ORD.some((o) => o.fra > t && o.fra <= t + 1)));
+tjek('prikken på kortet: Skrænten mod nord, Toppen tæt ved midten, og solopgangen holdt inde på kanten', (() => {
+  const p = (n) => påKortet(ORD.find((o) => o.navn === n && o.hvor).hvor), afst = ({ x, y }) => Math.hypot(x - 50, y - 50), s1 = p('Skrænten'), top = p('Toppen'), sol = påKortet(ORD[0].hvor);
+  return s1.y < 15 && s1.x < 50 && afst(top) < 12 && Math.abs(afst(sol) - 50) < 0.01;
+})());
 
 const b = await chromium.launch({ args: ARGS });
-async function åbn(valg, fil) {
+async function åbn(valg) {
   const c = await b.newContext(valg);
   const s = await c.newPage();
   const hentede = [];
@@ -28,7 +30,7 @@ async function åbn(valg, fil) {
   s.on('request', (r) => { if (/film/.test(r.url())) hentede.push(r.url().split('/').pop()); });
   await s.goto(`${ADRESSE}/?test#solsystem:mars`);
   await s.waitForFunction(() => window.atomlabTest?.solsystem?.fænomen()?.ved?.() === 'mars' && atomlabTest.solsystem.knapper().length, null, { timeout: 60000, polling: 200 });
-  const knap = FILM_KNAP(fil);
+  const knap = FILM_KNAP;
   const gåTil = async (sted) => {
     await s.evaluate((x) => { atomlabTest.solsystem.gåTil(x); atomlabTest.solsystem.fænomen().hop(); }, sted);
     await s.waitForFunction((x) => atomlabTest.solsystem.fænomen().ved() === x && !atomlabTest.solsystem.fænomen().tur().flyver, sted, { timeout: 60000, polling: 100 });
@@ -43,7 +45,7 @@ async function åbn(valg, fil) {
 }
 
 {
-  const { c, s, hentede, gåTil, findes, tryk, film, vent, holdt } = await åbn({ viewport: { width: 1280, height: 800 } }, FILER.stor);
+  const { c, s, hentede, gåTil, findes, tryk, film, vent, holdt } = await åbn({ viewport: { width: 1280, height: 800 } });
   const først = await findes();
   await gåTil('caldera');
   const caldera = await findes();
@@ -62,7 +64,7 @@ async function åbn(valg, fil) {
   await vent('klar');
   await s.waitForFunction(() => atomlabTest.solsystem.fænomen().film()?.t > 0.1, null, { timeout: 30000, polling: 100 });
   const f = await film();
-  tjek('filmen kører i 1920 × 1080 og er 45 s', f.bredde === 1920 && Math.abs(f.længde - LÆNGDE) < 0.1 && hentede.at(-1) === 'olympus-film-1080p.mp4', JSON.stringify(f));
+  tjek('filmen kører i 1920 × 1080 og er 67 s', f.bredde === 1920 && Math.abs(f.længde - LÆNGDE) < 0.1 && hentede.at(-1) === 'olympus-film-1080p.mp4', JSON.stringify(f));
   const billeder = () => s.evaluate(async () => { const { verden } = await import('/js/scene3d.js'); const a = verden.renderer.info.render.frame; await new Promise((r) => setTimeout(r, 700)); return verden.renderer.info.render.frame - a; });
   const under = await billeder();
   tjek('scenen bagved tegnes ikke imens', await holdt() && under === 0, under);
@@ -77,14 +79,21 @@ async function åbn(valg, fil) {
   tjek('og til igen midt i filmen', await lyden(true));
 
   // Spol: teksten følger filmen
-  await s.locator('#film input').fill('20');
-  await s.waitForFunction((t) => atomlabTest.solsystem.fænomen().film().tekst === t, tekstVed(20), { timeout: 20000, polling: 100 });
-  tjek('underteksten følger, når man spoler', true);
+  const ordene = (o) => s.waitForFunction((t) => atomlabTest.solsystem.fænomen().film().tekst === t, o ? `${o.navn} · ${o.tekst}` : '', { timeout: 20000, polling: 100 });
+  await s.locator('#film input').fill('28.5');
+  await ordene(ordVed(28.5));
+  tjek('de korte ord og kortet følger, når man spoler', await s.locator('#film .film-minikort').isVisible());
+  await s.locator('#film input').fill('9.5');
+  await ordene(ordVed(9.5));
+  tjek('i profilen er kortet væk, og Danmark og Mount Everest har navne', !(await s.locator('#film .film-minikort').isVisible()) && await s.locator('#film .film-maerker.vist p').count() === 2);
+  await s.locator('#film input').fill('33');
+  await ordene(null);
+  tjek('midt i et klip er der ingen ord', true);
   await s.keyboard.press(' ');
   await s.waitForFunction(() => !atomlabTest.solsystem.fænomen().film().spiller, null, { polling: 100 });
   tjek('mellemrum holder pause, og lyden stopper', await lyden(false), JSON.stringify(await film()));
   await s.locator('#film .film-ærligt').click();
-  tjek('"Ærligt talt" viser, hvad der er målt, og kilderne', await s.locator('#film .film-slut').isVisible() && /MOLA/.test(await s.textContent('#film .film-kilde')));
+  tjek('"Ærligt talt" viser, hvad der er målt, og kilderne', await s.locator('#film .film-aerligt').isVisible() && /MOLA.*Natural Earth.*Copernicus/.test(await s.textContent('#film .film-kilde')));
 
   await s.keyboard.press('Escape');
   await s.waitForFunction(() => !document.getElementById('film'), null, { polling: 100 });
@@ -100,26 +109,29 @@ async function åbn(valg, fil) {
 
   await tryk();
   await vent('klar');
-  await s.locator('#film input').fill('44.6');
+  await s.locator('#film input').fill('66.6');
   await vent('slut');
+  tjek('til sidst kommer kortet med forklaringerne', await s.locator('#film .film-slut p').count() === FORKLARING.length && await s.locator('#film .film-slut').isVisible());
+  await s.locator('#film .film-valg button', { hasText: 'Ærligt talt' }).click();
+  tjek('"Ærligt talt" kan åbnes fra kortet', await s.locator('#film .film-aerligt').isVisible());
   await s.locator('#film button', { hasText: 'Tilbage til Mars' }).click();
   await s.waitForFunction(() => !document.getElementById('film'), null, { polling: 100 });
-  tjek('til sidst kommer kortet, og "Tilbage til Mars" lukker', true);
+  tjek('"Tilbage til Mars" lukker', true);
   await c.close();
 }
 {
-  const { c, s, hentede, gåTil, tryk, film, vent } = await åbn({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' }, FILER.lille);
+  const { c, s, hentede, gåTil, tryk, film, vent } = await åbn({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
   await gåTil('olympus');
   await tryk();
   await vent('klar');
   await s.waitForTimeout(700);
   const f = await film();
-  tjek('touch: den lille udgave hentes, og med "reducer bevægelse" starter den ikke selv', hentede.at(-1) === 'olympus-film-720p.mp4' && f.bredde === 1280 && !f.spiller && f.t === 0, JSON.stringify(f));
+  tjek('touch: den samme fil hentes, og med "reducer bevægelse" starter den ikke selv', hentede.at(-1) === 'olympus-film-1080p.mp4' && f.bredde === 1920 && !f.spiller && f.t === 0, JSON.stringify(f));
   await c.close();
 }
 {
   // Lyden er slået fra i forvejen: Der laves slet intet lydkort
-  const { c, s, gåTil, tryk, film, vent } = await åbn({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, storageState: { cookies: [], origins: [{ origin: ADRESSE, localStorage: [{ name: 'atomlabLyd', value: 'fra' }] }] } }, FILER.lille);
+  const { c, s, gåTil, tryk, film, vent } = await åbn({ viewport: { width: 1024, height: 768 }, hasTouch: true, isMobile: true, storageState: { cookies: [], origins: [{ origin: ADRESSE, localStorage: [{ name: 'atomlabLyd', value: 'fra' }] }] } });
   await gåTil('olympus');
   await tryk();
   await vent('klar');

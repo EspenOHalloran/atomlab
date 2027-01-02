@@ -11,7 +11,7 @@
 // M7a: Over Olympus Mons ligger et fint net med skarpere højder (LOKALE), og flybyen besøger også calderaen og skrænten.
 
 import * as THREE from 'three';
-import { FILM_KNAP, FILER } from '../data/olympus-film.js';
+import { FILM_KNAP } from '../data/olympus-film.js';
 import { visBesked } from '../beskeder.js';
 import { LAV_KVALITET, TEST_HURTIG, ROLIG, passerTil, drejHimmel, stedHimmel } from '../scene3d.js';
 import { glød, skilt } from './faelles.js';
@@ -1293,7 +1293,7 @@ export default {
         ståPå(krater, LANDSKAB[krater][0]);
       } });
       // Filmen over Olympus Mons (js/solsystem/film.js): modulet og filmen hentes først ved trykket
-      if (visning === 'olympus' && !rejse.flyver) knapper.push({ tekst: FILM_KNAP(LAV_KVALITET ? FILER.lille : FILER.stor), vigtig: !flyby.kører, handling: seFilmen });
+      if (visning === 'olympus' && !rejse.flyver) knapper.push({ tekst: FILM_KNAP, vigtig: !flyby.kører, handling: seFilmen });
       // Flybyen står i træet og bjælken (tur og trin nedenfor), og tiden styres med tidsknappen
       knapper.push(
         { tekst: 'Bjergene 10 gange højere', til: høj, skift: (til) => { høj = til; } },

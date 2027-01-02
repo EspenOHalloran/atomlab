@@ -1,5 +1,6 @@
 # Profilen til filmen over Olympus Mons (session 6, docs/plan-olympus-film.md): hele bjerget som en udskåret plade, set skråt oppefra og helt fra siden.
 #   python olympus_film_profil.py <mappe> <skraat|siden|taet|steder> [bredde] [samples]      (kræver først: lav_olympus_film.py bjerg <mappe>)
+#   python olympus_film_profil.py <mappe> klip [bredde] [samples] [hver n'te]     klippet på 11 s i <mappe>/profil_klip (fortsætter, hvor den slap)
 #
 # Højde og bredde har det samme mål (højderne er IKKE gjort større). Klodens krumning er rettet ud, så man ser højden over landet omkring bjerget.
 # Ingen luft. Solen står som i resten af filmen (kompas 73). Mount Everest (Copernicus DEM, 30 m) er sat ved siden af, målt fra havets
@@ -8,7 +9,7 @@
 import json, math, os, sys, time
 import numpy as np
 from scipy import ndimage as nd
-from olympus_film_scene import K, færdig, stråler
+from olympus_film_scene import K, bevægelse, færdig, stråler
 from olympus_film_aabning import MIDT, farvekort_vid, udsnit
 
 SOL = (73, 11)
@@ -20,6 +21,21 @@ DK_MIDT = (11.62, 56.16); DK_STED = (0.0, 0.0)  # Danmark er vendt, så nord er 
 VISNINGER = {'skraat': ((0, 22, 0), 180, 36, 930), 'siden': ((0, 0, 9), 180, .1, 700), 'taet': ((-40, 300, 9), 180, .1, 250)}
 VISNINGER['kort'] = ((0, 0, 0), 0, 89.9, 1300)  # lige ovenfra, nord opad: til det lille kort (skæres til i midten)
 AFSTAND = 3000.0
+
+
+# Klippet: 11 sekunder, hvor det første og det sidste sekund er overgange. Skråt oppefra med Danmark, ned til helt vandret og tæt på Mount Everest.
+FPS, N_KLIP = 24, 264
+NED_FRA, NED_TIL = 3.3, 7.9      # sekunder: så længe kameraet synker
+DK_VIS = (1.0, 1.8, 3.5, 4.4)    # omridset toner ind og ud
+
+
+def blød(x): x = min(max(x, 0.), 1.); return x * x * x * (x * (6 * x - 15) + 10)
+
+
+def visning(i):
+    """(mål, kompas, vinkel ned, bredde) ved billede i. Kameraet står aldrig helt stille: Det glider en anelse nærmere før og efter."""
+    t = i / FPS; u = blød((t - NED_FRA) / (NED_TIL - NED_FRA)); (a, k, na, ba), (b, _, nb, bb) = VISNINGER['skraat'], VISNINGER['taet']
+    return tuple(np.array(a) * (1 - u) + np.array(b) * u), k, na * (1 - u) + nb * u, math.exp(math.log(ba) * (1 - u) + math.log(bb) * u) * (1 - .006 * t)
 
 
 class Flad:
@@ -63,8 +79,8 @@ class Profil:
     def __init__(s, D, visninger, B, samples):
         import olympus_film_blender as bl, olympus_film_bjerg as bj, bpy
         s.bpy, s.bl, s.D, s.B, s.H = bpy, bl, D, B, B * 9 // 16; t = time.time(); hent(D); s.ko = ko = bj.kort(D); s.ramme = ra = Flad(); s.sc = sc = bl.ryd(); n = ko.h.shape[0]; fil = lambda x: os.path.join(D, x)
-        s.kam = {v: s.kamera(*VISNINGER[v]) for v in visninger}; pix = min(math.radians(k[2]) for k in s.kam.values()) / B
-        bl.gem_exr(fil('n_flad.exr'), bl.normalkort(ko, ra, 0, 0, n)); P, q, b, l = bl.trekanter(ko, ra, 0, 0, n - 1, 1, [(k[0], k[1][2]) for k in s.kam.values()], pix, .5, .9)
+        s.kam = {v: s.kamera(*(VISNINGER[v] if isinstance(v, str) else visning(v))) for v in visninger}; net = list(s.kam.values())[::12] + list(s.kam.values())[-1:] if len(s.kam) > 12 else list(s.kam.values()); pix = min(math.radians(k[2]) for k in s.kam.values()) / B
+        bl.gem_exr(fil('n_flad.exr'), bl.normalkort(ko, ra, 0, 0, n)); P, q, b, l = bl.trekanter(ko, ra, 0, 0, n - 1, 1, [(k[0], k[1][2]) for k in net], pix, .5, .9)
         farve, *F = farvekort_vid(D); N = n * ko.px; o = bl.læg_net('bjerg', P, q, np.stack([(l * K - ko.x0) / N, 1 - (ko.y0 - b * K) / N], 1), bl.materiale('bjerg', fil('n_flad.exr'), None, farve, 0)); bl.ekstra_uv(o, 'farve', np.stack([(l - F[0]) / F[1], 1 - (F[2] - b) / F[3]], 1), q); print(f'{len(q) / 1e6:.2f} mio. trekanter, {time.time() - t:.0f} s', flush=True)
         # pladens sider: en væg fra kanten af landet og 9 km ned under sletten
         i = np.arange(0, n, 4); i[-1] = n - 1; W = []; z = np.zeros_like(i); e = z + n - 1
@@ -87,8 +103,9 @@ class Profil:
 
     def tegn(s, navn):
         kam = s.kam[navn]; p, akser, fov = kam; s.bl.sæt_kamera(s.sc, p, akser, fov, 10, 6000); s.fil.file_name = 'p'; t = time.time(); s.bpy.ops.render.render(); a = time.time() - t
-        f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith('p')), key=os.path.getmtime); sol, him, dy, alfa, _ = s.bl.læs_pas(f); os.remove(f); print(f'{navn}: Cycles {a:.1f} s', flush=True)
-        s.dist = np.where(dy > 5900, 0, dy * stråler(akser, fov, s.B, s.H)[1]); return sol * np.array([10, 9., 8.8]) + him * np.array([.5, .47, .5]), alfa > .5
+        f = max((os.path.join(s.D, 'pas', x) for x in os.listdir(s.D + '/pas') if x.startswith('p')), key=os.path.getmtime); sol, him, dy, alfa, _ = s.bl.læs_pas(f); os.remove(f); s.cycles = a
+        if isinstance(navn, str): print(f'{navn}: Cycles {a:.1f} s', flush=True)
+        s.d, l = stråler(akser, fov, s.B, s.H); s.dist = np.where(dy > 5900, 0, dy * l); return sol * np.array([10, 9., 8.8]) + him * np.array([.5, .47, .5]), alfa > .5
 
 
 def danmark(s, navn):
@@ -101,8 +118,37 @@ def danmark(s, navn):
     return ud
 
 
+def omrids(s, nr, billede, styrke):
+    """Tegner Danmarks omrids på det færdige billede: en hvid streg med en blød skygge og et svagt lyst skær indenfor."""
+    from PIL import Image, ImageDraw
+    k = 3; streg, flade = (Image.new('L', (s.B * k, s.H * k)) for _ in range(2)); a, b = ImageDraw.Draw(streg), ImageDraw.Draw(flade); w = max(round(s.B / 1920 * 3.4 * k), 2)
+    for p, v in danmark(s, nr):
+        q = (p * k).tolist(); b.polygon([tuple(x) for x in q], fill=255)
+        for i in range(len(q) - 1):
+            if v[i] and v[i + 1]: a.line([*q[i], *q[i + 1]], fill=255, width=w); r = w / 2 - .5; a.ellipse([q[i][0] - r, q[i][1] - r, q[i][0] + r, q[i][1] + r], fill=255)
+    m, f = (np.asarray(x.resize((s.B, s.H), Image.LANCZOS), np.float32)[..., None] / 255 * styrke for x in (streg, flade)); g = nd.gaussian_filter(m, (s.B / 480, s.B / 480, 0)); c = billede.astype(np.float32)
+    c = c * (1 - .5 * np.clip(g * 1.6, 0, 1)); c += (255 - c) * f * .07; return (c * (1 - m) + 250 * m).clip(0, 255).astype(np.uint8)
+
+
+def klip(D, B, spp, hver=1):
+    from PIL import Image
+    ud = f'{D}/profil_klip' + ('' if hver == 1 else '_lille'); os.makedirs(ud, exist_ok=True); nr = list(range(0, N_KLIP, hver)); s = Profil(D, list(range(N_KLIP)), B, spp); først = [0, 60, 130, 190, N_KLIP - 1]; t0 = time.time(); antal = 0
+    ef = f'{ud}/e.json'; E = np.array([[*EV_STED, s.z0 + 8.85], [*EV_STED, s.z0]]); json.dump({i: [(s.punkt(s.kam[i], E)[0] / [s.B, s.H]).round(4).tolist(), (s.punkt(s.kam[i], np.array([[0, 0, float(s.ved(0, 0))]]))[0][0] / [s.B, s.H]).round(4).tolist()] for i in range(0, N_KLIP, 12)}, open(f'{ud}/steder.json', 'w'))
+    for i in sorted(nr, key=lambda i: (i not in først, i)):
+        f = f'{ud}/{i:04d}.png'
+        if os.path.exists(f): continue
+        t = time.time(); c, land = s.tegn(i); n = i + 1 if i + 1 < N_KLIP else i - 1; c = bevægelse(c, s.d, s.dist, s.kam[i], s.kam[n], .5 if n > i else -.5)
+        if not os.path.exists(ef): json.dump(.29 / float(np.percentile((c @ np.array([.2126, .7152, .0722], np.float32))[land], 75)), open(ef, 'w'))
+        b = færdig(c, land, e=json.load(open(ef)), kontrast=1.7, mørkning=.1); a = DK_VIS; x = i / FPS; v = blød((x - a[0]) / (a[1] - a[0])) * (1 - blød((x - a[2]) / (a[3] - a[2])))
+        if v > 0: b = omrids(s, i, b, v)
+        Image.fromarray(b).save(f + '.tmp', 'PNG', compress_level=2); os.replace(f + '.tmp', f); antal += 1
+        if antal % 10 == 1: print(f'billede {i}: {time.time() - t:.1f} s, {antal} på {time.time() - t0:.0f} s', flush=True)
+    print(f'færdig: {antal} billeder', flush=True)
+
+
 if __name__ == '__main__':
     from PIL import Image
+    if sys.argv[2] == 'klip': klip(os.path.abspath(sys.argv[1]), *[int(x) for x in sys.argv[3:]] or [1920, 16]); sys.exit()
     D = os.path.abspath(sys.argv[1]); navne = sys.argv[2].split(','); B = int(sys.argv[3]) if len(sys.argv) > 3 else 1920; s = Profil(D, navne, B, int(sys.argv[4]) if len(sys.argv) > 4 else 64); os.makedirs(D + '/profil', exist_ok=True)
     for n in navne:
         c, land = s.tegn(n); Image.fromarray(færdig(c, land, kontrast=1.7, mørkning=.1)).save(f'{D}/profil/{n}.png')
