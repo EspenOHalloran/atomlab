@@ -6,6 +6,7 @@ import math, os, sys, time
 import numpy as np
 from olympus_film_scene import K, Kort, Ramme, færdig
 from olympus_film_aabning import MIDT, Aabning, se_mod
+from scipy import ndimage as nd
 
 SOL = (73, 13)  # som i klippet før (olympus_film_kant.py)
 # kameraets bredde, længde og højde over nulpunktet (km. Toppen er ca. 21), stedet midt i billedet (bredde, længde, højde) og synsfeltet
@@ -22,9 +23,14 @@ def caldera(D, hele):
     return Kort(f.h * w + np.concatenate([hele.slå(q[:, None], l[None]) for q in np.array_split(b, 16)]).astype(np.float32) * 1000 * (1 - w), f.x0, f.y0, f.px)
 
 
-def uden_søm(ko, bredde=16.0, n=7):
-    """Ved 16 grader nord mødes to felter i CTX-fotokortet, og form() laver dér et lille trin, der giver mørke streger i lav sol. Båndet (1,4 km) jævnes ud."""
-    r = round((ko.y0 - bredde * K) / ko.px - .5); w = np.linspace(0, 1, 2 * n + 1)[:, None]; ko.h[r - n:r + n + 1] = (ko.h[r - n] * (1 - w) + ko.h[r + n] * w).astype(np.float32); return ko
+def uden_søm(ko, bredde=16.0, n=11, ud=60):
+    """Ved 16 grader nord har MOLA-kortet nogle steder et trin på langs af breddegraden (målt: 1,2 km bredt, midt 200 m syd for linjen), der giver
+    mørke streger i lav sol. Trinnet måles i hver kolonne mod skråningen lige uden for og fordeles blødt over 6 km til hver side. I de 2,2 km i
+    midten tages det væk, der er ens over flere kolonner (trinnet), og de små former bliver stående."""
+    r = round((ko.y0 - bredde * K) / ko.px - .5) + 2; f = ko.h; snit = lambda q: f[q - 4:q + 5].mean(0); a, b = r - n - 4, r + n + 4
+    J = nd.gaussian_filter1d(snit(b) - snit(a) - (b - a) * (snit(b + 30) - snit(b) + snit(a) - snit(a - 30)) / 60, 3); k = np.linspace(0, 1, 2 * n + 1)[:, None]; lige = lambda: f[r - n] * (1 - k) + f[r + n] * k
+    dev = f[r - n:r + n + 1] - lige(); dev = dev - nd.gaussian_filter1d(dev, 5, axis=1); t = np.linspace(0, 1, ud)[:, None]; w = (1 - t * t * (3 - 2 * t)) * J[None] / 2
+    f[r + n:r + n + ud] -= w; f[r - n - ud + 1:r - n + 1] += w[::-1]; f[r - n:r + n + 1] = lige() + dev; return ko
 
 
 def kamera(u):

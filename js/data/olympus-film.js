@@ -49,10 +49,10 @@ export const FORKLARING = [
   ['Calderaen', 'Hullet i toppen er ikke lavet af et nedslag. Taget sank ned over et tømt kammer med smeltet sten, mindst seks gange.'],
 ];
 
-// "Ærligt talt" ved filmen. Solen: 38 minutter vist på 9 s = ca. 250 gange. Farten: målt i banerne (planen, "Session 7").
+// "Ærligt talt" ved filmen. Solen: 38 minutter vist på 9 s = ca. 250 gange. Farten: i slutningen højst 161.800 km/t og 103.000 i snit, målt i banen (olympus_film_slut.py).
 // Lyden: js/solsystem/filmlyd.js. Det, der er lagt til, står i planen under "Målt og tilføjet" ved hvert klip.
 export const ÆRLIGT = [
-  'Bjergets form er målt af rumsonder. Men småstenene, klippelagene, farverne og disen har vi lagt til. Solen står op ca. 250 gange for hurtigt, og til sidst stiger vi med ca. 80.000 km/t. Det kan ingen fugl.',
+  'Bjergets form er målt af rumsonder. Men småstenene, klippelagene, farverne og disen har vi lagt til. Solen står op ca. 250 gange for hurtigt, og til sidst stiger vi med op til ca. 160.000 km/t. Det kan ingen fugl.',
   'Når vi ser bjerget fra siden, er højderne ikke gjort større. Men klodens krumning er rettet ud, og Mount Everests fod har vi selv lavet: I virkeligheden står det på et højt land.',
   'Lyden er lavet på en computer og er ikke optaget på Mars.',
 ];

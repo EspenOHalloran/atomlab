@@ -35,7 +35,7 @@ def blød(x): x = min(max(x, 0.), 1.); return x * x * x * (x * (6 * x - 15) + 10
 def visning(i):
     """(mål, kompas, vinkel ned, bredde) ved billede i. Kameraet står aldrig helt stille: Det glider en anelse nærmere før og efter."""
     t = i / FPS; u = blød((t - NED_FRA) / (NED_TIL - NED_FRA)); (a, k, na, ba), (b, _, nb, bb) = VISNINGER['skraat'], VISNINGER['taet']
-    return tuple(np.array(a) * (1 - u) + np.array(b) * u), k, na * (1 - u) + nb * u, math.exp(math.log(ba) * (1 - u) + math.log(bb) * u) * (1 - .006 * t)
+    return tuple(np.array(a) * (1 - u) + np.array(b) * u), k, na * (1 - u) + nb * u, math.exp(math.log(ba) * (1 - u) + math.log(bb) * u) * (1 - .006 * t) * (1 - .003 * max(t - 6.5, 0) ** 2)
 
 
 class Flad:
@@ -137,7 +137,7 @@ def klip(D, B, spp, hver=1):
     for i in sorted(nr, key=lambda i: (i not in først, i)):
         f = f'{ud}/{i:04d}.png'
         if os.path.exists(f): continue
-        t = time.time(); c, land = s.tegn(i); n = i + 1 if i + 1 < N_KLIP else i - 1; c = bevægelse(c, s.d, s.dist, s.kam[i], s.kam[n], .5 if n > i else -.5)
+        t = time.time(); c, land = s.tegn(i); n = i + 1 if i + 1 < N_KLIP else i - 1; c = bevægelse(c, s.d, np.where(s.dist > 0, s.dist, AFSTAND + 300), s.kam[i], s.kam[n], .5 if n > i else -.5)  # det sorte følger pladen, ellers kommer der striber ved dens kant
         if not os.path.exists(ef): json.dump(.29 / float(np.percentile((c @ np.array([.2126, .7152, .0722], np.float32))[land], 75)), open(ef, 'w'))
         b = færdig(c, land, e=json.load(open(ef)), kontrast=1.7, mørkning=.1); a = DK_VIS; x = i / FPS; v = blød((x - a[0]) / (a[1] - a[0])) * (1 - blød((x - a[2]) / (a[3] - a[2])))
         if v > 0: b = omrids(s, i, b, v)
